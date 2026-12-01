@@ -1,31 +1,12 @@
 {
   "source_url": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
   "source_title": "AA-Briefcase v1.1: Agentic Knowledge Work Benchmark",
-  "captured_at": "2026-11-25",
+  "captured_at": "2026-12-01",
   "source_tabs": {
     "rubric": "AA-Briefcase Rubric Score",
     "quality_elos": "Analytical Quality & Presentation Elo"
   },
   "models": [
-    {
-      "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
-      "provider": "Anthropic",
-      "name": "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "release_date": "2026-09-22",
-      "rubric_score": 0.6121212121212121,
-      "analytical_quality_elo": 2116.6,
-      "analytical_quality_ci": {
-        "elo": 2116.6,
-        "lower95ci": 2096.06,
-        "upper95ci": 2138.47
-      },
-      "presentation_elo": 1723.28,
-      "presentation_ci": {
-        "elo": 1723.28,
-        "lower95ci": 1706.55,
-        "upper95ci": 1740.24
-      }
-    },
     {
       "id": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
       "provider": "Meta",
@@ -46,22 +27,41 @@
       }
     },
     {
+      "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "release_date": "2026-09-22",
+      "rubric_score": 0.6121212121212121,
+      "analytical_quality_elo": 2114.42,
+      "analytical_quality_ci": {
+        "elo": 2114.42,
+        "lower95ci": 2094.98,
+        "upper95ci": 2137.74
+      },
+      "presentation_elo": 1723.04,
+      "presentation_ci": {
+        "elo": 1723.04,
+        "lower95ci": 1706.82,
+        "upper95ci": 1740.72
+      }
+    },
+    {
       "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
       "provider": "Anthropic",
       "name": "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-09-28",
       "rubric_score": 0.6515151515151515,
-      "analytical_quality_elo": 2088.42,
+      "analytical_quality_elo": 2085.84,
       "analytical_quality_ci": {
-        "elo": 2088.42,
-        "lower95ci": 2070.04,
-        "upper95ci": 2108.27
+        "elo": 2085.84,
+        "lower95ci": 2067.13,
+        "upper95ci": 2106.47
       },
-      "presentation_elo": 1726.3,
+      "presentation_elo": 1726.69,
       "presentation_ci": {
-        "elo": 1726.3,
-        "lower95ci": 1708.91,
-        "upper95ci": 1743.38
+        "elo": 1726.69,
+        "lower95ci": 1710.05,
+        "upper95ci": 1745.41
       }
     },
     {
@@ -89,17 +89,17 @@
       "name": "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-11-09",
       "rubric_score": 0.6608247422680412,
-      "analytical_quality_elo": 2005.34,
+      "analytical_quality_elo": 2003.36,
       "analytical_quality_ci": {
-        "elo": 2005.34,
-        "lower95ci": 1984.92,
-        "upper95ci": 2026.88
+        "elo": 2003.36,
+        "lower95ci": 1983.12,
+        "upper95ci": 2026.2
       },
-      "presentation_elo": 1706.85,
+      "presentation_elo": 1706.49,
       "presentation_ci": {
-        "elo": 1706.85,
-        "lower95ci": 1686.6,
-        "upper95ci": 1727.8
+        "elo": 1706.49,
+        "lower95ci": 1685.89,
+        "upper95ci": 1727.99
       }
     },
     {
@@ -127,17 +127,17 @@
       "name": "Qwen4 Max",
       "release_date": "2026-11-16",
       "rubric_score": 0.5301327885597549,
-      "analytical_quality_elo": 1988.06,
+      "analytical_quality_elo": 1987.4,
       "analytical_quality_ci": {
-        "elo": 1988.06,
-        "lower95ci": 1964.4,
-        "upper95ci": 2013.34
+        "elo": 1987.4,
+        "lower95ci": 1965.78,
+        "upper95ci": 2010.1
       },
-      "presentation_elo": 1652.72,
+      "presentation_elo": 1653,
       "presentation_ci": {
-        "elo": 1652.72,
-        "lower95ci": 1632.11,
-        "upper95ci": 1673.33
+        "elo": 1653,
+        "lower95ci": 1633.12,
+        "upper95ci": 1673.07
       }
     },
     {
@@ -146,17 +146,17 @@
       "name": "Kimi K3.1 Pro",
       "release_date": "2026-10-23",
       "rubric_score": 0.5040404040404041,
-      "analytical_quality_elo": 1963.24,
+      "analytical_quality_elo": 1962.61,
       "analytical_quality_ci": {
-        "elo": 1963.24,
-        "lower95ci": 1944.5,
-        "upper95ci": 1984.16
+        "elo": 1962.61,
+        "lower95ci": 1943.44,
+        "upper95ci": 1982.08
       },
-      "presentation_elo": 1673.46,
+      "presentation_elo": 1674.32,
       "presentation_ci": {
-        "elo": 1673.46,
-        "lower95ci": 1656.35,
-        "upper95ci": 1693.06
+        "elo": 1674.32,
+        "lower95ci": 1656.04,
+        "upper95ci": 1692.52
       }
     },
     {
@@ -203,17 +203,17 @@
       "name": "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-09-01",
       "rubric_score": 0.6151515151515151,
-      "analytical_quality_elo": 1947.63,
+      "analytical_quality_elo": 1945.66,
       "analytical_quality_ci": {
-        "elo": 1947.63,
-        "lower95ci": 1934.08,
-        "upper95ci": 1962.13
+        "elo": 1945.66,
+        "lower95ci": 1931.41,
+        "upper95ci": 1961.88
       },
-      "presentation_elo": 1499.55,
+      "presentation_elo": 1500.2,
       "presentation_ci": {
-        "elo": 1499.55,
-        "lower95ci": 1487.17,
-        "upper95ci": 1512.98
+        "elo": 1500.2,
+        "lower95ci": 1487.51,
+        "upper95ci": 1514.45
       }
     },
     {
@@ -222,17 +222,17 @@
       "name": "Qwen3.8 Max (0902)",
       "release_date": "2026-09-02",
       "rubric_score": 0.5795574288724974,
-      "analytical_quality_elo": 1925.02,
+      "analytical_quality_elo": 1922.42,
       "analytical_quality_ci": {
-        "elo": 1925.02,
-        "lower95ci": 1909.53,
-        "upper95ci": 1939.53
+        "elo": 1922.42,
+        "lower95ci": 1907.36,
+        "upper95ci": 1939.04
       },
-      "presentation_elo": 1380.93,
+      "presentation_elo": 1381.88,
       "presentation_ci": {
-        "elo": 1380.93,
-        "lower95ci": 1366.53,
-        "upper95ci": 1394.7
+        "elo": 1381.88,
+        "lower95ci": 1366.48,
+        "upper95ci": 1397.25
       }
     },
     {
@@ -241,17 +241,17 @@
       "name": "Grok 4.7 (Xhigh)",
       "release_date": "2026-09-21",
       "rubric_score": 0.5535353535353535,
-      "analytical_quality_elo": 1919.29,
+      "analytical_quality_elo": 1916.77,
       "analytical_quality_ci": {
-        "elo": 1919.29,
-        "lower95ci": 1904.21,
-        "upper95ci": 1935.35
+        "elo": 1916.77,
+        "lower95ci": 1902.78,
+        "upper95ci": 1932.81
       },
-      "presentation_elo": 1510.05,
+      "presentation_elo": 1509.99,
       "presentation_ci": {
-        "elo": 1510.05,
-        "lower95ci": 1494.24,
-        "upper95ci": 1525.2
+        "elo": 1509.99,
+        "lower95ci": 1495.28,
+        "upper95ci": 1524.7
       }
     },
     {
@@ -317,17 +317,17 @@
       "name": "Claude Opus 5 (Max)",
       "release_date": "2026-07-24",
       "rubric_score": 0.5717171717171717,
-      "analytical_quality_elo": 1890.96,
+      "analytical_quality_elo": 1888.76,
       "analytical_quality_ci": {
-        "elo": 1890.96,
-        "lower95ci": 1877.72,
-        "upper95ci": 1904.65
+        "elo": 1888.76,
+        "lower95ci": 1875.34,
+        "upper95ci": 1903.03
       },
-      "presentation_elo": 1576.1,
+      "presentation_elo": 1576.65,
       "presentation_ci": {
-        "elo": 1576.1,
-        "lower95ci": 1562.68,
-        "upper95ci": 1589.97
+        "elo": 1576.65,
+        "lower95ci": 1563.09,
+        "upper95ci": 1589.57
       }
     },
     {
@@ -355,17 +355,17 @@
       "name": "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-10-07",
       "rubric_score": 0.5232323232323233,
-      "analytical_quality_elo": 1877.45,
+      "analytical_quality_elo": 1876.1,
       "analytical_quality_ci": {
-        "elo": 1877.45,
-        "lower95ci": 1859.59,
-        "upper95ci": 1896.21
+        "elo": 1876.1,
+        "lower95ci": 1858,
+        "upper95ci": 1895.54
       },
-      "presentation_elo": 1439.2,
+      "presentation_elo": 1438.85,
       "presentation_ci": {
-        "elo": 1439.2,
-        "lower95ci": 1422.85,
-        "upper95ci": 1455.54
+        "elo": 1438.85,
+        "lower95ci": 1423.19,
+        "upper95ci": 1452.76
       }
     },
     {
@@ -431,17 +431,17 @@
       "name": "Qwen3.8-Flash-Next",
       "release_date": "2026-08-26",
       "rubric_score": 0.5410010649627263,
-      "analytical_quality_elo": 1843.96,
+      "analytical_quality_elo": 1841.95,
       "analytical_quality_ci": {
-        "elo": 1843.96,
-        "lower95ci": 1829.64,
-        "upper95ci": 1859.69
+        "elo": 1841.95,
+        "lower95ci": 1827.11,
+        "upper95ci": 1856.41
       },
-      "presentation_elo": 1441.53,
+      "presentation_elo": 1442.1,
       "presentation_ci": {
-        "elo": 1441.53,
-        "lower95ci": 1428.78,
-        "upper95ci": 1454.54
+        "elo": 1442.1,
+        "lower95ci": 1429.01,
+        "upper95ci": 1454.82
       }
     },
     {
@@ -521,44 +521,6 @@
       }
     },
     {
-      "id": "539ed227-38f4-4bea-a015-117057c14b18",
-      "provider": "InclusionAI",
-      "name": "Ling 3.1 Flash 1019",
-      "release_date": "2026-10-22",
-      "rubric_score": 0.5448979591836735,
-      "analytical_quality_elo": 1779.42,
-      "analytical_quality_ci": {
-        "elo": 1779.42,
-        "lower95ci": 1760.98,
-        "upper95ci": 1798.93
-      },
-      "presentation_elo": 1316.11,
-      "presentation_ci": {
-        "elo": 1316.11,
-        "lower95ci": 1298.31,
-        "upper95ci": 1333.93
-      }
-    },
-    {
-      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
-      "provider": "Xiaomi",
-      "name": "MiMo-V2.6-Pro",
-      "release_date": "2026-09-21",
-      "rubric_score": 0.5474747474747474,
-      "analytical_quality_elo": 1778.32,
-      "analytical_quality_ci": {
-        "elo": 1778.32,
-        "lower95ci": 1761.35,
-        "upper95ci": 1795.19
-      },
-      "presentation_elo": 1308.18,
-      "presentation_ci": {
-        "elo": 1308.18,
-        "lower95ci": 1291.75,
-        "upper95ci": 1323.19
-      }
-    },
-    {
       "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
       "provider": "Anthropic",
       "name": "Claude Fable 5.2 (Adaptive Reasoning, Medium Effort, Default Fallback)",
@@ -578,22 +540,60 @@
       }
     },
     {
+      "id": "539ed227-38f4-4bea-a015-117057c14b18",
+      "provider": "InclusionAI",
+      "name": "Ling 3.1 Flash 1019",
+      "release_date": "2026-10-22",
+      "rubric_score": 0.5448979591836735,
+      "analytical_quality_elo": 1777.84,
+      "analytical_quality_ci": {
+        "elo": 1777.84,
+        "lower95ci": 1760.48,
+        "upper95ci": 1794.9
+      },
+      "presentation_elo": 1316.83,
+      "presentation_ci": {
+        "elo": 1316.83,
+        "lower95ci": 1299.75,
+        "upper95ci": 1334.84
+      }
+    },
+    {
+      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
+      "provider": "Xiaomi",
+      "name": "MiMo-V2.6-Pro",
+      "release_date": "2026-09-21",
+      "rubric_score": 0.5474747474747474,
+      "analytical_quality_elo": 1776.09,
+      "analytical_quality_ci": {
+        "elo": 1776.09,
+        "lower95ci": 1760.7,
+        "upper95ci": 1793.36
+      },
+      "presentation_elo": 1308.75,
+      "presentation_ci": {
+        "elo": 1308.75,
+        "lower95ci": 1293.54,
+        "upper95ci": 1323.86
+      }
+    },
+    {
       "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
       "provider": "Google",
       "name": "Gemini 4 Neon (Xhigh)",
       "release_date": "2026-11-18",
       "rubric_score": 0.6202020202020202,
-      "analytical_quality_elo": 1743.38,
+      "analytical_quality_elo": 1741.34,
       "analytical_quality_ci": {
-        "elo": 1743.38,
-        "lower95ci": 1724.25,
-        "upper95ci": 1763.87
+        "elo": 1741.34,
+        "lower95ci": 1720.62,
+        "upper95ci": 1760.24
       },
-      "presentation_elo": 1773.28,
+      "presentation_elo": 1773.45,
       "presentation_ci": {
-        "elo": 1773.28,
-        "lower95ci": 1752.08,
-        "upper95ci": 1797.19
+        "elo": 1773.45,
+        "lower95ci": 1751.27,
+        "upper95ci": 1796.71
       }
     },
     {
@@ -640,17 +640,17 @@
       "name": "GPT-6.1 Sol (Max)",
       "release_date": "2026-09-29",
       "rubric_score": 0.5565656565656566,
-      "analytical_quality_elo": 1757.79,
+      "analytical_quality_elo": 1755.8,
       "analytical_quality_ci": {
-        "elo": 1757.79,
-        "lower95ci": 1743.55,
-        "upper95ci": 1772.1
+        "elo": 1755.8,
+        "lower95ci": 1741.79,
+        "upper95ci": 1770.35
       },
-      "presentation_elo": 1467.5,
+      "presentation_elo": 1469.42,
       "presentation_ci": {
-        "elo": 1467.5,
-        "lower95ci": 1451.53,
-        "upper95ci": 1483.32
+        "elo": 1469.42,
+        "lower95ci": 1454.28,
+        "upper95ci": 1485.99
       }
     },
     {
@@ -678,17 +678,17 @@
       "name": "GPT-6 Astra (Max)",
       "release_date": "2026-09-03",
       "rubric_score": 0.5202020202020202,
-      "analytical_quality_elo": 1742.11,
+      "analytical_quality_elo": 1739.55,
       "analytical_quality_ci": {
-        "elo": 1742.11,
-        "lower95ci": 1728.34,
-        "upper95ci": 1756.44
+        "elo": 1739.55,
+        "lower95ci": 1725.15,
+        "upper95ci": 1754.7
       },
-      "presentation_elo": 1569.05,
+      "presentation_elo": 1569.93,
       "presentation_ci": {
-        "elo": 1569.05,
-        "lower95ci": 1555.44,
-        "upper95ci": 1583.89
+        "elo": 1569.93,
+        "lower95ci": 1556.07,
+        "upper95ci": 1584.47
       }
     },
     {
@@ -697,17 +697,17 @@
       "name": "GLM-5.3 (Max)",
       "release_date": "2026-08-18",
       "rubric_score": 0.5134854771784232,
-      "analytical_quality_elo": 1740.97,
+      "analytical_quality_elo": 1738.41,
       "analytical_quality_ci": {
-        "elo": 1740.97,
-        "lower95ci": 1727.25,
-        "upper95ci": 1755.58
+        "elo": 1738.41,
+        "lower95ci": 1725.6,
+        "upper95ci": 1752.57
       },
-      "presentation_elo": 1355.32,
+      "presentation_elo": 1354.52,
       "presentation_ci": {
-        "elo": 1355.32,
-        "lower95ci": 1342.21,
-        "upper95ci": 1368.92
+        "elo": 1354.52,
+        "lower95ci": 1341.01,
+        "upper95ci": 1369.01
       }
     },
     {
@@ -716,17 +716,17 @@
       "name": "GPT-6.2 Astra (Max)",
       "release_date": "2026-11-17",
       "rubric_score": 0.591919191919192,
-      "analytical_quality_elo": 1738.44,
+      "analytical_quality_elo": 1737.02,
       "analytical_quality_ci": {
-        "elo": 1738.44,
-        "lower95ci": 1717.79,
-        "upper95ci": 1759.18
+        "elo": 1737.02,
+        "lower95ci": 1716.02,
+        "upper95ci": 1757.41
       },
-      "presentation_elo": 1662.3,
+      "presentation_elo": 1662.67,
       "presentation_ci": {
-        "elo": 1662.3,
-        "lower95ci": 1644.52,
-        "upper95ci": 1684.42
+        "elo": 1662.67,
+        "lower95ci": 1642.93,
+        "upper95ci": 1684.73
       }
     },
     {
@@ -792,36 +792,17 @@
       "name": "GPT-6.2 Sol (Max)",
       "release_date": "2026-11-17",
       "rubric_score": 0.5272727272727272,
-      "analytical_quality_elo": 1707.13,
+      "analytical_quality_elo": 1705.02,
       "analytical_quality_ci": {
-        "elo": 1707.13,
-        "lower95ci": 1686.71,
-        "upper95ci": 1727.54
+        "elo": 1705.02,
+        "lower95ci": 1686.23,
+        "upper95ci": 1726.09
       },
-      "presentation_elo": 1705.09,
+      "presentation_elo": 1705.38,
       "presentation_ci": {
-        "elo": 1705.09,
-        "lower95ci": 1685.95,
-        "upper95ci": 1727.44
-      }
-    },
-    {
-      "id": "dbf63365-127f-41ee-9e51-81173adb3502",
-      "provider": "Meta",
-      "name": "Muse Ember (Max)",
-      "release_date": "2026-11-09",
-      "rubric_score": 0.5363636363636364,
-      "analytical_quality_elo": 1700.2,
-      "analytical_quality_ci": {
-        "elo": 1700.2,
-        "lower95ci": 1679.15,
-        "upper95ci": 1721.29
-      },
-      "presentation_elo": 1428.08,
-      "presentation_ci": {
-        "elo": 1428.08,
-        "lower95ci": 1410.56,
-        "upper95ci": 1447.46
+        "elo": 1705.38,
+        "lower95ci": 1685.41,
+        "upper95ci": 1729.04
       }
     },
     {
@@ -860,6 +841,25 @@
         "elo": 1533.46,
         "lower95ci": 1518.94,
         "upper95ci": 1549.56
+      }
+    },
+    {
+      "id": "dbf63365-127f-41ee-9e51-81173adb3502",
+      "provider": "Meta",
+      "name": "Muse Ember (Max)",
+      "release_date": "2026-11-09",
+      "rubric_score": 0.5363636363636364,
+      "analytical_quality_elo": 1697.1,
+      "analytical_quality_ci": {
+        "elo": 1697.1,
+        "lower95ci": 1677.69,
+        "upper95ci": 1718.34
+      },
+      "presentation_elo": 1427.02,
+      "presentation_ci": {
+        "elo": 1427.02,
+        "lower95ci": 1408.53,
+        "upper95ci": 1445.38
       }
     },
     {
@@ -920,25 +920,6 @@
       }
     },
     {
-      "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
-      "provider": "OpenAI",
-      "name": "GPT-6.2 Sol (Xhigh)",
-      "release_date": "2026-11-17",
-      "rubric_score": 0.5181818181818182,
-      "analytical_quality_elo": 1678.8,
-      "analytical_quality_ci": {
-        "elo": 1678.8,
-        "lower95ci": 1658.04,
-        "upper95ci": 1700.34
-      },
-      "presentation_elo": 1661.62,
-      "presentation_ci": {
-        "elo": 1661.62,
-        "lower95ci": 1641.99,
-        "upper95ci": 1682.44
-      }
-    },
-    {
       "id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
       "provider": "Google",
       "name": "Gemini 4 Neon (Medium)",
@@ -958,22 +939,41 @@
       }
     },
     {
+      "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol (Xhigh)",
+      "release_date": "2026-11-17",
+      "rubric_score": 0.5181818181818182,
+      "analytical_quality_elo": 1676.12,
+      "analytical_quality_ci": {
+        "elo": 1676.12,
+        "lower95ci": 1657.79,
+        "upper95ci": 1695.59
+      },
+      "presentation_elo": 1661.94,
+      "presentation_ci": {
+        "elo": 1661.94,
+        "lower95ci": 1642.97,
+        "upper95ci": 1683.82
+      }
+    },
+    {
       "id": "592572d5-f789-4106-abbc-fadf2206d10b",
       "provider": "OpenAI",
       "name": "GPT-6.2 Astra (Xhigh)",
       "release_date": "2026-11-17",
       "rubric_score": 0.5636363636363636,
-      "analytical_quality_elo": 1674.62,
+      "analytical_quality_elo": 1672.84,
       "analytical_quality_ci": {
-        "elo": 1674.62,
-        "lower95ci": 1652.12,
-        "upper95ci": 1694.47
+        "elo": 1672.84,
+        "lower95ci": 1654.59,
+        "upper95ci": 1692.14
       },
-      "presentation_elo": 1617.9,
+      "presentation_elo": 1617.98,
       "presentation_ci": {
-        "elo": 1617.9,
-        "lower95ci": 1602.92,
-        "upper95ci": 1633.35
+        "elo": 1617.98,
+        "lower95ci": 1602.74,
+        "upper95ci": 1634.39
       }
     },
     {
@@ -996,25 +996,6 @@
       }
     },
     {
-      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
-      "provider": "OpenAI",
-      "name": "GPT-6.2 Astra (High)",
-      "release_date": "2026-11-17",
-      "rubric_score": 0.5545454545454546,
-      "analytical_quality_elo": 1668.32,
-      "analytical_quality_ci": {
-        "elo": 1668.32,
-        "lower95ci": 1650.08,
-        "upper95ci": 1689.08
-      },
-      "presentation_elo": 1579.66,
-      "presentation_ci": {
-        "elo": 1579.66,
-        "lower95ci": 1564.63,
-        "upper95ci": 1595.49
-      }
-    },
-    {
       "id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
       "provider": "Meta",
       "name": "Muse Ember (Xhigh)",
@@ -1031,6 +1012,25 @@
         "elo": 1417.73,
         "lower95ci": 1399.11,
         "upper95ci": 1435.88
+      }
+    },
+    {
+      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Astra (High)",
+      "release_date": "2026-11-17",
+      "rubric_score": 0.5545454545454546,
+      "analytical_quality_elo": 1665.69,
+      "analytical_quality_ci": {
+        "elo": 1665.69,
+        "lower95ci": 1646.3,
+        "upper95ci": 1686.01
+      },
+      "presentation_elo": 1579.81,
+      "presentation_ci": {
+        "elo": 1579.81,
+        "lower95ci": 1564.65,
+        "upper95ci": 1595.86
       }
     },
     {
@@ -1058,17 +1058,17 @@
       "name": "GPT-5.6 Sol (Max)",
       "release_date": "2026-07-09",
       "rubric_score": 0.4184839044652129,
-      "analytical_quality_elo": 1528,
+      "analytical_quality_elo": 1526.68,
       "analytical_quality_ci": {
-        "elo": 1528,
-        "lower95ci": 1516.19,
-        "upper95ci": 1540.07
+        "elo": 1526.68,
+        "lower95ci": 1514.2,
+        "upper95ci": 1540
       },
-      "presentation_elo": 1658.83,
+      "presentation_elo": 1658.39,
       "presentation_ci": {
-        "elo": 1658.83,
-        "lower95ci": 1645.41,
-        "upper95ci": 1673.29
+        "elo": 1658.39,
+        "lower95ci": 1644.96,
+        "upper95ci": 1672.66
       }
     },
     {
@@ -1115,55 +1115,17 @@
       "name": "GPT-6.2 Sol (High)",
       "release_date": "2026-11-17",
       "rubric_score": 0.498989898989899,
-      "analytical_quality_elo": 1646.92,
+      "analytical_quality_elo": 1645.01,
       "analytical_quality_ci": {
-        "elo": 1646.92,
-        "lower95ci": 1627.55,
-        "upper95ci": 1665.69
+        "elo": 1645.01,
+        "lower95ci": 1624.43,
+        "upper95ci": 1665.07
       },
-      "presentation_elo": 1599.1,
+      "presentation_elo": 1599.53,
       "presentation_ci": {
-        "elo": 1599.1,
-        "lower95ci": 1577.74,
-        "upper95ci": 1620.27
-      }
-    },
-    {
-      "id": "127de816-57d3-4037-8484-480a613cd413",
-      "provider": "Xiaomi",
-      "name": "MiMo-V2.6-Flash",
-      "release_date": "2026-09-21",
-      "rubric_score": 0.5179119754350051,
-      "analytical_quality_elo": 1642.55,
-      "analytical_quality_ci": {
-        "elo": 1642.55,
-        "lower95ci": 1626.93,
-        "upper95ci": 1659.11
-      },
-      "presentation_elo": 1417.19,
-      "presentation_ci": {
-        "elo": 1417.19,
-        "lower95ci": 1400.88,
-        "upper95ci": 1432.58
-      }
-    },
-    {
-      "id": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
-      "provider": "Kimi",
-      "name": "Kimi K3 (Max)",
-      "release_date": "2026-07-16",
-      "rubric_score": 0.5097236438075742,
-      "analytical_quality_elo": 1642.55,
-      "analytical_quality_ci": {
-        "elo": 1642.55,
-        "lower95ci": 1631.17,
-        "upper95ci": 1655.09
-      },
-      "presentation_elo": 1456.4,
-      "presentation_ci": {
-        "elo": 1456.4,
-        "lower95ci": 1444.35,
-        "upper95ci": 1468.49
+        "elo": 1599.53,
+        "lower95ci": 1578.87,
+        "upper95ci": 1619.07
       }
     },
     {
@@ -1172,36 +1134,55 @@
       "name": "Grok 4.6 (Xhigh)",
       "release_date": "2026-08-12",
       "rubric_score": 0.5383838383838384,
-      "analytical_quality_elo": 1642.13,
+      "analytical_quality_elo": 1640.95,
       "analytical_quality_ci": {
-        "elo": 1642.13,
-        "lower95ci": 1629.39,
-        "upper95ci": 1655.04
+        "elo": 1640.95,
+        "lower95ci": 1628.05,
+        "upper95ci": 1655.48
       },
-      "presentation_elo": 1537.85,
+      "presentation_elo": 1538.29,
       "presentation_ci": {
-        "elo": 1537.85,
-        "lower95ci": 1525,
-        "upper95ci": 1551.97
+        "elo": 1538.29,
+        "lower95ci": 1525.59,
+        "upper95ci": 1551.95
       }
     },
     {
-      "id": "d49c8680-e29b-400e-9511-824f7ddebe07",
-      "provider": "MiniMax",
-      "name": "MiniMax-M3.1-Flash",
-      "release_date": "2026-10-19",
-      "rubric_score": 0.4780388151174668,
-      "analytical_quality_elo": 1638.89,
+      "id": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
+      "provider": "Kimi",
+      "name": "Kimi K3 (Max)",
+      "release_date": "2026-07-16",
+      "rubric_score": 0.5097236438075742,
+      "analytical_quality_elo": 1640.7,
       "analytical_quality_ci": {
-        "elo": 1638.89,
-        "lower95ci": 1622.16,
-        "upper95ci": 1654.8
+        "elo": 1640.7,
+        "lower95ci": 1628.75,
+        "upper95ci": 1653.53
       },
-      "presentation_elo": 1437.51,
+      "presentation_elo": 1456.74,
       "presentation_ci": {
-        "elo": 1437.51,
-        "lower95ci": 1421.63,
-        "upper95ci": 1454.07
+        "elo": 1456.74,
+        "lower95ci": 1445.19,
+        "upper95ci": 1468.73
+      }
+    },
+    {
+      "id": "127de816-57d3-4037-8484-480a613cd413",
+      "provider": "Xiaomi",
+      "name": "MiMo-V2.6-Flash",
+      "release_date": "2026-09-21",
+      "rubric_score": 0.5179119754350051,
+      "analytical_quality_elo": 1639.29,
+      "analytical_quality_ci": {
+        "elo": 1639.29,
+        "lower95ci": 1624.43,
+        "upper95ci": 1655.85
+      },
+      "presentation_elo": 1417,
+      "presentation_ci": {
+        "elo": 1417,
+        "lower95ci": 1401.18,
+        "upper95ci": 1431
       }
     },
     {
@@ -1221,6 +1202,25 @@
         "elo": 1421.44,
         "lower95ci": 1407.46,
         "upper95ci": 1435.71
+      }
+    },
+    {
+      "id": "d49c8680-e29b-400e-9511-824f7ddebe07",
+      "provider": "MiniMax",
+      "name": "MiniMax-M3.1-Flash",
+      "release_date": "2026-10-19",
+      "rubric_score": 0.4780388151174668,
+      "analytical_quality_elo": 1635.65,
+      "analytical_quality_ci": {
+        "elo": 1635.65,
+        "lower95ci": 1620.45,
+        "upper95ci": 1652.92
+      },
+      "presentation_elo": 1437.44,
+      "presentation_ci": {
+        "elo": 1437.44,
+        "lower95ci": 1422.14,
+        "upper95ci": 1453.38
       }
     },
     {
@@ -1286,17 +1286,55 @@
       "name": "Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
       "release_date": "2026-09-28",
       "rubric_score": 0.509090909090909,
-      "analytical_quality_elo": 1630.27,
+      "analytical_quality_elo": 1629.51,
       "analytical_quality_ci": {
-        "elo": 1630.27,
-        "lower95ci": 1613.92,
-        "upper95ci": 1646.99
+        "elo": 1629.51,
+        "lower95ci": 1615.09,
+        "upper95ci": 1646.47
       },
-      "presentation_elo": 1299.56,
+      "presentation_elo": 1299.61,
       "presentation_ci": {
-        "elo": 1299.56,
-        "lower95ci": 1282.87,
-        "upper95ci": 1316.48
+        "elo": 1299.61,
+        "lower95ci": 1281.76,
+        "upper95ci": 1316.53
+      }
+    },
+    {
+      "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+      "provider": "StepFun",
+      "name": "Step 5",
+      "release_date": "2026-11-30",
+      "rubric_score": 0.4212121212121212,
+      "analytical_quality_elo": 1624.99,
+      "analytical_quality_ci": {
+        "elo": 1624.99,
+        "lower95ci": 1603.49,
+        "upper95ci": 1646.5
+      },
+      "presentation_elo": 1563.83,
+      "presentation_ci": {
+        "elo": 1563.83,
+        "lower95ci": 1544.63,
+        "upper95ci": 1583.03
+      }
+    },
+    {
+      "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+      "provider": "Baidu",
+      "name": "ERNIE 5.5 Flash Preview",
+      "release_date": "2026-11-23",
+      "rubric_score": 0.46060606060606063,
+      "analytical_quality_elo": 1622.34,
+      "analytical_quality_ci": {
+        "elo": 1622.34,
+        "lower95ci": 1600.77,
+        "upper95ci": 1642.6
+      },
+      "presentation_elo": 1501.51,
+      "presentation_ci": {
+        "elo": 1501.51,
+        "lower95ci": 1480.9,
+        "upper95ci": 1523.53
       }
     },
     {
@@ -1305,36 +1343,17 @@
       "name": "Gemini 4 Hydrogen (Xhigh)",
       "release_date": "2026-11-12",
       "rubric_score": 0.5595959595959596,
-      "analytical_quality_elo": 1606.29,
+      "analytical_quality_elo": 1604.42,
       "analytical_quality_ci": {
-        "elo": 1606.29,
-        "lower95ci": 1586.02,
-        "upper95ci": 1625.03
+        "elo": 1604.42,
+        "lower95ci": 1581.7,
+        "upper95ci": 1625.25
       },
-      "presentation_elo": 1619.08,
+      "presentation_elo": 1619.6,
       "presentation_ci": {
-        "elo": 1619.08,
-        "lower95ci": 1599.5,
-        "upper95ci": 1638.06
-      }
-    },
-    {
-      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
-      "provider": "OpenAI",
-      "name": "GPT-6.2 Sol (Medium)",
-      "release_date": "2026-11-17",
-      "rubric_score": 0.4818181818181818,
-      "analytical_quality_elo": 1618.76,
-      "analytical_quality_ci": {
-        "elo": 1618.76,
-        "lower95ci": 1599.94,
-        "upper95ci": 1637.74
-      },
-      "presentation_elo": 1532.79,
-      "presentation_ci": {
-        "elo": 1532.79,
-        "lower95ci": 1513.7,
-        "upper95ci": 1550.86
+        "elo": 1619.6,
+        "lower95ci": 1601,
+        "upper95ci": 1638.41
       }
     },
     {
@@ -1357,22 +1376,22 @@
       }
     },
     {
-      "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
-      "provider": "Z AI",
-      "name": "GLM-5.3-Flash",
-      "release_date": "2026-08-26",
-      "rubric_score": 0.4635897435897436,
-      "analytical_quality_elo": 1608.14,
+      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol (Medium)",
+      "release_date": "2026-11-17",
+      "rubric_score": 0.4818181818181818,
+      "analytical_quality_elo": 1616.41,
       "analytical_quality_ci": {
-        "elo": 1608.14,
-        "lower95ci": 1593.76,
-        "upper95ci": 1622.91
+        "elo": 1616.41,
+        "lower95ci": 1595.86,
+        "upper95ci": 1635.12
       },
-      "presentation_elo": 1412.52,
+      "presentation_elo": 1533.41,
       "presentation_ci": {
-        "elo": 1412.52,
-        "lower95ci": 1400.5,
-        "upper95ci": 1424.6
+        "elo": 1533.41,
+        "lower95ci": 1513.79,
+        "upper95ci": 1551.14
       }
     },
     {
@@ -1395,22 +1414,41 @@
       }
     },
     {
+      "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
+      "provider": "Z AI",
+      "name": "GLM-5.3-Flash",
+      "release_date": "2026-08-26",
+      "rubric_score": 0.4635897435897436,
+      "analytical_quality_elo": 1606.8,
+      "analytical_quality_ci": {
+        "elo": 1606.8,
+        "lower95ci": 1593.63,
+        "upper95ci": 1621.23
+      },
+      "presentation_elo": 1412.95,
+      "presentation_ci": {
+        "elo": 1412.95,
+        "lower95ci": 1401.33,
+        "upper95ci": 1423.67
+      }
+    },
+    {
       "id": "dbe7c625-3100-4463-b479-a228c41f75dd",
       "provider": "DeepSeek",
       "name": "DeepSeek V4.1 Flash (Max)",
       "release_date": "2026-09-10",
       "rubric_score": 0.45194274028629855,
-      "analytical_quality_elo": 1606.62,
+      "analytical_quality_elo": 1604.26,
       "analytical_quality_ci": {
-        "elo": 1606.62,
-        "lower95ci": 1594.03,
-        "upper95ci": 1620.34
+        "elo": 1604.26,
+        "lower95ci": 1590.07,
+        "upper95ci": 1618.63
       },
-      "presentation_elo": 1336.52,
+      "presentation_elo": 1337.37,
       "presentation_ci": {
-        "elo": 1336.52,
-        "lower95ci": 1322.28,
-        "upper95ci": 1352.2
+        "elo": 1337.37,
+        "lower95ci": 1322.66,
+        "upper95ci": 1352.14
       }
     },
     {
@@ -1438,17 +1476,17 @@
       "name": "GPT-6 Sol (Max)",
       "release_date": "2026-09-22",
       "rubric_score": 0.4626262626262626,
-      "analytical_quality_elo": 1598.78,
+      "analytical_quality_elo": 1596.78,
       "analytical_quality_ci": {
-        "elo": 1598.78,
-        "lower95ci": 1583.17,
-        "upper95ci": 1613.47
+        "elo": 1596.78,
+        "lower95ci": 1581.09,
+        "upper95ci": 1611.98
       },
-      "presentation_elo": 1513.79,
+      "presentation_elo": 1513.78,
       "presentation_ci": {
-        "elo": 1513.79,
-        "lower95ci": 1500.5,
-        "upper95ci": 1528.32
+        "elo": 1513.78,
+        "lower95ci": 1498.49,
+        "upper95ci": 1528.83
       }
     },
     {
@@ -1666,17 +1704,17 @@
       "name": "Gemini 4 Argon (High)",
       "release_date": "2026-09-30",
       "rubric_score": 0.6463414634146342,
-      "analytical_quality_elo": 1544.6,
+      "analytical_quality_elo": 1544.1,
       "analytical_quality_ci": {
-        "elo": 1544.6,
-        "lower95ci": 1527.69,
-        "upper95ci": 1562.23
+        "elo": 1544.1,
+        "lower95ci": 1526.11,
+        "upper95ci": 1561.77
       },
-      "presentation_elo": 1307.58,
+      "presentation_elo": 1307.34,
       "presentation_ci": {
-        "elo": 1307.58,
-        "lower95ci": 1292.06,
-        "upper95ci": 1323.11
+        "elo": 1307.34,
+        "lower95ci": 1291.61,
+        "upper95ci": 1324.05
       }
     },
     {
@@ -1723,17 +1761,17 @@
       "name": "Step 5 Preview",
       "release_date": "2026-09-18",
       "rubric_score": 0.4777777777777778,
-      "analytical_quality_elo": 1533.14,
+      "analytical_quality_elo": 1532.64,
       "analytical_quality_ci": {
-        "elo": 1533.14,
-        "lower95ci": 1515.2,
-        "upper95ci": 1550.2
+        "elo": 1532.64,
+        "lower95ci": 1515.25,
+        "upper95ci": 1550.19
       },
       "presentation_elo": 1389.87,
       "presentation_ci": {
         "elo": 1389.87,
-        "lower95ci": 1373.8,
-        "upper95ci": 1406.73
+        "lower95ci": 1374.1,
+        "upper95ci": 1407.03
       }
     },
     {
@@ -1856,17 +1894,17 @@
       "name": "Mistral Large 4 Preview",
       "release_date": "2026-10-06",
       "rubric_score": 0.45151515151515154,
-      "analytical_quality_elo": 1498,
+      "analytical_quality_elo": 1496.36,
       "analytical_quality_ci": {
-        "elo": 1498,
-        "lower95ci": 1481.3,
-        "upper95ci": 1516.35
+        "elo": 1496.36,
+        "lower95ci": 1480.16,
+        "upper95ci": 1513.68
       },
-      "presentation_elo": 1368.83,
+      "presentation_elo": 1369.31,
       "presentation_ci": {
-        "elo": 1368.83,
-        "lower95ci": 1351.61,
-        "upper95ci": 1385.57
+        "elo": 1369.31,
+        "lower95ci": 1354.72,
+        "upper95ci": 1385.89
       }
     },
     {
@@ -1894,17 +1932,17 @@
       "name": "Claude Opus 4.8 (Max)",
       "release_date": "2026-05-28",
       "rubric_score": 0.38686868686868686,
-      "analytical_quality_elo": 1281.48,
+      "analytical_quality_elo": 1280.01,
       "analytical_quality_ci": {
-        "elo": 1281.48,
-        "lower95ci": 1270.39,
-        "upper95ci": 1292.76
+        "elo": 1280.01,
+        "lower95ci": 1268.92,
+        "upper95ci": 1290.77
       },
-      "presentation_elo": 1487.84,
+      "presentation_elo": 1487.93,
       "presentation_ci": {
-        "elo": 1487.84,
-        "lower95ci": 1476.04,
-        "upper95ci": 1500.23
+        "elo": 1487.93,
+        "lower95ci": 1475.9,
+        "upper95ci": 1499.67
       }
     },
     {
@@ -1913,17 +1951,17 @@
       "name": "GPT-6.1 Terra (Max)",
       "release_date": "2026-10-26",
       "rubric_score": 0.42424242424242425,
-      "analytical_quality_elo": 1486.42,
+      "analytical_quality_elo": 1483.33,
       "analytical_quality_ci": {
-        "elo": 1486.42,
-        "lower95ci": 1468.06,
-        "upper95ci": 1505.16
+        "elo": 1483.33,
+        "lower95ci": 1465.01,
+        "upper95ci": 1502.45
       },
-      "presentation_elo": 1465.74,
+      "presentation_elo": 1465.69,
       "presentation_ci": {
-        "elo": 1465.74,
-        "lower95ci": 1449.38,
-        "upper95ci": 1482.96
+        "elo": 1465.69,
+        "lower95ci": 1448.64,
+        "upper95ci": 1483.6
       }
     },
     {
@@ -1951,17 +1989,17 @@
       "name": "GPT-6.2 Astra (Medium)",
       "release_date": "2026-11-17",
       "rubric_score": 0.4767676767676768,
-      "analytical_quality_elo": 1475.04,
+      "analytical_quality_elo": 1471.16,
       "analytical_quality_ci": {
-        "elo": 1475.04,
-        "lower95ci": 1456.31,
-        "upper95ci": 1495.72
+        "elo": 1471.16,
+        "lower95ci": 1451.52,
+        "upper95ci": 1491.46
       },
-      "presentation_elo": 1403.76,
+      "presentation_elo": 1403.58,
       "presentation_ci": {
-        "elo": 1403.76,
-        "lower95ci": 1388.62,
-        "upper95ci": 1419.25
+        "elo": 1403.58,
+        "lower95ci": 1389.61,
+        "upper95ci": 1417.88
       }
     },
     {
@@ -2003,22 +2041,22 @@
       }
     },
     {
-      "id": "f232d373-e666-488c-b0f2-39ef90321f64",
-      "provider": "InclusionAI",
-      "name": "Ling-3.2-air",
-      "release_date": "2026-11-23",
-      "rubric_score": 0.43962848297213625,
-      "analytical_quality_elo": 1440.57,
+      "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+      "provider": "Multiverse Computing",
+      "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+      "release_date": "2026-10-07",
+      "rubric_score": 0.44343434343434346,
+      "analytical_quality_elo": 1454.82,
       "analytical_quality_ci": {
-        "elo": 1440.57,
-        "lower95ci": 1420.69,
-        "upper95ci": 1460.84
+        "elo": 1454.82,
+        "lower95ci": 1436.91,
+        "upper95ci": 1472.72
       },
-      "presentation_elo": 1308.76,
+      "presentation_elo": 1223.72,
       "presentation_ci": {
-        "elo": 1308.76,
-        "lower95ci": 1286.86,
-        "upper95ci": 1329.39
+        "elo": 1223.72,
+        "lower95ci": 1206.23,
+        "upper95ci": 1241.2
       }
     },
     {
@@ -2041,22 +2079,41 @@
       }
     },
     {
+      "id": "f232d373-e666-488c-b0f2-39ef90321f64",
+      "provider": "InclusionAI",
+      "name": "Ling-3.2-air",
+      "release_date": "2026-11-23",
+      "rubric_score": 0.43962848297213625,
+      "analytical_quality_elo": 1438.74,
+      "analytical_quality_ci": {
+        "elo": 1438.74,
+        "lower95ci": 1416.46,
+        "upper95ci": 1458.64
+      },
+      "presentation_elo": 1308.57,
+      "presentation_ci": {
+        "elo": 1308.57,
+        "lower95ci": 1287.69,
+        "upper95ci": 1331.16
+      }
+    },
+    {
       "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
       "provider": "Mistral",
       "name": "Mistral Large 4 (High)",
       "release_date": "2026-10-29",
       "rubric_score": 0.483739837398374,
-      "analytical_quality_elo": 1435.17,
+      "analytical_quality_elo": 1432.92,
       "analytical_quality_ci": {
-        "elo": 1435.17,
-        "lower95ci": 1418.05,
-        "upper95ci": 1452.75
+        "elo": 1432.92,
+        "lower95ci": 1414.95,
+        "upper95ci": 1452.41
       },
-      "presentation_elo": 1252.05,
+      "presentation_elo": 1252.02,
       "presentation_ci": {
-        "elo": 1252.05,
-        "lower95ci": 1233.37,
-        "upper95ci": 1270.34
+        "elo": 1252.02,
+        "lower95ci": 1233.95,
+        "upper95ci": 1269.79
       }
     },
     {
@@ -2160,17 +2217,17 @@
       "name": "GPT-6 Luna (Max)",
       "release_date": "2026-09-22",
       "rubric_score": 0.4121212121212121,
-      "analytical_quality_elo": 1370.22,
+      "analytical_quality_elo": 1369.28,
       "analytical_quality_ci": {
-        "elo": 1370.22,
-        "lower95ci": 1353.26,
-        "upper95ci": 1386.73
+        "elo": 1369.28,
+        "lower95ci": 1353,
+        "upper95ci": 1385.69
       },
-      "presentation_elo": 1399.52,
+      "presentation_elo": 1399.8,
       "presentation_ci": {
-        "elo": 1399.52,
-        "lower95ci": 1387.07,
-        "upper95ci": 1413.62
+        "elo": 1399.8,
+        "lower95ci": 1385.18,
+        "upper95ci": 1412.58
       }
     },
     {
@@ -2231,25 +2288,6 @@
       }
     },
     {
-      "id": "bb3d7e75-8e22-4082-b9d6-1db0803e042f",
-      "provider": "Institute of Foundation Models",
-      "name": "K2 Horizon 375B A23B",
-      "release_date": "2026-09-03",
-      "rubric_score": 0.4164926931106472,
-      "analytical_quality_elo": 1367.51,
-      "analytical_quality_ci": {
-        "elo": 1367.51,
-        "lower95ci": 1353.01,
-        "upper95ci": 1381.7
-      },
-      "presentation_elo": 1258.56,
-      "presentation_ci": {
-        "elo": 1258.56,
-        "lower95ci": 1247.32,
-        "upper95ci": 1270.42
-      }
-    },
-    {
       "id": "83173329-c09a-41f1-a028-a282a5f908d7",
       "provider": "DeepSeek",
       "name": "DeepSeek V4 Pro 0813 (Max)",
@@ -2266,6 +2304,25 @@
         "elo": 1123.87,
         "lower95ci": 1110.34,
         "upper95ci": 1138.41
+      }
+    },
+    {
+      "id": "bb3d7e75-8e22-4082-b9d6-1db0803e042f",
+      "provider": "Institute of Foundation Models",
+      "name": "K2 Horizon 375B A23B",
+      "release_date": "2026-09-03",
+      "rubric_score": 0.4164926931106472,
+      "analytical_quality_elo": 1365.11,
+      "analytical_quality_ci": {
+        "elo": 1365.11,
+        "lower95ci": 1351.05,
+        "upper95ci": 1379.63
+      },
+      "presentation_elo": 1258.94,
+      "presentation_ci": {
+        "elo": 1258.94,
+        "lower95ci": 1247.45,
+        "upper95ci": 1270.63
       }
     },
     {
@@ -2426,17 +2483,17 @@
       "name": "GPT-6.2 Sol (Low)",
       "release_date": "2026-11-17",
       "rubric_score": 0.3686868686868687,
-      "analytical_quality_elo": 1315.72,
+      "analytical_quality_elo": 1313.77,
       "analytical_quality_ci": {
-        "elo": 1315.72,
-        "lower95ci": 1295.52,
-        "upper95ci": 1336.11
+        "elo": 1313.77,
+        "lower95ci": 1294.2,
+        "upper95ci": 1335.7
       },
-      "presentation_elo": 1206.96,
+      "presentation_elo": 1207.19,
       "presentation_ci": {
-        "elo": 1206.96,
-        "lower95ci": 1189.26,
-        "upper95ci": 1226.15
+        "elo": 1207.19,
+        "lower95ci": 1187.77,
+        "upper95ci": 1224.52
       }
     },
     {
@@ -2445,17 +2502,17 @@
       "name": "Muse Spark Open (Xhigh)",
       "release_date": "2026-10-15",
       "rubric_score": 0.45656565656565656,
-      "analytical_quality_elo": 1239.84,
+      "analytical_quality_elo": 1237.68,
       "analytical_quality_ci": {
-        "elo": 1239.84,
-        "lower95ci": 1221.3,
-        "upper95ci": 1259.56
+        "elo": 1237.68,
+        "lower95ci": 1220.51,
+        "upper95ci": 1255.69
       },
-      "presentation_elo": 1312.6,
+      "presentation_elo": 1313.11,
       "presentation_ci": {
-        "elo": 1312.6,
-        "lower95ci": 1296.34,
-        "upper95ci": 1330.76
+        "elo": 1313.11,
+        "lower95ci": 1294.88,
+        "upper95ci": 1331.11
       }
     },
     {
@@ -2521,17 +2578,17 @@
       "name": "Grok 4.5 (High)",
       "release_date": "2026-07-08",
       "rubric_score": 0.4070707070707071,
-      "analytical_quality_elo": 1304.16,
+      "analytical_quality_elo": 1302.39,
       "analytical_quality_ci": {
-        "elo": 1304.16,
-        "lower95ci": 1291.8,
-        "upper95ci": 1316.61
+        "elo": 1302.39,
+        "lower95ci": 1290.27,
+        "upper95ci": 1315.5
       },
-      "presentation_elo": 1296.72,
+      "presentation_elo": 1296.96,
       "presentation_ci": {
-        "elo": 1296.72,
-        "lower95ci": 1284.31,
-        "upper95ci": 1309.61
+        "elo": 1296.96,
+        "lower95ci": 1284.4,
+        "upper95ci": 1309.85
       }
     },
     {
@@ -2673,17 +2730,17 @@
       "name": "Gemini 3.8 Flash (High)",
       "release_date": "2026-09-02",
       "rubric_score": 0.4212121212121212,
-      "analytical_quality_elo": 1135.03,
+      "analytical_quality_elo": 1133.36,
       "analytical_quality_ci": {
-        "elo": 1135.03,
-        "lower95ci": 1120.41,
-        "upper95ci": 1149.05
+        "elo": 1133.36,
+        "lower95ci": 1118.82,
+        "upper95ci": 1147.98
       },
-      "presentation_elo": 1234.21,
+      "presentation_elo": 1233.58,
       "presentation_ci": {
-        "elo": 1234.21,
-        "lower95ci": 1220.88,
-        "upper95ci": 1248.17
+        "elo": 1233.58,
+        "lower95ci": 1219.47,
+        "upper95ci": 1247.14
       }
     },
     {
@@ -2996,17 +3053,36 @@
       "name": "Claude Sonnet 4.6 (Max)",
       "release_date": "2026-02-17",
       "rubric_score": 0.2898989898989899,
-      "analytical_quality_elo": 973.69,
+      "analytical_quality_elo": 974.02,
       "analytical_quality_ci": {
-        "elo": 973.69,
-        "lower95ci": 962.49,
-        "upper95ci": 985.21
+        "elo": 974.02,
+        "lower95ci": 963.01,
+        "upper95ci": 986.01
       },
       "presentation_elo": 1175.35,
       "presentation_ci": {
         "elo": 1175.35,
-        "lower95ci": 1163.91,
-        "upper95ci": 1186.88
+        "lower95ci": 1164.14,
+        "upper95ci": 1185.79
+      }
+    },
+    {
+      "id": "277f939a-985b-4b37-859d-b3eabc7c0b26",
+      "provider": "MiniMax",
+      "name": "MiniMax-M3",
+      "release_date": "2026-06-01",
+      "rubric_score": 0.30303030303030304,
+      "analytical_quality_elo": 1034.1,
+      "analytical_quality_ci": {
+        "elo": 1034.1,
+        "lower95ci": 1022.4,
+        "upper95ci": 1045.08
+      },
+      "presentation_elo": 1174.94,
+      "presentation_ci": {
+        "elo": 1174.94,
+        "lower95ci": 1162.77,
+        "upper95ci": 1186.5
       }
     },
     {
@@ -3026,25 +3102,6 @@
         "elo": 1109.72,
         "lower95ci": 1097.56,
         "upper95ci": 1121.77
-      }
-    },
-    {
-      "id": "277f939a-985b-4b37-859d-b3eabc7c0b26",
-      "provider": "MiniMax",
-      "name": "MiniMax-M3",
-      "release_date": "2026-06-01",
-      "rubric_score": 0.30303030303030304,
-      "analytical_quality_elo": 1034.48,
-      "analytical_quality_ci": {
-        "elo": 1034.48,
-        "lower95ci": 1022.21,
-        "upper95ci": 1046.46
-      },
-      "presentation_elo": 1174.4,
-      "presentation_ci": {
-        "elo": 1174.4,
-        "lower95ci": 1162.98,
-        "upper95ci": 1186.57
       }
     },
     {
@@ -3452,17 +3509,17 @@
       "name": "GPT-6.2 Astra (Low)",
       "release_date": "2026-11-17",
       "rubric_score": 0.31313131313131315,
-      "analytical_quality_elo": 1032.63,
+      "analytical_quality_elo": 1032.76,
       "analytical_quality_ci": {
-        "elo": 1032.63,
-        "lower95ci": 1013.26,
-        "upper95ci": 1051.03
+        "elo": 1032.76,
+        "lower95ci": 1014.74,
+        "upper95ci": 1050.58
       },
-      "presentation_elo": 1007.38,
+      "presentation_elo": 1008.45,
       "presentation_ci": {
-        "elo": 1007.38,
-        "lower95ci": 991.42,
-        "upper95ci": 1022.41
+        "elo": 1008.45,
+        "lower95ci": 993.56,
+        "upper95ci": 1023.05
       }
     },
     {
@@ -3775,17 +3832,17 @@
       "name": "Qwen3.6 27B (Reasoning)",
       "release_date": "2026-04-22",
       "rubric_score": 0.17682926829268292,
-      "analytical_quality_elo": 674.18,
+      "analytical_quality_elo": 679.22,
       "analytical_quality_ci": {
-        "elo": 674.18,
-        "lower95ci": 660.92,
-        "upper95ci": 688.81
+        "elo": 679.22,
+        "lower95ci": 665.32,
+        "upper95ci": 693.02
       },
-      "presentation_elo": 931.27,
+      "presentation_elo": 933.67,
       "presentation_ci": {
-        "elo": 931.27,
-        "lower95ci": 918.28,
-        "upper95ci": 944.55
+        "elo": 933.67,
+        "lower95ci": 921.05,
+        "upper95ci": 946.88
       }
     },
     {
@@ -3903,6 +3960,25 @@
       }
     },
     {
+      "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+      "provider": "NVIDIA",
+      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+      "release_date": "2026-06-04",
+      "rubric_score": 0.2202020202020202,
+      "analytical_quality_elo": 834.92,
+      "analytical_quality_ci": {
+        "elo": 834.92,
+        "lower95ci": 822.21,
+        "upper95ci": 846.1
+      },
+      "presentation_elo": 885.08,
+      "presentation_ci": {
+        "elo": 885.08,
+        "lower95ci": 870.67,
+        "upper95ci": 897.75
+      }
+    },
+    {
       "id": "22d09131-343b-4adf-8760-533e20a2155f",
       "provider": "Xiaomi",
       "name": "MiMo-V2.5",
@@ -3919,25 +3995,6 @@
         "elo": 884.98,
         "lower95ci": 871.03,
         "upper95ci": 899.68
-      }
-    },
-    {
-      "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
-      "provider": "NVIDIA",
-      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
-      "release_date": "2026-06-04",
-      "rubric_score": 0.2202020202020202,
-      "analytical_quality_elo": 832.52,
-      "analytical_quality_ci": {
-        "elo": 832.52,
-        "lower95ci": 818.99,
-        "upper95ci": 845.97
-      },
-      "presentation_elo": 883.06,
-      "presentation_ci": {
-        "elo": 883.06,
-        "lower95ci": 869.07,
-        "upper95ci": 896.91
       }
     },
     {
@@ -3984,17 +4041,17 @@
       "name": "Inkling (Xhigh)",
       "release_date": "2026-07-15",
       "rubric_score": 0.19292929292929292,
-      "analytical_quality_elo": 740.9,
+      "analytical_quality_elo": 744.47,
       "analytical_quality_ci": {
-        "elo": 740.9,
-        "lower95ci": 724.27,
-        "upper95ci": 755.39
+        "elo": 744.47,
+        "lower95ci": 728.73,
+        "upper95ci": 757.47
       },
-      "presentation_elo": 874.77,
+      "presentation_elo": 875.87,
       "presentation_ci": {
-        "elo": 874.77,
-        "lower95ci": 860.9,
-        "upper95ci": 889.62
+        "elo": 875.87,
+        "lower95ci": 861.56,
+        "upper95ci": 890.12
       }
     },
     {
@@ -4022,17 +4079,17 @@
       "name": "Qwen3.8 27B (Non-reasoning)",
       "release_date": "2026-08-14",
       "rubric_score": 0.2489539748953975,
-      "analytical_quality_elo": 855.64,
+      "analytical_quality_elo": 855.77,
       "analytical_quality_ci": {
-        "elo": 855.64,
-        "lower95ci": 836.84,
-        "upper95ci": 874.29
+        "elo": 855.77,
+        "lower95ci": 837.02,
+        "upper95ci": 875.11
       },
-      "presentation_elo": 858.37,
+      "presentation_elo": 858.64,
       "presentation_ci": {
-        "elo": 858.37,
-        "lower95ci": 839.44,
-        "upper95ci": 876.02
+        "elo": 858.64,
+        "lower95ci": 841.03,
+        "upper95ci": 876.92
       }
     },
     {
@@ -4207,6 +4264,25 @@
       }
     },
     {
+      "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+      "provider": "Korea Telecom",
+      "name": "Mi:dm K 3.0 Pro",
+      "release_date": "2026-11-29",
+      "rubric_score": 0.16161616161616163,
+      "analytical_quality_elo": 782.72,
+      "analytical_quality_ci": {
+        "elo": 782.72,
+        "lower95ci": 761.73,
+        "upper95ci": 803.72
+      },
+      "presentation_elo": 713.05,
+      "presentation_ci": {
+        "elo": 713.05,
+        "lower95ci": 688.62,
+        "upper95ci": 737.48
+      }
+    },
+    {
       "id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
       "provider": "OpenAI",
       "name": "GPT-6 Luna (Low)",
@@ -4269,17 +4345,17 @@
       "name": "Qwen3.6 35B A3B (Reasoning)",
       "release_date": "2026-04-16",
       "rubric_score": 0.15252525252525254,
-      "analytical_quality_elo": 565.07,
+      "analytical_quality_elo": 572.55,
       "analytical_quality_ci": {
-        "elo": 565.07,
-        "lower95ci": 549.43,
-        "upper95ci": 579.73
+        "elo": 572.55,
+        "lower95ci": 557.08,
+        "upper95ci": 587.03
       },
-      "presentation_elo": 765.36,
+      "presentation_elo": 768.32,
       "presentation_ci": {
-        "elo": 765.36,
-        "lower95ci": 750.47,
-        "upper95ci": 780.28
+        "elo": 768.32,
+        "lower95ci": 753.76,
+        "upper95ci": 781.56
       }
     },
     {
@@ -4492,6 +4568,25 @@
       }
     },
     {
+      "id": "29976311-665a-4b2f-ac72-557c33e0758e",
+      "provider": "NVIDIA",
+      "name": "Nemotron 3.5 Lightning",
+      "release_date": "2026-08-11",
+      "rubric_score": 0.08888888888888889,
+      "analytical_quality_elo": 359.11,
+      "analytical_quality_ci": {
+        "elo": 359.11,
+        "lower95ci": 340.01,
+        "upper95ci": 377.45
+      },
+      "presentation_elo": 507.52,
+      "presentation_ci": {
+        "elo": 507.52,
+        "lower95ci": 491.06,
+        "upper95ci": 523.15
+      }
+    },
+    {
       "id": "641a073a-41c9-4773-9b02-d965c16607c5",
       "provider": "OpenBMB",
       "name": "MiniCPM5-2B",
@@ -4508,25 +4603,6 @@
         "elo": 497.74,
         "lower95ci": 477.39,
         "upper95ci": 520.77
-      }
-    },
-    {
-      "id": "29976311-665a-4b2f-ac72-557c33e0758e",
-      "provider": "NVIDIA",
-      "name": "Nemotron 3.5 Lightning",
-      "release_date": "2026-08-11",
-      "rubric_score": 0.08888888888888889,
-      "analytical_quality_elo": 350.22,
-      "analytical_quality_ci": {
-        "elo": 350.22,
-        "lower95ci": 329.01,
-        "upper95ci": 369.29
-      },
-      "presentation_elo": 494.96,
-      "presentation_ci": {
-        "elo": 494.96,
-        "lower95ci": 477.58,
-        "upper95ci": 511.9
       }
     },
     {
@@ -4649,17 +4725,36 @@
       "name": "Muse Glimmer (High)",
       "release_date": "2026-08-10",
       "rubric_score": 0.11514522821576763,
-      "analytical_quality_elo": 369.74,
+      "analytical_quality_elo": 378.73,
       "analytical_quality_ci": {
-        "elo": 369.74,
-        "lower95ci": 354.64,
-        "upper95ci": 384.75
+        "elo": 378.73,
+        "lower95ci": 362.21,
+        "upper95ci": 394.79
       },
-      "presentation_elo": 349.89,
+      "presentation_elo": 364.79,
       "presentation_ci": {
-        "elo": 349.89,
-        "lower95ci": 332.72,
-        "upper95ci": 366.48
+        "elo": 364.79,
+        "lower95ci": 348.11,
+        "upper95ci": 379.11
+      }
+    },
+    {
+      "id": "bbd93ebe-80da-4594-bb19-61e69d0331df",
+      "provider": "Google",
+      "name": "Gemini 3.1 Pro Preview",
+      "release_date": "2026-02-19",
+      "rubric_score": 0.12359550561797752,
+      "analytical_quality_elo": 299.63,
+      "analytical_quality_ci": {
+        "elo": 299.63,
+        "lower95ci": 283.33,
+        "upper95ci": 313.62
+      },
+      "presentation_elo": 371.4,
+      "presentation_ci": {
+        "elo": 371.4,
+        "lower95ci": 354.96,
+        "upper95ci": 386.82
       }
     },
     {
@@ -4701,22 +4796,22 @@
       }
     },
     {
-      "id": "bbd93ebe-80da-4594-bb19-61e69d0331df",
+      "id": "cd26a386-4873-46ff-b853-d239050025a2",
       "provider": "Google",
-      "name": "Gemini 3.1 Pro Preview",
-      "release_date": "2026-02-19",
-      "rubric_score": 0.12359550561797752,
-      "analytical_quality_elo": 290.34,
+      "name": "Gemma 4 31B (Reasoning)",
+      "release_date": "2026-04-02",
+      "rubric_score": 0.07777777777777778,
+      "analytical_quality_elo": 139.45,
       "analytical_quality_ci": {
-        "elo": 290.34,
-        "lower95ci": 273.16,
-        "upper95ci": 305.43
+        "elo": 139.45,
+        "lower95ci": 123.2,
+        "upper95ci": 154.6
       },
-      "presentation_elo": 359.02,
+      "presentation_elo": 349.64,
       "presentation_ci": {
-        "elo": 359.02,
-        "lower95ci": 343.87,
-        "upper95ci": 376.01
+        "elo": 349.64,
+        "lower95ci": 333.48,
+        "upper95ci": 364.87
       }
     },
     {
@@ -4739,22 +4834,22 @@
       }
     },
     {
-      "id": "cd26a386-4873-46ff-b853-d239050025a2",
+      "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
       "provider": "Google",
-      "name": "Gemma 4 31B (Reasoning)",
+      "name": "Gemma 4 26B A4B (Reasoning)",
       "release_date": "2026-04-02",
-      "rubric_score": 0.07777777777777778,
-      "analytical_quality_elo": 130.23,
+      "rubric_score": 0.07329842931937172,
+      "analytical_quality_elo": 40.26,
       "analytical_quality_ci": {
-        "elo": 130.23,
-        "lower95ci": 113.23,
-        "upper95ci": 145.82
+        "elo": 40.26,
+        "lower95ci": 17.01,
+        "upper95ci": 61.33
       },
-      "presentation_elo": 336.04,
+      "presentation_elo": 296.88,
       "presentation_ci": {
-        "elo": 336.04,
-        "lower95ci": 319.71,
-        "upper95ci": 350.67
+        "elo": 296.88,
+        "lower95ci": 275.17,
+        "upper95ci": 315.97
       }
     },
     {
@@ -4774,25 +4869,6 @@
         "elo": 282.12,
         "lower95ci": 263.41,
         "upper95ci": 299.46
-      }
-    },
-    {
-      "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-      "provider": "Google",
-      "name": "Gemma 4 26B A4B (Reasoning)",
-      "release_date": "2026-04-02",
-      "rubric_score": 0.07329842931937172,
-      "analytical_quality_elo": 29.46,
-      "analytical_quality_ci": {
-        "elo": 29.46,
-        "lower95ci": 7.09,
-        "upper95ci": 51.35
-      },
-      "presentation_elo": 281.27,
-      "presentation_ci": {
-        "elo": 281.27,
-        "lower95ci": 259.17,
-        "upper95ci": 302.32
       }
     },
     {
@@ -4907,6 +4983,25 @@
         "elo": 205.03,
         "lower95ci": 185.98,
         "upper95ci": 222.05
+      }
+    },
+    {
+      "id": "feb02d3b-ff8d-4ed4-b165-13f8d4a7192c",
+      "provider": "Google",
+      "name": "Gemma 4 12B (Reasoning)",
+      "release_date": "2026-06-03",
+      "rubric_score": 0.059498956158663886,
+      "analytical_quality_elo": 0,
+      "analytical_quality_ci": {
+        "elo": 0,
+        "lower95ci": 0,
+        "upper95ci": 0
+      },
+      "presentation_elo": 196.22,
+      "presentation_ci": {
+        "elo": 196.22,
+        "lower95ci": 172.09,
+        "upper95ci": 219.83
       }
     },
     {

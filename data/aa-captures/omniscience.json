@@ -1,7 +1,7 @@
 {
  "key": "omniscience",
  "source_url": "https://artificialanalysis.ai/evaluations/omniscience",
- "captured_at": "2026-11-25",
+ "captured_at": "2026-12-01",
  "selectors": 15,
  "charts": [
   {
@@ -440,6 +440,15 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "value": 32.1333333333333,
+     "displayValue": "32",
+     "url": "/models/step-5",
+     "logo": "/img/logos/stepfun.svg"
+    },
+    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "label": "Grok 4.7 (xhigh)",
      "tooltipLabel": "Grok 4.7 (Xhigh)",
@@ -773,6 +782,15 @@
      "logo": "/img/logos/zai.svg"
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "label": "ERNIE 5.5 Flash Preview",
+     "tooltipLabel": "ERNIE 5.5 Flash Preview",
+     "value": 5.8,
+     "displayValue": "6",
+     "url": "/models/ernie-5-5-flash",
+     "logo": "/img/logos/baidu.svg"
+    },
+    {
      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
      "label": "Tencent Hy4",
      "tooltipLabel": "Tencent Hy4",
@@ -1059,6 +1077,15 @@
      "displayValue": "−7",
      "url": "/models/deepseek-v4-pro",
      "logo": "/img/logos/deepseek.svg"
+    },
+    {
+     "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+     "label": "Mi:dm K 3.0 Pro",
+     "tooltipLabel": "Mi:dm K 3.0 Pro",
+     "value": -6.8,
+     "displayValue": "−7",
+     "url": "/models/midm-k-3-0-pro",
+     "logo": "/img/logos/korea-telecom.png"
     },
     {
      "id": "353c92f3-2148-4c2d-9231-aa7e1322a1fd",
@@ -1419,6 +1446,15 @@
      "displayValue": "−28",
      "url": "/models/apodex-1-1",
      "logo": "/img/logos/apodex.svg"
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "label": "Quasar 1.2 358B (max)",
+     "tooltipLabel": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "value": -28.9666666666667,
+     "displayValue": "−29",
+     "url": "/models/quasar-1-2-358b",
+     "logo": "/img/logos/multiversecomputing.svg"
     },
     {
      "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",
@@ -2009,6 +2045,14 @@
      "costPerTask": 0.02976684933333333
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "slug": "step-5",
+     "name": "Step 5",
+     "shortName": "Step 5",
+     "creatorName": "StepFun",
+     "costPerTask": 0.006761282166666666
+    },
+    {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
      "slug": "claude-fable-5-1-low",
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -2137,6 +2181,14 @@
      "costPerTask": 0.020519472066666666
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "slug": "ernie-5-5-flash",
+     "name": "ERNIE 5.5 Flash Preview",
+     "shortName": "ERNIE 5.5 Flash Preview",
+     "creatorName": "Baidu",
+     "costPerTask": 0.0009807871666666665
+    },
+    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -2242,7 +2294,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun",
@@ -2359,6 +2411,14 @@
      "shortName": "GLM-5.3 (low)",
      "creatorName": "Z AI",
      "costPerTask": 0.0009097665333333334
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "slug": "quasar-1-2-358b",
+     "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "shortName": "Quasar 1.2 358B (max)",
+     "creatorName": "Multiverse Computing",
+     "costPerTask": 0.0043045658333333335
     },
     {
      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -2606,7 +2666,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "costPerTask": 0.0027044190416666667
+     "costPerTask": 0.0024054929
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -2665,6 +2725,14 @@
      "costPerTask": 0.00042730975
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google",
+     "costPerTask": 0.0007471977700000001
+    },
+    {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
      "slug": "gpt-oss-120b",
      "name": "gpt-oss-120b (High)",
@@ -2703,14 +2771,6 @@
      "shortName": "Solar Mini 4",
      "creatorName": "Upstage",
      "costPerTask": 0.006326050933333335
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "slug": "gemma-4-26b-a4b",
-     "name": "Gemma 4 26B A4B (Reasoning)",
-     "shortName": "Gemma 4 26B A4B",
-     "creatorName": "Google",
-     "costPerTask": 0.0007968791783333336
     },
     {
      "id": "7eaf926c-5f39-4e58-ae50-c38b5fc630fc",
@@ -3197,6 +3257,13 @@
      "creatorName": "Meta"
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "slug": "step-5",
+     "name": "Step 5",
+     "shortName": "Step 5",
+     "creatorName": "StepFun"
+    },
+    {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
      "slug": "claude-fable-5-1-low",
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -3309,6 +3376,13 @@
      "creatorName": "Z AI"
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "slug": "ernie-5-5-flash",
+     "name": "ERNIE 5.5 Flash Preview",
+     "shortName": "ERNIE 5.5 Flash Preview",
+     "creatorName": "Baidu"
+    },
+    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -3401,7 +3475,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun"
@@ -3517,6 +3591,13 @@
      "name": "GLM-5.3 (Low)",
      "shortName": "GLM-5.3 (low)",
      "creatorName": "Z AI"
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "slug": "quasar-1-2-358b",
+     "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "shortName": "Quasar 1.2 358B (max)",
+     "creatorName": "Multiverse Computing"
     },
     {
      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -3722,6 +3803,13 @@
      "creatorName": "Thinking Machines"
     },
     {
+     "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+     "slug": "midm-k-3-0-pro",
+     "name": "Mi:dm K 3.0 Pro",
+     "shortName": "Mi:dm K 3.0 Pro",
+     "creatorName": "Korea Telecom"
+    },
+    {
      "id": "122a1fa1-976a-4089-87a2-5a0a13e2a52c",
      "slug": "k2-horizon-7b",
      "name": "K2 Horizon 7B",
@@ -3846,6 +3934,13 @@
      "name": "Mistral Small 4 (Reasoning)",
      "shortName": "Mistral Small 4",
      "creatorName": "Mistral"
+    },
+    {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google"
     },
     {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
@@ -4309,6 +4404,15 @@
      "displayValue": "50%",
      "url": "/models/claude-sonnet-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "value": 0.5013333333333333,
+     "displayValue": "50%",
+     "url": "/models/step-5",
+     "logo": "/img/logos/stepfun.svg"
     },
     {
      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -4815,6 +4919,15 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "label": "ERNIE 5.5 Flash Preview",
+     "tooltipLabel": "ERNIE 5.5 Flash Preview",
+     "value": 0.3403333333333333,
+     "displayValue": "34%",
+     "url": "/models/ernie-5-5-flash",
+     "logo": "/img/logos/baidu.svg"
+    },
+    {
      "id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
      "label": "Claude Haiku 5.5 (xhigh)",
      "tooltipLabel": "Claude Haiku 5.5 (Xhigh)",
@@ -5049,6 +5162,15 @@
      "logo": "/img/logos/mistral.svg"
     },
     {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "label": "Quasar 1.2 358B (max)",
+     "tooltipLabel": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "value": 0.237,
+     "displayValue": "24%",
+     "url": "/models/quasar-1-2-358b",
+     "logo": "/img/logos/multiversecomputing.svg"
+    },
+    {
      "id": "9ac3908c-9eb2-44db-8c01-3ec7da6fc2ae",
      "label": "Qwen3.8-Flash-Next",
      "tooltipLabel": "Qwen3.8-Flash-Next",
@@ -5227,6 +5349,15 @@
      "displayValue": "18%",
      "url": "/models/solar-mini4",
      "logo": "/img/logos/upstage.svg"
+    },
+    {
+     "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+     "label": "Mi:dm K 3.0 Pro",
+     "tooltipLabel": "Mi:dm K 3.0 Pro",
+     "value": 0.18133333333333335,
+     "displayValue": "18%",
+     "url": "/models/midm-k-3-0-pro",
+     "logo": "/img/logos/korea-telecom.png"
     },
     {
      "id": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
@@ -5595,6 +5726,13 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "label": "Gemma 4 26B A4B",
+     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
+     "url": "/models/gemma-4-26b-a4b",
+     "logo": "/img/logos/google.svg"
+    },
+    {
      "id": "f6db039b-0f3b-485c-9d7f-982988e44f26",
      "label": "Gemini 3.8 Flash (low)",
      "tooltipLabel": "Gemini 3.8 Flash (Low)",
@@ -5607,13 +5745,6 @@
      "tooltipLabel": "GPT-6.1 Terra (Low)",
      "url": "/models/gpt-6-1-terra",
      "logo": "/img/logos/openai.svg"
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "label": "Gemma 4 26B A4B",
-     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
-     "url": "/models/gemma-4-26b-a4b",
-     "logo": "/img/logos/google.svg"
     },
     {
      "id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -5635,6 +5766,13 @@
      "tooltipLabel": "DeepSeek V4 Pro 0813 (Non-reasoning)",
      "url": "/models/deepseek-v4-pro",
      "logo": "/img/logos/deepseek.svg"
+    },
+    {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "label": "ERNIE 5.5 Flash Preview",
+     "tooltipLabel": "ERNIE 5.5 Flash Preview",
+     "url": "/models/ernie-5-5-flash",
+     "logo": "/img/logos/baidu.svg"
     },
     {
      "id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -5791,6 +5929,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+     "label": "Muse Glimmer (high)",
+     "tooltipLabel": "Muse Glimmer (High)",
+     "url": "/models/muse-glimmer",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
      "id": "15c4cbd7-b9aa-42c8-9ce5-5abbde0e6963",
      "label": "Solar Pro 4",
      "tooltipLabel": "Solar Pro 4",
@@ -5810,13 +5955,6 @@
      "tooltipLabel": "gpt-oss-120b (High)",
      "url": "/models/gpt-oss-120b",
      "logo": "/img/logos/openai.svg"
-    },
-    {
-     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-     "label": "Muse Glimmer (high)",
-     "tooltipLabel": "Muse Glimmer (High)",
-     "url": "/models/muse-glimmer",
-     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -5901,6 +6039,13 @@
      "tooltipLabel": "GPT-5.6 Terra (Low)",
      "url": "/models/gpt-5-6-terra",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "label": "Quasar 1.2 358B (max)",
+     "tooltipLabel": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "url": "/models/quasar-1-2-358b",
+     "logo": "/img/logos/multiversecomputing.svg"
     },
     {
      "id": "26e0f83a-ca98-4f34-94ac-7c5e251ee410",
@@ -5992,6 +6137,13 @@
      "tooltipLabel": "GPT-6.2 Astra (Medium)",
      "url": "/models/gpt-6-2-astra",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "url": "/models/step-5",
+     "logo": "/img/logos/stepfun.svg"
     },
     {
      "id": "a3f8100d-e38f-408b-b0fa-0085dae18dc1",
@@ -6980,6 +7132,14 @@
      "releaseDate": "2026-10-12"
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "slug": "step-5",
+     "name": "Step 5",
+     "shortName": "Step 5",
+     "creatorName": "StepFun",
+     "releaseDate": "2026-11-30"
+    },
+    {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
      "slug": "claude-fable-5-1-low",
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -7108,6 +7268,14 @@
      "releaseDate": "2026-08-18"
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "slug": "ernie-5-5-flash",
+     "name": "ERNIE 5.5 Flash Preview",
+     "shortName": "ERNIE 5.5 Flash Preview",
+     "creatorName": "Baidu",
+     "releaseDate": "2026-11-23"
+    },
+    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -7213,7 +7381,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun",
@@ -7346,6 +7514,14 @@
      "shortName": "GLM-5.3 (low)",
      "creatorName": "Z AI",
      "releaseDate": "2026-08-18"
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "slug": "quasar-1-2-358b",
+     "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "shortName": "Quasar 1.2 358B (max)",
+     "creatorName": "Multiverse Computing",
+     "releaseDate": "2026-10-07"
     },
     {
      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -7580,6 +7756,14 @@
      "releaseDate": "2026-07-15"
     },
     {
+     "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+     "slug": "midm-k-3-0-pro",
+     "name": "Mi:dm K 3.0 Pro",
+     "shortName": "Mi:dm K 3.0 Pro",
+     "creatorName": "Korea Telecom",
+     "releaseDate": "2026-11-29"
+    },
+    {
      "id": "122a1fa1-976a-4089-87a2-5a0a13e2a52c",
      "slug": "k2-horizon-7b",
      "name": "K2 Horizon 7B",
@@ -7724,6 +7908,14 @@
      "releaseDate": "2026-03-16"
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google",
+     "releaseDate": "2026-04-02"
+    },
+    {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
      "slug": "gpt-oss-120b",
      "name": "gpt-oss-120b (High)",
@@ -7794,14 +7986,6 @@
      "shortName": "Solar Mini 4",
      "creatorName": "Upstage",
      "releaseDate": "2026-09-22"
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "slug": "gemma-4-26b-a4b",
-     "name": "Gemma 4 26B A4B (Reasoning)",
-     "shortName": "Gemma 4 26B A4B",
-     "creatorName": "Google",
-     "releaseDate": "2026-04-02"
     },
     {
      "id": "7eaf926c-5f39-4e58-ae50-c38b5fc630fc",

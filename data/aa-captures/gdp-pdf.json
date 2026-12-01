@@ -1,7 +1,7 @@
 {
  "key": "gdp-pdf",
  "source_url": "https://artificialanalysis.ai/evaluations/gdp-pdf",
- "captured_at": "2026-11-25",
+ "captured_at": "2026-12-01",
  "selectors": 6,
  "charts": [
   {
@@ -1070,6 +1070,15 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "value": 0.178,
+     "displayValue": "17.8%",
+     "url": "/models/step-5",
+     "logo": "/img/logos/stepfun.svg"
+    },
+    {
      "id": "26614164-6840-4e17-a65a-2deb2fe7e87b",
      "label": "Grok 4.6 (medium)",
      "tooltipLabel": "Grok 4.6 (Medium)",
@@ -1619,6 +1628,15 @@
      "logo": "/img/logos/deepseek.svg"
     },
     {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "label": "Quasar 1.2 358B (max)",
+     "tooltipLabel": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "value": 0.104,
+     "displayValue": "10.4%",
+     "url": "/models/quasar-1-2-358b",
+     "logo": "/img/logos/multiversecomputing.svg"
+    },
+    {
      "id": "e94c7595-a320-4c88-8f07-d9fd50fc4595",
      "label": "DeepSeek V4 Pro 0813 (high)",
      "tooltipLabel": "DeepSeek V4 Pro 0813 (High)",
@@ -1707,6 +1725,15 @@
      "displayValue": "9.4%",
      "url": "/models/claude-sonnet-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "label": "ERNIE 5.5 Flash Preview",
+     "tooltipLabel": "ERNIE 5.5 Flash Preview",
+     "value": 0.092,
+     "displayValue": "9.2%",
+     "url": "/models/ernie-5-5-flash",
+     "logo": "/img/logos/baidu.svg"
     },
     {
      "id": "127de816-57d3-4037-8484-480a613cd413",
@@ -1878,6 +1905,15 @@
      "displayValue": "6.4%",
      "url": "/models/longcat-2-0",
      "logo": "/img/logos/longcat.svg"
+    },
+    {
+     "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",
+     "label": "Mi:dm K 3.0 Pro",
+     "tooltipLabel": "Mi:dm K 3.0 Pro",
+     "value": 0.062,
+     "displayValue": "6.2%",
+     "url": "/models/midm-k-3-0-pro",
+     "logo": "/img/logos/korea-telecom.png"
     },
     {
      "id": "cd26a386-4873-46ff-b853-d239050025a2",
@@ -2195,15 +2231,6 @@
      "logo": "/img/logos/spacexai.svg"
     },
     {
-     "id": "63872e9c-3377-4a6b-b477-7bba244c38e9",
-     "label": "Nemotron 3 Super",
-     "tooltipLabel": "Nemotron 3 Super 120B A12B (Reasoning)",
-     "value": 0.026,
-     "displayValue": "2.6%",
-     "url": "/models/nvidia-nemotron-3-super-120b-a12b",
-     "logo": "/img/logos/nvidia.svg"
-    },
-    {
      "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
      "label": "Gemma 4 26B A4B",
      "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
@@ -2211,6 +2238,15 @@
      "displayValue": "2.6%",
      "url": "/models/gemma-4-26b-a4b",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "63872e9c-3377-4a6b-b477-7bba244c38e9",
+     "label": "Nemotron 3 Super",
+     "tooltipLabel": "Nemotron 3 Super 120B A12B (Reasoning)",
+     "value": 0.026,
+     "displayValue": "2.6%",
+     "url": "/models/nvidia-nemotron-3-super-120b-a12b",
+     "logo": "/img/logos/nvidia.svg"
     },
     {
      "id": "fc92f822-04b7-420d-9c07-a21af5e9aac7",
@@ -3035,6 +3071,14 @@
      "costPerTask": 0.5993784
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "slug": "step-5",
+     "name": "Step 5",
+     "shortName": "Step 5",
+     "creatorName": "StepFun",
+     "costPerTask": 0.12471717099999999
+    },
+    {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
      "slug": "claude-fable-5-1-low",
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -3163,6 +3207,14 @@
      "costPerTask": 0.17337381000000002
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "slug": "ernie-5-5-flash",
+     "name": "ERNIE 5.5 Flash Preview",
+     "shortName": "ERNIE 5.5 Flash Preview",
+     "creatorName": "Baidu",
+     "costPerTask": 0.022232182099999998
+    },
+    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -3268,7 +3320,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun",
@@ -3385,6 +3437,14 @@
      "shortName": "GLM-5.3 (low)",
      "creatorName": "Z AI",
      "costPerTask": 0.063180792
+    },
+    {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "slug": "quasar-1-2-358b",
+     "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "shortName": "Quasar 1.2 358B (max)",
+     "creatorName": "Multiverse Computing",
+     "costPerTask": 0.013859389500000001
     },
     {
      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -3632,7 +3692,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "costPerTask": 0.024821403000000002
+     "costPerTask": 0.022684806000000002
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -3689,6 +3749,14 @@
      "shortName": "Mistral Small 4",
      "creatorName": "Mistral",
      "costPerTask": 0.0025780334999999997
+    },
+    {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google",
+     "costPerTask": 0.0061333653
     },
     {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
@@ -3761,14 +3829,6 @@
      "shortName": "GPT-5.6 Luna (low)",
      "creatorName": "OpenAI",
      "costPerTask": 0.034076668
-    },
-    {
-     "id": "076f2674-bc4b-4925-be59-50832eb8c090",
-     "slug": "o3-mini-high",
-     "name": "o3-mini (High)",
-     "shortName": "o3-mini (high)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.07746244000000001
     },
     {
      "id": "0904b596-8932-43bd-9b21-324f128e1723",
@@ -3952,7 +4012,7 @@
      "name": "DeepSeek V3 (Dec '24)",
      "shortName": "DeepSeek V3 (Dec)",
      "creatorName": "DeepSeek",
-     "costPerTask": 0.005805560899999999
+     "costPerTask": 0.00504788295
     },
     {
      "id": "4559e9f0-8aad-4681-89fb-68cb915e0f16",
@@ -4059,14 +4119,6 @@
      "costPerTask": 0.8844243
     },
     {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "slug": "gemma-4-26b-a4b",
-     "name": "Gemma 4 26B A4B (Reasoning)",
-     "shortName": "Gemma 4 26B A4B",
-     "creatorName": "Google",
-     "costPerTask": 0.006499269750000001
-    },
-    {
      "id": "6f174934-5b7d-4333-86cb-f5ebf4a862e3",
      "slug": "gpt-5-6-sol-medium",
      "name": "GPT-5.6 Sol (Medium)",
@@ -4112,7 +4164,7 @@
      "name": "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
      "shortName": "Nemotron 3 Nano",
      "creatorName": "NVIDIA",
-     "costPerTask": 0.0031606395000000004
+     "costPerTask": 0.0034767034499999998
     },
     {
      "id": "7707a46f-895f-4247-b7a8-ddab87c9a11d",
@@ -4336,7 +4388,7 @@
      "name": "Llama 4 Scout",
      "shortName": "Llama 4 Scout",
      "creatorName": "Meta",
-     "costPerTask": 0.00029752319999999996
+     "costPerTask": 0.00030590099999999997
     },
     {
      "id": "adfae555-f489-4f3e-9064-c6b7fcdd0783",
@@ -4873,6 +4925,13 @@
      "logo": "/img/logos/sapiens.svg"
     },
     {
+     "id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
+     "label": "Quasar 1.2 358B (max)",
+     "tooltipLabel": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+     "url": "/models/quasar-1-2-358b",
+     "logo": "/img/logos/multiversecomputing.svg"
+    },
+    {
      "id": "fc92f822-04b7-420d-9c07-a21af5e9aac7",
      "label": "Qwen3 Coder Next",
      "tooltipLabel": "Qwen3 Coder Next",
@@ -4992,11 +5051,25 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
+     "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
+     "label": "ERNIE 5.5 Flash Preview",
+     "tooltipLabel": "ERNIE 5.5 Flash Preview",
+     "url": "/models/ernie-5-5-flash",
+     "logo": "/img/logos/baidu.svg"
+    },
+    {
      "id": "20829974-af06-497e-9f42-77fb958d43b9",
      "label": "Claude Haiku 5.5 (high)",
      "tooltipLabel": "Claude Haiku 5.5 (High)",
      "url": "/models/claude-haiku-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+     "label": "Muse Glimmer (high)",
+     "tooltipLabel": "Muse Glimmer (High)",
+     "url": "/models/muse-glimmer",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "5720fd2f-873a-4765-8640-a153b38bd64d",
@@ -5018,13 +5091,6 @@
      "tooltipLabel": "DeepSeek V4.1 Flash (Non-reasoning)",
      "url": "/models/deepseek-v4-1-flash",
      "logo": "/img/logos/deepseek.svg"
-    },
-    {
-     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-     "label": "Muse Glimmer (high)",
-     "tooltipLabel": "Muse Glimmer (High)",
-     "url": "/models/muse-glimmer",
-     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -5335,13 +5401,6 @@
      "logo": "/img/logos/deepseek.svg"
     },
     {
-     "id": "076f2674-bc4b-4925-be59-50832eb8c090",
-     "label": "o3-mini (high)",
-     "tooltipLabel": "o3-mini (High)",
-     "url": "/models/o3-mini",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
      "id": "0e66bae9-41f1-42fc-9276-ce8cb6f72919",
      "label": "Qwen3.5 397B A17B",
      "tooltipLabel": "Qwen3.5 397B A17B (Reasoning)",
@@ -5458,6 +5517,13 @@
      "label": "Step 5 Preview",
      "tooltipLabel": "Step 5 Preview",
      "url": "/models/step-5-preview",
+     "logo": "/img/logos/stepfun.svg"
+    },
+    {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "url": "/models/step-5",
      "logo": "/img/logos/stepfun.svg"
     },
     {

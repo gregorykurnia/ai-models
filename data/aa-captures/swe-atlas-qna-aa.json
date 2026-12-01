@@ -1,14 +1,14 @@
 {
  "key": "swe-atlas-qna-aa",
  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
- "captured_at": "2026-11-25",
+ "captured_at": "2026-12-01",
  "selectors": 1,
  "charts": [
   {
    "title": "SWE-Atlas-QnA-AA: Score",
    "seriesKey": "swe-atlas-qna",
    "selectorLabels": [
-    "65 of 65 models"
+    "67 of 67 models"
    ],
    "items": [
     {
@@ -345,6 +345,15 @@
      "effort": "max"
     },
     {
+     "id": "d04b23380964b9c6f01543ad9c6ae5cf",
+     "name": "ZCode - GLM-5.3-Flash (Max)",
+     "value": 0.545698924731183,
+     "agentCreator": "Z AI",
+     "creatorName": "Z AI",
+     "modelName": "GLM-5.3-Flash (Max)",
+     "effort": "max"
+    },
+    {
      "id": "53505a729c3f149f67bdea5edc344694",
      "name": "Mistral Vibe - GLM-5.3-Flash (Max)",
      "value": 0.57258064516129,
@@ -556,6 +565,15 @@
      "name": "GitHub Copilot - GPT-6 Luna (Max)",
      "value": 0.314516129032258,
      "agentCreator": "GitHub",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6 Luna (Max)",
+     "effort": "max"
+    },
+    {
+     "id": "850219a44de5b013a6c14881408a5e46",
+     "name": "ZCode - GPT-6 Luna (Max)",
+     "value": 0.341397849462366,
+     "agentCreator": "Z AI",
      "creatorName": "OpenAI",
      "modelName": "GPT-6 Luna (Max)",
      "effort": "max"

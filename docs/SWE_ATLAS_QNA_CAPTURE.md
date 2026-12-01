@@ -8,6 +8,8 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **25 Nov 2026:** **Select all** shows **65 of 65 models**. The 40 earlier setups keep their scores under the same AA setup IDs; AA now spells Opencode as OpenCode. AA added GPT-6 Luna (Max) in 12 more agents and GLM-5.3-Flash (Max) in 13 agents. Each model keeps one setup: GPT-6 Luna stays on Codex, and GLM-5.3-Flash maps through OpenCode like GLM-5.3. The importer skips the other 24 setups. AA also renamed GLM-5.3-Flash to GLM-5.3-Flash (Max) under the same model ID; the master keeps the GLM-5.3-Flash row.
 
+**1 Dec 2026.** **Select all** shows **67 of 67 models**. The two new setups run GPT-6 Luna (Max) and GLM-5.3-Flash (Max) in ZCode. The 65 earlier scores are unchanged, and the same 41 setups map to the master. Step 5 Preview remains the only StepFun setup in the capture.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |

@@ -1,7 +1,7 @@
 {
  "key": "critpt",
  "source_url": "https://artificialanalysis.ai/evaluations/critpt",
- "captured_at": "2026-11-25",
+ "captured_at": "2026-12-01",
  "selectors": 6,
  "charts": [
   {
@@ -3176,6 +3176,15 @@
      "logo": "/img/logos/mistral.svg"
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "label": "Gemma 4 26B A4B",
+     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
+     "value": 0,
+     "displayValue": "0.0%",
+     "url": "/models/gemma-4-26b-a4b",
+     "logo": "/img/logos/google.svg"
+    },
+    {
      "id": "9e9fb958-87f5-4835-a761-26102ef25898",
      "label": "K2 Horizon 0.9B",
      "tooltipLabel": "K2 Horizon 0.9B",
@@ -4137,15 +4146,6 @@
      "displayValue": "0.0%",
      "url": "/models/qwen3-vl-32b-instruct",
      "logo": "/img/logos/alibaba.svg"
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "label": "Gemma 4 26B A4B",
-     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
-     "value": 0,
-     "displayValue": "0.0%",
-     "url": "/models/gemma-4-26b-a4b",
-     "logo": "/img/logos/google.svg"
     },
     {
      "id": "6e6e02fd-9cbd-417f-9bfc-673df89c313d",
@@ -5896,7 +5896,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun",
@@ -6228,7 +6228,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "costPerTask": 0.04002354607142857
+     "costPerTask": 0.03560230714285715
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -6279,6 +6279,14 @@
      "costPerTask": 0.03578315571428572
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google",
+     "costPerTask": 0.018407912571428573
+    },
+    {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
      "slug": "gpt-oss-120b",
      "name": "gpt-oss-120b (High)",
@@ -6293,14 +6301,6 @@
      "shortName": "North Mini Code",
      "creatorName": "Cohere",
      "costPerTask": 0
-    },
-    {
-     "id": "0081ab31-d10a-44a0-a10d-eee5533fec65",
-     "slug": "glm-4-5v",
-     "name": "GLM-4.5V (Non-reasoning)",
-     "shortName": "GLM-4.5V (non-reasoning)",
-     "creatorName": "Z AI",
-     "costPerTask": 0.0048880799999999995
     },
     {
      "id": "0097ebf5-124f-42f6-9463-33b00e711f03",
@@ -6405,14 +6405,6 @@
      "shortName": "GPT-5 nano (minimal)",
      "creatorName": "OpenAI",
      "costPerTask": 0.0012238535714285714
-    },
-    {
-     "id": "076f2674-bc4b-4925-be59-50832eb8c090",
-     "slug": "o3-mini-high",
-     "name": "o3-mini (High)",
-     "shortName": "o3-mini (high)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.073172
     },
     {
      "id": "07c35e00-2b12-44c8-91cc-408629cd569e",
@@ -6807,14 +6799,6 @@
      "costPerTask": 0.4873892857142857
     },
     {
-     "id": "3068def4-7270-4c06-a320-6f6a5623d564",
-     "slug": "glm-4-5v-reasoning",
-     "name": "GLM-4.5V (Reasoning)",
-     "shortName": "GLM-4.5V",
-     "creatorName": "Z AI",
-     "costPerTask": 0.018573514285714285
-    },
-    {
      "id": "30ef2a79-e800-4165-9f13-2a338f120db7",
      "slug": "qwen3-5-397b-a17b-non-reasoning",
      "name": "Qwen3.5 397B A17B (Non-reasoning)",
@@ -6940,7 +6924,7 @@
      "name": "DeepSeek V3 (Dec '24)",
      "shortName": "DeepSeek V3 (Dec)",
      "creatorName": "DeepSeek",
-     "costPerTask": 0.0023348065714285716
+     "costPerTask": 0.001747672928571429
     },
     {
      "id": "441734a9-8901-4850-9bae-b474c370291f",
@@ -7359,14 +7343,6 @@
      "costPerTask": 0.040834625
     },
     {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "slug": "gemma-4-26b-a4b",
-     "name": "Gemma 4 26B A4B (Reasoning)",
-     "shortName": "Gemma 4 26B A4B",
-     "creatorName": "Google",
-     "costPerTask": 0.019633114142857146
-    },
-    {
      "id": "6e2a2572-ed8d-4616-8d7d-68d125fc8ee7",
      "slug": "deepseek-v4-pro-0424-non-reasoning",
      "name": "DeepSeek V4 Pro 0424 (Non-reasoning)",
@@ -7428,7 +7404,7 @@
      "name": "Gemma 4 26B A4B (Non-reasoning)",
      "shortName": "Gemma 4 26B A4B (non-reasoning)",
      "creatorName": "Google",
-     "costPerTask": 0.005842619
+     "costPerTask": 0.005391843499999999
     },
     {
      "id": "712be54a-77ae-41b2-9a58-21181479d6ee",
@@ -7468,7 +7444,7 @@
      "name": "Llama 3.1 Instruct 8B",
      "shortName": "Llama 3.1 8B",
      "creatorName": "Meta",
-     "costPerTask": 0.0008534047142857143
+     "costPerTask": 0.0019034869285714288
     },
     {
      "id": "73c96f99-0de3-4668-a4bd-b106a0fe18f2",
@@ -7500,7 +7476,7 @@
      "name": "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
      "shortName": "Nemotron 3 Nano",
      "creatorName": "NVIDIA",
-     "costPerTask": 0.009033042142857144
+     "costPerTask": 0.009936346357142857
     },
     {
      "id": "7707a46f-895f-4247-b7a8-ddab87c9a11d",
@@ -7637,14 +7613,6 @@
      "shortName": "Gemini 2.5 Flash-Lite (Sep)",
      "creatorName": "Google",
      "costPerTask": 0.009434038571428572
-    },
-    {
-     "id": "84b49308-6b93-47aa-a4f6-776ee1a1e8cd",
-     "slug": "o4-mini",
-     "name": "o4-mini (High)",
-     "shortName": "o4-mini (high)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.08479502428571428
     },
     {
      "id": "84e3f11e-d659-4941-8988-1dbfabbaf538",
@@ -7820,7 +7788,7 @@
      "name": "Llama 3.3 Instruct 70B",
      "shortName": "Llama 3.3 70B",
      "creatorName": "Meta",
-     "costPerTask": 0.003323058857142857
+     "costPerTask": 0.003519003428571428
     },
     {
      "id": "992b7b84-5069-4c6a-9295-834252553d50",
@@ -7845,14 +7813,6 @@
      "shortName": "GPT-5.6 Terra (non-reasoning)",
      "creatorName": "OpenAI",
      "costPerTask": 0.02552942857142857
-    },
-    {
-     "id": "9ca246a7-cf13-42c9-9182-5b5ad6b79026",
-     "slug": "minimax-m1-80k",
-     "name": "MiniMax M1 80k",
-     "shortName": "MiniMax M1 80k",
-     "creatorName": "MiniMax",
-     "costPerTask": 0.04343718500000001
     },
     {
      "id": "9e30696f-16fa-4b4f-ba53-161895a85fed",
@@ -7892,7 +7852,7 @@
      "name": "Kimi K2.5 (Reasoning)",
      "shortName": "Kimi K2.5",
      "creatorName": "Kimi",
-     "costPerTask": 0.12211370571428574
+     "costPerTask": 0.11193756357142859
     },
     {
      "id": "a6043b9b-628a-4a76-a021-2834e0627d05",
@@ -7908,7 +7868,7 @@
      "name": "DeepSeek R1 0528 (May '25)",
      "shortName": "DeepSeek R1 0528",
      "creatorName": "DeepSeek",
-     "costPerTask": 0.06950275785714286
+     "costPerTask": 0.07964232857142857
     },
     {
      "id": "a87fce42-eea3-4e45-a96d-fe057814f371",
@@ -7980,7 +7940,7 @@
      "name": "Llama 4 Scout",
      "shortName": "Llama 4 Scout",
      "creatorName": "Meta",
-     "costPerTask": 0.0018448054285714285
+     "costPerTask": 0.001899196357142857
     },
     {
      "id": "adfae555-f489-4f3e-9064-c6b7fcdd0783",
@@ -8244,7 +8204,7 @@
      "name": "gpt-oss-120b (Low)",
      "shortName": "gpt-oss-120b (low)",
      "creatorName": "OpenAI",
-     "costPerTask": 0.002275230857142857
+     "costPerTask": 0.002381798571428571
     },
     {
      "id": "cc4a20cd-09fe-4962-a430-119c815e85fa",
@@ -8276,7 +8236,7 @@
      "name": "Gemma 4 31B (Non-reasoning)",
      "shortName": "Gemma 4 31B (non-reasoning)",
      "creatorName": "Google",
-     "costPerTask": 0.0026529735714285714
+     "costPerTask": 0.0027128739285714287
     },
     {
      "id": "d0b3d47e-aec6-425e-9de7-168dcc6d1e28",
@@ -8541,6 +8501,14 @@
      "shortName": "GLM-5 (non-reasoning)",
      "creatorName": "Z AI",
      "costPerTask": 0.03547952857142857
+    },
+    {
+     "id": "f1d52583-9d20-4099-99ac-b5df9430c3b6",
+     "slug": "nvidia-nemotron-nano-9b-v2-reasoning",
+     "name": "NVIDIA Nemotron Nano 9B V2 (Reasoning)",
+     "shortName": "NVIDIA Nemotron Nano 9B V2",
+     "creatorName": "NVIDIA",
+     "costPerTask": 0.003582180571428572
     },
     {
      "id": "f2e21112-192e-4aed-ae82-68ca3b38e667",
@@ -8830,13 +8798,6 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "739684ba-0f63-4e2a-b4ee-30741c9e9320",
-     "label": "Llama 3.1 8B",
-     "tooltipLabel": "Llama 3.1 Instruct 8B",
-     "url": "/models/llama-3-1-instruct-8b",
-     "logo": "/img/logos/meta.svg"
-    },
-    {
      "id": "217b34ec-5920-4fc1-8886-6a70a324837d",
      "label": "Mistral 7B",
      "tooltipLabel": "Mistral 7B Instruct",
@@ -8907,6 +8868,13 @@
      "logo": "/img/logos/nvidia.svg"
     },
     {
+     "id": "43fc5506-c5ed-4dee-9b85-962bf7ae3986",
+     "label": "DeepSeek V3 (Dec)",
+     "tooltipLabel": "DeepSeek V3 (Dec '24)",
+     "url": "/models/deepseek-v3",
+     "logo": "/img/logos/deepseek.svg"
+    },
+    {
      "id": "c8673741-5e1a-46a1-9e4f-710a5c920982",
      "label": "GLM-4.7-Flash (non-reasoning)",
      "tooltipLabel": "GLM-4.7-Flash (Non-reasoning)",
@@ -8918,6 +8886,13 @@
      "label": "Llama 4 Scout",
      "tooltipLabel": "Llama 4 Scout",
      "url": "/models/llama-4-scout",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
+     "id": "739684ba-0f63-4e2a-b4ee-30741c9e9320",
+     "label": "Llama 3.1 8B",
+     "tooltipLabel": "Llama 3.1 Instruct 8B",
+     "url": "/models/llama-3-1-instruct-8b",
      "logo": "/img/logos/meta.svg"
     },
     {
@@ -8935,13 +8910,6 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
-     "id": "c99f3bde-7c08-4de8-bd5c-8ee9123ebffa",
-     "label": "gpt-oss-120b (low)",
-     "tooltipLabel": "gpt-oss-120b (Low)",
-     "url": "/models/gpt-oss-120b",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
      "id": "dc64f856-3ded-497d-9527-d41d31267ed5",
      "label": "GPT-5.6 Luna (non-reasoning)",
      "tooltipLabel": "GPT-5.6 Luna (Non-reasoning)",
@@ -8949,11 +8917,11 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "43fc5506-c5ed-4dee-9b85-962bf7ae3986",
-     "label": "DeepSeek V3 (Dec)",
-     "tooltipLabel": "DeepSeek V3 (Dec '24)",
-     "url": "/models/deepseek-v3",
-     "logo": "/img/logos/deepseek.svg"
+     "id": "c99f3bde-7c08-4de8-bd5c-8ee9123ebffa",
+     "label": "gpt-oss-120b (low)",
+     "tooltipLabel": "gpt-oss-120b (Low)",
+     "url": "/models/gpt-oss-120b",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "713fae11-c75c-4f10-ae2c-8e4074cd58af",
@@ -8984,13 +8952,6 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
-     "id": "d0aa27aa-4705-4184-9a1d-483b78c9331c",
-     "label": "Gemma 4 31B (non-reasoning)",
-     "tooltipLabel": "Gemma 4 31B (Non-reasoning)",
-     "url": "/models/gemma-4-31b",
-     "logo": "/img/logos/google.svg"
-    },
-    {
      "id": "922c69c7-9037-43c6-8bcf-a1c555e7f3eb",
      "label": "Llama 4 Maverick",
      "tooltipLabel": "Llama 4 Maverick",
@@ -9003,6 +8964,13 @@
      "tooltipLabel": "Ministral 3 3B",
      "url": "/models/ministral-3-3b",
      "logo": "/img/logos/mistral.svg"
+    },
+    {
+     "id": "d0aa27aa-4705-4184-9a1d-483b78c9331c",
+     "label": "Gemma 4 31B (non-reasoning)",
+     "tooltipLabel": "Gemma 4 31B (Non-reasoning)",
+     "url": "/models/gemma-4-31b",
+     "logo": "/img/logos/google.svg"
     },
     {
      "id": "12f6a061-0ab3-4c76-b225-49abee253651",
@@ -9033,6 +9001,13 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "c298d1a8-606c-4971-8613-ccdaaf941043",
+     "label": "GPT-5.4 nano (non-reasoning)",
+     "tooltipLabel": "GPT-5.4 nano (Non-reasoning)",
+     "url": "/models/gpt-5-4-nano",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
      "id": "976cc8ad-7904-4056-83c5-960181f47d5f",
      "label": "Llama 3.3 70B",
      "tooltipLabel": "Llama 3.3 Instruct 70B",
@@ -9040,11 +9015,11 @@
      "logo": "/img/logos/meta.svg"
     },
     {
-     "id": "c298d1a8-606c-4971-8613-ccdaaf941043",
-     "label": "GPT-5.4 nano (non-reasoning)",
-     "tooltipLabel": "GPT-5.4 nano (Non-reasoning)",
-     "url": "/models/gpt-5-4-nano",
-     "logo": "/img/logos/openai.svg"
+     "id": "f1d52583-9d20-4099-99ac-b5df9430c3b6",
+     "label": "NVIDIA Nemotron Nano 9B V2",
+     "tooltipLabel": "NVIDIA Nemotron Nano 9B V2 (Reasoning)",
+     "url": "/models/nvidia-nemotron-nano-9b-v2",
+     "logo": "/img/logos/nvidia.svg"
     },
     {
      "id": "050c61cd-cddc-463a-a30a-a82aaa37be59",
@@ -9124,13 +9099,6 @@
      "logo": "/img/logos/nvidia.svg"
     },
     {
-     "id": "0081ab31-d10a-44a0-a10d-eee5533fec65",
-     "label": "GLM-4.5V (non-reasoning)",
-     "tooltipLabel": "GLM-4.5V (Non-reasoning)",
-     "url": "/models/glm-4-5v",
-     "logo": "/img/logos/zai.svg"
-    },
-    {
      "id": "59e22326-1bca-4432-a5fa-147fbe8854e7",
      "label": "Mistral Medium 3",
      "tooltipLabel": "Mistral Medium 3",
@@ -9145,18 +9113,18 @@
      "logo": "/img/logos/meta.svg"
     },
     {
-     "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
-     "label": "GPT-6 Luna (high)",
-     "tooltipLabel": "GPT-6 Luna (High)",
-     "url": "/models/gpt-6-luna",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
      "id": "70882ec6-914c-41f0-9754-5e8f75005f77",
      "label": "Gemma 4 26B A4B (non-reasoning)",
      "tooltipLabel": "Gemma 4 26B A4B (Non-reasoning)",
      "url": "/models/gemma-4-26b-a4b",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
+     "label": "GPT-6 Luna (high)",
+     "tooltipLabel": "GPT-6 Luna (High)",
+     "url": "/models/gpt-6-luna",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "9f7c7566-a704-49a2-a383-cb3181da33a4",
@@ -9299,13 +9267,6 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "76dcf6ef-39ea-4be0-b693-b88da25b4caf",
-     "label": "Nemotron 3 Nano",
-     "tooltipLabel": "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
-     "url": "/models/nvidia-nemotron-3-nano-30b-a3b",
-     "logo": "/img/logos/nvidia.svg"
-    },
-    {
      "id": "adfae555-f489-4f3e-9064-c6b7fcdd0783",
      "label": "Granite 4.2 8B",
      "tooltipLabel": "Granite 4.2 8B",
@@ -9367,6 +9328,13 @@
      "tooltipLabel": "MiMo-V2.5",
      "url": "/models/mimo-v2-5-0424",
      "logo": "/img/logos/xiaomi.svg"
+    },
+    {
+     "id": "76dcf6ef-39ea-4be0-b693-b88da25b4caf",
+     "label": "Nemotron 3 Nano",
+     "tooltipLabel": "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
+     "url": "/models/nvidia-nemotron-3-nano-30b-a3b",
+     "logo": "/img/logos/nvidia.svg"
     },
     {
      "id": "2698f6c6-e436-47ce-a583-dbc25596c571",
@@ -9572,6 +9540,13 @@
      "logo": "/img/logos/bytedance.svg"
     },
     {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "label": "Gemma 4 26B A4B",
+     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
+     "url": "/models/gemma-4-26b-a4b",
+     "logo": "/img/logos/google.svg"
+    },
+    {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
      "label": "gpt-oss-120b (high)",
      "tooltipLabel": "gpt-oss-120b (High)",
@@ -9586,13 +9561,6 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "3068def4-7270-4c06-a320-6f6a5623d564",
-     "label": "GLM-4.5V",
-     "tooltipLabel": "GLM-4.5V (Reasoning)",
-     "url": "/models/glm-4-5v",
-     "logo": "/img/logos/zai.svg"
-    },
-    {
      "id": "aa55297e-8fbf-4372-b4ab-9b068dc6396c",
      "label": "GPT-5.6 Luna (high)",
      "tooltipLabel": "GPT-5.6 Luna (High)",
@@ -9605,13 +9573,6 @@
      "tooltipLabel": "DeepSeek V3.1 Terminus (Non-reasoning)",
      "url": "/models/deepseek-v3-1-terminus",
      "logo": "/img/logos/deepseek.svg"
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "label": "Gemma 4 26B A4B",
-     "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
-     "url": "/models/gemma-4-26b-a4b",
-     "logo": "/img/logos/google.svg"
     },
     {
      "id": "d2d7dd95-770f-4cb0-9bbc-d275ac19c265",
@@ -9866,6 +9827,13 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+     "label": "Muse Glimmer (high)",
+     "tooltipLabel": "Muse Glimmer (High)",
+     "url": "/models/muse-glimmer",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
      "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",
      "label": "Mistral Small 4",
      "tooltipLabel": "Mistral Small 4 (Reasoning)",
@@ -9971,13 +9939,6 @@
      "logo": "/img/logos/nousresearch.jpg"
     },
     {
-     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-     "label": "Muse Glimmer (high)",
-     "tooltipLabel": "Muse Glimmer (High)",
-     "url": "/models/muse-glimmer",
-     "logo": "/img/logos/meta.svg"
-    },
-    {
      "id": "6dd8ba55-5680-44a9-b309-82928165d5f0",
      "label": "GPT-5.2 (non-reasoning)",
      "tooltipLabel": "GPT-5.2 (Non-reasoning)",
@@ -10004,13 +9965,6 @@
      "tooltipLabel": "GPT-5.6 Terra (Low)",
      "url": "/models/gpt-5-6-terra",
      "logo": "/img/logos/openai.svg"
-    },
-    {
-     "id": "9ca246a7-cf13-42c9-9182-5b5ad6b79026",
-     "label": "MiniMax M1 80k",
-     "tooltipLabel": "MiniMax M1 80k",
-     "url": "/models/minimax-m1-80k",
-     "logo": "/img/logos/minimax.svg"
     },
     {
      "id": "12adec16-19fe-4d92-aeff-5ef3eb7e780a",
@@ -10230,13 +10184,6 @@
      "logo": "/img/logos/google.svg"
     },
     {
-     "id": "a83f84b3-473a-4276-9ae1-8909da723159",
-     "label": "DeepSeek R1 0528",
-     "tooltipLabel": "DeepSeek R1 0528 (May '25)",
-     "url": "/models/deepseek-r1",
-     "logo": "/img/logos/deepseek.svg"
-    },
-    {
      "id": "219ed587-60c5-4a48-9517-8480e08d0ca1",
      "label": "Gemini 2.5 Flash",
      "tooltipLabel": "Gemini 2.5 Flash (Reasoning)",
@@ -10293,13 +10240,6 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "076f2674-bc4b-4925-be59-50832eb8c090",
-     "label": "o3-mini (high)",
-     "tooltipLabel": "o3-mini (High)",
-     "url": "/models/o3-mini",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
      "id": "d58b9ada-fd9d-4fff-a086-242034657963",
      "label": "Claude Sonnet 5 (non-reasoning)",
      "tooltipLabel": "Claude Sonnet 5 (Non-reasoning, High)",
@@ -10342,6 +10282,13 @@
      "logo": "/img/logos/deepseek.svg"
     },
     {
+     "id": "a83f84b3-473a-4276-9ae1-8909da723159",
+     "label": "DeepSeek R1 0528",
+     "tooltipLabel": "DeepSeek R1 0528 (May '25)",
+     "url": "/models/deepseek-r1",
+     "logo": "/img/logos/deepseek.svg"
+    },
+    {
      "id": "6f1a7562-6e96-46ac-af4f-6ba5a7a3da96",
      "label": "GPT-5.5 (non-reasoning)",
      "tooltipLabel": "GPT-5.5 (Non-reasoning)",
@@ -10354,13 +10301,6 @@
      "tooltipLabel": "Qwen3.5 122B A10B (Non-reasoning)",
      "url": "/models/qwen3-5-122b-a10b",
      "logo": "/img/logos/alibaba.svg"
-    },
-    {
-     "id": "84b49308-6b93-47aa-a4f6-776ee1a1e8cd",
-     "label": "o4-mini (high)",
-     "tooltipLabel": "o4-mini (High)",
-     "url": "/models/o4-mini",
-     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "1aa3694e-b656-4dbe-8f84-0c65d8897abb",
@@ -10489,6 +10429,13 @@
      "logo": "/img/logos/deepseek.svg"
     },
     {
+     "id": "a550ffca-f89e-4381-ade6-a85dc6a1fb4c",
+     "label": "Kimi K2.5",
+     "tooltipLabel": "Kimi K2.5 (Reasoning)",
+     "url": "/models/kimi-k2-5",
+     "logo": "/img/logos/kimi.jpg"
+    },
+    {
      "id": "40663ad2-b218-471e-bdd4-a1e0c2360e2b",
      "label": "GLM-5",
      "tooltipLabel": "GLM-5 (Reasoning)",
@@ -10515,13 +10462,6 @@
      "tooltipLabel": "Inkling Small",
      "url": "/models/inkling-small",
      "logo": "/img/logos/thinking-machines.svg"
-    },
-    {
-     "id": "a550ffca-f89e-4381-ade6-a85dc6a1fb4c",
-     "label": "Kimi K2.5",
-     "tooltipLabel": "Kimi K2.5 (Reasoning)",
-     "url": "/models/kimi-k2-5",
-     "logo": "/img/logos/kimi.jpg"
     },
     {
      "id": "2236df45-0699-40d1-b5cc-69ee345d2257",
@@ -11989,7 +11929,7 @@
     },
     {
      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
-     "slug": "step-5",
+     "slug": "step-5-preview",
      "name": "Step 5 Preview",
      "shortName": "Step 5 Preview",
      "creatorName": "StepFun",
@@ -12418,6 +12358,14 @@
      "shortName": "Mistral Small 4",
      "creatorName": "Mistral",
      "releaseDate": "2026-03-16"
+    },
+    {
+     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
+     "slug": "gemma-4-26b-a4b",
+     "name": "Gemma 4 26B A4B (Reasoning)",
+     "shortName": "Gemma 4 26B A4B",
+     "creatorName": "Google",
+     "releaseDate": "2026-04-02"
     },
     {
      "id": "f0083258-8646-45b8-8082-7aaf6c2ea82a",
@@ -14202,14 +14150,6 @@
      "shortName": "GPT-5.2 (non-reasoning)",
      "creatorName": "OpenAI",
      "releaseDate": "2025-12-11"
-    },
-    {
-     "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
-     "slug": "gemma-4-26b-a4b",
-     "name": "Gemma 4 26B A4B (Reasoning)",
-     "shortName": "Gemma 4 26B A4B",
-     "creatorName": "Google",
-     "releaseDate": "2026-04-02"
     },
     {
      "id": "6e2a2572-ed8d-4616-8d7d-68d125fc8ee7",
