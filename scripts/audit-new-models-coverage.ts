@@ -58,13 +58,23 @@ const sets = {
     title: "Gemini 4 Neon coverage audit",
     report: "docs/GEMINI_4_NEON_COVERAGE.md",
   },
+  "ernie-step5": {
+    models: [
+      { name: "ERNIE 5.5 Flash Preview", short: "ERNIE 5.5 Flash Preview", provider: "Baidu", slug: "ernie-5-5-flash" },
+      { name: "Step 5", short: "Step 5", provider: "StepFun", slug: "step-5" },
+    ],
+    extra: [{ name: "Step 5 Preview", provider: "StepFun" }],
+    pattern: /ernie\s?5\.5|step\s?5\b/i,
+    title: "ERNIE 5.5 Flash Preview and Step 5 coverage audit",
+    report: "docs/ERNIE_5_5_STEP_5_COVERAGE.md",
+  },
 };
 
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "neon")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|neon]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "neon" && setName !== "ernie-step5")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|neon|ernie-step5]");
   process.exit(1);
 }
 const { models, extra, pattern, title, report } = sets[setName];
