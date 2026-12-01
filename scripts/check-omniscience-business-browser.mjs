@@ -16,6 +16,7 @@ const entries = dataset.entries.filter(entry => entry.evaluation_id === business
 const positive = entries.find(entry => entry.model === "Gemini 4 Neon (Xhigh)");
 const negative = entries.at(-1);
 const businessScore = entry => entry.score_value.toFixed(4);
+const businessRank = entry => `#${entry.source_rank}`;
 
 async function screenshot(page, name, target = page) {
   await mkdir(output, { recursive: true });
@@ -173,16 +174,17 @@ export async function checkBusinessMaster(page, base, expect, exportRanks) {
     const names = rows.locator(mobile ? ".master-card__title a" : ".master-model > a");
     const shownNames = await names.allTextContents();
     assert.deepEqual([...shownNames].sort(), neon.map(entry => entry.model).sort());
-    const expectedScores = shownNames.map(name => businessScore(neon.find(entry => entry.model === name)));
+    const expectedRanks = shownNames.map(name => businessRank(neon.find(entry => entry.model === name)));
+    await expect(section.locator(".master-business-score, .master-card__business")).toHaveCount(0);
     if (mobile) {
-      await expect(businessTiles.locator("dd")).toHaveText(expectedScores);
+      await expect(businessTiles).toHaveCount(0);
       await section.scrollIntoViewIfNeeded();
       const main = page.locator(".app-main");
       await section.evaluate(element => {
         const main = element.closest(".app-main");
         main.scrollTop += element.getBoundingClientRect().top - main.getBoundingClientRect().top;
       });
-      await expect(businessTiles.first()).toBeInViewport({ ratio: 1 });
+      await expect(cards.first()).toBeInViewport();
       await screenshot(page, "master-neon-390-first-screen");
       const start = await section.boundingBox();
       await page.setViewportSize({ width, height: Math.ceil(start.y + start.height + 24) });
@@ -198,7 +200,7 @@ export async function checkBusinessMaster(page, base, expect, exportRanks) {
       const modelOffsets = () => names.evaluateAll(links => links.map(link => link.getBoundingClientRect().x));
       const before = await modelOffsets();
       const index = await header.evaluate(cell => cell.cellIndex);
-      await expect(rows.locator(`td:nth-child(${index + 1}) .master-business-score`)).toHaveText(expectedScores);
+      await expect(rows.locator(`td:nth-child(${index + 1})`)).toHaveText(expectedRanks);
       await showBusinessColumns();
       await assertFits(header.getByRole("button"), "Omniscience Business header and caption fit");
       const region = await table.boundingBox();
@@ -222,13 +224,13 @@ export async function checkBusinessMaster(page, base, expect, exportRanks) {
       const expected = direction === "asc" ? [positive, negative] : [negative, positive];
       await expect(names).toHaveText([...expected.map(entry => entry.model), unscored]);
       if (mobile) {
-        await expect(businessTiles.locator("dd").getByRole("link")).toHaveText(expected.map(businessScore));
+        await expect(businessTiles.locator("dd").getByRole("link")).toHaveText(expected.map(businessRank));
         await expect(businessTiles.locator('dd [aria-hidden="true"]')).toHaveText("—");
         if (direction === "asc") await screenshot(page, "master-390-missing-card", cards.last());
       } else {
         const index = await header.evaluate(cell => cell.cellIndex);
         const values = rows.locator(`td:nth-child(${index + 1})`);
-        await expect(values.locator(".master-business-score")).toHaveText(expected.map(businessScore));
+        await expect(values.getByRole("link")).toHaveText(expected.map(businessRank));
         await expect(values.locator('[aria-hidden="true"]')).toHaveText("—");
         await showBusinessColumns();
         await screenshot(page, `master-business-sort-${direction}-1440`);
@@ -243,7 +245,7 @@ export async function checkBusinessMaster(page, base, expect, exportRanks) {
       }
     }
   }
-  console.log("Business master: four Neon scores, frozen names, adjacent header, signed ranks and missing scores last in both directions");
+  console.log("Business master: four Neon ranks with no Net Score, frozen names, adjacent header, ranks and missing values last in both directions");
 }
 
 export async function checkBusinessSuitabilityAndAbout(page, base, expect) {
