@@ -7,7 +7,7 @@ export default function DataPage() {
     <PageHeader>
     <div className="eyebrow">Source and methodology</div>
     <h1>About the data</h1>
-    <p>The 1 Dec 2026 Artificial Analysis refresh supplies 20 evaluation leaderboards, including Terminal-Bench 4.1, AA-Omniscience Business and the three AA-Briefcase component indexes.</p>
+    <p>The 10 Dec 2026 Artificial Analysis refresh supplies 20 evaluation leaderboards, including Terminal-Bench 4.1, AA-Omniscience Business and the three AA-Briefcase component indexes.</p>
     </PageHeader>
     <p><a href="/suitability#methodology">Read the Task Suitability scoring methodology</a>.</p>
 
@@ -24,7 +24,7 @@ export default function DataPage() {
     </Card>
 
     <h2>AA-Briefcase component indexes</h2>
-    <p>The 1 Dec 2026 capture contains all 296 listed models for Rubric Score (%), Analytical Quality Elo, and Presentation Elo. Elo ratings move as pairwise comparisons accumulate, so the values were refreshed together with the rubric scores. Rubric Score is the percentage of binary checks passed. Analytical Quality and Presentation are separate Elo ratings from pairwise comparisons.</p>
+    <p>The 10 Dec 2026 capture contains all 312 listed models for Rubric Score (%), Analytical Quality Elo, and Presentation Elo. Elo ratings move as pairwise comparisons accumulate, so the values were refreshed together with the rubric scores. Rubric Score is the percentage of binary checks passed. Analytical Quality and Presentation are separate Elo ratings from pairwise comparisons.</p>
     <p>Artificial Analysis places Analytical Quality and Presentation in one results tab and distinguishes them with separate graph indicators. This catalog keeps them as separate complete leaderboards and uses a circle for Analytical Quality and a diamond for Presentation, with their labels shown. The 1 Dec capture includes the 95% confidence bounds for both component Elo ratings. These component tables omit costs because their source tabs supply scores and confidence bounds.</p>
 
     <h2>Master leaderboard: ranks by evaluation</h2>
@@ -33,13 +33,13 @@ export default function DataPage() {
 
     <h2>How the evaluations are built</h2>
     <p>Evaluations are rebuilt from Artificial Analysis’s chart and table data. Models use Artificial Analysis’s current names, with reasoning and fallback variants kept separate. A model appears in an evaluation only if the source scores it there.</p>
-    <p>SWE-Atlas-QnA measures the pass rate on technical questions about existing codebases. The 1 Dec 2026 capture maps 41 of 67 coding-agent setups to master model and effort names, one per model and effort. Artificial Analysis runs GPT-6 Luna and GLM-5.3-Flash in several agents. The leaderboard shows the selected setup for each. SWE-Atlas QnA appears after FrontierCode 2.0 in the master table. Aggregate Score still uses its nine existing dimensions.</p>
-    <p>Intelligence Index v5.0.2 contains all 160 listed models in the 1 Dec 2026 capture. Scoring status follows Artificial Analysis’s estimated flag. Estimates still awaiting independent scoring keep that wording. The Cost per Intelligence Index task comes from the same page, with 143 available cost records.</p>
+    <p>SWE-Atlas-QnA measures the pass rate on technical questions about existing codebases. The 10 Dec 2026 capture maps all 42 coding-agent setups to master model and effort names, one per model and effort. SWE-Atlas QnA appears after FrontierCode 2.0 in the master table. Aggregate Score still uses its nine existing dimensions.</p>
+    <p>Intelligence Index v5.0.2 contains all 176 listed models in the 10 Dec 2026 capture. Scoring status follows Artificial Analysis’s estimated flag. Estimates still awaiting independent scoring keep that wording. The Cost per Intelligence Index task comes from the same page, with 158 available cost records.</p>
 
     <h2>Personality: AA-PersonalityBench</h2>
     <p>The <a href="/personality">Personality</a> page shows how models write, not whether they are right. Artificial Analysis judges 900 prompts pairwise with a panel of LLM judges and turns them into an Elo per trait for 30 traits, grouped into 8 indexes (Expressiveness, Organization, Informativeness, Transparency, Warmth, Conviction, Imagination and Slop). Each index and trait is a percentile from 1 to 100 across every model tested; higher means more of it, and for Slop and Sycophantic lower is better. The <time dateTime={personality.captured_at}>{personalityCaptureLabel(personality.captured_at)}</time> capture covers {personality.models.length} models. These values sit outside the evaluation ranks: they don’t change the Aggregate Score, the master leaderboard or task suitability.</p>
 
     <h2>Snapshot history and updates</h2>
-    <p>The 1 Dec 2026 refresh adds ERNIE 5.5 Flash Preview and Step 5. The 25 Nov refresh replaced Terminal-Bench 4.0 with 4.1 and brought in Intelligence Index v5.0.2. The 19 Nov refresh added AA-Omniscience Business and brought Gemini 4 Neon into the evaluations that scored it. The 18 Nov capture added SWE-Atlas-QnA and separate leaderboards for the CritPt v2 Full Set and Hard Subset alongside legacy CritPt. Earlier snapshots, including the 29 Sep 2026 workbook, the 30 Sep and 7 Oct AA-Briefcase captures, the 11, 20, 25 and 29 Oct evaluation captures, and the 7, 10, 18 and 19 Nov captures, remain in the published history. Later imports create immutable snapshots. Failed imports preserve the last published data.</p>
+    <p>The 10 Dec 2026 refresh adds Amazon Ergo, GLM-5.4, Ling 3.2 Flash and MiniMax-M4. The 1 Dec refresh added ERNIE 5.5 Flash Preview and Step 5. The 25 Nov refresh replaced Terminal-Bench 4.0 with 4.1 and brought in Intelligence Index v5.0.2. The 19 Nov refresh added AA-Omniscience Business and brought Gemini 4 Neon into the evaluations that scored it. The 18 Nov capture added SWE-Atlas-QnA and separate leaderboards for the CritPt v2 Full Set and Hard Subset alongside legacy CritPt. Earlier snapshots, including the 29 Sep 2026 workbook, the 30 Sep and 7 Oct AA-Briefcase captures, the 11, 20, 25 and 29 Oct evaluation captures, and the 7, 10, 18 and 19 Nov captures, remain in the published history. Later imports create immutable snapshots. Failed imports preserve the last published data.</p>
   </article>;
 }

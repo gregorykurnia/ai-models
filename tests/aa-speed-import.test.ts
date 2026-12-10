@@ -107,6 +107,7 @@ test("missing, stale, empty, duplicate, unknown and invalid timing captures pres
     capture => { capture.evaluations.push(capture.evaluations[0]); },
     capture => { capture.evaluations[0].source_url = "https://example.com"; },
     capture => { capture.unit_evidence.captured_at = "2026-01-01T00:00:00Z"; },
+    capture => { capture.unit_evidence.excerpt = "evalTimePerTask timePerTask"; },
     // A chart page stored from the payload, a chartless page claiming a chart, and a zero bar are all refused.
     capture => { capture.evaluations.find(chart => chart.evaluation_slug === "terminalbench-4-1")!.metric_path = payloadMetricPath; },
     capture => { capture.evaluations.find(chart => chart.evaluation_slug === "omniscience")!.time_chart_present = true; },

@@ -33,7 +33,8 @@ await withSpeedCaptureLock(async () => {
           let fiber = key ? wrapper[key] : null;
           for (let depth = 0; fiber && depth < 150; depth++, fiber = fiber.return) {
             const models = fiber.memoizedProps?.value?.selectedModels;
-            if (!Array.isArray(models) || !models.length || !models.every(model => "evalTimePerTask" in model)) continue;
+            // Since 10 Dec 2026 AA omits the key for untimed models instead of sending null; those are not rows.
+            if (!Array.isArray(models) || !models.length || !models.some(model => "evalTimePerTask" in model)) continue;
             return {
               title: document.querySelector("h1").innerText.trim(),
               selected_model_count: models.length,
@@ -71,7 +72,7 @@ await withSpeedCaptureLock(async () => {
         const { metric_path, items } = chooseTimingItems(source.slug, captured.time_chart_present, captured.payload_items, chartItems);
         const { payload_items, ...pageFields } = captured;
         if (!unitEvidence) {
-          // The shared loader defines the unit but may be bundled with a later evaluation page.
+          // The shared loader (or, since 10 Dec 2026, the time chart) defines the unit but may be bundled with a later page.
           const scripts = await page.locator("script[src]").evaluateAll(elements => elements.map(element => element.src));
           for (const url of scripts) {
             if (!url.startsWith("https://artificialanalysis.ai/")) continue;
@@ -79,9 +80,14 @@ await withSpeedCaptureLock(async () => {
             if (!script.ok()) throw new Error(`HTTP ${script.status()} for ${url}`);
             const code = await script.text();
             const start = code.indexOf("evalTimePerTask:function");
-            if (start < 0) continue;
-            const excerpt = code.slice(start, start + 550);
-            if (!excerpt.includes("getToolMsPerTask") || !excerpt.includes("/1e3")) continue;
+            let excerpt = start < 0 ? "" : code.slice(start, start + 550);
+            if (!excerpt.includes("getToolMsPerTask") || !excerpt.includes("/1e3")) {
+              // Since 10 Dec 2026 AA computes the time server-side and no bundle ships the formula. The Time per
+              // Task chart's own mapping of evalTimePerTask to timePerTaskSeconds is then the unit evidence.
+              const mapping = code.indexOf("{let{evalTimePerTask:t}=e;return null==t?[]");
+              excerpt = mapping < 0 ? "" : code.slice(mapping, mapping + 320);
+              if (!excerpt.includes("timePerTaskSeconds:t") || !code.includes("EvaluationTimePerTaskSimpleBarChart")) continue;
+            }
             unitEvidence = { source_url: url, captured_at: new Date().toISOString(), sha256: createHash("sha256").update(code).digest("hex"), excerpt };
             break;
           }

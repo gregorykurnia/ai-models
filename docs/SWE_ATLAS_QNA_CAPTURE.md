@@ -10,6 +10,8 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **1 Dec 2026.** **Select all** shows **67 of 67 models**. The two new setups run GPT-6 Luna (Max) and GLM-5.3-Flash (Max) in ZCode. The 65 earlier scores are unchanged, and the same 41 setups map to the master. Step 5 Preview remains the only StepFun setup in the capture.
 
+**10 Dec 2026.** **Select all** shows **42 of 42 models**. AA dropped the alternate-agent runs of GPT-6 Luna (Max) and GLM-5.3-Flash (Max), keeping one setup each: Codex for GPT-6 Luna and ZCode for GLM-5.3-Flash, so GLM-5.3-Flash now maps through ZCode (54.5699%) instead of OpenCode. AA added Muse Code with Muse Ember 1.1 (Max). All 42 setups map to master rows. The 41 setups also in the 1 Dec capture keep their scores.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |
@@ -43,8 +45,9 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Grok Build - Grok 4.7 (Xhigh) | 62.9032% | Grok 4.7 (Xhigh) |
 | Mistral Vibe - Mistral Large 4 (High) | 58.8710% | Mistral Large 4 (High) |
 | OpenCode - GLM-5.3 (Max) | 58.6022% | GLM-5.3 (Max) |
-| OpenCode - GLM-5.3-Flash (Max) | 55.3763% | GLM-5.3-Flash |
+| ZCode - GLM-5.3-Flash (Max) | 54.5699% | GLM-5.3-Flash |
 | Muse Code - Muse Ember (Max) | 54.8387% | Muse Ember (Max) |
+| Muse Code - Muse Ember 1.1 (Max) | 61.2903% | Muse Ember 1.1 (Max) |
 | Codex - GPT-6.2 Sol (Low) | 42.4731% | GPT-6.2 Sol (Low) |
 | DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max) | 61.5591% | DeepSeek V4.1 Flash 1017 (Max) |
 | Muse Code - Muse Spark 1.3 (Max) | 58.6022% | Muse Spark 1.3 (Max) |

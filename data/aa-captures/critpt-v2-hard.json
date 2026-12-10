@@ -1,7 +1,7 @@
 {
  "key": "critpt-v2-hard",
  "source_url": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
- "captured_at": "2026-12-01",
+ "captured_at": "2026-12-10",
  "selectors": 6,
  "charts": [
   {
@@ -494,6 +494,15 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "label": "GLM-5.4 (max)",
+     "tooltipLabel": "GLM-5.4 (Max)",
+     "value": 0.52,
+     "displayValue": "52.0%",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
+    },
+    {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
      "label": "Claude Sonnet 5.5 (high)",
      "tooltipLabel": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -566,6 +575,24 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+     "label": "MiniMax-M4 (max)",
+     "tooltipLabel": "MiniMax-M4 (Max)",
+     "value": 0.49,
+     "displayValue": "49.0%",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
+     "id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+     "label": "GLM-5.4 (low)",
+     "tooltipLabel": "GLM-5.4 (Low)",
+     "value": 0.49,
+     "displayValue": "49.0%",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
+    },
+    {
      "id": "9999672c-b687-4026-9c15-5cef02ff53bb",
      "label": "Muse Spark 1.3 (max)",
      "tooltipLabel": "Muse Spark 1.3 (Max)",
@@ -602,6 +629,15 @@
      "logo": "/img/logos/stepfun.svg"
     },
     {
+     "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+     "label": "Muse Ember 1.1 (max)",
+     "tooltipLabel": "Muse Ember 1.1 (Max)",
+     "value": 0.465,
+     "displayValue": "46.5%",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
      "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
      "label": "Gemini 3.8 Flash (high)",
      "tooltipLabel": "Gemini 3.8 Flash (High)",
@@ -609,6 +645,15 @@
      "displayValue": "46.5%",
      "url": "/models/gemini-3-8-flash",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+     "label": "GLM-5.4 (high)",
+     "tooltipLabel": "GLM-5.4 (High)",
+     "value": 0.455,
+     "displayValue": "45.5%",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
     },
     {
      "id": "744fa3c1-42a7-4995-b138-fb6be11f463c",
@@ -656,6 +701,24 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
+     "id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
+     "label": "MiniMax-M4 (xhigh)",
+     "tooltipLabel": "MiniMax-M4 (Xhigh)",
+     "value": 0.425,
+     "displayValue": "42.5%",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
+     "id": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
+     "label": "MiniMax-M4 (medium)",
+     "tooltipLabel": "MiniMax-M4 (Medium)",
+     "value": 0.425,
+     "displayValue": "42.5%",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
      "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
      "label": "GPT-6 Luna (max)",
      "tooltipLabel": "GPT-6 Luna (Max)",
@@ -663,6 +726,15 @@
      "displayValue": "42.5%",
      "url": "/models/gpt-6-luna",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "label": "MiniMax-M4 (low)",
+     "tooltipLabel": "MiniMax-M4 (Low)",
+     "value": 0.415,
+     "displayValue": "41.5%",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
     },
     {
      "id": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
@@ -701,6 +773,15 @@
      "logo": "/img/logos/tencent-hy.svg"
     },
     {
+     "id": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
+     "label": "MiniMax-M4 (high)",
+     "tooltipLabel": "MiniMax-M4 (High)",
+     "value": 0.385,
+     "displayValue": "38.5%",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
      "id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
      "label": "Muse Ember (xhigh)",
      "tooltipLabel": "Muse Ember (Xhigh)",
@@ -717,6 +798,15 @@
      "displayValue": "38.5%",
      "url": "/models/ling-3-1-flash",
      "logo": "/img/logos/inclusionai.jpg"
+    },
+    {
+     "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+     "label": "Amazon Ergo",
+     "tooltipLabel": "Amazon Ergo",
+     "value": 0.38,
+     "displayValue": "38.0%",
+     "url": "/models/amazon-ergo",
+     "logo": "/img/logos/amazon.svg"
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -834,6 +924,24 @@
      "displayValue": "32.0%",
      "url": "/models/joyai-vl",
      "logo": "/img/logos/joy-ai.svg"
+    },
+    {
+     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+     "label": "Ling 3.2 Flash",
+     "tooltipLabel": "Ling 3.2 Flash",
+     "value": 0.315,
+     "displayValue": "31.5%",
+     "url": "/models/ling-3-2-flash",
+     "logo": "/img/logos/inclusionai.jpg"
+    },
+    {
+     "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+     "label": "Tencent Hy4 Flash",
+     "tooltipLabel": "Tencent Hy4 Flash",
+     "value": 0.31,
+     "displayValue": "31.0%",
+     "url": "/models/tencent-hy4-flash",
+     "logo": "/img/logos/tencent-hy.svg"
     },
     {
      "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
@@ -989,6 +1097,15 @@
      "logo": "/img/logos/sapiens.svg"
     },
     {
+     "id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+     "label": "Solar Mini 4.5",
+     "tooltipLabel": "Solar Mini 4.5",
+     "value": 0.255,
+     "displayValue": "25.5%",
+     "url": "/models/solar-mini-4-5",
+     "logo": "/img/logos/upstage.svg"
+    },
+    {
      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
      "label": "DeepSeek V4.1 Flash 1017 (max)",
      "tooltipLabel": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -1140,6 +1257,15 @@
      "displayValue": "15.0%",
      "url": "/models/nemotron-3-ultra-550b-a55b",
      "logo": "/img/logos/nvidia.svg"
+    },
+    {
+     "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+     "label": "Qwen4 35B A3B (xhigh)",
+     "tooltipLabel": "Qwen4 35B A3B (Xhigh)",
+     "value": 0.135,
+     "displayValue": "13.5%",
+     "url": "/models/qwen4-35b-a3b",
+     "logo": "/img/logos/alibaba.svg"
     },
     {
      "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -1340,6 +1466,15 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "61b01ef1-bf47-428f-927a-9863c1a63598",
+     "label": "Nanbeige4.3-3B",
+     "tooltipLabel": "Nanbeige4.3-3B",
+     "value": 0.025,
+     "displayValue": "2.5%",
+     "url": "/models/nanbeige4-3-3b",
+     "logo": "/img/logos/nanbeige.png"
+    },
+    {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
      "label": "Command A+",
      "tooltipLabel": "Command A+",
@@ -1365,6 +1500,15 @@
      "displayValue": "2.0%",
      "url": "/models/gemma-4-12b",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
+     "label": "MiniCPM5-15B-A2.5B",
+     "tooltipLabel": "MiniCPM5-15B-A2.5B",
+     "value": 0.015,
+     "displayValue": "1.5%",
+     "url": "/models/minicpm5-15b-a2-5b",
+     "logo": "/img/logos/openbmb.svg"
     },
     {
      "id": "122a1fa1-976a-4089-87a2-5a0a13e2a52c",
@@ -1836,6 +1980,14 @@
      "costPerTask": 2.3876403607167145
     },
     {
+     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+     "slug": "minimax-m4",
+     "name": "MiniMax-M4 (Max)",
+     "shortName": "MiniMax-M4 (max)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.5730088525
+    },
+    {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
      "slug": "kimi-k3-1-pro",
      "name": "Kimi K3.1 Pro",
@@ -1932,6 +2084,22 @@
      "costPerTask": 0.06905784505761552
     },
     {
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "slug": "glm-5-4",
+     "name": "GLM-5.4 (Max)",
+     "shortName": "GLM-5.4 (max)",
+     "creatorName": "Z AI",
+     "costPerTask": 0.5031541985758501
+    },
+    {
+     "id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
+     "slug": "minimax-m4-xhigh",
+     "name": "MiniMax-M4 (Xhigh)",
+     "shortName": "MiniMax-M4 (xhigh)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.70910332
+    },
+    {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
      "slug": "claude-sonnet-5-5-high",
      "name": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -1940,12 +2108,28 @@
      "costPerTask": 0.18050436842355566
     },
     {
+     "id": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
+     "slug": "minimax-m4-medium",
+     "name": "MiniMax-M4 (Medium)",
+     "shortName": "MiniMax-M4 (medium)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.6181148675
+    },
+    {
      "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
      "slug": "gemini-4-hydrogen-medium",
      "name": "Gemini 4 Hydrogen (Medium)",
      "shortName": "Gemini 4 Hydrogen (medium)",
      "creatorName": "Google",
      "costPerTask": 0.37441336269750003
+    },
+    {
+     "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+     "slug": "muse-ember-1-1",
+     "name": "Muse Ember 1.1 (Max)",
+     "shortName": "Muse Ember 1.1 (max)",
+     "creatorName": "Meta",
+     "costPerTask": 0.034071916526199994
     },
     {
      "id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -1969,7 +2153,23 @@
      "name": "Step 5",
      "shortName": "Step 5",
      "creatorName": "StepFun",
-     "costPerTask": 0.2599357598038557
+     "costPerTask": 0.20609674645000003
+    },
+    {
+     "id": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
+     "slug": "minimax-m4-high",
+     "name": "MiniMax-M4 (High)",
+     "shortName": "MiniMax-M4 (high)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.6858975925
+    },
+    {
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "slug": "minimax-m4-low",
+     "name": "MiniMax-M4 (Low)",
+     "shortName": "MiniMax-M4 (low)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.5139541075
     },
     {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
@@ -1986,6 +2186,14 @@
      "shortName": "GPT-6.1 Terra (medium)",
      "creatorName": "OpenAI",
      "costPerTask": 0.0404842741445916
+    },
+    {
+     "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+     "slug": "amazon-ergo",
+     "name": "Amazon Ergo",
+     "shortName": "Amazon Ergo",
+     "creatorName": "Amazon",
+     "costPerTask": 0.3462968637279079
     },
     {
      "id": "9999672c-b687-4026-9c15-5cef02ff53bb",
@@ -2010,6 +2218,14 @@
      "shortName": "Muse Ember (max)",
      "creatorName": "Meta",
      "costPerTask": 0.0538207262096
+    },
+    {
+     "id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+     "slug": "glm-5-4-high",
+     "name": "GLM-5.4 (High)",
+     "shortName": "GLM-5.4 (high)",
+     "creatorName": "Z AI",
+     "costPerTask": 0.5052610280624501
     },
     {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
@@ -2076,6 +2292,14 @@
      "costPerTask": 1.7571364926659954
     },
     {
+     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+     "slug": "ling-3-2-flash",
+     "name": "Ling 3.2 Flash",
+     "shortName": "Ling 3.2 Flash",
+     "creatorName": "InclusionAI",
+     "costPerTask": 0.11649664547768432
+    },
+    {
      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
      "slug": "deepseek-v4-1-flash-1017",
      "name": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -2122,6 +2346,14 @@
      "shortName": "Grok 4.6 (xhigh)",
      "creatorName": "SpaceXAI",
      "costPerTask": 0.8929908193203001
+    },
+    {
+     "id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+     "slug": "glm-5-4-low",
+     "name": "GLM-5.4 (Low)",
+     "shortName": "GLM-5.4 (low)",
+     "creatorName": "Z AI",
+     "costPerTask": 0.49129415460570003
     },
     {
      "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
@@ -2292,12 +2524,36 @@
      "costPerTask": 0.485413756993338
     },
     {
+     "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+     "slug": "qwen4-35b-a3b",
+     "name": "Qwen4 35B A3B (Xhigh)",
+     "shortName": "Qwen4 35B A3B (xhigh)",
+     "creatorName": "Alibaba",
+     "costPerTask": 0.16061869998749997
+    },
+    {
      "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
      "slug": "claude-haiku-5-5-medium",
      "name": "Claude Haiku 5.5 (Medium)",
      "shortName": "Claude Haiku 5.5 (medium)",
      "creatorName": "Anthropic",
      "costPerTask": 0.01674242432622512
+    },
+    {
+     "id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+     "slug": "solar-mini-4-5",
+     "name": "Solar Mini 4.5",
+     "shortName": "Solar Mini 4.5",
+     "creatorName": "Upstage",
+     "costPerTask": 0.09870289273345557
+    },
+    {
+     "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+     "slug": "tencent-hy4-flash",
+     "name": "Tencent Hy4 Flash",
+     "shortName": "Tencent Hy4 Flash",
+     "creatorName": "Tencent",
+     "costPerTask": 0.015355353162453289
     },
     {
      "id": "d4dd600d-0d8e-4d6e-ad18-0cb8f7d6c4d0",
@@ -2489,7 +2745,7 @@
      "name": "Nemotron 3.5 Super VL",
      "shortName": "Nemotron 3.5 Super VL",
      "creatorName": "NVIDIA",
-     "costPerTask": 0.11812653297030318
+     "costPerTask": 0.11413536576733349
     },
     {
      "id": "7261504e-503c-4a66-a9d3-a3272cdf9ad6",
@@ -2538,6 +2794,14 @@
      "shortName": "Inkling (high)",
      "creatorName": "Thinking Machines",
      "costPerTask": 0.27629441273024496
+    },
+    {
+     "id": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
+     "slug": "minicpm5-15b-a2-5b",
+     "name": "MiniCPM5-15B-A2.5B",
+     "shortName": "MiniCPM5-15B-A2.5B",
+     "creatorName": "OpenBMB",
+     "costPerTask": 0
     },
     {
      "id": "353c92f3-2148-4c2d-9231-aa7e1322a1fd",
@@ -2689,7 +2953,7 @@
      "name": "GPT-5.6 Sol (Max)",
      "shortName": "GPT-5.6 Sol (max)",
      "creatorName": "OpenAI",
-     "costPerTask": 0.8607177670947861
+     "costPerTask": 1.2295297088684827
     },
     {
      "id": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
@@ -2710,6 +2974,13 @@
      "tooltipLabel": "K2 Horizon 375B A23B",
      "url": "/models/k2-horizon-375b-a23b",
      "logo": "/img/logos/ifm.svg"
+    },
+    {
+     "id": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
+     "label": "MiniCPM5-15B-A2.5B",
+     "tooltipLabel": "MiniCPM5-15B-A2.5B",
+     "url": "/models/minicpm5-15b-a2-5b",
+     "logo": "/img/logos/openbmb.svg"
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -2782,6 +3053,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+     "label": "Tencent Hy4 Flash",
+     "tooltipLabel": "Tencent Hy4 Flash",
+     "url": "/models/tencent-hy4-flash",
+     "logo": "/img/logos/tencent-hy.svg"
+    },
+    {
      "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
      "label": "Claude Haiku 5.5 (medium)",
      "tooltipLabel": "Claude Haiku 5.5 (Medium)",
@@ -2829,6 +3107,13 @@
      "tooltipLabel": "Claude Haiku 5.5 (High)",
      "url": "/models/claude-haiku-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+     "label": "Muse Ember 1.1 (max)",
+     "tooltipLabel": "Muse Ember 1.1 (Max)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -2999,6 +3284,13 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+     "label": "Solar Mini 4.5",
+     "tooltipLabel": "Solar Mini 4.5",
+     "url": "/models/solar-mini-4-5",
+     "logo": "/img/logos/upstage.svg"
+    },
+    {
      "id": "7d064a11-6e78-4030-b535-cdf940615041",
      "label": "Claude Haiku 5.5 (max)",
      "tooltipLabel": "Claude Haiku 5.5 (Max)",
@@ -3006,18 +3298,25 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
-     "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
-     "label": "GPT-6.1 Terra (xhigh)",
-     "tooltipLabel": "GPT-6.1 Terra (Xhigh)",
-     "url": "/models/gpt-6-1-terra",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
      "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
      "label": "Nemotron 3.5 Super VL",
      "tooltipLabel": "Nemotron 3.5 Super VL",
      "url": "/models/nemotron-3-5-super-vl",
      "logo": "/img/logos/nvidia.svg"
+    },
+    {
+     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+     "label": "Ling 3.2 Flash",
+     "tooltipLabel": "Ling 3.2 Flash",
+     "url": "/models/ling-3-2-flash",
+     "logo": "/img/logos/inclusionai.jpg"
+    },
+    {
+     "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
+     "label": "GPT-6.1 Terra (xhigh)",
+     "tooltipLabel": "GPT-6.1 Terra (Xhigh)",
+     "url": "/models/gpt-6-1-terra",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
@@ -3074,6 +3373,13 @@
      "tooltipLabel": "GPT-6.2 Sol (High)",
      "url": "/models/gpt-6-2-sol",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+     "label": "Qwen4 35B A3B (xhigh)",
+     "tooltipLabel": "Qwen4 35B A3B (Xhigh)",
+     "url": "/models/qwen4-35b-a3b",
+     "logo": "/img/logos/alibaba.svg"
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -3146,6 +3452,13 @@
      "logo": "/img/logos/mistral.svg"
     },
     {
+     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+     "label": "Step 5",
+     "tooltipLabel": "Step 5",
+     "url": "/models/step-5",
+     "logo": "/img/logos/stepfun.svg"
+    },
+    {
      "id": "b25ac058-1e33-4c31-bbc9-a20c3ad0717a",
      "label": "GPT-6.1 Sol (max)",
      "tooltipLabel": "GPT-6.1 Sol (Max)",
@@ -3186,13 +3499,6 @@
      "tooltipLabel": "Claude Opus 5.5 (Medium, Default Fallback)",
      "url": "/models/claude-opus-5-5",
      "logo": "/img/logos/anthropic.svg"
-    },
-    {
-     "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
-     "label": "Step 5",
-     "tooltipLabel": "Step 5",
-     "url": "/models/step-5",
-     "logo": "/img/logos/stepfun.svg"
     },
     {
      "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -3277,6 +3583,13 @@
      "tooltipLabel": "Nemotron 3 Ultra 550B A55B (Reasoning)",
      "url": "/models/nemotron-3-ultra-550b-a55b",
      "logo": "/img/logos/nvidia.svg"
+    },
+    {
+     "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+     "label": "Amazon Ergo",
+     "tooltipLabel": "Amazon Ergo",
+     "url": "/models/amazon-ergo",
+     "logo": "/img/logos/amazon.svg"
     },
     {
      "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
@@ -3391,11 +3704,39 @@
      "logo": "/img/logos/meta.svg"
     },
     {
+     "id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+     "label": "GLM-5.4 (low)",
+     "tooltipLabel": "GLM-5.4 (Low)",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
+    },
+    {
      "id": "08242385-ee91-4de6-be7f-271a6d9780ce",
      "label": "Apodex 1.1",
      "tooltipLabel": "Apodex 1.1",
      "url": "/models/apodex-1-1",
      "logo": "/img/logos/apodex.svg"
+    },
+    {
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "label": "GLM-5.4 (max)",
+     "tooltipLabel": "GLM-5.4 (Max)",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
+    },
+    {
+     "id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+     "label": "GLM-5.4 (high)",
+     "tooltipLabel": "GLM-5.4 (High)",
+     "url": "/models/glm-5-4",
+     "logo": "/img/logos/zai.svg"
+    },
+    {
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "label": "MiniMax-M4 (low)",
+     "tooltipLabel": "MiniMax-M4 (Low)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
     },
     {
      "id": "b01dee41-c62b-48ed-8d16-984adc405e5c",
@@ -3419,6 +3760,13 @@
      "logo": "/img/logos/thinking-machines.svg"
     },
     {
+     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+     "label": "MiniMax-M4 (max)",
+     "tooltipLabel": "MiniMax-M4 (Max)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
      "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
      "label": "Gemini 3.8 Flash (high)",
      "tooltipLabel": "Gemini 3.8 Flash (High)",
@@ -3431,6 +3779,13 @@
      "tooltipLabel": "GPT-6.2 Astra (Xhigh)",
      "url": "/models/gpt-6-2-astra",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
+     "label": "MiniMax-M4 (medium)",
+     "tooltipLabel": "MiniMax-M4 (Medium)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
     },
     {
      "id": "bcf8db0a-3bb6-4d82-9516-0f57370c85a6",
@@ -3447,6 +3802,13 @@
      "logo": "/img/logos/meta.svg"
     },
     {
+     "id": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
+     "label": "MiniMax-M4 (high)",
+     "tooltipLabel": "MiniMax-M4 (High)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
+    },
+    {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
      "label": "Kimi K3.1 Pro",
      "tooltipLabel": "Kimi K3.1 Pro",
@@ -3459,6 +3821,13 @@
      "tooltipLabel": "Mistral Large 4 Preview",
      "url": "/models/mistral-large-4-preview",
      "logo": "/img/logos/mistral.svg"
+    },
+    {
+     "id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
+     "label": "MiniMax-M4 (xhigh)",
+     "tooltipLabel": "MiniMax-M4 (Xhigh)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg"
     },
     {
      "id": "e05a4828-0536-4876-870d-a235023f992b",
@@ -3500,13 +3869,6 @@
      "label": "GPT-6 Astra (xhigh)",
      "tooltipLabel": "GPT-6 Astra (Xhigh)",
      "url": "/models/gpt-6-astra",
-     "logo": "/img/logos/openai.svg"
-    },
-    {
-     "id": "d93edfe8-bf35-49ad-b56e-b18116142a1c",
-     "label": "GPT-5.6 Sol (max)",
-     "tooltipLabel": "GPT-5.6 Sol (Max)",
-     "url": "/models/gpt-5-6-sol",
      "logo": "/img/logos/openai.svg"
     },
     {
@@ -3578,6 +3940,13 @@
      "tooltipLabel": "Muse Wonder (High)",
      "url": "/models/muse-wonder",
      "logo": "/img/logos/meta.svg"
+    },
+    {
+     "id": "d93edfe8-bf35-49ad-b56e-b18116142a1c",
+     "label": "GPT-5.6 Sol (max)",
+     "tooltipLabel": "GPT-5.6 Sol (Max)",
+     "url": "/models/gpt-5-6-sol",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
@@ -4074,6 +4443,14 @@
      "releaseDate": "2026-09-01"
     },
     {
+     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+     "slug": "minimax-m4",
+     "name": "MiniMax-M4 (Max)",
+     "shortName": "MiniMax-M4 (max)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
+    },
+    {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
      "slug": "kimi-k3-1-pro",
      "name": "Kimi K3.1 Pro",
@@ -4170,6 +4547,22 @@
      "releaseDate": "2026-10-26"
     },
     {
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "slug": "glm-5-4",
+     "name": "GLM-5.4 (Max)",
+     "shortName": "GLM-5.4 (max)",
+     "creatorName": "Z AI",
+     "releaseDate": "2026-12-02"
+    },
+    {
+     "id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
+     "slug": "minimax-m4-xhigh",
+     "name": "MiniMax-M4 (Xhigh)",
+     "shortName": "MiniMax-M4 (xhigh)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
+    },
+    {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
      "slug": "claude-sonnet-5-5-high",
      "name": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -4178,12 +4571,28 @@
      "releaseDate": "2026-09-28"
     },
     {
+     "id": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
+     "slug": "minimax-m4-medium",
+     "name": "MiniMax-M4 (Medium)",
+     "shortName": "MiniMax-M4 (medium)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
+    },
+    {
      "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
      "slug": "gemini-4-hydrogen-medium",
      "name": "Gemini 4 Hydrogen (Medium)",
      "shortName": "Gemini 4 Hydrogen (medium)",
      "creatorName": "Google",
      "releaseDate": "2026-11-12"
+    },
+    {
+     "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
+     "slug": "muse-ember-1-1",
+     "name": "Muse Ember 1.1 (Max)",
+     "shortName": "Muse Ember 1.1 (max)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-12-08"
     },
     {
      "id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -4210,6 +4619,22 @@
      "releaseDate": "2026-11-30"
     },
     {
+     "id": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
+     "slug": "minimax-m4-high",
+     "name": "MiniMax-M4 (High)",
+     "shortName": "MiniMax-M4 (high)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
+    },
+    {
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "slug": "minimax-m4-low",
+     "name": "MiniMax-M4 (Low)",
+     "shortName": "MiniMax-M4 (low)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
+    },
+    {
      "id": "05776db7-f5c0-40f7-b824-079160f8cfa8",
      "slug": "claude-fable-5-1-low",
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
@@ -4224,6 +4649,14 @@
      "shortName": "GPT-6.1 Terra (medium)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-10-26"
+    },
+    {
+     "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+     "slug": "amazon-ergo",
+     "name": "Amazon Ergo",
+     "shortName": "Amazon Ergo",
+     "creatorName": "Amazon",
+     "releaseDate": "2026-12-01"
     },
     {
      "id": "9999672c-b687-4026-9c15-5cef02ff53bb",
@@ -4248,6 +4681,14 @@
      "shortName": "Muse Ember (max)",
      "creatorName": "Meta",
      "releaseDate": "2026-11-09"
+    },
+    {
+     "id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+     "slug": "glm-5-4-high",
+     "name": "GLM-5.4 (High)",
+     "shortName": "GLM-5.4 (high)",
+     "creatorName": "Z AI",
+     "releaseDate": "2026-12-02"
     },
     {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
@@ -4314,6 +4755,14 @@
      "releaseDate": "2026-09-02"
     },
     {
+     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+     "slug": "ling-3-2-flash",
+     "name": "Ling 3.2 Flash",
+     "shortName": "Ling 3.2 Flash",
+     "creatorName": "InclusionAI",
+     "releaseDate": "2026-12-05"
+    },
+    {
      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
      "slug": "deepseek-v4-1-flash-1017",
      "name": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -4360,6 +4809,14 @@
      "shortName": "Grok 4.6 (xhigh)",
      "creatorName": "SpaceXAI",
      "releaseDate": "2026-08-12"
+    },
+    {
+     "id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+     "slug": "glm-5-4-low",
+     "name": "GLM-5.4 (Low)",
+     "shortName": "GLM-5.4 (low)",
+     "creatorName": "Z AI",
+     "releaseDate": "2026-12-02"
     },
     {
      "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
@@ -4538,12 +4995,36 @@
      "releaseDate": "2026-10-15"
     },
     {
+     "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
+     "slug": "qwen4-35b-a3b",
+     "name": "Qwen4 35B A3B (Xhigh)",
+     "shortName": "Qwen4 35B A3B (xhigh)",
+     "creatorName": "Alibaba",
+     "releaseDate": "2026-12-04"
+    },
+    {
      "id": "af26fff4-8120-41be-a5f0-86aaea023f20",
      "slug": "claude-haiku-5-5-medium",
      "name": "Claude Haiku 5.5 (Medium)",
      "shortName": "Claude Haiku 5.5 (medium)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-10-07"
+    },
+    {
+     "id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+     "slug": "solar-mini-4-5",
+     "name": "Solar Mini 4.5",
+     "shortName": "Solar Mini 4.5",
+     "creatorName": "Upstage",
+     "releaseDate": "2026-12-08"
+    },
+    {
+     "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+     "slug": "tencent-hy4-flash",
+     "name": "Tencent Hy4 Flash",
+     "shortName": "Tencent Hy4 Flash",
+     "creatorName": "Tencent",
+     "releaseDate": "2026-11-16"
     },
     {
      "id": "d4dd600d-0d8e-4d6e-ad18-0cb8f7d6c4d0",
@@ -4738,6 +5219,14 @@
      "releaseDate": "2026-08-14"
     },
     {
+     "id": "61b01ef1-bf47-428f-927a-9863c1a63598",
+     "slug": "nanbeige4-3-3b",
+     "name": "Nanbeige4.3-3B",
+     "shortName": "Nanbeige4.3-3B",
+     "creatorName": "Nanbeige",
+     "releaseDate": "2026-12-10"
+    },
+    {
      "id": "15c4cbd7-b9aa-42c8-9ce5-5abbde0e6963",
      "slug": "solar-pro4",
      "name": "Solar Pro 4",
@@ -4824,6 +5313,14 @@
      "shortName": "Inkling (high)",
      "creatorName": "Thinking Machines",
      "releaseDate": "2026-07-15"
+    },
+    {
+     "id": "8d95d902-6b4e-476f-a3f8-3a77046385b3",
+     "slug": "minicpm5-15b-a2-5b",
+     "name": "MiniCPM5-15B-A2.5B",
+     "shortName": "MiniCPM5-15B-A2.5B",
+     "creatorName": "OpenBMB",
+     "releaseDate": "2026-12-03"
     },
     {
      "id": "857c2ff4-8bc6-4ee3-9001-9d33dec2f3d3",

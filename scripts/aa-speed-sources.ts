@@ -70,12 +70,18 @@ export async function withSpeedCaptureLock<T>(run: () => Promise<T>): Promise<T>
   }
 }
 
+// AA's loader formula (output tokens / output speed + tool ms / 1e3) or, once AA stopped shipping it on 10 Dec 2026,
+// the Time per Task chart's mapping of evalTimePerTask to timePerTaskSeconds.
+function isUnitEvidence(excerpt: string) {
+  return (excerpt.includes("getToolMsPerTask") && excerpt.includes("/1e3")) || excerpt.includes("timePerTaskSeconds:t");
+}
+
 // Fail closed: a missing payload or failed "Select all" must never erase verified timings.
 export function validateTimingCapture(capture: TimingCapture, capturedAt: string): void {
   if (capture.format_version !== 1 || !Array.isArray(capture.evaluations)) throw new Error("Unsupported AA timing capture format");
   const evidence = capture.unit_evidence;
   if (!evidence?.source_url?.startsWith("https://artificialanalysis.ai/_next/static/") || !/^[a-f0-9]{64}$/.test(evidence.sha256)
-    || !evidence.excerpt.includes("evalTimePerTask") || !evidence.excerpt.includes("getToolMsPerTask") || !evidence.excerpt.includes("/1e3")) {
+    || !evidence.excerpt.includes("evalTimePerTask") || !isUnitEvidence(evidence.excerpt)) {
     throw new Error("Missing official AA timing unit evidence");
   }
   if (!Number.isFinite(Date.parse(evidence.captured_at)) || evidence.captured_at.slice(0, 10) !== capturedAt.slice(0, 10)) {

@@ -152,8 +152,9 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Grok Build - Grok 4.7 (Xhigh)", "Grok 4.7 (Xhigh)"],
       ["Mistral Vibe - Mistral Large 4 (High)", "Mistral Large 4 (High)"],
       ["OpenCode - GLM-5.3 (Max)", "GLM-5.3 (Max)"],
-      ["OpenCode - GLM-5.3-Flash (Max)", "GLM-5.3-Flash"],
+      ["ZCode - GLM-5.3-Flash (Max)", "GLM-5.3-Flash"],
       ["Muse Code - Muse Ember (Max)", "Muse Ember (Max)"],
+      ["Muse Code - Muse Ember 1.1 (Max)", "Muse Ember 1.1 (Max)"],
       ["Codex - GPT-6.2 Sol (Low)", "GPT-6.2 Sol (Low)"],
       ["DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)", "DeepSeek V4.1 Flash 1017 (Max)"],
       ["Muse Code - Muse Spark 1.3 (Max)", "Muse Spark 1.3 (Max)"],
@@ -245,7 +246,7 @@ function mappedScoreItems(
 
     const model = expectedRows.get(name);
     if (!model) {
-      // AA also runs some models in several agents (GPT-6 Luna, GLM-5.3-Flash); only the mapped setup is kept.
+      // AA has run some models in several agents (GPT-6 Luna, GLM-5.3-Flash); only the mapped setup is kept.
       console.warn(`${evaluationId}: skipping unmapped AA setup "${name}"`);
       return [];
     }

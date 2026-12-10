@@ -1,8 +1,8 @@
 # AA-PersonalityBench capture inventory
 
-Captured 2026-12-01T05:31:51.265Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **73 of 73 models**.
+Captured 2026-12-10T05:50:06.709Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **81 of 81 models**.
 
-71 of 73 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
+79 of 81 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
 
 | AA model | Imported name | Provider | Master match | Missing values |
 | --- | --- | --- | --- | --- |
@@ -25,16 +25,22 @@ Captured 2026-12-01T05:31:51.265Z from [AA-PersonalityBench](https://artificiala
 | GPT-6.1 Terra (Max) | GPT-6.1 Terra (Max) | OpenAI | Yes | None |
 | Gemini 4 Argon (High) | Gemini 4 Argon (High) | Google | Yes | None |
 | Claude Fable 5.1 (Max, Default Fallback) | Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
+| MiniMax-M4 (Max) | MiniMax-M4 (Max) | MiniMax | Yes | None |
 | Kimi K3.1 Pro | Kimi K3.1 Pro | Kimi | Yes | None |
 | GPT-6.2 Astra (Low) | GPT-6.2 Astra (Low) | OpenAI | Yes | None |
 | Claude Opus 5 (Max) | Claude Opus 5 (Max) | Anthropic | Yes | None |
 | GPT-6 Sol (Max) | GPT-6 Sol (Max) | OpenAI | Yes | None |
 | Muse Wonder (Max) | Muse Wonder (Max) | Meta | Yes | None |
 | Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |
+| GLM-5.4 (Max) | GLM-5.4 (Max) | Z AI | Yes | None |
 | GPT-6.2 Sol (Low) | GPT-6.2 Sol (Low) | OpenAI | Yes | None |
+| Step 5 | Step 5 | StepFun | Yes | None |
+| Amazon Ergo | Amazon Ergo | Amazon | Yes | None |
 | Muse Spark 1.3 (Max) | Muse Spark 1.3 (Max) | Meta | Yes | None |
 | Claude Haiku 5.5 (Max) | Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
+| Muse Ember (Max) | Muse Ember (Max) | Meta | Yes | None |
 | Grok 4.7 (Xhigh) | Grok 4.7 (Xhigh) | SpaceXAI | Yes | None |
+| Tencent Hy4 | Tencent Hy4 | Tencent | Yes | None |
 | Qwen3.8 Max (0902) | Qwen3.8 Max (0902) | Alibaba | Yes | None |
 | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | Yes | None |
 | GLM-5.3 (Max) | GLM-5.3 (Max) | Z AI | Yes | None |
@@ -52,6 +58,7 @@ Captured 2026-12-01T05:31:51.265Z from [AA-PersonalityBench](https://artificiala
 | Mistral Large 4 (High) | Mistral Large 4 (High) | Mistral | Yes | None |
 | Mistral Large 4 Preview | Mistral Large 4 Preview | Mistral | Yes | None |
 | Muse Spark Open (Xhigh) | Muse Spark Open (Xhigh) | Meta | Yes | None |
+| Qwen4 35B A3B (Xhigh) | Qwen4 35B A3B (Xhigh) | Alibaba | Yes | None |
 | Inkling 2 Mini | Inkling 2 Mini | Thinking Machines | Yes | None |
 | Qwen3.8 27B (Xhigh) | Qwen3.8 27B (Xhigh) | Alibaba | Yes | None |
 | MiniMax-M3 | MiniMax-M3 | MiniMax | Yes | None |
@@ -71,6 +78,7 @@ Captured 2026-12-01T05:31:51.265Z from [AA-PersonalityBench](https://artificiala
 | Nemotron 3.5 Bolt E4B 4GB (Reasoning) | Nemotron 3.5 Bolt E4B 4GB (Reasoning) | NVIDIA | No | None |
 | Qwen3.5 4B (Reasoning) | Qwen3.5 4B (Reasoning) | Alibaba | Yes | None |
 | Grok 4.5 (High) | Grok 4.5 (High) | SpaceXAI | Yes | None |
+| Nemotron 3.5 Bolt 74B-A9B | Nemotron 3.5 Bolt 74B-A9B | NVIDIA | Yes | None |
 | Llama 4 Maverick | Llama 4 Maverick | Meta | Yes | None |
 | GPT-5.4 mini (Non-reasoning) | GPT-5.4 mini (Non-reasoning) | OpenAI | Yes | None |
 | Gemini 3.1 Pro Preview | Gemini 3.1 Pro Preview | Google | Yes | None |
