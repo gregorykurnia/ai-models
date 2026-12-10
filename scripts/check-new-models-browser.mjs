@@ -22,7 +22,7 @@ const modelSets={
     audit:"GEMINI_4_HYDROGEN_QWEN4_COVERAGE.md",
     names:newModelNames,
     allNames:allModelNames,
-    pattern:/hydrogen|argon|qwen\s?4/i,
+    pattern:/hydrogen|argon|qwen\s?4(?!\s?\d+b)/i,
     provider:name=>name.startsWith("Qwen")?"Alibaba":"Google",
     groups:[["Hydrogen","hydrogen",4],["Argon","argon",2],["Qwen4","qwen4",1]],
     screenshots:["intelligence-index","terminal-bench-4-1","aa-briefcase-analytical-quality-elo","critpt"],

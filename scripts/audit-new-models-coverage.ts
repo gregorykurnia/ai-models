@@ -40,7 +40,7 @@ const sets = {
   hydrogen: {
     models: hydrogenModels,
     extra: [{ name: "Gemini 4 Argon (High)", provider: "Google" }],
-    pattern: /hydrogen|argon|qwen\s?4/i,
+    pattern: /hydrogen|argon|qwen\s?4(?!\s?\d+b)/i,
     title: "Gemini 4 Hydrogen, Gemini 4 Argon (Medium) and Qwen4 Max coverage audit",
     report: "docs/GEMINI_4_HYDROGEN_QWEN4_COVERAGE.md",
   },
