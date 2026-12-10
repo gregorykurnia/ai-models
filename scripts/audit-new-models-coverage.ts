@@ -68,13 +68,31 @@ const sets = {
     title: "ERNIE 5.5 Flash Preview and Step 5 coverage audit",
     report: "docs/ERNIE_5_5_STEP_5_COVERAGE.md",
   },
+  dec10: {
+    models: [
+      { name: "Amazon Ergo", short: "Ergo", provider: "Amazon", slug: "amazon-ergo" },
+      { name: "GLM-5.4 (Max)", short: "GLM-5.4 Max", provider: "Z AI", slug: "glm-5-4" },
+      { name: "GLM-5.4 (High)", short: "GLM-5.4 High", provider: "Z AI", slug: "glm-5-4-high" },
+      { name: "GLM-5.4 (Low)", short: "GLM-5.4 Low", provider: "Z AI", slug: "glm-5-4-low" },
+      { name: "Ling 3.2 Flash", short: "Ling 3.2 Flash", provider: "InclusionAI", slug: "ling-3-2-flash" },
+      { name: "MiniMax-M4 (Max)", short: "MiniMax M4 Max", provider: "MiniMax", slug: "minimax-m4" },
+      { name: "MiniMax-M4 (Xhigh)", short: "MiniMax M4 Xhigh", provider: "MiniMax", slug: "minimax-m4-xhigh" },
+      { name: "MiniMax-M4 (High)", short: "MiniMax M4 High", provider: "MiniMax", slug: "minimax-m4-high" },
+      { name: "MiniMax-M4 (Medium)", short: "MiniMax M4 Medium", provider: "MiniMax", slug: "minimax-m4-medium" },
+      { name: "MiniMax-M4 (Low)", short: "MiniMax M4 Low", provider: "MiniMax", slug: "minimax-m4-low" },
+    ],
+    extra: [],
+    pattern: /ergo|glm-5\.4|ling[\s-]?3\.2[\s-]flash|minimax-m4/i,
+    title: "Amazon Ergo, GLM-5.4, Ling 3.2 Flash and MiniMax M4 coverage audit",
+    report: "docs/ERGO_GLM_5_4_LING_MINIMAX_M4_COVERAGE.md",
+  },
 };
 
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "neon" && setName !== "ernie-step5")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|neon|ernie-step5]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|neon|ernie-step5|dec10]");
   process.exit(1);
 }
 const { models, extra, pattern, title, report } = sets[setName];
