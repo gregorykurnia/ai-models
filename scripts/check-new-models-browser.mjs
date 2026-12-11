@@ -16,6 +16,7 @@ const allModelNames=[...newModelNames,"Gemini 4 Argon (High)"];
 const gptModelNames=["Astra","Sol"].flatMap(family=>
   ["Low","Medium","High","Xhigh","Max"].map(effort=>`GPT-6.2 ${family} (${effort})`),
 );
+const gpt63ModelNames=["Low","Medium","High","Xhigh","Max","Persistent"].map(effort=>`GPT-6.3 Astra (${effort})`);
 const neonModelNames=["Xhigh","High","Medium","Low"].map(effort=>`Gemini 4 Neon (${effort})`);
 const modelSets={
   hydrogen:{
@@ -34,6 +35,15 @@ const modelSets={
     pattern:/gpt-6\.2/i,
     provider:()=>"OpenAI",
     groups:[["GPT-6.2 Astra","gpt-6-2-astra",5],["GPT-6.2 Sol","gpt-6-2-sol",5]],
+    screenshots:["intelligence-index","terminal-bench-4-1"],
+  },
+  "gpt-6.3":{
+    audit:"GPT_6_3_ASTRA_COVERAGE.md",
+    names:gpt63ModelNames,
+    allNames:gpt63ModelNames,
+    pattern:/gpt-6\.3/i,
+    provider:()=>"OpenAI",
+    groups:[["GPT-6.3 Astra","gpt-6-3-astra",6]],
     screenshots:["intelligence-index","terminal-bench-4-1"],
   },
   neon:{

@@ -51,6 +51,20 @@ const sets = {
     title: "GPT-6.2 Astra and Sol coverage audit",
     report: "docs/GPT_6_2_ASTRA_SOL_COVERAGE.md",
   },
+  "gpt-6.3": {
+    models: [
+      { name: "GPT-6.3 Astra (Low)", short: "Astra 6.3 Low", provider: "OpenAI", slug: "gpt-6-3-astra-low" },
+      { name: "GPT-6.3 Astra (Medium)", short: "Astra 6.3 Medium", provider: "OpenAI", slug: "gpt-6-3-astra-medium" },
+      { name: "GPT-6.3 Astra (High)", short: "Astra 6.3 High", provider: "OpenAI", slug: "gpt-6-3-astra-high" },
+      { name: "GPT-6.3 Astra (Xhigh)", short: "Astra 6.3 Xhigh", provider: "OpenAI", slug: "gpt-6-3-astra-xhigh" },
+      { name: "GPT-6.3 Astra (Max)", short: "Astra 6.3 Max", provider: "OpenAI", slug: "gpt-6-3-astra" },
+      { name: "GPT-6.3 Astra (Persistent)", short: "Astra 6.3 Persistent", provider: "OpenAI", slug: "gpt-6-3-astra-persistent" },
+    ],
+    extra: [],
+    pattern: /gpt-6\.3/i,
+    title: "GPT-6.3 Astra coverage audit",
+    report: "docs/GPT_6_3_ASTRA_COVERAGE.md",
+  },
   neon: {
     models: neonModels,
     extra: [],
@@ -91,8 +105,8 @@ const sets = {
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|neon|ernie-step5|dec10]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10]");
   process.exit(1);
 }
 const { models, extra, pattern, title, report } = sets[setName];
