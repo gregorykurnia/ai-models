@@ -10,10 +10,13 @@ import { test, type TestContext } from "node:test";
 import { assertCompleteScoreChart, completeModelSelectionCount, selectCaptureTargets } from "../scripts/capture-aa-evaluations.mjs";
 import { canonicalModelName } from "../scripts/aa-model-names";
 import type { Dataset } from "../src/lib/contract";
+import { getIntelligenceIndexTaskCost } from "../src/lib/intelligence-index-costs";
 import { aggregateDimensionIds, aggregateMaster, averageMasterRank, masterIdentityKey, masterLeaderboardCsv, masterTableRows, orderMasterEvaluations, sortMaster } from "../src/lib/master";
 import { terminalBenchRedirect } from "../src/lib/leaderboard-redirects";
+import { getModelSpeed } from "../src/lib/model-speed";
 import { calculateSuitability } from "../src/lib/suitability";
 import { buildPlannerData } from "../src/lib/suitability-data";
+import { familyKey } from "../src/lib/workflows";
 
 const execFileAsync = promisify(execFile);
 const businessKey = "omniscience-business";
@@ -50,6 +53,34 @@ test("AA's renamed GLM-5.3-Flash (Max) keeps the master's GLM-5.3-Flash row on e
   const costs = JSON.parse(await readFile("data/intelligence-index-costs.json", "utf8")) as { records: { name: string }[] };
   assert.ok(costs.records.some(record => record.name === "GLM-5.3-Flash"));
   assert.ok(!costs.records.some(record => record.name === "GLM-5.3-Flash (Max)"));
+});
+
+test("GPT-6.3 Astra effort labels join to distinct master rows and metrics in one family", async () => {
+  const dataset = JSON.parse(await readFile("data/leaderboards.json", "utf8")) as Dataset;
+  const speedSource = JSON.parse(await readFile("data/aa-model-speed.json", "utf8")) as { records: { slug: string }[] };
+  const master = aggregateMaster(dataset.evaluations, dataset.entries);
+  const rows = master.rows.filter(row => row.provider === "OpenAI" && row.model.startsWith("GPT-6.3 Astra "));
+  const expected = ["Low", "Medium", "High", "Xhigh", "Max", "Persistent"];
+  assert.deepEqual(rows.map(row => row.model).sort(), expected.map(effort => `GPT-6.3 Astra (${effort})`).sort());
+  assert.equal(new Set(rows.map(row => row.model_id)).size, expected.length);
+  for (const effort of expected) {
+    const label = `GPT-6.3 Astra (${effort.toLowerCase()})`;
+    const name = `GPT-6.3 Astra (${effort})`;
+    const slug = effort === "Max" ? "gpt-6-3-astra" : `gpt-6-3-astra-${effort.toLowerCase()}`;
+    const row = rows.find(candidate => candidate.model === name)!;
+    assert.equal(familyKey(row.identity_key), "openai\0gpt-6.3 astra");
+    assert.equal(canonicalModelName(label), name);
+    assert.ok(row.cells["terminal-bench-4-1"], name);
+    assert.ok(row.cells["aa-briefcase-rubric-score"], name);
+    assert.equal(getIntelligenceIndexTaskCost("OpenAI", label)?.slug, slug);
+    const capturedSpeed = speedSource.records.find(record => record.slug === slug);
+    assert.equal(getModelSpeed("OpenAI", label)?.slug, capturedSpeed?.slug);
+  }
+  assert.equal(canonicalModelName("GPT-6.2 Sol (xhigh)"), "GPT-6.2 Sol (Xhigh)");
+  const persistent = "GPT-6.3 Astra (persistent)";
+  const masterKey = masterIdentityKey("OpenAI", persistent);
+  assert.equal(masterKey, masterIdentityKey("OpenAI", "GPT-6.3 Astra (Reasoning, Persistent Effort)"));
+  assert.notEqual(masterKey, masterIdentityKey("OpenAI", "GPT-6.3 Astra (Max)"));
 });
 
 test("AA capture requires the score chart's own complete selector and matching row count", () => {
@@ -398,19 +429,23 @@ test("SWE-Atlas-QnA imports only the documented master models and preserves the 
   const selectorCount = completeModelSelectionCount(chart.selectorLabels[0]);
   assert.equal(chart.items.length, selectorCount);
   const inventory = await readFile(new URL("../docs/SWE_ATLAS_QNA_CAPTURE.md", import.meta.url), "utf8");
-  const mappings = new Map(inventory.split("\n").flatMap(line => {
+  const documented = new Map(inventory.split("\n").flatMap(line => {
     const [, setup, score, model] = line.split("|").map(cell => cell.trim());
     return line.startsWith("| ") && score?.endsWith("%") && model ? [[setup, model] as const] : [];
   }));
+  assert.deepEqual(new Set(chart.items.map(item => item.name)), new Set(documented.keys()));
+  const mappings = new Map([...documented].filter(([, model]) => model !== "—"));
   const mapped = chart.items.filter(item => mappings.has(item.name!));
   const scoresByName = new Map(mapped.map(item => [mappings.get(item.name!), item.value! * 100]));
   const rowCount = mappings.size;
   assert.equal(mapped.length, rowCount);
   assert.equal(scoresByName.size, rowCount);
-  // AA runs some models in more than one agent; every skipped setup is another run of a mapped model.
-  const mappedModels = new Set(mapped.map(item => canonicalModelName(item.modelName!)));
+  const nonAtlasIdentities = new Set(baseline.entries.map(entry => masterIdentityKey(entry.provider, entry.model)));
   for (const item of chart.items.filter(item => !mappings.has(item.name!))) {
-    assert.ok(mappedModels.has(canonicalModelName(item.modelName ?? item.name!.replace(/^.* - /, ""))), item.name);
+    const model = canonicalModelName(item.modelName);
+    const identity = masterIdentityKey(item.creatorName, model);
+    // A skipped setup either lacks a master row or is another agent's run on an already mapped model.
+    assert(!nonAtlasIdentities.has(identity) || [...mappings.values()].includes(model), item.name);
   }
 
   await run();

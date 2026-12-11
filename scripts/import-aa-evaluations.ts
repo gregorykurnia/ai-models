@@ -130,7 +130,10 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Claude Code - Claude Sonnet 5.5 (Max, Default Fallback)", "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)"],
       ["Claude Code - Claude Fable 5.2 (Max, Default Fallback)", "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)"],
       ["Antigravity CLI - Gemini 4 Carbon (High)", "Gemini 4 Carbon (High)"],
+      ["Codex - GPT-6.3 Astra (Max)", "GPT-6.3 Astra (Max)"],
       ["Muse Code - Muse Wonder Full (Max)", "Muse Wonder Full (Max)"],
+      ["Codex - GPT-6.3 Astra (Xhigh)", "GPT-6.3 Astra (Xhigh)"],
+      ["Codex - GPT-6.3 Astra (High)", "GPT-6.3 Astra (High)"],
       ["Codex - GPT-6.2 Astra (Max)", "GPT-6.2 Astra (Max)"],
       ["Codex - GPT-6.2 Astra (Xhigh)", "GPT-6.2 Astra (Xhigh)"],
       ["Codex - GPT-6 Astra (Max)", "GPT-6 Astra (Max)"],
@@ -139,6 +142,7 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Antigravity CLI - Gemini 4 Hydrogen (Xhigh)", "Gemini 4 Hydrogen (Xhigh)"],
       ["Codex - GPT-6.2 Astra (High)", "GPT-6.2 Astra (High)"],
       ["Codex - GPT-6.1 Sol (Max)", "GPT-6.1 Sol (Max)"],
+      ["Codex - GPT-6.3 Astra (Medium)", "GPT-6.3 Astra (Medium)"],
       ["Codex - GPT-6.2 Sol (Xhigh)", "GPT-6.2 Sol (Xhigh)"],
       ["Codex - GPT-6.2 Astra (Medium)", "GPT-6.2 Astra (Medium)"],
       ["Codex - GPT-6.1 Terra (Max)", "GPT-6.1 Terra (Max)"],
@@ -160,6 +164,7 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Muse Code - Muse Spark 1.3 (Max)", "Muse Spark 1.3 (Max)"],
       ["Claude Code - Step 5 Preview", "Step 5 Preview"],
       ["Codex - GPT-6.2 Astra (Low)", "GPT-6.2 Astra (Low)"],
+      ["Codex - GPT-6.3 Astra (Low)", "GPT-6.3 Astra (Low)"],
       ["Claude Code - Qwen3.8 Max", "Qwen3.8 Max"],
       ["Mistral Vibe - Mistral Large 4 (Medium)", "Mistral Large 4 (Medium)"],
       ["Claude Code - Claude Haiku 5.5 (Max)", "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)"],
@@ -246,7 +251,7 @@ function mappedScoreItems(
 
     const model = expectedRows.get(name);
     if (!model) {
-      // AA has run some models in several agents (GPT-6 Luna, GLM-5.3-Flash); only the mapped setup is kept.
+      // Alternate agents and setups without a master model are recorded in the capture inventory.
       console.warn(`${evaluationId}: skipping unmapped AA setup "${name}"`);
       return [];
     }

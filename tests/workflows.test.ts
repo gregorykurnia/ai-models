@@ -416,7 +416,7 @@ test("the meeting workflow pins each independently checked pick and both runners
     const { pick, runnersUp } = stepPicks(step, personality, workflowModelList, masterRows);
     return [step.id, [pick, ...runnersUp].map(row => row?.model.identity_key)];
   });
-  // Independently checked against the 10 Dec 2026 bundled refresh.
+  // Independently checked against the 11 Dec 2026 bundled refresh.
   assert.deepEqual(picks, [
     ["1", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
@@ -426,7 +426,7 @@ test("the meeting workflow pins each independently checked pick and both runners
     ["2", [
       "alibaba\u0000qwen4 max",
       "anthropic\u0000claude fable 5.1 (max with fallback)",
-      "anthropic\u0000claude opus 5 (max)",
+      "anthropic\u0000claude opus 5.5 (max with fallback)",
     ]],
     ["3", [
       "anthropic\u0000claude fable 5.1 (max with fallback)",
@@ -440,7 +440,7 @@ test("the meeting workflow pins each independently checked pick and both runners
     ]],
     ["5", [
       "openai\u0000gpt-6.2 astra (medium)",
-      "openai\u0000gpt-6.2 sol (high)",
+      "openai\u0000gpt-6.2 sol (low)",
       "openai\u0000gpt-6 sol (max)",
     ]],
     ["6", [
@@ -452,8 +452,8 @@ test("the meeting workflow pins each independently checked pick and both runners
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.1 sol (max)", [
     "aa-briefcase-presentation-elo", "aa-briefcase-rubric-score",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 66, cohortSize: 312 },
-    "aa-briefcase-rubric-score": { rank: 37, cohortSize: 312 },
+    "aa-briefcase-presentation-elo": { rank: 72, cohortSize: 322 },
+    "aa-briefcase-rubric-score": { rank: 41, cohortSize: 322 },
   });
 });
 
@@ -465,12 +465,12 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   ]);
 
   const masterRows = await bundledMasterRows();
-  // Independently checked against the 10 Dec 2026 bundled refresh.
+  // Independently checked against the 11 Dec 2026 bundled refresh.
   const checkedPicks: Record<string, string[]> = {
     "0": [
       "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "1": [
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -480,7 +480,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "2": [
       "Gemini 3.8 Flash (High)",
       "Gemini 3.1 Pro Preview",
-      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3a": [
       "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -500,7 +500,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3d": [
       "GPT-6.1 Sol (Max)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6 Astra (Max)",
+      "GPT-6.3 Astra (Max)",
     ],
     "3e": [
       "DeepSeek V4.1 Flash 1017 (Max)",
@@ -510,7 +510,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3f": [
       "DeepSeek V4.1 Flash 1017 (Max)",
       "GPT-6.2 Sol (Medium)",
-      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "4": [
       "Claude Opus 5 (Max)",
@@ -548,7 +548,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.2 sol (medium)", [
     "aa-briefcase-presentation-elo",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 41, cohortSize: 312 },
+    "aa-briefcase-presentation-elo": { rank: 44, cohortSize: 322 },
   });
 });
 

@@ -1,12 +1,13 @@
 # AA-PersonalityBench capture inventory
 
-Captured 2026-12-10T05:50:06.709Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **81 of 81 models**.
+Captured 2026-12-11T22:57:52.517Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **85 of 85 models**.
 
-79 of 81 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
+83 of 85 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
 
 | AA model | Imported name | Provider | Master match | Missing values |
 | --- | --- | --- | --- | --- |
 | Claude Fable 5.2 (Max, Default Fallback) | Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
+| GPT-6.3 Astra (Max) | GPT-6.3 Astra (Max) | OpenAI | Yes | None |
 | GPT-6.2 Astra (Max) | GPT-6.2 Astra (Max) | OpenAI | Yes | None |
 | GPT-6.2 Astra (Xhigh) | GPT-6.2 Astra (Xhigh) | OpenAI | Yes | None |
 | Gemini 4 Neon (Xhigh) | Gemini 4 Neon (Xhigh) | Google | Yes | None |
@@ -33,6 +34,7 @@ Captured 2026-12-10T05:50:06.709Z from [AA-PersonalityBench](https://artificiala
 | Muse Wonder (Max) | Muse Wonder (Max) | Meta | Yes | None |
 | Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |
 | GLM-5.4 (Max) | GLM-5.4 (Max) | Z AI | Yes | None |
+| Muse Ember 1.1 (Max) | Muse Ember 1.1 (Max) | Meta | Yes | None |
 | GPT-6.2 Sol (Low) | GPT-6.2 Sol (Low) | OpenAI | Yes | None |
 | Step 5 | Step 5 | StepFun | Yes | None |
 | Amazon Ergo | Amazon Ergo | Amazon | Yes | None |
@@ -42,6 +44,7 @@ Captured 2026-12-10T05:50:06.709Z from [AA-PersonalityBench](https://artificiala
 | Grok 4.7 (Xhigh) | Grok 4.7 (Xhigh) | SpaceXAI | Yes | None |
 | Tencent Hy4 | Tencent Hy4 | Tencent | Yes | None |
 | Qwen3.8 Max (0902) | Qwen3.8 Max (0902) | Alibaba | Yes | None |
+| Ling 3.2 Flash | Ling 3.2 Flash | InclusionAI | Yes | None |
 | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | Yes | None |
 | GLM-5.3 (Max) | GLM-5.3 (Max) | Z AI | Yes | None |
 | ERNIE 5.5 Flash Preview | ERNIE 5.5 Flash Preview | Baidu | Yes | None |
@@ -59,6 +62,7 @@ Captured 2026-12-10T05:50:06.709Z from [AA-PersonalityBench](https://artificiala
 | Mistral Large 4 Preview | Mistral Large 4 Preview | Mistral | Yes | None |
 | Muse Spark Open (Xhigh) | Muse Spark Open (Xhigh) | Meta | Yes | None |
 | Qwen4 35B A3B (Xhigh) | Qwen4 35B A3B (Xhigh) | Alibaba | Yes | None |
+| Solar Mini 4.5 | Solar Mini 4.5 | Upstage | Yes | None |
 | Inkling 2 Mini | Inkling 2 Mini | Thinking Machines | Yes | None |
 | Qwen3.8 27B (Xhigh) | Qwen3.8 27B (Xhigh) | Alibaba | Yes | None |
 | MiniMax-M3 | MiniMax-M3 | MiniMax | Yes | None |

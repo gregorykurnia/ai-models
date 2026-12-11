@@ -1,14 +1,14 @@
 {
  "key": "swe-atlas-qna-aa",
  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
- "captured_at": "2026-12-10",
+ "captured_at": "2026-12-11",
  "selectors": 1,
  "charts": [
   {
    "title": "SWE-Atlas-QnA-AA: Score",
    "seriesKey": "swe-atlas-qna",
    "selectorLabels": [
-    "42 of 42 models"
+    "49 of 49 models"
    ],
    "items": [
     {
@@ -75,12 +75,48 @@
      "effort": "high"
     },
     {
+     "id": "5ed77e67e5fff5913148e72e3ae8da3f",
+     "name": "Codex - GPT-6.3 Astra (Max)",
+     "value": 0.551075268817204,
+     "agentCreator": "OpenAI",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6.3 Astra (Max)",
+     "effort": "max"
+    },
+    {
      "id": "e9150db5061429910b5341e4f8bdc7a1",
      "name": "Muse Code - Muse Wonder Full (Max)",
      "value": 0.688172043010753,
      "agentCreator": "Meta",
      "creatorName": "Meta",
      "modelName": "Muse Wonder Full (Max)",
+     "effort": "max"
+    },
+    {
+     "id": "daf1acd838198b2c92621a77d40774ba",
+     "name": "Codex - GPT-6.3 Astra (Xhigh)",
+     "value": 0.524193548387097,
+     "agentCreator": "OpenAI",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6.3 Astra (Xhigh)",
+     "effort": "xhigh"
+    },
+    {
+     "id": "0e83808f70b1124acfd892d02c7ac3f2",
+     "name": "Codex - GPT-6.3 Astra (High)",
+     "value": 0.497311827956989,
+     "agentCreator": "OpenAI",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6.3 Astra (High)",
+     "effort": "high"
+    },
+    {
+     "id": "00d00ed401f759e666d469a0f7e99133",
+     "name": "GitHub Copilot - MAI Code 2.1 (Max)",
+     "value": 0.67741935483871,
+     "agentCreator": "GitHub",
+     "creatorName": "Microsoft",
+     "modelName": "MAI Code 2.1 (Max)",
      "effort": "max"
     },
     {
@@ -154,6 +190,15 @@
      "creatorName": "OpenAI",
      "modelName": "GPT-6.1 Sol (Max)",
      "effort": "max"
+    },
+    {
+     "id": "8c895278ebc286c44186261ca2b8ec96",
+     "name": "Codex - GPT-6.3 Astra (Medium)",
+     "value": 0.467741935483871,
+     "agentCreator": "OpenAI",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6.3 Astra (Medium)",
+     "effort": "medium"
     },
     {
      "id": "2b66aa9f8afa482977259846d9b207ba",
@@ -291,6 +336,15 @@
      "effort": "max"
     },
     {
+     "id": "018a76df24f4269c568214cea47695e6",
+     "name": "GitHub Copilot - MAI Code 2",
+     "value": 0.564516129032258,
+     "agentCreator": "GitHub",
+     "creatorName": "Microsoft",
+     "modelName": "MAI Code 2",
+     "effort": "max"
+    },
+    {
      "id": "8178a0ab530e25e65f53d836ef248eae",
      "name": "Codex - GPT-6.2 Sol (Low)",
      "value": 0.424731182795699,
@@ -342,6 +396,15 @@
      "agentCreator": "OpenAI",
      "creatorName": "OpenAI",
      "modelName": "GPT-6.2 Astra (Low)",
+     "effort": "low"
+    },
+    {
+     "id": "bfc98a2316b83cc166359582d5a49452",
+     "name": "Codex - GPT-6.3 Astra (Low)",
+     "value": 0.327956989247312,
+     "agentCreator": "OpenAI",
+     "creatorName": "OpenAI",
+     "modelName": "GPT-6.3 Astra (Low)",
      "effort": "low"
     },
     {

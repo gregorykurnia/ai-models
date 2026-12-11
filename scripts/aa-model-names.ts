@@ -1,5 +1,5 @@
-// Evaluation sources abbreviate fallback configurations that the master spells out.
 export function canonicalModelName(name: string) {
+  // Evaluation sources abbreviate fallback configurations that the master spells out.
   const fallback = name.match(/^(.*) \((Max|Xhigh|High|Medium|Low), Default Fallback\)$/);
   if (fallback) return `${fallback[1]} (Adaptive Reasoning, ${fallback[2]} Effort, Default Fallback)`;
   // Some AA pages omit Haiku's default fallback suffix.
@@ -9,5 +9,10 @@ export function canonicalModelName(name: string) {
   if (opusFallback) return `${opusFallback[1]} (Adaptive Reasoning, ${opusFallback[2]} Effort, Opus 4.8 Fallback)`;
   // On 25 Nov 2026 AA added "(Max)" to GLM-5.3-Flash under the same model ID; the master keeps its row and key.
   if (name === "GLM-5.3-Flash (Max)") return "GLM-5.3-Flash";
+  // GPT-6 chart labels can use lowercase effort names while AA model records use title case.
+  if (/^GPT-6(?:\.\d+)? /i.test(name)) {
+    return name.replace(/ \((low|medium|high|xhigh|max|persistent)\)$/i,
+      (_, effort: string) => ` (${effort[0].toUpperCase()}${effort.slice(1).toLowerCase()})`);
+  }
   return name;
 }

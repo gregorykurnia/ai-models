@@ -1,7 +1,7 @@
 {
  "key": "mmmu-pro",
  "source_url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
- "captured_at": "2026-12-10",
+ "captured_at": "2026-12-11",
  "selectors": 6,
  "charts": [
   {
@@ -26,6 +26,15 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+     "label": "GPT-6.3 Astra (max)",
+     "tooltipLabel": "GPT-6.3 Astra (Max)",
+     "value": 0.884971098265896,
+     "displayValue": "88%",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
      "id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
      "label": "Gemini 4 Argon (medium)",
      "tooltipLabel": "Gemini 4 Argon (Medium)",
@@ -41,6 +50,15 @@
      "value": 0.879190751445087,
      "displayValue": "88%",
      "url": "/models/gpt-6-2-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+     "label": "GPT-6.3 Astra (xhigh)",
+     "tooltipLabel": "GPT-6.3 Astra (Xhigh)",
+     "value": 0.877456647398844,
+     "displayValue": "88%",
+     "url": "/models/gpt-6-3-astra",
      "logo": "/img/logos/openai.svg"
     },
     {
@@ -60,6 +78,15 @@
      "displayValue": "88%",
      "url": "/models/claude-opus-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+     "label": "GPT-6.3 Astra (high)",
+     "tooltipLabel": "GPT-6.3 Astra (High)",
+     "value": 0.871676300578035,
+     "displayValue": "87%",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
@@ -125,6 +152,15 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+     "label": "GPT-6.3 Astra (medium)",
+     "tooltipLabel": "GPT-6.3 Astra (Medium)",
+     "value": 0.857225433526012,
+     "displayValue": "86%",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
      "label": "Claude Opus 5.5 (medium)",
      "tooltipLabel": "Claude Opus 5.5 (Medium, Default Fallback)",
@@ -141,6 +177,15 @@
      "displayValue": "86%",
      "url": "/models/gemini-3-8-flash",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+     "label": "GPT-6.3 Astra (low)",
+     "tooltipLabel": "GPT-6.3 Astra (Low)",
+     "value": 0.855491329479769,
+     "displayValue": "86%",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "b2331108-72ed-415a-82d1-188633875bbc",
@@ -1637,6 +1682,15 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "b268d7c1-5a0b-41c1-9590-1d89e66cf156",
+     "label": "JT-4.1 Flash 236B A21B",
+     "tooltipLabel": "JT-4.1 Flash 236B A21B",
+     "value": 0.694219653179191,
+     "displayValue": "69%",
+     "url": "/models/jt-4-1-flash-236b-a21b",
+     "logo": "/img/logos/china-mobile.png"
+    },
+    {
      "id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
      "label": "Gemma 4 26B A4B",
      "tooltipLabel": "Gemma 4 26B A4B (Reasoning)",
@@ -2875,6 +2929,14 @@
    "title": "MMMU-Pro: Score vs. Cost per Task",
    "items": [
     {
+     "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+     "slug": "gpt-6-3-astra",
+     "name": "GPT-6.3 Astra (Max)",
+     "shortName": "GPT-6.3 Astra (max)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.03911214797687861
+    },
+    {
      "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
      "slug": "gpt-6-2-astra",
      "name": "GPT-6.2 Astra (Max)",
@@ -2883,12 +2945,28 @@
      "costPerTask": 0.05908158150289018
     },
     {
+     "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+     "slug": "gpt-6-3-astra-xhigh",
+     "name": "GPT-6.3 Astra (Xhigh)",
+     "shortName": "GPT-6.3 Astra (xhigh)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.01748213641618497
+    },
+    {
      "id": "592572d5-f789-4106-abbc-fadf2206d10b",
      "slug": "gpt-6-2-astra-xhigh",
      "name": "GPT-6.2 Astra (Xhigh)",
      "shortName": "GPT-6.2 Astra (xhigh)",
      "creatorName": "OpenAI",
      "costPerTask": 0.01896440231213873
+    },
+    {
+     "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+     "slug": "gpt-6-3-astra-high",
+     "name": "GPT-6.3 Astra (High)",
+     "shortName": "GPT-6.3 Astra (high)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.013520332947976879
     },
     {
      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -2921,6 +2999,14 @@
      "shortName": "Claude Opus 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "costPerTask": 0.021324057803468206
+    },
+    {
+     "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+     "slug": "gpt-6-3-astra-medium",
+     "name": "GPT-6.3 Astra (Medium)",
+     "shortName": "GPT-6.3 Astra (medium)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.011101350289017342
     },
     {
      "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
@@ -3081,6 +3167,14 @@
      "shortName": "GPT-6 Astra (low)",
      "creatorName": "OpenAI",
      "costPerTask": 0.012762815028901734
+    },
+    {
+     "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+     "slug": "gpt-6-3-astra-low",
+     "name": "GPT-6.3 Astra (Low)",
+     "shortName": "GPT-6.3 Astra (low)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.01018440231213873
     },
     {
      "id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -5848,6 +5942,20 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+     "label": "GPT-6.3 Astra (low)",
+     "tooltipLabel": "GPT-6.3 Astra (Low)",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+     "label": "GPT-6.3 Astra (medium)",
+     "tooltipLabel": "GPT-6.3 Astra (Medium)",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
      "id": "219ed587-60c5-4a48-9517-8480e08d0ca1",
      "label": "Gemini 2.5 Flash",
      "tooltipLabel": "Gemini 2.5 Flash (Reasoning)",
@@ -5951,6 +6059,13 @@
      "tooltipLabel": "Claude Opus 5 (Medium)",
      "url": "/models/claude-opus-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+     "label": "GPT-6.3 Astra (high)",
+     "tooltipLabel": "GPT-6.3 Astra (High)",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -6070,6 +6185,13 @@
      "tooltipLabel": "Gemini 4 Argon (Medium)",
      "url": "/models/gemini-4-argon",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+     "label": "GPT-6.3 Astra (xhigh)",
+     "tooltipLabel": "GPT-6.3 Astra (Xhigh)",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
     },
     {
      "id": "34fc646a-0174-470e-9e62-d8df452210b3",
@@ -6373,6 +6495,13 @@
      "logo": "/img/logos/kimi.jpg"
     },
     {
+     "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+     "label": "GPT-6.3 Astra (max)",
+     "tooltipLabel": "GPT-6.3 Astra (Max)",
+     "url": "/models/gpt-6-3-astra",
+     "logo": "/img/logos/openai.svg"
+    },
+    {
      "id": "5d11e7a1-4f70-4e5a-9364-e193761d6757",
      "label": "GPT-5 Codex (high)",
      "tooltipLabel": "GPT-5 Codex (High)",
@@ -6560,6 +6689,14 @@
    "title": "MMMU-Pro: Score vs. Release Date",
    "items": [
     {
+     "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
+     "slug": "gpt-6-3-astra",
+     "name": "GPT-6.3 Astra (Max)",
+     "shortName": "GPT-6.3 Astra (max)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
+    },
+    {
      "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
      "slug": "gpt-6-2-astra",
      "name": "GPT-6.2 Astra (Max)",
@@ -6568,12 +6705,28 @@
      "releaseDate": "2026-11-17"
     },
     {
+     "id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
+     "slug": "gpt-6-3-astra-xhigh",
+     "name": "GPT-6.3 Astra (Xhigh)",
+     "shortName": "GPT-6.3 Astra (xhigh)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
+    },
+    {
      "id": "592572d5-f789-4106-abbc-fadf2206d10b",
      "slug": "gpt-6-2-astra-xhigh",
      "name": "GPT-6.2 Astra (Xhigh)",
      "shortName": "GPT-6.2 Astra (xhigh)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-11-17"
+    },
+    {
+     "id": "76111b32-7646-4ecc-8b47-441b4cac4103",
+     "slug": "gpt-6-3-astra-high",
+     "name": "GPT-6.3 Astra (High)",
+     "shortName": "GPT-6.3 Astra (high)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
     },
     {
      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -6606,6 +6759,14 @@
      "shortName": "Claude Opus 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-09-22"
+    },
+    {
+     "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
+     "slug": "gpt-6-3-astra-medium",
+     "name": "GPT-6.3 Astra (Medium)",
+     "shortName": "GPT-6.3 Astra (medium)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
     },
     {
      "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
@@ -6766,6 +6927,14 @@
      "shortName": "GPT-6 Astra (low)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-09-03"
+    },
+    {
+     "id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
+     "slug": "gpt-6-3-astra-low",
+     "name": "GPT-6.3 Astra (Low)",
+     "shortName": "GPT-6.3 Astra (low)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
     },
     {
      "id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -7038,6 +7207,14 @@
      "shortName": "MiniMax-M3",
      "creatorName": "MiniMax",
      "releaseDate": "2026-06-01"
+    },
+    {
+     "id": "b268d7c1-5a0b-41c1-9590-1d89e66cf156",
+     "slug": "jt-4-1-flash-236b-a21b",
+     "name": "JT-4.1 Flash 236B A21B",
+     "shortName": "JT-4.1 Flash 236B A21B",
+     "creatorName": "China Mobile",
+     "releaseDate": "2026-11-11"
     },
     {
      "id": "5720fd2f-873a-4765-8640-a153b38bd64d",

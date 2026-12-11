@@ -12,6 +12,8 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **10 Dec 2026.** **Select all** shows **42 of 42 models**. AA dropped the alternate-agent runs of GPT-6 Luna (Max) and GLM-5.3-Flash (Max), keeping one setup each: Codex for GPT-6 Luna and ZCode for GLM-5.3-Flash, so GLM-5.3-Flash now maps through ZCode (54.5699%) instead of OpenCode. AA added Muse Code with Muse Ember 1.1 (Max). All 42 setups map to master rows. The 41 setups also in the 1 Dec capture keep their scores.
 
+**11 Dec 2026.** **Select all** shows **49 of 49 models**. All 42 previous setups keep their scores. Five new Codex runs map to GPT-6.3 Astra Low, Medium, High, Xhigh and Max. The source has no Persistent run for this benchmark. The two new GitHub Copilot runs use Microsoft MAI Code models that appear only in the Coding Agent Index. Their scores are in the capture and the table below. The 47 mapped setups determine the leaderboard ranks.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |
@@ -23,7 +25,11 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Claude Code - Claude Sonnet 5.5 (Max, Default Fallback) | 64.2473% | Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) |
 | Claude Code - Claude Fable 5.2 (Max, Default Fallback) | 60.4839% | Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback) |
 | Antigravity CLI - Gemini 4 Carbon (High) | 63.7097% | Gemini 4 Carbon (High) |
+| Codex - GPT-6.3 Astra (Max) | 55.1075% | GPT-6.3 Astra (Max) |
 | Muse Code - Muse Wonder Full (Max) | 68.8172% | Muse Wonder Full (Max) |
+| Codex - GPT-6.3 Astra (Xhigh) | 52.4194% | GPT-6.3 Astra (Xhigh) |
+| Codex - GPT-6.3 Astra (High) | 49.7312% | GPT-6.3 Astra (High) |
+| GitHub Copilot - MAI Code 2.1 (Max) | 67.7419% | — |
 | Codex - GPT-6.2 Astra (Max) | 55.1075% | GPT-6.2 Astra (Max) |
 | Codex - GPT-6.2 Astra (Xhigh) | 53.7634% | GPT-6.2 Astra (Xhigh) |
 | Codex - GPT-6 Astra (Max) | 59.1398% | GPT-6 Astra (Max) |
@@ -32,6 +38,7 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Antigravity CLI - Gemini 4 Hydrogen (Xhigh) | 60.2151% | Gemini 4 Hydrogen (Xhigh) |
 | Codex - GPT-6.2 Astra (High) | 54.5699% | GPT-6.2 Astra (High) |
 | Codex - GPT-6.1 Sol (Max) | 59.9462% | GPT-6.1 Sol (Max) |
+| Codex - GPT-6.3 Astra (Medium) | 46.7742% | GPT-6.3 Astra (Medium) |
 | Codex - GPT-6.2 Sol (Xhigh) | 51.3441% | GPT-6.2 Sol (Xhigh) |
 | Codex - GPT-6.2 Astra (Medium) | 53.7634% | GPT-6.2 Astra (Medium) |
 | Codex - GPT-6.1 Terra (Max) | 54.0323% | GPT-6.1 Terra (Max) |
@@ -48,11 +55,13 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | ZCode - GLM-5.3-Flash (Max) | 54.5699% | GLM-5.3-Flash |
 | Muse Code - Muse Ember (Max) | 54.8387% | Muse Ember (Max) |
 | Muse Code - Muse Ember 1.1 (Max) | 61.2903% | Muse Ember 1.1 (Max) |
+| GitHub Copilot - MAI Code 2 | 56.4516% | — |
 | Codex - GPT-6.2 Sol (Low) | 42.4731% | GPT-6.2 Sol (Low) |
 | DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max) | 61.5591% | DeepSeek V4.1 Flash 1017 (Max) |
 | Muse Code - Muse Spark 1.3 (Max) | 58.6022% | Muse Spark 1.3 (Max) |
 | Claude Code - Step 5 Preview | 58.6022% | Step 5 Preview |
 | Codex - GPT-6.2 Astra (Low) | 36.2903% | GPT-6.2 Astra (Low) |
+| Codex - GPT-6.3 Astra (Low) | 32.7957% | GPT-6.3 Astra (Low) |
 | Claude Code - Qwen3.8 Max | 56.1828% | Qwen3.8 Max |
 | Mistral Vibe - Mistral Large 4 (Medium) | 44.6237% | Mistral Large 4 (Medium) |
 | Claude Code - Claude Haiku 5.5 (Max) | 33.8710% | Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) |

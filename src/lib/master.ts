@@ -119,11 +119,11 @@ export function masterLeaderboardCsv(rows:ReadonlyArray<MasterTableRow>,evaluati
 // configuration in the identity so effort levels never get merged together.
 export function masterIdentityKey(provider:string,model:string){
   const canonicalModel=model.toLowerCase()
-    .replace(/\(adaptive reasoning,\s*(max|xhigh|high|medium|low) effort,\s*default fallback\)/g,"($1 with fallback)")
-    .replace(/\((max|xhigh|high|medium|low),\s*default fallback\)/g,"($1 with fallback)")
-    .replace(/\(adaptive reasoning,\s*(max|xhigh|high|medium|low) effort\)/g,"($1)")
-    .replace(/\(reasoning,\s*(max|xhigh|high|medium|low) effort\)/g,"($1)")
-    .replace(/\(non-reasoning,\s*(max|xhigh|high|medium|low) effort\)/g,"(non-reasoning, $1)")
+    .replace(/\(adaptive reasoning,\s*(persistent|max|xhigh|high|medium|low) effort,\s*default fallback\)/g,"($1 with fallback)")
+    .replace(/\((persistent|max|xhigh|high|medium|low),\s*default fallback\)/g,"($1 with fallback)")
+    .replace(/\(adaptive reasoning,\s*(persistent|max|xhigh|high|medium|low) effort\)/g,"($1)")
+    .replace(/\(reasoning,\s*(persistent|max|xhigh|high|medium|low) effort\)/g,"($1)")
+    .replace(/\(non-reasoning,\s*(persistent|max|xhigh|high|medium|low) effort\)/g,"(non-reasoning, $1)")
     .replace(/\s+/g," ").trim();
   return `${provider.toLowerCase().replace(/\s+/g," ").trim()}\u0000${canonicalModel}`;
 }
