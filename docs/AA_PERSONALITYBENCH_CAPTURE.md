@@ -1,6 +1,6 @@
 # AA-PersonalityBench capture inventory
 
-Captured 2026-12-11T22:57:52.517Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **85 of 85 models**.
+Captured 2026-12-14T03:08:37.438Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **85 of 85 models**.
 
 83 of 85 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
 

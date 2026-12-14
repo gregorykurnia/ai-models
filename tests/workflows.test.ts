@@ -465,7 +465,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   ]);
 
   const masterRows = await bundledMasterRows();
-  // Independently checked against the 11 Dec 2026 bundled refresh.
+  // Independently checked against the 11 Dec 2026 bundled refresh; the step 2, 3b, 3d and 8 third picks re-checked on the 14 Dec PersonalityBench capture.
   const checkedPicks: Record<string, string[]> = {
     "0": [
       "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -480,7 +480,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "2": [
       "Gemini 3.8 Flash (High)",
       "Gemini 3.1 Pro Preview",
-      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3a": [
       "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -490,7 +490,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3b": [
       "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "DeepSeek V4.1 Flash 1017 (Max)",
-      "GPT-6.2 Sol (High)",
+      "GPT-6.2 Sol (Medium)",
     ],
     "3c": [
       "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -500,7 +500,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3d": [
       "GPT-6.1 Sol (Max)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6.3 Astra (Max)",
+      "GPT-6 Astra (Max)",
     ],
     "3e": [
       "DeepSeek V4.1 Flash 1017 (Max)",
@@ -535,7 +535,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "8": [
       "GPT-6.2 Astra (Medium)",
       "GPT-6.2 Sol (Xhigh)",
-      "GPT-6 Sol (Max)",
+      "GPT-6.3 Astra (Max)",
     ],
   };
   for (const step of proposal.steps) {
