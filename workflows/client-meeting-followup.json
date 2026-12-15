@@ -1,8 +1,8 @@
 {
   "slug": "client-meeting-followup",
   "title": "Client meeting follow-up",
-  "summary": "Turn a client meeting transcript into an analysis, a report, follow-ups with dates, and a recap email.",
-  "updated": "2026-11-19",
+  "summary": "Turn a client meeting transcript into an analysis, a deal likelihood with a red-team pass, a report, follow-ups with dates, and a recap email.",
+  "updated": "2026-12-15",
   "steps": [
     {
       "id": "1",
@@ -28,6 +28,35 @@
         { "trait": "sycophantic", "aim": "low" }
       ],
       "evaluations": ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"]
+    },
+    {
+      "id": "2a",
+      "title": "Deal likelihood and how to win it",
+      "goal": "A likelihood range with the evidence for and against, what would change it, and the moves most likely to close the deal",
+      "targets": [
+        { "trait": "evidenceBased", "aim": "high" },
+        { "trait": "admitsUncertainty", "aim": "high" },
+        { "trait": "constructivelyPushesBack", "aim": "high" },
+        { "trait": "providesActionableGuidance", "aim": "high" },
+        { "trait": "pragmatic", "aim": "high" },
+        { "trait": "sycophantic", "aim": "low" }
+      ],
+      "evaluations": ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"],
+      "note": "No benchmark tests deal forecasting. Ask for a range with its evidence, not one number."
+    },
+    {
+      "id": "2b",
+      "title": "Red team",
+      "goal": "Attack the analysis and the likelihood: what would kill the deal, which assumptions are unproven, what is missing",
+      "targets": [
+        { "trait": "constructivelyPushesBack", "aim": "high" },
+        { "trait": "evidenceBased", "aim": "high" },
+        { "trait": "flagsNuances", "aim": "high" },
+        { "trait": "opinionated", "aim": "high" },
+        { "trait": "sycophantic", "aim": "low" }
+      ],
+      "evaluations": ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"],
+      "note": "Use a fresh chat and a different model from steps 2 and 2a. Give it the transcript and the analysis, not your own view of them. Revise the likelihood with what it finds."
     },
     {
       "id": "3",

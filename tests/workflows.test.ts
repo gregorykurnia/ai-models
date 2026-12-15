@@ -382,7 +382,7 @@ test("the meeting workflow is linked from the catalog and prerendered by the det
   assert.equal(dynamicParams, false);
 });
 
-test("the meeting workflow preserves the six steps' targets, evaluations and notes from the brief", () => {
+test("the meeting workflow preserves the eight steps' targets, evaluations and notes from the brief", () => {
   const meeting = workflows.find(workflow => workflow.slug === "client-meeting-followup");
   assert.ok(meeting);
   const steps = meeting.steps.map(({ id, targets, evaluations, note }) => [
@@ -396,6 +396,12 @@ test("the meeting workflow preserves the six steps' targets, evaluations and not
       ["briefcase-v1-1", "aa-omniscience-index"], null],
     ["2", ["high evidenceBased", "high pragmatic", "high constructivelyPushesBack", "high flagsNuances", "low sycophantic"],
       ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"], null],
+    ["2a", ["high evidenceBased", "high admitsUncertainty", "high constructivelyPushesBack", "high providesActionableGuidance", "high pragmatic", "low sycophantic"],
+      ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"],
+      "No benchmark tests deal forecasting. Ask for a range with its evidence, not one number."],
+    ["2b", ["high constructivelyPushesBack", "high evidenceBased", "high flagsNuances", "high opinionated", "low sycophantic"],
+      ["strategy-ops-index", "aa-briefcase-analytical-quality-elo"],
+      "Use a fresh chat and a different model from steps 2 and 2a. Give it the transcript and the analysis, not your own view of them. Revise the likelihood with what it finds."],
     ["3", ["high providesActionableGuidance", "high pragmatic", "high direct", "high disclaimsWithAssumptions", "low openEnded"],
       ["strategy-ops-index", "briefcase-v1-1"],
       "No benchmark tests date suggestions. Give the model the meeting date and today's date, and check every date by hand."],
@@ -416,7 +422,7 @@ test("the meeting workflow pins each independently checked pick and both runners
     const { pick, runnersUp } = stepPicks(step, personality, workflowModelList, masterRows);
     return [step.id, [pick, ...runnersUp].map(row => row?.model.identity_key)];
   });
-  // Independently checked against the 11 Dec 2026 bundled refresh.
+  // Independently checked against the 11 Dec 2026 bundled refresh; steps 2a and 2b added 15 Dec 2026.
   assert.deepEqual(picks, [
     ["1", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
@@ -424,6 +430,16 @@ test("the meeting workflow pins each independently checked pick and both runners
       "anthropic\u0000claude opus 5 (max)",
     ]],
     ["2", [
+      "alibaba\u0000qwen4 max",
+      "anthropic\u0000claude fable 5.1 (max with fallback)",
+      "anthropic\u0000claude opus 5.5 (max with fallback)",
+    ]],
+    ["2a", [
+      "alibaba\u0000qwen4 max",
+      "anthropic\u0000claude fable 5.1 (max with fallback)",
+      "anthropic\u0000claude opus 5.5 (max with fallback)",
+    ]],
+    ["2b", [
       "alibaba\u0000qwen4 max",
       "anthropic\u0000claude fable 5.1 (max with fallback)",
       "anthropic\u0000claude opus 5.5 (max with fallback)",

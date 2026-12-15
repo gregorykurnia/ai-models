@@ -19,7 +19,9 @@ const proposalPicks = [
 // Picks verified against the 25 Nov 2026 refresh in docs/workflows/client-meeting-followup-check.md.
 const meetingPicks = [
   ["1", "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)"],
-  ["2", "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)"],
+  ["2", "Qwen4 Max"],
+  ["2a", "Qwen4 Max"],
+  ["2b", "Qwen4 Max"],
   ["3", "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)"],
   ["4", "GPT-6.1 Sol (Max)"],
   ["5", "GPT-6.2 Astra (Medium)"],
@@ -149,7 +151,7 @@ try {
     await meeting.getByRole("link", { name: "Open Client meeting follow-up", exact: true }).click();
     await expect(page).toHaveURL(/\/workflows\/client-meeting-followup$/);
     await expect(main.getByRole("heading", { name: "Client meeting follow-up", exact: true })).toBeVisible();
-    await expect(overviewRows).toHaveCount(6);
+    await expect(overviewRows).toHaveCount(8);
     await expectPicks("Client meeting follow-up", meetingPicks);
     if (process.env.BUSINESS_SCREENSHOT_DIR) {
       await mkdir(process.env.BUSINESS_SCREENSHOT_DIR, { recursive: true });
@@ -178,7 +180,7 @@ try {
   assert.equal(encoded?.status(), 200, "Encoded spelling of a registered workflow slug must resolve");
   await expect(main.getByRole("heading", { name: "Sales proposal", exact: true })).toBeVisible();
   assert.deepEqual(errors, []);
-  console.log("Workflows browser check passed at 1440px and 390px: 14 proposal rows, six meeting rows, ten documented picks, Your models, below-bar note, Briefcase rank, anchor, navigation and 404");
+  console.log("Workflows browser check passed at 1440px and 390px: 14 proposal rows, eight meeting rows, twelve documented picks, Your models, below-bar note, Briefcase rank, anchor, navigation and 404");
 } finally {
   await browser.close();
 }

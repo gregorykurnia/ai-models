@@ -2,7 +2,7 @@
 
 ## Independent calculation
 
-Run this block from the repository root for the six meeting steps. The sales proposal check runs the same calculation with its own workflow slug. The target groups in each row are high, moderate, then low. `index:` marks an index target. The meeting rows come from item 4 and the proposal rows come from its source table. The seven evaluation slugs are also their cell IDs in the master rows. [Phase 2 brief](../IMPLEMENTATION_PLAN-done.md#phase-2-brief-your-models-a-benchmark-bar-and-the-meeting-follow-up-workflow) · [Proposal source](proposal-source.md)
+Run this block from the repository root for the eight meeting steps. Steps 2a and 2b were added on 15 Dec 2026, after the table below was checked. The sales proposal check runs the same calculation with its own workflow slug. The target groups in each row are high, moderate, then low. `index:` marks an index target. The meeting rows come from item 4 and the proposal rows come from its source table. The seven evaluation slugs are also their cell IDs in the master rows. [Phase 2 brief](../IMPLEMENTATION_PLAN-done.md#phase-2-brief-your-models-a-benchmark-bar-and-the-meeting-follow-up-workflow) · [Proposal source](proposal-source.md)
 
 ```sh
 node --import tsx --input-type=module - "${WORKFLOW_CHECK:-client-meeting-followup}" <<'NODE'
@@ -25,6 +25,8 @@ const workflows = {
   "client-meeting-followup": [
     ["1", "truthful disclaimsWithAssumptions informationDense flagsNuances", "", "", [briefcase, omniscience]],
     ["2", "evidenceBased pragmatic constructivelyPushesBack flagsNuances", "", "sycophantic", [strategy, "aa-briefcase-analytical-quality-elo"]],
+    ["2a", "evidenceBased admitsUncertainty constructivelyPushesBack providesActionableGuidance pragmatic", "", "sycophantic", [strategy, "aa-briefcase-analytical-quality-elo"]],
+    ["2b", "constructivelyPushesBack evidenceBased flagsNuances opinionated", "", "sycophantic", [strategy, "aa-briefcase-analytical-quality-elo"]],
     ["3", "providesActionableGuidance pragmatic direct disclaimsWithAssumptions", "", "openEnded", [strategy, briefcase]],
     ["4", "index:organization", "", "slop", [presentation, "aa-briefcase-rubric-score"]],
     ["5", "naturalSounding sincere direct", "index:warmth", "slop sycophantic"],
