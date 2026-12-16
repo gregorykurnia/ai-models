@@ -35,6 +35,7 @@
     "publish:data": "node --env-file=.env.local --import tsx scripts/publish-current.ts",
     "refresh:saved-tasks": "node --env-file=.env.local --import tsx scripts/refresh-saved-tasks.ts",
     "import:aa-model-profiles": "tsx scripts/import-aa-model-profiles.ts",
-    "audit:suitability": "tsx scripts/audit-suitability.ts"
+    "audit:suitability": "tsx scripts/audit-suitability.ts",
+    "pick": "node --import tsx scripts/pick-models.ts"
   }
 }
