@@ -1,5 +1,6 @@
 import { createHash, webcrypto } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
+import { costFile, mergeIndexCosts, readPreviousCosts } from "./aa-index-costs";
 import { gunzipSync } from "node:zlib";
 import { validateTimingCapture, withSpeedCaptureLock, type TimingCapture } from "./aa-speed-sources";
 
@@ -106,7 +107,7 @@ await withSpeedCaptureLock(async () => {
       cost_usd: cost,
       url: `https://artificialanalysis.ai/models/${model.slug}`
     }];
-  }).sort((a, b) => a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name));
+  });
 
   if (!records.length) throw new Error("The Artificial Analysis page contained no Intelligence Index task costs");
 
@@ -199,10 +200,9 @@ await withSpeedCaptureLock(async () => {
     captured_at: capturedAt,
     metric: "Cost per Intelligence Index task",
     metric_path: "intelligenceIndexCostPerTask.cost.total",
-    model_count: uniqueModels.size,
-    cost_count: records.length,
-    records
+    ...mergeIndexCosts({ captured_at: capturedAt, records }, uniqueModels.keys(), await readPreviousCosts()),
   };
+  snapshot.records.sort((a, b) => a.provider.localeCompare(b.provider) || a.name.localeCompare(b.name));
   const speedSnapshot = {
     format_version: 2,
     source_url: response.url || sourceUrl,
@@ -216,7 +216,6 @@ await withSpeedCaptureLock(async () => {
     records: speedRecords,
   };
   // Stage both validated outputs before replacing either. A failed request or staging write preserves both.
-  const costFile = "data/intelligence-index-costs.json";
   const speedFile = "data/aa-model-speed.json";
   const costTemporary = `${costFile}.${process.pid}.tmp`;
   const speedTemporary = `${speedFile}.${process.pid}.tmp`;
@@ -229,6 +228,6 @@ await withSpeedCaptureLock(async () => {
     await rm(costTemporary, { force: true });
     await rm(speedTemporary, { force: true, recursive: true });
   }
-  console.log(`Saved ${records.length} costs from ${uniqueModels.size} Artificial Analysis models to data/intelligence-index-costs.json`);
+  console.log(`Saved ${records.length} costs from ${uniqueModels.size} Artificial Analysis models to ${costFile} (${snapshot.carried_forward_count} carried forward, ${snapshot.cost_count} total)`);
   console.log(`Saved ${speedSnapshot.speed_count} speed records from ${uniqueModels.size} Artificial Analysis models to data/aa-model-speed.json (${speedSnapshot.time_per_task_count} task times, ${speedSnapshot.first_answer_count} first answers, ${speedSnapshot.evaluation_time_count} models with evaluation times)`);
 });

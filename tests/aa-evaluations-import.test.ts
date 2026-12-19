@@ -107,7 +107,9 @@ test("GPT-6.3 Astra effort labels join to distinct master rows and metrics in on
     assert.ok(row.cells["aa-briefcase-rubric-score"], name);
     // v5.1 no longer includes Persistent. Other benchmarks still distinguish it from Max.
     assert.equal(Boolean(row.cells["intelligence-index"]), effort !== "Persistent");
-    assert.equal(getIntelligenceIndexTaskCost("OpenAI", label)?.slug, effort === "Persistent" ? undefined : slug);
+    const cost = getIntelligenceIndexTaskCost("OpenAI", label);
+    assert.equal(cost?.slug, slug);
+    if (effort === "Persistent") assert.equal(cost?.profile_captured_at, "2026-12-11");
     const capturedSpeed = speedSource.records.find(record => record.slug === slug);
     assert.equal(getModelSpeed("OpenAI", label)?.slug, capturedSpeed?.slug);
   }

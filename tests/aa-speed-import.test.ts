@@ -31,7 +31,8 @@ async function fixture(t: { after: (fn: () => Promise<void>) => void }) {
   })) };
   const save = () => writeFile(join(directory, "data/aa-speed-captures.json"), JSON.stringify(capture));
   await save();
-  for (const file of outputs) await writeFile(join(directory, "data", file), "verified output\n");
+  await writeFile(join(directory, "data", outputs[0]), JSON.stringify({ captured_at: "2026-01-01", records: [] }));
+  await writeFile(join(directory, "data", outputs[1]), "verified output\n");
   const read = () => Promise.all(outputs.map(file => readFile(join(directory, "data", file), "utf8")));
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;

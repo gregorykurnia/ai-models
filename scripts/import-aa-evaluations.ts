@@ -9,6 +9,7 @@ import { terminalBenchRedirect } from "../src/lib/leaderboard-redirects";
 import { mergeBriefcaseComponents, type BriefcaseComponentsSource } from "../src/lib/aa-briefcase";
 import { mergeBriefcaseRubricRefresh, type BriefcaseRubricRefreshSource } from "../src/lib/aa-briefcase-rubric-refresh";
 import { mergeAaModelProfileOverlays, type AaModelProfileOverlay } from "../src/lib/aa-model-profile-overlays";
+import { costFile, mergeIndexCosts, readPreviousCosts, type CostRecord } from "./aa-index-costs";
 import { canonicalModelName } from "./aa-model-names";
 import { assertCompleteScoreChart } from "./capture-aa-evaluations.mjs";
 
@@ -320,7 +321,6 @@ const retiredCapture = terminalBenchRedirect.from.replace("terminal-bench-", "te
 const sourceAssets = new Map((dataset.sourceAssets ?? [])
   .filter(asset => asset.filename !== `aa-captures/${retiredCapture}.json`)
   .map(asset => [asset.id, asset]));
-const intelligenceIndexCosts: Record<string, unknown>[] = [];
 const evaluationById = new Map(dataset.evaluations.map(evaluation => [evaluation.id, evaluation]));
 
 // AA model ids are shared across pages, so names, creators, and release dates are looked up across every capture.
@@ -512,9 +512,11 @@ for (const config of evaluationConfigs) {
 
 // Intelligence Index task costs feed the master's "Cost per Intelligence Index task" column.
 const intelligenceCapture = captures.get("artificial-analysis-intelligence-index")!;
-const costRecords = new Map<string, Record<string, unknown>>();
+const costRecords = new Map<string, CostRecord>();
+const indexSlugs = new Set<string>();
 for (const chart of intelligenceCapture.charts) {
   for (const row of chart.items) {
+    if (row.slug) indexSlugs.add(row.slug);
     if (typeof row.intelligenceIndexCostPerTask !== "number" || !row.creatorName) continue;
     const name = canonicalModelName(row.name);
     if (costRecords.has(row.id)) continue;
@@ -524,19 +526,18 @@ for (const chart of intelligenceCapture.charts) {
       provider: row.creatorName,
       cost_usd: row.intelligenceIndexCostPerTask,
       url: `https://artificialanalysis.ai/models/${row.slug}`,
-      profile_captured_at: intelligenceCapture.captured_at,
     });
   }
 }
-intelligenceIndexCosts.push(...costRecords.values());
 const costSnapshot = {
   source_url: intelligenceCapture.source_url,
   captured_at: `${intelligenceCapture.captured_at}T00:00:00.000Z`,
   metric: "Cost per Intelligence Index task",
   metric_path: "intelligenceIndexCostPerTask",
-  model_count: intelligenceCapture.charts.reduce((max, chart) => Math.max(max, chart.items.length), 0),
-  cost_count: intelligenceIndexCosts.length,
-  records: intelligenceIndexCosts,
+  ...mergeIndexCosts(
+    { captured_at: intelligenceCapture.captured_at, records: [...costRecords.values()] },
+    indexSlugs, await readPreviousCosts(),
+  ),
 };
 
 // Old rows and snapshots for the rebuilt evaluations are replaced; everything else is kept.
@@ -597,7 +598,7 @@ for (const entry of complete.entries.filter(entry => mappedEvaluationIds.has(ent
 }
 
 const outputs = [
-  { path: "data/intelligence-index-costs.json", text: `${JSON.stringify(costSnapshot, null, 2)}\n` },
+  { path: costFile, text: `${JSON.stringify(costSnapshot, null, 2)}\n` },
   { path: "data/leaderboards.json", text: JSON.stringify(complete) },
 ];
 const changedOutputs = [];
@@ -614,4 +615,4 @@ try {
 } finally {
   await Promise.all(changedOutputs.map(({ staging }) => rm(staging, { force: true })));
 }
-console.log(`Rebuilt ${newEvaluations.length} capture evaluations with ${newEntries.length} rows; ${complete.evaluations.length} evaluations in the catalog; ${intelligenceIndexCosts.length} intelligence index task costs.`);
+console.log(`Rebuilt ${newEvaluations.length} capture evaluations with ${newEntries.length} rows; ${complete.evaluations.length} evaluations in the catalog; ${costSnapshot.cost_count} intelligence index task costs.`);
