@@ -10,6 +10,7 @@ export const evaluationTimingSources = [
   { slug: "gdp-pdf", url: "https://artificialanalysis.ai/evaluations/gdp-pdf", timeChart: true },
   { slug: "hle-diamond", url: "https://artificialanalysis.ai/evaluations/hle-diamond", timeChart: true },
   { slug: "critpt-v2-hard", url: "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard", timeChart: true },
+  { slug: "frontierphysics", url: "https://artificialanalysis.ai/evaluations/frontierphysics", timeChart: true },
   { slug: "terminal-bench-science", url: "https://artificialanalysis.ai/evaluations/terminal-bench-science", timeChart: true },
 ] as const;
 

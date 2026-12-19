@@ -80,6 +80,7 @@ export const evaluationSpeedSlugs: Readonly<Record<string, string | null>> = {
   "critpt": null,
   "critpt-v2-full": null,
   "critpt-v2-hard": "critpt-v2-hard",
+  "frontierphysics": "frontierphysics",
   "mmmu-pro": null,
   "finance-accounting": null,
   "economics-index": null,

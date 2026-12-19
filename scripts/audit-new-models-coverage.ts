@@ -37,6 +37,24 @@ const neonModels: Model[] = ["Xhigh", "High", "Medium", "Low"].map(effort => ({
   slug: "gemini-4-neon" + (effort === "Xhigh" ? "" : `-${effort.toLowerCase()}`),
 }));
 const sets = {
+  dec19: {
+    models: [
+      { name: "DeepSeek V4.1 Flash 1214 (High)", short: "1214 High", provider: "DeepSeek", slug: "deepseek-v4-1-flash-1214-high" },
+      { name: "DeepSeek V4.1 Flash 1214 (Max)", short: "1214 Max", provider: "DeepSeek", slug: "deepseek-v4-1-flash" },
+      { name: "Mistral 5 Flash (Max)", short: "Flash Max", provider: "Mistral", slug: "mistral-5-0-flash" },
+      { name: "Mistral 5 Nano (Max)", short: "Nano Max", provider: "Mistral", slug: "mistral-5-0-nano" },
+      { name: "Gemini Helium (Minimal)", short: "Helium Minimal", provider: "Google", slug: "gemini-helium-minimal" },
+      { name: "Gemini Helium (Low)", short: "Helium Low", provider: "Google", slug: "gemini-helium-low" },
+      { name: "Gemini Helium (Medium)", short: "Helium Medium", provider: "Google", slug: "gemini-helium-medium" },
+      { name: "Gemini Helium (High)", short: "Helium High", provider: "Google", slug: "gemini-helium-high" },
+      { name: "Gemini Helium (Xhigh)", short: "Helium Xhigh", provider: "Google", slug: "gemini-helium" },
+      { name: "Muse Glimmer 1.5 (Xhigh)", short: "Glimmer Xhigh", provider: "Meta", slug: "muse-glimmer-1-5" },
+    ],
+    extra: [],
+    pattern: /^(?:DeepSeek V4\.1 Flash 1214|Mistral 5 (?:Flash|Nano)|Gemini Helium|Muse Glimmer 1\.5)(?: |$)/i,
+    title: "DeepSeek V4.1 Flash 1214, Mistral 5 Flash and Nano, Gemini Helium and Muse Glimmer 1.5 coverage audit",
+    report: "docs/DEC19_COVERAGE.md",
+  },
   hydrogen: {
     models: hydrogenModels,
     extra: [{ name: "Gemini 4 Argon (High)", provider: "Google" }],
@@ -85,9 +103,9 @@ const sets = {
   dec10: {
     models: [
       { name: "Amazon Ergo", short: "Ergo", provider: "Amazon", slug: "amazon-ergo" },
-      { name: "GLM-5.4 (Max)", short: "GLM-5.4 Max", provider: "Z AI", slug: "glm-5-4" },
-      { name: "GLM-5.4 (High)", short: "GLM-5.4 High", provider: "Z AI", slug: "glm-5-4-high" },
-      { name: "GLM-5.4 (Low)", short: "GLM-5.4 Low", provider: "Z AI", slug: "glm-5-4-low" },
+      { name: "GLM-5.4 (Max)", short: "GLM-5.4 Max", provider: "Z.ai", slug: "glm-5-4" },
+      { name: "GLM-5.4 (High)", short: "GLM-5.4 High", provider: "Z.ai", slug: "glm-5-4-high" },
+      { name: "GLM-5.4 (Low)", short: "GLM-5.4 Low", provider: "Z.ai", slug: "glm-5-4-low" },
       { name: "Ling 3.2 Flash", short: "Ling 3.2 Flash", provider: "InclusionAI", slug: "ling-3-2-flash" },
       { name: "MiniMax-M4 (Max)", short: "MiniMax M4 Max", provider: "MiniMax", slug: "minimax-m4" },
       { name: "MiniMax-M4 (Xhigh)", short: "MiniMax M4 Xhigh", provider: "MiniMax", slug: "minimax-m4-xhigh" },
@@ -105,8 +123,8 @@ const sets = {
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10" && setName !== "dec19")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10|dec19]");
   process.exit(1);
 }
 const { models, extra, pattern, title, report } = sets[setName];
@@ -221,7 +239,7 @@ ${fuzzy.map(row => `| ${row.model} | ${row.provider} |`).join("\n")}
 
 ## Evaluation coverage
 
-Cells show the stored \`score_value\` to 10 significant digits and its \`source_rank\`. Percentage scores are stored as fractions or percentage points. CritPt v2, the Briefcase Rubric Score, and SWE-Atlas-QnA use percentage points. Elo uses Elo points. The Source column identifies the capture for each evaluation. Each "not on AA" cell has no stored row or matching label in the listed capture.
+Cells show the stored \`score_value\` to 10 significant digits and its \`source_rank\`. Percentage scores are stored as fractions or percentage points. FrontierPhysics, CritPt v2, the Briefcase Rubric Score, and SWE-Atlas-QnA use percentage points. Elo uses Elo points. The Source column identifies the capture for each evaluation. Each "not on AA" cell has no stored row or matching label in the listed capture.
 
 | Evaluation | Id | Metric | Source | ${models.map(model => model.short).join(" | ")} |
 | --- | --- | --- | --- | ${models.map(() => "---").join(" | ")} |

@@ -327,7 +327,7 @@ export async function checkBusinessSuitabilityAndAbout(page, base, expect) {
   for (const width of widths) {
     await setWidth(page, width);
     await page.goto(`${base}/about/data`);
-    const refresh = page.getByText(new RegExp(`${date(captureDate)} Artificial Analysis refresh supplies 20 evaluation leaderboards`));
+    const refresh = page.getByText(new RegExp(`${date(captureDate)} Artificial Analysis refresh supplies 21 evaluation leaderboards`));
     const captured = page.locator(`time[datetime="${personality.captured_at}"]`);
     await expect(refresh).toBeVisible();
     await expect(captured).toHaveText(new RegExp(date(personality.captured_at)));
@@ -335,5 +335,5 @@ export async function checkBusinessSuitabilityAndAbout(page, base, expect) {
     await screenshot(page, `about-data-refresh-${width}`);
     if (width === 1440) await screenshot(page, "about-data-personality-date-1440", captured.locator(".."));
   }
-  console.log("Business suitability: one 100% weight, positive above negative, missing coverage, and phone reload. About: 20 evaluations and refreshed dates");
+  console.log("Business suitability: one 100% weight, positive above negative, missing coverage, and phone reload. About: 21 evaluations and refreshed dates");
 }

@@ -14,7 +14,7 @@ const notes = "Scored inside the coding agent AA ran each model in (Claude Code,
 async function mappedRows() {
   const inventory = await readFile(new URL("../docs/SWE_ATLAS_QNA_CAPTURE.md", import.meta.url), "utf8");
   const mapped = [...inventory.matchAll(/^\| [^|]+ \| ([\d.]+)% \| (.+) \|$/gm)]
-    .filter(([, , model]) => !/^left out\b/i.test(model))
+    .filter(([, , model]) => model !== "—" && !/^left out\b/i.test(model))
     .map(([, score, model]) => ({ model, score: Number(score) }))
     .sort((a, b) => b.score - a.score);
   assert(mapped.length > 0, "No mapped rows found in the task 1.1 inventory");
@@ -64,7 +64,7 @@ async function checkEvaluationHeaders(card) {
 }
 
 async function captureSharedEvaluations(page, base) {
-  const query = encodeURIComponent("GPT-6.2 Astra (Max)");
+  const query = encodeURIComponent("GPT-6.3 Astra (Max)");
   for (const slug of ["intelligence-index", "terminal-bench-4-1", "aa-briefcase-analytical-quality-elo"]) {
     for (const width of widths) {
       await setWidth(page, width);
@@ -79,7 +79,7 @@ async function captureSharedEvaluations(page, base) {
       const card = page.locator(".evaluation-leaderboard");
       const rows = card.locator(width === 390 ? ".evaluation-card" : ".evaluation-table tbody tr");
       await rows.first().waitFor();
-      assert.match(await rows.first().innerText(), /GPT-6\.2 Astra \(Max\)/);
+      assert.match(await rows.first().innerText(), /GPT-6\.3 Astra \(Max\)/);
       assert.equal(await card.locator("p[aria-live]").innerText(), "1 result");
       if (width === 390) await assertTextFits(card.locator('label[for="model-search"]'), "Search models label");
       else await checkEvaluationHeaders(card);
@@ -98,7 +98,7 @@ export async function checkSweAtlasEvaluation(page, base) {
   const longest = expected.reduce((a, b) => a.model.length >= b.model.length ? a : b);
   for (const width of widths) {
     await setWidth(page, width);
-    const url = `${base}/leaderboards/${sweAtlasSlug}?size=50`;
+    const url = `${base}/leaderboards/${sweAtlasSlug}?size=100`;
     assert.equal((await page.goto(base))?.status(), 200);
     const link = page.getByRole("heading", { name: title, exact: true }).getByRole("link");
     assert.equal(await link.getAttribute("href"), `/leaderboards/${sweAtlasSlug}`);
@@ -194,7 +194,7 @@ export async function checkSweAtlasMaster(page, base, expect, exportRanks) {
       await expect(toggle).toHaveAttribute("aria-pressed", "false");
       await search.fill("GPT-6.2 Astra");
       await expect(section.locator(".master-card")).toHaveCount(5);
-      await expect(section.locator(".leaderboard-legend")).toContainText("Aggregate uses 9 of the 20 listed evaluations.");
+      await expect(section.locator(".leaderboard-legend")).toContainText("Aggregate uses 9 of the 21 listed evaluations.");
       await expect(section.locator("#master-search-help")).toHaveText("Separate terms with commas (sol, haiku).");
       await section.evaluate(element => {
         const main = element.closest(".app-main");
@@ -305,7 +305,7 @@ export async function checkSweAtlasSuitabilityAndAbout(page, base, expect) {
   for (const width of widths) {
     await setWidth(page, width);
     assert.equal((await page.goto(`${base}/about/data`))?.status(), 200);
-    const count = page.getByText(/supplies 20 evaluation leaderboards/);
+    const count = page.getByText(/supplies 21 evaluation leaderboards/);
     await expect(count).toBeVisible();
     await assertTextFits(count, "Evaluation count");
     await capture(page, `about-data-${width}`);
@@ -369,5 +369,5 @@ export async function checkSweAtlasSuitabilityAndAbout(page, base, expect) {
     }
   }
   assert.deepEqual(writes, [], "Suitability check uses browser storage only");
-  console.log("Suitability: one 100% weight, two ranked models and three with missing coverage, including after reload. Data notes: 20 leaderboards.");
+  console.log("Suitability: one 100% weight, two ranked models and three with missing coverage, including after reload. Data notes: 21 leaderboards.");
 }

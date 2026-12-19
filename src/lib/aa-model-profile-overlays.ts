@@ -59,6 +59,7 @@ function signed(value: number, places: number) {
 }
 
 function scoreDisplay(evaluation: Evaluation, score: number) {
+  if (evaluation.id === "frontierphysics") return String(Number(score.toPrecision(6)));
   if (evaluation.id === "aa-briefcase-rubric-score") return `${Number((score * 100).toFixed(2))}%`;
   if (evaluation.score_kind === "elo"
     || evaluation.category === "capability_index"

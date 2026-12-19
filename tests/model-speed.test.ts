@@ -147,7 +147,8 @@ test("speed lookup matches cost identity rules, exact effort variants and unique
     const raw = speedSource.records.find(record => record.slug === speed.slug)!;
     assert.equal(speed.time_per_task_s, raw.time_per_task_s);
     assert.equal(speed.first_answer_s, raw.first_answer_s);
-    assert.ok(speed.time_per_task_s! > 0);
+    if (speed === sol) assert.equal(speed.time_per_task_s, null, "v5.1 omits GPT-6.1 Sol");
+    else assert.ok(speed.time_per_task_s! > 0);
     assert.ok(speed.first_answer_s! > 0);
     assert.equal(speed.url, `https://artificialanalysis.ai/models/${speed.slug}`);
     assert.equal(getModelSpeedMap().get(masterIdentityKey(speed.provider, speed.model)), speed);
@@ -171,7 +172,7 @@ test("speed lookup matches cost identity rules, exact effort variants and unique
 test("every local evaluation has an explicit slug mapping or page-wide fallback", () => {
   assert.deepEqual(Object.keys(evaluationSpeedSlugs).sort(), dataset.evaluations.map(evaluation => evaluation.id).sort());
   assert.deepEqual(evaluationTimingSources.map(source => source.slug).sort(), [
-    "aa-briefcase", "automationbench-aa", "critpt-v2-hard", "frontiercode-2-0", "gdp-pdf",
+    "aa-briefcase", "automationbench-aa", "critpt-v2-hard", "frontiercode-2-0", "frontierphysics", "gdp-pdf",
     "hle-diamond", "omniscience", "terminal-bench-science", "terminalbench-4-1",
   ]);
   const expected = {
@@ -186,6 +187,7 @@ test("every local evaluation has an explicit slug mapping or page-wide fallback"
     "frontiercode-2-0": "frontiercode-2-0",
     "gdp-pdf": "gdp-pdf",
     "critpt-v2-hard": "critpt-v2-hard",
+    "frontierphysics": "frontierphysics",
   };
   for (const evaluation of dataset.evaluations) {
     assert.equal(evaluationSpeedSlugs[evaluation.id], expected[evaluation.id as keyof typeof expected] ?? null);

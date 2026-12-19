@@ -33,7 +33,7 @@ Captured 2026-12-14T03:08:37.438Z from [AA-PersonalityBench](https://artificiala
 | GPT-6 Sol (Max) | GPT-6 Sol (Max) | OpenAI | Yes | None |
 | Muse Wonder (Max) | Muse Wonder (Max) | Meta | Yes | None |
 | Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |
-| GLM-5.4 (Max) | GLM-5.4 (Max) | Z AI | Yes | None |
+| GLM-5.4 (Max) | GLM-5.4 (Max) | Z.ai | Yes | None |
 | Muse Ember 1.1 (Max) | Muse Ember 1.1 (Max) | Meta | Yes | None |
 | GPT-6.2 Sol (Low) | GPT-6.2 Sol (Low) | OpenAI | Yes | None |
 | Step 5 | Step 5 | StepFun | Yes | None |
@@ -46,7 +46,7 @@ Captured 2026-12-14T03:08:37.438Z from [AA-PersonalityBench](https://artificiala
 | Qwen3.8 Max (0902) | Qwen3.8 Max (0902) | Alibaba | Yes | None |
 | Ling 3.2 Flash | Ling 3.2 Flash | InclusionAI | Yes | None |
 | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | Yes | None |
-| GLM-5.3 (Max) | GLM-5.3 (Max) | Z AI | Yes | None |
+| GLM-5.3 (Max) | GLM-5.3 (Max) | Z.ai | Yes | None |
 | ERNIE 5.5 Flash Preview | ERNIE 5.5 Flash Preview | Baidu | Yes | None |
 | Grok 4.6 (Xhigh) | Grok 4.6 (Xhigh) | SpaceXAI | Yes | None |
 | Claude Sonnet 5.5 (Medium, Default Fallback) | Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) | Anthropic | Yes | None |
@@ -56,7 +56,7 @@ Captured 2026-12-14T03:08:37.438Z from [AA-PersonalityBench](https://artificiala
 | MiniMax-M3.1-Flash | MiniMax-M3.1-Flash | MiniMax | Yes | None |
 | Step 5 Preview | Step 5 Preview | StepFun | Yes | None |
 | GPT-6 Luna (Max) | GPT-6 Luna (Max) | OpenAI | Yes | None |
-| GLM-5.3-Flash (Max) | GLM-5.3-Flash | Z AI | Yes | None |
+| GLM-5.3-Flash (Max) | GLM-5.3-Flash | Z.ai | Yes | None |
 | MiMo-V2.6-Flash | MiMo-V2.6-Flash | Xiaomi | Yes | None |
 | Mistral Large 4 (High) | Mistral Large 4 (High) | Mistral | Yes | None |
 | Mistral Large 4 Preview | Mistral Large 4 Preview | Mistral | Yes | None |

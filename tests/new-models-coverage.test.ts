@@ -10,7 +10,7 @@ const base: Dataset = JSON.parse(await readFile(new URL("../data/leaderboards.js
 test("both sets write their own report and GPT-6.2 covers every bundled evaluation", async t => {
   const cwd = await auditWorkspace(t);
   const [gpt, hydrogen] = await Promise.all([audit(cwd, "--set", "gpt-6.2"), audit(cwd, "--set", "hydrogen")]);
-  assert.match(gpt.stdout, /10 master rows.*185 filled, 15 absent/);
+  assert.match(gpt.stdout, /10 master rows.*170 filled, 40 absent/);
   assert.match(hydrogen.stdout, /7 master rows/);
   const [report, legacyReport] = await Promise.all([
     readFile(join(cwd, gptReport), "utf8"), readFile(join(cwd, hydrogenReport), "utf8"),
@@ -40,11 +40,14 @@ test("both sets write their own report and GPT-6.2 covers every bundled evaluati
       assert.equal(cells[index], `not on AA (captured ${evaluation.captured_at})`);
       return true;
     });
-    const expected = evaluation.id === "critpt" ? models : evaluation.id === "mmmu-pro" ? models.slice(5) : [];
+    const solOnly = ["gdp-pdf", "finance-accounting", "economics-index", "strategy-ops-index", "intelligence-index"];
+    const expected = evaluation.id === "critpt" ? models : evaluation.id === "mmmu-pro" ? models.slice(5)
+      : solOnly.includes(evaluation.id) ? models.slice(0, 5) : [];
     assert.deepEqual(absent, expected, evaluation.id);
   }
   const speedRows = report.match(/^\| GPT-6\.2 .* \| `gpt-6-2-[^`]+` \| \$[\d.]+ \| [\d.]+ \| [\d.]+ \|$/gm);
-  assert.equal(speedRows?.length, 10);
+  assert.equal(speedRows?.length, 5);
+  assert.equal(report.match(/^\| GPT-6\.2 Astra .* \| `gpt-6-2-[^`]+` \| - \| - \| [\d.]+ \|$/gm)?.length, 5);
 
   await audit(cwd);
   assert.equal(await readFile(join(cwd, hydrogenReport), "utf8"), legacyReport);
@@ -108,7 +111,7 @@ test("Neon audit cleans up a failed replacement and overlapping retries reproduc
   assert.deepEqual(await readdir(join(cwd, "docs")), [filename]);
   await rmdir(report);
   const runs = await Promise.all([audit(cwd, "--set", "neon"), audit(cwd, "--set", "neon")]);
-  for (const { stdout } of runs) assert.match(stdout, /4 master rows matching \/neon\/i, 69 filled, 11 absent/);
+  for (const { stdout } of runs) assert.match(stdout, /4 master rows matching \/neon\/i, 74 filled, 10 absent/);
   assert.deepEqual(await readdir(join(cwd, "docs")), [filename]);
   assert.equal(await readFile(report, "utf8"), expected);
 });

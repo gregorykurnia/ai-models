@@ -8,6 +8,7 @@ import { masterIdentityKey } from "../src/lib/master";
 import { terminalBenchRedirect } from "../src/lib/leaderboard-redirects";
 import { mergeBriefcaseComponents, type BriefcaseComponentsSource } from "../src/lib/aa-briefcase";
 import { mergeBriefcaseRubricRefresh, type BriefcaseRubricRefreshSource } from "../src/lib/aa-briefcase-rubric-refresh";
+import { mergeAaModelProfileOverlays, type AaModelProfileOverlay } from "../src/lib/aa-model-profile-overlays";
 import { canonicalModelName } from "./aa-model-names";
 import { assertCompleteScoreChart } from "./capture-aa-evaluations.mjs";
 
@@ -26,6 +27,7 @@ type Capture = {
 type EvaluationConfig = {
   id: string;
   capture: string;
+  sourceTitle?: string;
   // Exact title of the score chart on the capture page.
   chart: string;
   // Chart holding the per-task cost; optional. The "Cost per Task" bar charts no longer expose their values,
@@ -70,14 +72,15 @@ const critptV2Subsets = [
 const evaluationConfigs: EvaluationConfig[] = [
   // AA-Briefcase lists 91 tasks; its cost series (totalCost) is the total for the run, so divide to get cost per task.
   { id: "briefcase-v1-1", capture: "aa-briefcase", chart: "AA-Briefcase Elo", costChart: "AA-Briefcase Elo vs. Cost per Task", eloSeries: true, costDivisor: 91 },
-  { id: "automationbench-aa", capture: "automationbench-aa", chart: "AutomationBench-AA: Score", costChart: "AutomationBench-AA: Score vs. Cost per Task" },
+  { id: "automationbench-aa", sourceTitle: "AutomationBench-AA 1.5", capture: "automationbench-aa", chart: "AutomationBench-AA: Score", costChart: "AutomationBench-AA: Score vs. Cost per Task" },
   {
     id: terminalBenchRedirect.to, capture: "terminalbench-4-1",
     chart: "Terminal-Bench 4.1: Score", costChart: "Terminal-Bench 4.1: Score vs. Cost per Task",
     definition: percentageEvaluation(terminalBenchRedirect.to, "Terminal-Bench 4.1", "https://artificialanalysis.ai/evaluations/terminalbench-4-1"),
   },
   { id: "frontiercode-2-0", capture: "frontiercode-2-0", chart: "FrontierCode-AA 2.0: Score", costChart: "FrontierCode-AA 2.0: Score vs. Cost per Task", definition: percentageEvaluation("frontiercode-2-0", "FrontierCode 2.0", "https://artificialanalysis.ai/evaluations/frontiercode-2-0") },
-  { id: "gdp-pdf", capture: "gdp-pdf", chart: "GDP.pdf: All-pass Rate", costChart: "GDP.pdf: All-pass Rate vs. Cost per Task" },
+  { id: "gdp-pdf", sourceTitle: "GDP.pdf v1.1 Benchmark", capture: "gdp-pdf", chart: "GDP.pdf v1.1: All-pass Rate", costChart: "GDP.pdf v1.1: All-pass Rate vs. Cost per Task" },
+  { id: "frontierphysics", capture: "frontierphysics", chart: "FrontierPhysics: Score", scoreMultiplier: 100, costChart: "FrontierPhysics: Score vs. Cost per Task", definition: percentageEvaluation("frontierphysics", "FrontierPhysics", "https://artificialanalysis.ai/evaluations/frontierphysics") },
   { id: "critpt", capture: "critpt", chart: "CritPt: Score", costChart: "CritPt: Score vs. Cost per Task" },
   ...critptV2Subsets.map(({ id, name, chart, url }) => ({
     id, capture: id, chart, costChart: `${chart} vs. Cost per Task`,
@@ -90,7 +93,7 @@ const evaluationConfigs: EvaluationConfig[] = [
   { id: "finance-accounting", capture: "finance-and-accounting", chart: "Artificial Analysis Finance & Accounting Index", costChart: "Artificial Analysis Finance & Accounting Index vs. Cost per Task" },
   { id: "economics-index", capture: "economics", chart: "Artificial Analysis Economics Index", costChart: "Artificial Analysis Economics Index vs. Cost per Task" },
   { id: "strategy-ops-index", capture: "strategy-and-ops", chart: "Artificial Analysis Strategy & Ops Index", costChart: "Artificial Analysis Strategy & Ops Index vs. Cost per Task" },
-  { id: "intelligence-index", capture: "artificial-analysis-intelligence-index", chart: "Artificial Analysis Intelligence Index: Score" },
+  { id: "intelligence-index", sourceTitle: "Artificial Analysis Intelligence Index v5.1", capture: "artificial-analysis-intelligence-index", chart: "Artificial Analysis Intelligence Index: Score" },
   {
     id: "aa-omniscience-business",
     capture: "omniscience-business",
@@ -123,6 +126,19 @@ const evaluationConfigs: EvaluationConfig[] = [
     },
     // The setup-to-model inventory is in docs/SWE_ATLAS_QNA_CAPTURE.md. Process this after the model evaluations.
     expectedRows: new Map([
+      ["Antigravity CLI - Gemini 4 Neon (High)", "Gemini 4 Neon (High)"],
+      ["Antigravity CLI - Gemini 4 Hydrogen (High)", "Gemini 4 Hydrogen (High)"],
+      ["Antigravity CLI - Gemini Helium (Xhigh)", "Gemini Helium (Xhigh)"],
+      ["DSH - DeepSeek V4.1 Flash 1214 (Max)", "DeepSeek V4.1 Flash 1214 (Max)"],
+      ["Antigravity CLI - Gemini Helium (High)", "Gemini Helium (High)"],
+      ["Claude Code - Claude Opus 5.5 (Medium, Default Fallback)", "Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"],
+      ["DSH - DeepSeek V4.1 Flash 1214 (High)", "DeepSeek V4.1 Flash 1214 (High)"],
+      ["Mistral Vibe - Mistral 5 Flash (Max)", "Mistral 5 Flash (Max)"],
+      ["Claude Code - ERNIE 5.5 Flash Preview", "ERNIE 5.5 Flash Preview"],
+      ["Antigravity CLI - Gemini Helium (Medium)", "Gemini Helium (Medium)"],
+      ["Mistral Vibe - Mistral 5 Nano (Max)", "Mistral 5 Nano (Max)"],
+      ["Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback)", "Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"],
+      ["Antigravity CLI - Gemini Helium (Low)", "Gemini Helium (Low)"],
       ["Antigravity CLI - Gemini 4 Neon (Xhigh)", "Gemini 4 Neon (Xhigh)"],
       ["Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback)", "Claude Fable 5.2 (Adaptive Reasoning, Xhigh Effort, Default Fallback)"],
       ["Claude Code - Claude Fable 5.2 (High, Default Fallback)", "Claude Fable 5.2 (Adaptive Reasoning, High Effort, Default Fallback)"],
@@ -160,7 +176,7 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Muse Code - Muse Ember (Max)", "Muse Ember (Max)"],
       ["Muse Code - Muse Ember 1.1 (Max)", "Muse Ember 1.1 (Max)"],
       ["Codex - GPT-6.2 Sol (Low)", "GPT-6.2 Sol (Low)"],
-      ["DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)", "DeepSeek V4.1 Flash 1017 (Max)"],
+      ["DSH - DeepSeek V4.1 Flash 1017 (Max)", "DeepSeek V4.1 Flash 1017 (Max)"],
       ["Muse Code - Muse Spark 1.3 (Max)", "Muse Spark 1.3 (Max)"],
       ["Claude Code - Step 5 Preview", "Step 5 Preview"],
       ["Codex - GPT-6.2 Astra (Low)", "GPT-6.2 Astra (Low)"],
@@ -454,6 +470,7 @@ for (const config of evaluationConfigs) {
   const withRelease = rows.filter(row => row.release).length;
   const evaluationRecord: Evaluation = {
     ...evaluation,
+    source_title: config.sourceTitle ?? evaluation.source_title,
     source_url: evaluation.source_url ?? capture.source_url,
     captured_at: capture.captured_at,
     source_asset_id: sourceAssetId,
@@ -464,7 +481,8 @@ for (const config of evaluationConfigs) {
     has_confidence_interval: withCi > 0,
     has_release_date: withRelease > 0,
     notes: config.definition?.notes
-      || `${evaluation.notes.replace(/\s*Values refreshed from (?:the )?Artificial Analysis[^]*$/, "")} Values refreshed from the Artificial Analysis evaluation page captured ${capture.captured_at} (${rows.length} models).${config.id === "intelligence-index" ? " Intelligence Index v5.0.2 re-scoring replaces v5.0.1 scores, ranks, and task costs." : ""}`.trim(),
+      || (config.sourceTitle ? `${config.sourceTitle} results captured from Artificial Analysis on ${capture.captured_at} (${rows.length} models).`
+        : `${evaluation.notes.replace(/\s*Values refreshed from (?:the )?Artificial Analysis[^]*$/, "")} Values refreshed from the Artificial Analysis evaluation page captured ${capture.captured_at} (${rows.length} models).`.trim()),
   };
   newEvaluations.push(evaluationRecord);
   newSnapshots.push({
@@ -539,16 +557,19 @@ const rebuilt: Dataset = {
 };
 const reportRows = new Map(evaluations.map(evaluation => [evaluation.display_name, evaluation.row_count]));
 const retiredNames = new Set(dataset.evaluations.filter(evaluation => retiredEvaluationIds.has(evaluation.id)).map(evaluation => evaluation.display_name));
-const terminalBench = replacedById.get(terminalBenchRedirect.to)!;
+
 const report = Array.isArray(dataset.report.evaluations)
   ? new Map<string, Record<string, unknown>>(dataset.report.evaluations
     .filter((row: Record<string, unknown>) => !retiredNames.has(String(row.name)))
     .map((row: Record<string, unknown>) => [String(row.name), reportRows.has(String(row.name)) ? { ...row, rows: reportRows.get(String(row.name)) } : row]))
   : null;
-report?.set(terminalBench.display_name, {
-  name: terminalBench.display_name, rows: terminalBench.row_count,
-  cost_labels: terminalBench.cost_label_count, precise_costs: terminalBench.precise_cost_count,
-});
+for (const evaluation of newEvaluations) {
+  report?.set(evaluation.display_name, {
+    ...report.get(evaluation.display_name),
+    name: evaluation.display_name, rows: evaluation.row_count,
+    cost_labels: evaluation.cost_label_count, precise_costs: evaluation.precise_cost_count,
+  });
+}
 rebuilt.report = {
   ...dataset.report,
   row_count: rebuilt.entries.length,
@@ -560,7 +581,11 @@ rebuilt.report = {
 // evaluation in the bundled file reads the same model names.
 const componentSource = JSON.parse(await readFile("data/aa-briefcase-components.json", "utf8")) as BriefcaseComponentsSource;
 const rubricSource = JSON.parse(await readFile("data/aa-briefcase-rubric-refresh.json", "utf8")) as BriefcaseRubricRefreshSource;
-const complete = mergeBriefcaseRubricRefresh(mergeBriefcaseComponents(rebuilt, componentSource), rubricSource);
+const profileSource = JSON.parse(await readFile("data/aa-model-profile-overlays.json", "utf8")) as AaModelProfileOverlay;
+const complete = mergeBriefcaseRubricRefresh(
+  mergeAaModelProfileOverlays(mergeBriefcaseComponents(rebuilt, componentSource), profileSource),
+  rubricSource,
+);
 
 // A Briefcase component refresh can remove a row that was present while resolving the mapping.
 const masterIdentities = new Set(complete.entries.filter(entry => !mappedEvaluationIds.has(entry.evaluation_id))

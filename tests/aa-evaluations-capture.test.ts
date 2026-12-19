@@ -27,10 +27,10 @@ function read(items: unknown[], chartSeries = seriesKey) {
   }, seriesKey);
 }
 
-test("capture without --only includes all 16 evaluation targets", () => {
+test("capture without --only includes all 17 evaluation targets", () => {
   assert.deepEqual(selectCaptureTargets([], undefined).map(target => target.key), [
     "aa-briefcase", "automationbench-aa", "terminalbench-4-1", "frontiercode-2-0", "swe-atlas-qna-aa",
-    "gdp-pdf", "critpt", "critpt-v2-full", "critpt-v2-hard", "omniscience", "omniscience-business", "mmmu-pro",
+    "gdp-pdf", "critpt", "critpt-v2-full", "critpt-v2-hard", "frontierphysics", "omniscience", "omniscience-business", "mmmu-pro",
     "finance-and-accounting", "economics", "strategy-and-ops", "artificial-analysis-intelligence-index",
   ]);
 });

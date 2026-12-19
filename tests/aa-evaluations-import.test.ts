@@ -29,7 +29,7 @@ async function importWorkspace(t: TestContext) {
   t.after(() => rm(directory, { recursive: true, force: true }));
   const data = join(directory, "data");
   await mkdir(join(data, "aa-captures"), { recursive: true });
-  for (const file of ["leaderboards.json", "aa-briefcase-components.json", "aa-briefcase-rubric-refresh.json", "intelligence-index-costs.json"]) {
+  for (const file of ["leaderboards.json", "aa-model-profile-overlays.json", "aa-briefcase-components.json", "aa-briefcase-rubric-refresh.json", "intelligence-index-costs.json"]) {
     await copyFile(new URL(`../data/${file}`, import.meta.url), join(data, file));
   }
   for (const file of await readdir(new URL("../data/aa-captures/", import.meta.url))) {
@@ -55,6 +55,39 @@ test("AA's renamed GLM-5.3-Flash (Max) keeps the master's GLM-5.3-Flash row on e
   assert.ok(!costs.records.some(record => record.name === "GLM-5.3-Flash (Max)"));
 });
 
+test("December 19 AA effort labels preserve build numbers and unrelated model names", () => {
+  for (const name of [
+    "DeepSeek V4.1 Flash 1214 (Max)", "DeepSeek V4.1 Flash 1214 (High)",
+    "Mistral 5 Flash (Max)", "Mistral 5 Nano (Max)", "Muse Glimmer 1.5 (Xhigh)",
+    ...["Minimal", "Low", "Medium", "High", "Xhigh"].map(effort => `Gemini Helium (${effort})`),
+  ]) {
+    assert.equal(canonicalModelName(name.replace(/\(.*\)$/, suffix => suffix.toLowerCase())), name);
+  }
+  for (const name of ["DeepSeek V4.1 Flash 1017 (Max)", "Muse Glimmer (High)", "Gemini 4 Neon (Xhigh)"]) {
+    assert.equal(canonicalModelName(name), name);
+  }
+});
+
+test("FrontierPhysics ranks the complete chart and the Nano profile together in percentage points", async () => {
+  const dataset = JSON.parse(await readFile("data/leaderboards.json", "utf8")) as Dataset;
+  const chart = JSON.parse(await readFile("data/aa-captures/frontierphysics.json", "utf8")).charts[0];
+  const evaluation = dataset.evaluations.find(row => row.id === "frontierphysics")!;
+  const entries = dataset.entries.filter(row => row.evaluation_id === evaluation.id);
+  assert.equal(entries.length, chart.items.length + 1);
+  assert.equal(evaluation.row_count, entries.length);
+  assert.equal(dataset.snapshots.find(row => row.id === evaluation.published_snapshot_id)?.row_count, entries.length);
+  const nano = entries.find(row => row.model === "Mistral 5 Nano (Max)")!;
+  assert.equal(nano.score_value, 0.02850096827900878 * 100);
+  assert.equal(nano.source_sheet, "Artificial Analysis model profile");
+  assert.equal(nano.cost_usd, null);
+  assert.equal(entries.find(row => row.source_rank === 1)?.score_value, chart.items[0].value * 100);
+  for (const entry of entries) {
+    assert.equal(entry.source_rank, 1 + entries.filter(other => other.score_value > entry.score_value).length);
+    assert.equal(entry.snapshot_id, evaluation.published_snapshot_id);
+  }
+  assert.equal(masterIdentityKey("Z.ai", "GLM-5.4 (Max)"), masterIdentityKey("Z AI", "GLM-5.4 (Max)"));
+});
+
 test("GPT-6.3 Astra effort labels join to distinct master rows and metrics in one family", async () => {
   const dataset = JSON.parse(await readFile("data/leaderboards.json", "utf8")) as Dataset;
   const speedSource = JSON.parse(await readFile("data/aa-model-speed.json", "utf8")) as { records: { slug: string }[] };
@@ -72,7 +105,9 @@ test("GPT-6.3 Astra effort labels join to distinct master rows and metrics in on
     assert.equal(canonicalModelName(label), name);
     assert.ok(row.cells["terminal-bench-4-1"], name);
     assert.ok(row.cells["aa-briefcase-rubric-score"], name);
-    assert.equal(getIntelligenceIndexTaskCost("OpenAI", label)?.slug, slug);
+    // v5.1 no longer includes Persistent. Other benchmarks still distinguish it from Max.
+    assert.equal(Boolean(row.cells["intelligence-index"]), effort !== "Persistent");
+    assert.equal(getIntelligenceIndexTaskCost("OpenAI", label)?.slug, effort === "Persistent" ? undefined : slug);
     const capturedSpeed = speedSource.records.find(record => record.slug === slug);
     assert.equal(getModelSpeed("OpenAI", label)?.slug, capturedSpeed?.slug);
   }
@@ -464,7 +499,7 @@ test("SWE-Atlas-QnA imports only the documented master models and preserves the 
   assert.deepEqual(dataset.entries.filter(entry => entry.evaluation_id !== id), baseline.entries);
   assert.deepEqual(dataset.models, baseline.models);
   assert.deepEqual(dataset.providers, baseline.providers);
-  assert.equal(dataset.report.evaluation_count, 20);
+  assert.equal(dataset.report.evaluation_count, 21);
 
   const entries = dataset.entries.filter(entry => entry.evaluation_id === id);
   assert.deepEqual(entries.map(entry => entry.model).sort(), [...mappings.values()].sort());

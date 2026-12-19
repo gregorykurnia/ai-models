@@ -19,10 +19,11 @@ const pages = [
     key: "swe-atlas-qna-aa", url: "https://artificialanalysis.ai/agents/coding",
     scoreCharts: ["SWE-Atlas-QnA-AA: Score"], breakdownSeries: "swe-atlas-qna",
   },
-  { key: "gdp-pdf", url: "https://artificialanalysis.ai/evaluations/gdp-pdf", scoreCharts: ["GDP.pdf: All-pass Rate"] },
+  { key: "gdp-pdf", url: "https://artificialanalysis.ai/evaluations/gdp-pdf", scoreCharts: ["GDP.pdf v1.1: All-pass Rate"] },
   { key: "critpt", url: "https://artificialanalysis.ai/evaluations/critpt", scoreCharts: ["CritPt: Score"] },
   { key: "critpt-v2-full", url: "https://artificialanalysis.ai/evaluations/critpt-v2", scoreCharts: ["CritPt v2: Score"] },
   { key: "critpt-v2-hard", url: "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard", scoreCharts: ["CritPt v2 (Hard Subset): Score"] },
+  { key: "frontierphysics", url: "https://artificialanalysis.ai/evaluations/frontierphysics", scoreCharts: ["FrontierPhysics: Score"] },
   {
     key: "omniscience", url: "https://artificialanalysis.ai/evaluations/omniscience",
     scoreCharts: ["AA-Omniscience v1.1: Net Score", "AA-Omniscience Accuracy"],

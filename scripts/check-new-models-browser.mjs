@@ -18,7 +18,29 @@ const gptModelNames=["Astra","Sol"].flatMap(family=>
 );
 const gpt63ModelNames=["Low","Medium","High","Xhigh","Max","Persistent"].map(effort=>`GPT-6.3 Astra (${effort})`);
 const neonModelNames=["Xhigh","High","Medium","Low"].map(effort=>`Gemini 4 Neon (${effort})`);
+const dec19Names=[
+  "DeepSeek V4.1 Flash 1214 (High)",
+  "DeepSeek V4.1 Flash 1214 (Max)",
+  "Mistral 5 Flash (Max)",
+  "Mistral 5 Nano (Max)",
+  "Gemini Helium (Minimal)",
+  "Gemini Helium (Low)",
+  "Gemini Helium (Medium)",
+  "Gemini Helium (High)",
+  "Gemini Helium (Xhigh)",
+  "Muse Glimmer 1.5 (Xhigh)",
+];
 const modelSets={
+  dec19:{
+    audit:"DEC19_COVERAGE.md",
+    names:dec19Names,
+    allNames:dec19Names,
+    pattern:/^(?:DeepSeek V4\.1 Flash 1214|Mistral 5 (?:Flash|Nano)|Gemini Helium|Muse Glimmer 1\.5)(?: |$)/i,
+    provider:name=>name.startsWith("Gemini")?"Google":name.startsWith("Muse")?"Meta":name.split(" ")[0],
+    groups:[["DeepSeek V4.1 Flash 1214","deepseek-1214",2],["Mistral 5 Flash","mistral-flash",1],
+      ["Mistral 5 Nano","mistral-nano",1],["Gemini Helium","helium",5],["Muse Glimmer 1.5","glimmer-1-5",1]],
+    screenshots:["intelligence-index","frontierphysics"],
+  },
   hydrogen:{
     audit:"GEMINI_4_HYDROGEN_QWEN4_COVERAGE.md",
     names:newModelNames,
@@ -103,8 +125,12 @@ export function newModelsExpectations(dataset,coverage,setName="hydrogen"){
   });
   const index=evaluations.find(({evaluation})=>evaluation.id==="intelligence-index");
   assert(index,"bundled Intelligence Index exists");
-  assert.deepEqual(index.entries.map(entry=>entry.model).sort(),canonicalNames,"all canonical configurations in the bundled index");
-  return {expected:index.entries,evaluations:setName==="hydrogen"?evaluations.filter(({entries})=>entries.length):evaluations};
+  // Index v5.1 omits some configurations that remain in the master. Keep Index order where available.
+  const expected=[...index.entries];
+  for(const name of canonicalNames){
+    if(!expected.some(entry=>entry.model===name))expected.push(familyEntries.find(entry=>entry.model===name));
+  }
+  return {expected,evaluations:setName==="hydrogen"?evaluations.filter(({entries})=>entries.length):evaluations};
 }
 
 // Optional focused pass for check-master-browser.mjs (node --import tsx).
@@ -540,7 +566,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:width===390?844:1000});
     await page.goto(`${baseUrl}/about/data`);
-    const refreshText=setName==="neon"
+    const refreshText=setName==="neon"||setName==="dec19"
       ?`${date} Artificial Analysis refresh supplies ${dataset.evaluations.length} evaluation leaderboards`
       :`captured from Artificial Analysis on ${date}.`;
     assert((await page.locator(".ui-page-header").innerText()).includes(refreshText),`about data: displays ${date}`);

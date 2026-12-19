@@ -1,6 +1,23 @@
 {
-  "captured_at": "2026-10-08",
+  "captured_at": "2026-12-19",
   "source_title": "Artificial Analysis model profile overlay",
-  "notes": "Superseded by data/aa-captures; the evaluation captures now include these models. Kept empty so no profile rows are merged.",
-  "models": []
+  "notes": "The FrontierPhysics chart omits Mistral 5 Nano (Max). Its profile lists the score in initialModels[].frontierphysics. Converted to percentage points.",
+  "models": [
+    {
+      "profile_id": "50945556-858a-4154-83e5-8a9d0a211eae",
+      "profile_url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+      "provider": "Mistral",
+      "name": "Mistral 5 Nano (Max)",
+      "release_date": "2026-12-17",
+      "scores": {
+        "frontierphysics": {
+          "score": 2.850096827900878
+        }
+      },
+      "metadata": {
+        "frontierphysics": 0.02850096827900878,
+        "intelligence_index_cost_per_task_usd": 0.5622542238039617
+      }
+    }
+  ]
 }

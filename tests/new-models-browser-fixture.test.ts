@@ -15,10 +15,10 @@ const [audit, gptAudit, neonAudit] = await Promise.all([hydrogenReport, gptRepor
 test("browser fixture includes all audit rows and all three merged Briefcase component evaluations", () => {
   const { expected, evaluations } = newModelsExpectations(dataset, audit);
   assert.equal(expected.length, 7);
-  assert.equal(evaluations.length, 20);
-  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.filter(entry => newModelNames.includes(entry.model)).length, 0), 105);
+  assert.equal(evaluations.length, 21);
+  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.filter(entry => newModelNames.includes(entry.model)).length, 0), 106);
   assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === "swe-atlas-qna-aa")?.entries.map(entry => entry.model).sort(), [
-    "Gemini 4 Argon (High)", "Gemini 4 Hydrogen (Xhigh)",
+    "Gemini 4 Argon (High)", "Gemini 4 Hydrogen (High)", "Gemini 4 Hydrogen (Xhigh)",
   ]);
   for (const id of ["aa-briefcase-rubric-score", "aa-briefcase-analytical-quality-elo", "aa-briefcase-presentation-elo"]) {
     assert.equal(evaluations.find(({ evaluation }) => evaluation.id === id)?.entries.length, 7);
@@ -77,8 +77,8 @@ test("browser fixture fails on an omitted evaluation or a stale audited rank", (
 test("GPT-6.2 browser fixture keeps empty CritPt and the Astra-only MMMU-Pro for browser checks", () => {
   const { expected, evaluations } = newModelsExpectations(dataset, gptAudit, "gpt-6.2");
   assert.equal(expected.length, 10);
-  assert.equal(evaluations.length, 20);
-  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 185);
+  assert.equal(evaluations.length, 21);
+  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 170);
   assert.equal(evaluations.find(({ evaluation }) => evaluation.id === "swe-atlas-qna-aa")?.entries.length, 10);
   assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === "critpt")?.entries, []);
   const mmmu = evaluations.find(({ evaluation }) => evaluation.id === "mmmu-pro")?.entries;
@@ -90,7 +90,7 @@ test("GPT-6.2 browser fixture fails on changed ranks, duplicate rows, and unexpe
   const original = dataset.entries.find(entry => entry.evaluation_id === "intelligence-index" && entry.model === "GPT-6.2 Sol (Max)")!;
   const wrongRank = gptAudit.replace(/(^\| Intelligence Index \|.*? \| )([\d.]+) \(#\d+\)/m, "$1$2 (#999)");
   assert.notEqual(wrongRank, gptAudit);
-  assert.throws(() => newModelsExpectations(dataset, wrongRank, "gpt-6.2"), /intelligence-index: GPT-6.2 Astra \(Low\) score and rank agree with audit/);
+  assert.throws(() => newModelsExpectations(dataset, wrongRank, "gpt-6.2"), /intelligence-index: GPT-6.2 Sol \(Low\) score and rank agree with audit/);
   for (const [model, error] of [
     [original.model, /intelligence-index: duplicate GPT-6.2 Sol/],
     ["gpt-6.2 Sol (Max)", /gpt-6.2: exact canonical family variants/],
@@ -104,10 +104,10 @@ test("Neon browser fixture includes four efforts, Business and the full evaluati
   const { expected, evaluations } = newModelsExpectations(dataset, neonAudit, "neon");
   const names = ["Xhigh", "High", "Medium", "Low"].map(effort => `Gemini 4 Neon (${effort})`);
   assert.deepEqual(expected.map(entry => entry.model), names);
-  assert.equal(evaluations.length, 20);
-  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 69);
+  assert.equal(evaluations.length, 21);
+  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 74);
   assert.deepEqual(evaluations.filter(({ entries }) => !entries.length).map(({ evaluation }) => evaluation.id).sort(), ["critpt", "mmmu-pro"]);
-  assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === "swe-atlas-qna-aa")?.entries.map(entry => entry.model), names.slice(0, 1));
+  assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === "swe-atlas-qna-aa")?.entries.map(entry => entry.model), names.slice(0, 2));
   assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === "aa-omniscience-business")?.entries.map(entry => entry.model), names);
 });
 
@@ -122,5 +122,18 @@ test("Neon browser fixture rejects missing, blank and duplicate Business rows an
     [`Gemini 4 Neon (${"Unknown".repeat(100)})`, dataset.entries, /neon: exact canonical family variants/],
   ] as const) {
     assert.throws(() => newModelsExpectations({ ...dataset, entries: [...entries, { ...original, model }] }, neonAudit, "neon"), error);
+  }
+});
+
+test("December 19 coverage matches the browser fixture and keeps earlier builds separate", async () => {
+  await runAudit(cwd, "--set", "dec19");
+  const coverage = await readFile(join(cwd, "docs/DEC19_COVERAGE.md"), "utf8");
+  const { expected, evaluations } = newModelsExpectations(dataset, coverage, "dec19");
+  assert.equal(expected.length, 10);
+  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 191);
+  assert.equal(evaluations.find(({ evaluation }) => evaluation.id === "frontierphysics")?.entries.length, 10);
+  for (const name of ["DeepSeek V4.1 Flash 1017 (Max)", "DeepSeek V4.1 Flash 1017 (High)", "Muse Glimmer (High)"]) {
+    assert(dataset.entries.some(entry => entry.model === name));
+    assert(!expected.some(entry => entry.model === name));
   }
 });

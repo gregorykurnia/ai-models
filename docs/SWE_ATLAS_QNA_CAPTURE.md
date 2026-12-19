@@ -14,10 +14,26 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **11 Dec 2026.** **Select all** shows **49 of 49 models**. All 42 previous setups keep their scores. Five new Codex runs map to GPT-6.3 Astra Low, Medium, High, Xhigh and Max. The source has no Persistent run for this benchmark. The two new GitHub Copilot runs use Microsoft MAI Code models that appear only in the Coding Agent Index. Their scores are in the capture and the table below. The 47 mapped setups determine the leaderboard ranks.
 
+**19 Dec 2026.** AA lists 63 setups. The 49 previous scores are unchanged, with DeepSeek Harness renamed DSH. Of the 14 additions, 13 have a matching master row. Kimi K3.1 Pro (High) appears only on the agent chart, so it stays separate from the original Kimi K3.1 Pro. The 60 mapped setups determine ranks.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |
 | --- | ---: | --- |
+| Antigravity CLI - Gemini 4 Neon (High) | 59.4086% | Gemini 4 Neon (High) |
+| Antigravity CLI - Gemini 4 Hydrogen (High) | 54.5699% | Gemini 4 Hydrogen (High) |
+| Antigravity CLI - Gemini Helium (Xhigh) | 51.0753% | Gemini Helium (Xhigh) |
+| DSH - DeepSeek V4.1 Flash 1214 (Max) | 63.4409% | DeepSeek V4.1 Flash 1214 (Max) |
+| Antigravity CLI - Gemini Helium (High) | 45.9677% | Gemini Helium (High) |
+| Claude Code - Claude Opus 5.5 (Medium, Default Fallback) | 60.4839% | Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) |
+| DSH - DeepSeek V4.1 Flash 1214 (High) | 59.4086% | DeepSeek V4.1 Flash 1214 (High) |
+| Mistral Vibe - Mistral 5 Flash (Max) | 57.5269% | Mistral 5 Flash (Max) |
+| Kimi Code CLI - Kimi K3.1 Pro (High) | 57.2581% | — |
+| Claude Code - ERNIE 5.5 Flash Preview | 54.8387% | ERNIE 5.5 Flash Preview |
+| Antigravity CLI - Gemini Helium (Medium) | 30.6452% | Gemini Helium (Medium) |
+| Mistral Vibe - Mistral 5 Nano (Max) | 48.3871% | Mistral 5 Nano (Max) |
+| Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback) | 42.4731% | Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) |
+| Antigravity CLI - Gemini Helium (Low) | 19.0860% | Gemini Helium (Low) |
 | Antigravity CLI - Gemini 4 Neon (Xhigh) | 67.7419% | Gemini 4 Neon (Xhigh) |
 | Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback) | 62.0968% | Claude Fable 5.2 (Adaptive Reasoning, Xhigh Effort, Default Fallback) |
 | Claude Code - Claude Fable 5.2 (High, Default Fallback) | 61.8280% | Claude Fable 5.2 (Adaptive Reasoning, High Effort, Default Fallback) |
@@ -57,7 +73,7 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Muse Code - Muse Ember 1.1 (Max) | 61.2903% | Muse Ember 1.1 (Max) |
 | GitHub Copilot - MAI Code 2 | 56.4516% | — |
 | Codex - GPT-6.2 Sol (Low) | 42.4731% | GPT-6.2 Sol (Low) |
-| DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max) | 61.5591% | DeepSeek V4.1 Flash 1017 (Max) |
+| DSH - DeepSeek V4.1 Flash 1017 (Max) | 61.5591% | DeepSeek V4.1 Flash 1017 (Max) |
 | Muse Code - Muse Spark 1.3 (Max) | 58.6022% | Muse Spark 1.3 (Max) |
 | Claude Code - Step 5 Preview | 58.6022% | Step 5 Preview |
 | Codex - GPT-6.2 Astra (Low) | 36.2903% | GPT-6.2 Astra (Low) |

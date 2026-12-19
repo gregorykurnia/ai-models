@@ -42,6 +42,7 @@ const masterEvaluationOrder=[
   "critpt",
   "critpt-v2-full",
   "critpt-v2-hard",
+  "frontierphysics",
   "mmmu-pro",
   "gdp-pdf",
   "aa-omniscience-accuracy",
@@ -125,7 +126,9 @@ export function masterIdentityKey(provider:string,model:string){
     .replace(/\(reasoning,\s*(persistent|max|xhigh|high|medium|low) effort\)/g,"($1)")
     .replace(/\(non-reasoning,\s*(persistent|max|xhigh|high|medium|low) effort\)/g,"(non-reasoning, $1)")
     .replace(/\s+/g," ").trim();
-  return `${provider.toLowerCase().replace(/\s+/g," ").trim()}\u0000${canonicalModel}`;
+  // AA renamed Z AI to Z.ai. Retain the original key for saved models and older captures.
+  const providerKey=provider.toLowerCase().replace(/\s+/g," ").trim();
+  return `${providerKey==="z.ai"?"z ai":providerKey}\u0000${canonicalModel}`;
 }
 
 export function aggregateMaster(evaluations:Evaluation[],entries:Entry[],intelligenceIndexCosts:ReadonlyMap<string,IntelligenceIndexTaskCost|null>=new Map(),modelSpeeds:ReadonlyMap<string,ModelSpeed|null>=new Map()){

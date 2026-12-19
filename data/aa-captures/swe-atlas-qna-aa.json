@@ -1,14 +1,14 @@
 {
  "key": "swe-atlas-qna-aa",
  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
- "captured_at": "2026-12-11",
+ "captured_at": "2026-12-19",
  "selectors": 1,
  "charts": [
   {
    "title": "SWE-Atlas-QnA-AA: Score",
    "seriesKey": "swe-atlas-qna",
    "selectorLabels": [
-    "49 of 49 models"
+    "63 of 63 models"
    ],
    "items": [
     {
@@ -82,6 +82,15 @@
      "creatorName": "OpenAI",
      "modelName": "GPT-6.3 Astra (Max)",
      "effort": "max"
+    },
+    {
+     "id": "f948d81fa1db740316fb944419e33fd8",
+     "name": "Antigravity CLI - Gemini 4 Neon (High)",
+     "value": 0.594086021505376,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini 4 Neon (High)",
+     "effort": "high"
     },
     {
      "id": "e9150db5061429910b5341e4f8bdc7a1",
@@ -192,6 +201,24 @@
      "effort": "max"
     },
     {
+     "id": "eda1b3d9096e5f5cda6b3b4b4228d387",
+     "name": "Antigravity CLI - Gemini 4 Hydrogen (High)",
+     "value": 0.545698924731183,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini 4 Hydrogen (High)",
+     "effort": "high"
+    },
+    {
+     "id": "e6d81713c081507d87f06f0f1f530544",
+     "name": "Antigravity CLI - Gemini Helium (Xhigh)",
+     "value": 0.510752688172043,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini Helium (Xhigh)",
+     "effort": "xhigh"
+    },
+    {
      "id": "8c895278ebc286c44186261ca2b8ec96",
      "name": "Codex - GPT-6.3 Astra (Medium)",
      "value": 0.467741935483871,
@@ -217,6 +244,15 @@
      "creatorName": "OpenAI",
      "modelName": "GPT-6.2 Astra (Medium)",
      "effort": "medium"
+    },
+    {
+     "id": "d20d174e8840a19217422250b19d1368",
+     "name": "DSH - DeepSeek V4.1 Flash 1214 (Max)",
+     "value": 0.634408602150538,
+     "agentCreator": "DeepSeek",
+     "creatorName": "DeepSeek",
+     "modelName": "DeepSeek V4.1 Flash 1214 (Max)",
+     "effort": "max"
     },
     {
      "id": "1fece3eef716cd9668b972cced54606c",
@@ -264,6 +300,33 @@
      "effort": "high"
     },
     {
+     "id": "2f5da45a001605bc8eb5cc075b9d05b8",
+     "name": "Antigravity CLI - Gemini Helium (High)",
+     "value": 0.459677419354839,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini Helium (High)",
+     "effort": "high"
+    },
+    {
+     "id": "50bbc9b99245e3d4c258a6fbd7af8575",
+     "name": "Claude Code - Claude Opus 5.5 (Medium, Default Fallback)",
+     "value": 0.604838709677419,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.5 (Medium, Default Fallback)",
+     "effort": "medium"
+    },
+    {
+     "id": "f2a45db5e76fe3bbb8d860dd7a5d63a2",
+     "name": "DSH - DeepSeek V4.1 Flash 1214 (High)",
+     "value": 0.594086021505376,
+     "agentCreator": "DeepSeek",
+     "creatorName": "DeepSeek",
+     "modelName": "DeepSeek V4.1 Flash 1214 (High)",
+     "effort": "high"
+    },
+    {
      "id": "f9ae65b1cb63ed0a2f249b75a6f9d0fc",
      "name": "Muse Code - Muse Ember 1.1 (Max)",
      "value": 0.612903225806452,
@@ -300,6 +363,15 @@
      "effort": "max"
     },
     {
+     "id": "e901ef6a925017029331f3708efa9146",
+     "name": "Mistral Vibe - Mistral 5 Flash (Max)",
+     "value": 0.575268817204301,
+     "agentCreator": "Mistral",
+     "creatorName": "Mistral",
+     "modelName": "Mistral 5 Flash (Max)",
+     "effort": "max"
+    },
+    {
      "id": "7989f86ae8d744efb7608655672ab296",
      "name": "Grok Build - Grok 4.7 (Xhigh)",
      "value": 0.629032258064516,
@@ -322,7 +394,7 @@
      "name": "OpenCode - GLM-5.3 (Max)",
      "value": 0.586021505376344,
      "agentCreator": "OpenCode",
-     "creatorName": "Z AI",
+     "creatorName": "Z.ai",
      "modelName": "GLM-5.3 (Max)",
      "effort": "max"
     },
@@ -334,6 +406,15 @@
      "creatorName": "Meta",
      "modelName": "Muse Ember (Max)",
      "effort": "max"
+    },
+    {
+     "id": "d2f54148e4c482373e6da4230a464711",
+     "name": "Kimi Code CLI - Kimi K3.1 Pro (High)",
+     "value": 0.57258064516129,
+     "agentCreator": "Kimi",
+     "creatorName": "Kimi",
+     "modelName": "Kimi K3.1 Pro (High)",
+     "effort": "high"
     },
     {
      "id": "018a76df24f4269c568214cea47695e6",
@@ -355,7 +436,7 @@
     },
     {
      "id": "4553886307abc03b6a785a5e0a54bcec",
-     "name": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
+     "name": "DSH - DeepSeek V4.1 Flash 1017 (Max)",
      "value": 0.615591397849462,
      "agentCreator": "DeepSeek",
      "creatorName": "DeepSeek",
@@ -366,8 +447,8 @@
      "id": "d04b23380964b9c6f01543ad9c6ae5cf",
      "name": "ZCode - GLM-5.3-Flash (Max)",
      "value": 0.545698924731183,
-     "agentCreator": "Z AI",
-     "creatorName": "Z AI",
+     "agentCreator": "Z.ai",
+     "creatorName": "Z.ai",
      "modelName": "GLM-5.3-Flash (Max)",
      "effort": "max"
     },
@@ -399,6 +480,15 @@
      "effort": "low"
     },
     {
+     "id": "79f7a4eb55eacb3274109fe6f099ebcb",
+     "name": "Claude Code - ERNIE 5.5 Flash Preview",
+     "value": 0.548387096774194,
+     "agentCreator": "Anthropic",
+     "creatorName": "Baidu",
+     "modelName": "ERNIE 5.5 Flash Preview",
+     "effort": "high"
+    },
+    {
      "id": "bfc98a2316b83cc166359582d5a49452",
      "name": "Codex - GPT-6.3 Astra (Low)",
      "value": 0.327956989247312,
@@ -408,6 +498,15 @@
      "effort": "low"
     },
     {
+     "id": "1565d634ee3ad94edd4724e6f8cbd0e6",
+     "name": "Antigravity CLI - Gemini Helium (Medium)",
+     "value": 0.306451612903226,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini Helium (Medium)",
+     "effort": "medium"
+    },
+    {
      "id": "6e872dc3aa0bc90635d8ae831e28f074",
      "name": "Claude Code - Qwen3.8 Max",
      "value": 0.561827956989248,
@@ -415,6 +514,15 @@
      "creatorName": "Alibaba",
      "modelName": "Qwen3.8 Max",
      "effort": null
+    },
+    {
+     "id": "0596a32a5c7349729a6ea0404d0635a9",
+     "name": "Mistral Vibe - Mistral 5 Nano (Max)",
+     "value": 0.483870967741936,
+     "agentCreator": "Mistral",
+     "creatorName": "Mistral",
+     "modelName": "Mistral 5 Nano (Max)",
+     "effort": "max"
     },
     {
      "id": "da3088d1680debe97b7b536e6908c548",
@@ -435,6 +543,15 @@
      "effort": "max"
     },
     {
+     "id": "45dbb3a650507c245c8c41f002b48efb",
+     "name": "Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "value": 0.424731182795699,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "effort": "medium"
+    },
+    {
      "id": "44059b1749b7773326c3ee04acbfaba2",
      "name": "Codex - GPT-6 Luna (Max)",
      "value": 0.384408602150538,
@@ -451,6 +568,15 @@
      "creatorName": "Reflection",
      "modelName": "Beam 1.0",
      "effort": null
+    },
+    {
+     "id": "3ce0ef67d90f20b548ea364d86088124",
+     "name": "Antigravity CLI - Gemini Helium (Low)",
+     "value": 0.190860215053763,
+     "agentCreator": "Google",
+     "creatorName": "Google",
+     "modelName": "Gemini Helium (Low)",
+     "effort": "low"
     }
    ]
   }
