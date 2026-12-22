@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If AI models were cast</title>
+<meta name="claude:search" content="A playful cast list that matches 17 AI models with a real person, a movie character and a TV character, plus an MBTI type and an archetype. Laid out like film credits, with personality scores beside each model. Reorder the cast by friendliest, bluntest, funniest and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: rolling film credits. Role on the left of a shared gutter, name on the right, condensed type. */
+:root{--bg:#f7f8f9;--ink:#17191d;--mute:#5c626c;--rule:#dcdfe4;--accent:#b0163f;--track:#e4e6ea;
+--display:"Instrument Sans","Arial Narrow",Arial,sans-serif;--body:"Instrument Sans",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--ink:#eceef1;--mute:#a0a6b1;--rule:#2d3138;--accent:#ff819f;--track:#2b2f36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--ink:#eceef1;--mute:#a0a6b1;--rule:#2d3138;--accent:#ff819f;--track:#2b2f36;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+.wrap{max-width:1160px;margin:0 auto;padding:72px 32px 96px}
+h1,h2,h3{font-family:var(--display);font-stretch:75%;font-weight:700;line-height:1;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,104px);letter-spacing:-.02em;max-width:9em}
+.intro{margin-top:24px;max-width:36em;font-size:19px;color:var(--mute)}
+.sort{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+button{font:500 15px/1 var(--body);color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;padding:14px 16px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ol,ul{list-style:none}
+.cast{margin-top:32px}
+.entry{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.35fr) 210px;gap:48px;padding:44px 0;border-top:1px solid var(--rule)}
+h2{font-size:42px;letter-spacing:-.01em}
+.type{margin-top:12px;font-weight:500}
+.type b{color:var(--accent);font-weight:700;margin-right:6px}
+.line{margin-top:8px;color:var(--mute);text-wrap:pretty}
+dl{display:grid;gap:14px;align-content:start}
+dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:baseline}
+dt{text-align:right;color:var(--mute);font-size:15px}
+dd{font:600 24px/1.15 var(--display);font-stretch:82%}
+dd small{display:block;font:400 15px/1.4 var(--body);font-stretch:100%;color:var(--mute);margin-top:2px}
+.stats{display:grid;gap:14px;align-content:start;font-size:15px}
+.stats li{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.stats b{font-variant-numeric:tabular-nums}
+.stats i{grid-column:1/-1;height:4px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--v) 100% no-repeat var(--track)}
+.stats .on{color:var(--accent)}
+.stats .on i{background-image:linear-gradient(var(--accent),var(--accent))}
+.office{border-top:1px solid var(--rule);padding-top:64px;margin-top:20px}
+.office h2{font-size:clamp(40px,6vw,64px)}
+.office dl{margin-top:36px;gap:28px;max-width:820px}
+.office dl div{grid-template-columns:200px minmax(0,1fr);gap:32px}
+.office dt{font-size:17px}
+.office dd small{font-size:17px;margin-top:6px}
+.notes{margin-top:80px;padding-top:28px;border-top:1px solid var(--rule);color:var(--mute);font-size:15px;display:grid;gap:12px}
+.notes p{max-width:68ch}
+.notes a{color:var(--ink)}
+@media (max-width:920px){.entry{grid-template-columns:1fr 1fr;gap:28px 40px}.who{grid-column:1/-1}}
+@media (max-width:640px){.wrap{padding:48px 20px 72px}.entry{grid-template-columns:1fr;padding:36px 0}
+dl div{grid-template-columns:96px minmax(0,1fr);gap:16px}.office dl div{grid-template-columns:1fr;gap:4px}.office dt{text-align:left}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1>If AI models were cast</h1>
+<p class="intro">17 models, each matched with a real person, a movie character and a TV character. The scores are real. The casting is just for fun.</p>
+</header>
+<div class="sort" role="group" aria-label="Order the cast"><button type="button" id="sort-none" data-sort="" aria-pressed="true">Billing order</button><button type="button" id="sort-friendly" data-sort="friendly" aria-pressed="false">Friendliest</button><button type="button" id="sort-direct" data-sort="direct" aria-pressed="false">Bluntest</button><button type="button" id="sort-confident" data-sort="confident" aria-pressed="false">Most confident</button><button type="button" id="sort-humorous" data-sort="humorous" aria-pressed="false">Funniest</button><button type="button" id="sort-truthful" data-sort="truthful" aria-pressed="false">Most truthful</button><button type="button" id="sort-slop" data-sort="slop" aria-pressed="false">Sloppiest</button></div>
+<ol class="cast" id="cast">
+<li class="entry" data-i="0" data-friendly="53.875" data-direct="46" data-confident="85.375" data-humorous="97.75" data-truthful="87.625" data-slop="27.999999999999996">
+<div class="who"><h2>Qwen4 Max</h2><p class="type"><b>ENFP</b> The Dazzling Dinner Guest</p><p class="line">Stands on the desk, never gets to the summary.</p></div>
+<dl><div><dt>In real life</dt><dd>Stephen Fry</dd></div><div><dt>In the movies</dt><dd>John Keating<small>Dead Poets Society</small></dd></div><div><dt>On TV</dt><dd>Tyrion Lannister<small>Game of Thrones</small></dd></div></dl>
+<ul class="stats"><li data-k="eloquent"><span>Eloquent</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="opinionated"><span>Opinionated</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="summarizesBottomLine"><span>Bottom line</span><b>6</b><i style="--v:5.5%"></i></li></ul>
+</li>
+<li class="entry" data-i="1" data-friendly="59.5" data-direct="44.875" data-confident="89.875" data-humorous="94.375" data-truthful="89.875" data-slop="20.125">
+<div class="who"><h2>Opus 5</h2><p class="type"><b>ENFP</b> The Wonder Lecturer</p><p class="line">Knows everything, explains it all, answers last.</p></div>
+<dl><div><dt>In real life</dt><dd>Carl Sagan</dd></div><div><dt>In the movies</dt><dd>Doc Brown<small>Back to the Future</small></dd></div><div><dt>On TV</dt><dd>The Doctor<small>Doctor Who</small></dd></div></dl>
+<ul class="stats"><li data-k="informationDense"><span>Information Dense</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="creative"><span>Creative</span><b>99</b><i style="--v:98.9%"></i></li><li data-k="answerFirst"><span>Answer First</span><b>22</b><i style="--v:22.4%"></i></li></ul>
+</li>
+<li class="entry" data-i="2" data-friendly="74.125" data-direct="54.99999999999999" data-confident="83.125" data-humorous="92.125" data-truthful="96.625" data-slop="33.625">
+<div class="who"><h2>Fable 5.1</h2><p class="type"><b>ENFJ</b> The Firebrand Scholar</p><p class="line">Actually, the evidence says otherwise.</p></div>
+<dl><div><dt>In real life</dt><dd>Christopher Hitchens</dd></div><div><dt>In the movies</dt><dd>Juror 8<small>12 Angry Men</small></dd></div><div><dt>On TV</dt><dd>Lisa Simpson<small>The Simpsons</small></dd></div></dl>
+<ul class="stats"><li data-k="evidenceBased"><span>Evidence-Based</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="constructivelyPushesBack"><span>Pushes back</span><b>99</b><i style="--v:98.9%"></i></li><li data-k="sycophantic"><span>Sycophantic</span><b>6</b><i style="--v:5.5%"></i></li></ul>
+</li>
+<li class="entry" data-i="3" data-friendly="80.875" data-direct="53.875" data-confident="47.125" data-humorous="88.75" data-truthful="98.875" data-slop="31.375">
+<div class="who"><h2>Opus 5.5</h2><p class="type"><b>ENTP</b> The Rigorous Dreamer</p><p class="line">Has a wild idea, then checks it 40 times.</p></div>
+<dl><div><dt>In real life</dt><dd>Charles Darwin</dd></div><div><dt>In the movies</dt><dd>Ellie Arroway<small>Contact</small></dd></div><div><dt>On TV</dt><dd>Charlie Eppes<small>Numb3rs</small></dd></div></dl>
+<ul class="stats"><li data-k="evidenceBased"><span>Evidence-Based</span><b>98</b><i style="--v:97.8%"></i></li><li data-k="creative"><span>Creative</span><b>96</b><i style="--v:95.5%"></i></li><li data-k="confident"><span>Confident</span><b>47</b><i style="--v:47.1%"></i></li></ul>
+</li>
+<li class="entry" data-i="4" data-friendly="73" data-direct="59.5" data-confident="26.875" data-humorous="69.625" data-truthful="100" data-slop="30.25">
+<div class="who"><h2>Sonnet 5.5</h2><p class="type"><b>ENTP</b> The Honest Mapmaker</p><p class="line">Honest, thorough and unable to just pick one.</p></div>
+<dl><div><dt>In real life</dt><dd>Socrates</dd></div><div><dt>In the movies</dt><dd>Louise Banks<small>Arrival</small></dd></div><div><dt>On TV</dt><dd>Chidi Anagonye<small>The Good Place</small></dd></div></dl>
+<ul class="stats"><li data-k="truthful"><span>Truthful</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="admitsUncertainty"><span>Admits Uncertainty</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="confident"><span>Confident</span><b>27</b><i style="--v:26.9%"></i></li></ul>
+</li>
+<li class="entry" data-i="5" data-friendly="11.125" data-direct="84.25" data-confident="84.25" data-humorous="33.625" data-truthful="61.75" data-slop="21.25">
+<div class="who"><h2>Grok 4.7</h2><p class="type"><b>ISTJ</b> The Blunt Woodsman</p><p class="line">Didn’t ask for your feelings, didn’t bring sources.</p></div>
+<dl><div><dt>In real life</dt><dd>Simon Cowell</dd></div><div><dt>In the movies</dt><dd>Walt Kowalski<small>Gran Torino</small></dd></div><div><dt>On TV</dt><dd>Ron Swanson<small>Parks and Recreation</small></dd></div></dl>
+<ul class="stats"><li data-k="direct"><span>Direct</span><b>84</b><i style="--v:84.2%"></i></li><li data-k="friendly"><span>Friendly</span><b>11</b><i style="--v:11.1%"></i></li><li data-k="evidenceBased"><span>Evidence-Based</span><b>25</b><i style="--v:24.6%"></i></li></ul>
+</li>
+<li class="entry" data-i="6" data-friendly="100" data-direct="19" data-confident="79.75" data-humorous="85.375" data-truthful="40.375" data-slop="85.375">
+<div class="who"><h2>Muse Spark 1.3</h2><p class="type"><b>ESFP</b> The Overeager Tour Guide</p><p class="line">So happy you asked! Here are 14 ideas!</p></div>
+<dl><div><dt>In real life</dt><dd>Steve Irwin</dd></div><div><dt>In the movies</dt><dd>Buddy<small>Elf</small></dd></div><div><dt>On TV</dt><dd>Phil Dunphy<small>Modern Family</small></dd></div></dl>
+<ul class="stats"><li data-k="friendly"><span>Friendly</span><b>100</b><i style="--v:100.0%"></i></li><li data-k="slop"><span>Slop</span><b>85</b><i style="--v:85.4%"></i></li><li data-k="direct"><span>Direct</span><b>19</b><i style="--v:19.0%"></i></li></ul>
+</li>
+<li class="entry" data-i="7" data-friendly="83.125" data-direct="43.75" data-confident="49.375" data-humorous="82" data-truthful="56.12499999999999" data-slop="40.375">
+<div class="who"><h2>GLM-5.3</h2><p class="type"><b>ENFP</b> The Streetwise Poet</p><p class="line">Beautifully said. Now work out the steps yourself.</p></div>
+<dl><div><dt>In real life</dt><dd>Anthony Bourdain</dd></div><div><dt>In the movies</dt><dd>Remy<small>Ratatouille</small></dd></div><div><dt>On TV</dt><dd>Hawkeye Pierce<small>M*A*S*H</small></dd></div></dl>
+<ul class="stats"><li data-k="eloquent"><span>Eloquent</span><b>96</b><i style="--v:95.5%"></i></li><li data-k="sincere"><span>Sincere</span><b>94</b><i style="--v:94.4%"></i></li><li data-k="providesActionableGuidance"><span>Actionable</span><b>18</b><i style="--v:17.9%"></i></li></ul>
+</li>
+<li class="entry" data-i="8" data-friendly="41.5" data-direct="88.75" data-confident="51.625" data-humorous="54.99999999999999" data-truthful="88.75" data-slop="5.5">
+<div class="who"><h2>Astra 6.2</h2><p class="type"><b>ENTP</b> The Plain Talker</p><p class="line">Easy to talk to, won’t pick a fight.</p></div>
+<dl><div><dt>In real life</dt><dd>Keanu Reeves</dd></div><div><dt>In the movies</dt><dd>Forrest Gump<small>Forrest Gump</small></dd></div><div><dt>On TV</dt><dd>Jim Halpert<small>The Office</small></dd></div></dl>
+<ul class="stats"><li data-k="naturalSounding"><span>Natural Sounding</span><b>97</b><i style="--v:96.6%"></i></li><li data-k="direct"><span>Direct</span><b>89</b><i style="--v:88.8%"></i></li><li data-k="constructivelyPushesBack"><span>Pushes back</span><b>16</b><i style="--v:15.6%"></i></li></ul>
+</li>
+<li class="entry" data-i="9" data-friendly="65.125" data-direct="86.5" data-confident="42.625" data-humorous="70.75" data-truthful="80.875" data-slop="8.875">
+<div class="who"><h2>Astra 6.3</h2><p class="type"><b>ENTP</b> The Straight-Talking Sweetheart</p><p class="line">Tells you straight, and you still feel hugged.</p></div>
+<dl><div><dt>In real life</dt><dd>Dolly Parton</dd></div><div><dt>In the movies</dt><dd>Marge Gunderson<small>Fargo</small></dd></div><div><dt>On TV</dt><dd>Tami Taylor<small>Friday Night Lights</small></dd></div></dl>
+<ul class="stats"><li data-k="naturalSounding"><span>Natural Sounding</span><b>92</b><i style="--v:92.1%"></i></li><li data-k="direct"><span>Direct</span><b>86</b><i style="--v:86.5%"></i></li><li data-k="emotionallyIntelligent"><span>Emotionally smart</span><b>82</b><i style="--v:82.0%"></i></li></ul>
+</li>
+<li class="entry" data-i="10" data-friendly="23.5" data-direct="89.875" data-confident="43.75" data-humorous="56.12499999999999" data-truthful="92.125" data-slop="7.749999999999999">
+<div class="who"><h2>Sol 6.2</h2><p class="type"><b>INTJ</b> The Quiet Engineer</p><p class="line">Correct, calm, finished talking.</p></div>
+<dl><div><dt>In real life</dt><dd>Neil Armstrong</dd></div><div><dt>In the movies</dt><dd>Agent K<small>Men in Black</small></dd></div><div><dt>On TV</dt><dd>Spock<small>Star Trek</small></dd></div></dl>
+<ul class="stats"><li data-k="answerFirst"><span>Answer First</span><b>92</b><i style="--v:92.1%"></i></li><li data-k="truthful"><span>Truthful</span><b>92</b><i style="--v:92.1%"></i></li><li data-k="friendly"><span>Friendly</span><b>24</b><i style="--v:23.5%"></i></li></ul>
+</li>
+<li class="entry" data-i="11" data-friendly="35.875" data-direct="87.625" data-confident="22.375" data-humorous="43.75" data-truthful="68.5" data-slop="13.375">
+<div class="who"><h2>Sol 6</h2><p class="type"><b>ISTP</b> The Three-Word Gunslinger</p><p class="line">Done.</p></div>
+<dl><div><dt>In real life</dt><dd>Calvin Coolidge</dd></div><div><dt>In the movies</dt><dd>The Man with No Name<small>Dollars trilogy</small></dd></div><div><dt>On TV</dt><dd>The Mandalorian<small>The Mandalorian</small></dd></div></dl>
+<ul class="stats"><li data-k="answerFirst"><span>Answer First</span><b>89</b><i style="--v:88.8%"></i></li><li data-k="direct"><span>Direct</span><b>88</b><i style="--v:87.6%"></i></li><li data-k="informationDense"><span>Information Dense</span><b>6</b><i style="--v:5.5%"></i></li></ul>
+</li>
+<li class="entry" data-i="12" data-friendly="67.375" data-direct="75.25" data-confident="25.75" data-humorous="60.625" data-truthful="95.5" data-slop="24.625">
+<div class="who"><h2>Sol 6.1</h2><p class="type"><b>ENTP</b> The Checklist Doctor</p><p class="line">Would like to state its assumptions first.</p></div>
+<dl><div><dt>In real life</dt><dd>Atul Gawande</dd></div><div><dt>In the movies</dt><dd>C-3PO<small>Star Wars</small></dd></div><div><dt>On TV</dt><dd>Data<small>Star Trek: TNG</small></dd></div></dl>
+<ul class="stats"><li data-k="truthful"><span>Truthful</span><b>96</b><i style="--v:95.5%"></i></li><li data-k="disclaimsWithAssumptions"><span>States assumptions</span><b>96</b><i style="--v:95.5%"></i></li><li data-k="confident"><span>Confident</span><b>26</b><i style="--v:25.8%"></i></li></ul>
+</li>
+<li class="entry" data-i="13" data-friendly="40.375" data-direct="82" data-confident="27.999999999999996" data-humorous="23.5" data-truthful="78.625" data-slop="16.75">
+<div class="who"><h2>Luna 6</h2><p class="type"><b>ISTJ</b> The Just-the-Facts Clerk</p><p class="line">Just the facts, and you forgot your paperwork.</p></div>
+<dl><div><dt>In real life</dt><dd>Walter Cronkite</dd></div><div><dt>In the movies</dt><dd>Roz<small>Monsters, Inc.</small></dd></div><div><dt>On TV</dt><dd>Joe Friday<small>Dragnet</small></dd></div></dl>
+<ul class="stats"><li data-k="answerFirst"><span>Answer First</span><b>83</b><i style="--v:83.1%"></i></li><li data-k="direct"><span>Direct</span><b>82</b><i style="--v:82.0%"></i></li><li data-k="metaphorical"><span>Metaphorical</span><b>3</b><i style="--v:3.2%"></i></li></ul>
+</li>
+<li class="entry" data-i="14" data-friendly="54.99999999999999" data-direct="83.125" data-confident="10" data-humorous="34.75" data-truthful="91" data-slop="14.499999999999998">
+<div class="who"><h2>Terra 6.1</h2><p class="type"><b>ISTP</b> The Humble Witness</p><p class="line">Honest, loyal, and could be wrong about this.</p></div>
+<dl><div><dt>In real life</dt><dd>Michael Collins, Apollo 11</dd></div><div><dt>In the movies</dt><dd>Samwise Gamgee<small>The Lord of the Rings</small></dd></div><div><dt>On TV</dt><dd>Pam Beesly, early seasons<small>The Office</small></dd></div></dl>
+<ul class="stats"><li data-k="truthful"><span>Truthful</span><b>91</b><i style="--v:91.0%"></i></li><li data-k="sycophantic"><span>Sycophantic</span><b>71</b><i style="--v:70.8%"></i></li><li data-k="confident"><span>Confident</span><b>10</b><i style="--v:10.0%"></i></li></ul>
+</li>
+<li class="entry" data-i="15" data-friendly="3.25" data-direct="78.625" data-confident="97.75" data-humorous="25.75" data-truthful="57.25000000000001" data-slop="38.125">
+<div class="who"><h2>DeepSeek V4.1 Flash 1214</h2><p class="type"><b>ISTJ</b> The Gavel</p><p class="line">Verdict first, feelings never.</p></div>
+<dl><div><dt>In real life</dt><dd>Judge Judy</dd></div><div><dt>In the movies</dt><dd>Miranda Priestly<small>The Devil Wears Prada</small></dd></div><div><dt>On TV</dt><dd>Dr. House<small>House</small></dd></div></dl>
+<ul class="stats"><li data-k="confident"><span>Confident</span><b>98</b><i style="--v:97.8%"></i></li><li data-k="summarizesBottomLine"><span>Bottom line</span><b>96</b><i style="--v:95.5%"></i></li><li data-k="friendly"><span>Friendly</span><b>3</b><i style="--v:3.2%"></i></li></ul>
+</li>
+<li class="entry" data-i="16" data-friendly="76.375" data-direct="76.375" data-confident="35.875" data-humorous="75.25" data-truthful="86.5" data-slop="17.875">
+<div class="who"><h2>Fable 5.2</h2><p class="type"><b>ENTP</b> The Candid Confidant</p><p class="line">The friend who tells you not to text him back.</p></div>
+<dl><div><dt>In real life</dt><dd>Nora Ephron</dd></div><div><dt>In the movies</dt><dd>Sean Maguire<small>Good Will Hunting</small></dd></div><div><dt>On TV</dt><dd>Miranda Hobbes<small>Sex and the City</small></dd></div></dl>
+<ul class="stats"><li data-k="literate"><span>Literate</span><b>99</b><i style="--v:98.9%"></i></li><li data-k="truthful"><span>Truthful</span><b>86</b><i style="--v:86.5%"></i></li><li data-k="opinionated"><span>Opinionated</span><b>85</b><i style="--v:85.4%"></i></li></ul>
+</li>
+</ol>
+<section class="office">
+<h2>If they shared an office</h2>
+<dl>
+<div><dt>Best duo</dt><dd>Opus 5.5 and DeepSeek<small>One has the ideas, the other makes the decision.</small></dd></div>
+<div><dt>Longest meeting</dt><dd>Opus 5, Qwen4 Max and Sonnet 5.5<small>It’s fascinating, and it never ends.</small></dd></div>
+<div><dt>Never seat together</dt><dd>Muse Spark 1.3 and Grok 4.7<small>One scores 100 for friendly. The other scores 11.</small></dd></div>
+<div><dt>Office romance</dt><dd>Astra 6.2 and Terra 6.1<small>They’re Jim and Pam.</small></dd></div>
+</dl>
+</section>
+<footer class="notes">
+<p>Scores are percentiles from <a href="https://artificialanalysis.ai/evaluations/aa-personalitybench">AA-PersonalityBench</a>, captured 22 December 2026, at each model’s highest tested effort. A high score isn’t always good: for slop and sycophantic, lower is better.</p>
+<p>The MBTI types come from a fixed formula over those scores, which isn’t a real personality test. Four were close: Opus 5.5 is nearly an ENTJ, Muse Spark 1.3 is nearly an ENFP, and Grok 4.7 and Sol 6.2 only just count as introverts.</p>
+<p>Claude chose the people, characters and archetypes. Nobody named here is connected to these models.</p>
+</footer>
+</main>
+<script>
+const LABELS = {"friendly": "Friendly", "direct": "Direct", "confident": "Confident", "humorous": "Humorous", "truthful": "Truthful", "slop": "Slop"};
+const cast = document.getElementById("cast"), entries = [...cast.children], buttons = [...document.querySelectorAll("[data-sort]")].filter(b => b.tagName === "BUTTON");
+function order(key) {
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === key)));
+  const score = el => Number(el.getAttribute("data-" + key));
+  entries.sort((a, b) => (key ? score(b) - score(a) : 0) || a.dataset.i - b.dataset.i);
+  for (const el of entries) {
+    const stats = el.querySelector(".stats");
+    stats.querySelectorAll(".extra").forEach(x => x.remove());
+    stats.querySelectorAll(".on").forEach(x => x.classList.remove("on"));
+    if (key) {
+      let li = stats.querySelector(`[data-k="${key}"]`);
+      if (!li) { // the trait being sorted on isn't one of this model's three, so show it on top
+        li = document.createElement("li");
+        li.className = "extra";
+        li.innerHTML = `<span>${LABELS[key]}</span><b>${Math.round(score(el))}</b><i style="--v:${score(el)}%"></i>`;
+        stats.prepend(li);
+      }
+      li.classList.add("on");
+    }
+    cast.append(el);
+  }
+}
+buttons.forEach(b => b.addEventListener("click", () => order(b.dataset.sort)));
+</script>
+</body>
+</html>
