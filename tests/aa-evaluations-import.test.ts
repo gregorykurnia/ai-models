@@ -55,6 +55,13 @@ test("AA's renamed GLM-5.3-Flash (Max) keeps the master's GLM-5.3-Flash row on e
   assert.ok(!costs.records.some(record => record.name === "GLM-5.3-Flash (Max)"));
 });
 
+test("AA's renamed Kimi K3.1 Pro (Max) keeps the master's Kimi K3.1 Pro row in PersonalityBench", async () => {
+  assert.equal(canonicalModelName("Kimi K3.1 Pro (Max)"), "Kimi K3.1 Pro");
+  assert.equal(canonicalModelName("Kimi K3.1 Pro (High)"), "Kimi K3.1 Pro (High)");
+  const bench = JSON.parse(await readFile("data/aa-personalitybench.json", "utf8")) as { models: { name: string }[] };
+  assert.deepEqual(bench.models.map(model => model.name).filter(name => name.startsWith("Kimi K3.1 Pro")), ["Kimi K3.1 Pro"]);
+});
+
 test("December 19 AA effort labels preserve build numbers and unrelated model names", () => {
   for (const name of [
     "DeepSeek V4.1 Flash 1214 (Max)", "DeepSeek V4.1 Flash 1214 (High)",

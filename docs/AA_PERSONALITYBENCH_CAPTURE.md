@@ -1,13 +1,15 @@
 # AA-PersonalityBench capture inventory
 
-Captured 2026-12-22T00:09:34.787Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **89 of 89 models**.
+Captured 2026-12-22T15:08:02.812Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **91 of 91 models**.
 
-86 of 89 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
+88 of 91 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
 
 | AA model | Imported name | Provider | Master match | Missing values |
 | --- | --- | --- | --- | --- |
+| Claude Opus 5.6 (Max, Default Fallback) | Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Claude Fable 5.2 (Max, Default Fallback) | Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | GPT-6.3 Astra (Max) | GPT-6.3 Astra (Max) | OpenAI | Yes | None |
+| Claude Sonnet 5.6 (Max, Default Fallback) | Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Gemini 4 Neon (Xhigh) | Gemini 4 Neon (Xhigh) | Google | Yes | None |
 | Claude Opus 5.5 (Max, Default Fallback) | Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Gemini 4 Carbon (High) | Gemini 4 Carbon (High) | Google | Yes | None |
@@ -18,7 +20,7 @@ Captured 2026-12-22T00:09:34.787Z from [AA-PersonalityBench](https://artificiala
 | Gemini 4 Hydrogen (Xhigh) | Gemini 4 Hydrogen (Xhigh) | Google | Yes | None |
 | GPT-6.2 Sol (Medium) | GPT-6.2 Sol (Medium) | OpenAI | Yes | None |
 | GPT-6.1 Terra (Max) | GPT-6.1 Terra (Max) | OpenAI | Yes | None |
-| Kimi K3.1 Pro | Kimi K3.1 Pro | Kimi | Yes | None |
+| Kimi K3.1 Pro (Max) | Kimi K3.1 Pro | Kimi | Yes | None |
 | MiniMax-M4 (Max) | MiniMax-M4 (Max) | MiniMax | Yes | None |
 | Muse Wonder (Max) | Muse Wonder (Max) | Meta | Yes | None |
 | Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |

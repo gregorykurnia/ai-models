@@ -427,32 +427,32 @@ test("the meeting workflow pins each independently checked pick and both runners
     ["1", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
       "anthropic\u0000claude fable 5.1 (max with fallback)",
-      "openai\u0000gpt-6 astra (max)",
+      "anthropic\u0000claude opus 5.6 (max with fallback)",
     ]],
     ["2", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude fable 5.2 (max with fallback)",
-      "openai\u0000gpt-6.2 sol (max)",
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
+      "anthropic\u0000claude opus 5.6 (max with fallback)",
     ]],
     ["2a", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude fable 5.2 (max with fallback)",
-      "openai\u0000gpt-6.3 astra (max)",
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
+      "anthropic\u0000claude opus 5.6 (max with fallback)",
     ]],
     ["2b", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude fable 5.2 (max with fallback)",
-      "openai\u0000gpt-6.3 astra (max)",
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
+      "anthropic\u0000claude opus 5.6 (max with fallback)",
     ]],
     ["3", [
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
       "anthropic\u0000claude opus 5.5 (max with fallback)",
       "openai\u0000gpt-6.2 sol (max)",
-      "openai\u0000gpt-6.3 astra (max)",
     ]],
     ["4", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
       "anthropic\u0000claude sonnet 5.5 (max with fallback)",
-      "openai\u0000gpt-6 astra (max)",
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
     ]],
     ["5", [
       "openai\u0000gpt-6.2 astra (medium)",
@@ -461,8 +461,8 @@ test("the meeting workflow pins each independently checked pick and both runners
     ]],
     ["6", [
       "anthropic\u0000claude fable 5.1 (max with fallback)",
-      "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude fable 5.2 (max with fallback)",
+      "anthropic\u0000claude opus 5.6 (max with fallback)",
+      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
     ]],
   ]);
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.1 sol (max)", [
@@ -501,7 +501,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3a": [
       "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3b": [
       "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -521,12 +521,12 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "3e": [
       "DeepSeek V4.1 Flash 1017 (Max)",
       "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6.2 Sol (High)",
+      "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3f": [
       "DeepSeek V4.1 Flash 1017 (Max)",
-      "GPT-6.2 Sol (Xhigh)",
-      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "GPT-6.2 Sol (High)",
+      "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "4": [
       "Claude Opus 5 (Max)",
