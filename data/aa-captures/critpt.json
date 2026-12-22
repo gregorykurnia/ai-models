@@ -1,7 +1,7 @@
 {
  "key": "critpt",
  "source_url": "https://artificialanalysis.ai/evaluations/critpt",
- "captured_at": "2026-12-19",
+ "captured_at": "2026-12-22",
  "selectors": 6,
  "charts": [
   {
@@ -5748,7 +5748,7 @@
      "name": "Beam 1.0",
      "shortName": "Beam 1.0",
      "creatorName": "Reflection",
-     "costPerTask": 0.09032146857142857
+     "costPerTask": 0.08274707571428572
     },
     {
      "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -5780,7 +5780,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "costPerTask": 0.03560230714285715
+     "costPerTask": 0.04002354607142857
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -9766,13 +9766,6 @@
      "logo": "/img/logos/google.svg"
     },
     {
-     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
-     "label": "Muse Glimmer (high)",
-     "tooltipLabel": "Muse Glimmer (High)",
-     "url": "/models/muse-glimmer",
-     "logo": "/img/logos/meta.svg"
-    },
-    {
      "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",
      "label": "Mistral Small 4",
      "tooltipLabel": "Mistral Small 4 (Reasoning)",
@@ -9876,6 +9869,13 @@
      "tooltipLabel": "Hermes 4 - Llama-3.1 405B (Reasoning)",
      "url": "/models/hermes-4-llama-3-1-405b",
      "logo": "/img/logos/nousresearch.jpg"
+    },
+    {
+     "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
+     "label": "Muse Glimmer (high)",
+     "tooltipLabel": "Muse Glimmer (High)",
+     "url": "/models/muse-glimmer",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "6dd8ba55-5680-44a9-b309-82928165d5f0",
@@ -10214,6 +10214,13 @@
      "logo": "/img/logos/deepseek.svg"
     },
     {
+     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+     "label": "Beam 1.0",
+     "tooltipLabel": "Beam 1.0",
+     "url": "/models/reflection-beam",
+     "logo": "/img/logos/reflection.svg"
+    },
+    {
      "id": "6f1a7562-6e96-46ac-af4f-6ba5a7a3da96",
      "label": "GPT-5.5 (non-reasoning)",
      "tooltipLabel": "GPT-5.5 (Non-reasoning)",
@@ -10254,13 +10261,6 @@
      "tooltipLabel": "Qwen3.5 397B A17B (Non-reasoning)",
      "url": "/models/qwen3-5-397b-a17b",
      "logo": "/img/logos/alibaba.svg"
-    },
-    {
-     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
-     "label": "Beam 1.0",
-     "tooltipLabel": "Beam 1.0",
-     "url": "/models/reflection-beam",
-     "logo": "/img/logos/reflection.svg"
     },
     {
      "id": "6657d7de-a2a9-40bc-a32f-86e80ad63698",

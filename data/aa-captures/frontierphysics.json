@@ -1,7 +1,7 @@
 {
  "key": "frontierphysics",
  "source_url": "https://artificialanalysis.ai/evaluations/frontierphysics",
- "captured_at": "2026-12-19",
+ "captured_at": "2026-12-22",
  "selectors": 7,
  "charts": [
   {
@@ -15,6 +15,15 @@
      "displayValue": "35.2%",
      "url": "/models/gpt-6-3-astra",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "label": "Claude Opus 5.6 (max)",
+     "tooltipLabel": "Claude Opus 5.6 (Max, Default Fallback)",
+     "value": 0.343767402484084,
+     "displayValue": "34.4%",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
@@ -80,6 +89,33 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "label": "Claude Sonnet 5.6 (max)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "value": 0.26018587299452023,
+     "displayValue": "26.0%",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "label": "Claude Opus 5.6 (xhigh)",
+     "tooltipLabel": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "value": 0.252902922131739,
+     "displayValue": "25.3%",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "label": "Claude Opus 5.6 (medium)",
+     "tooltipLabel": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "value": 0.24999407180037622,
+     "displayValue": "25.0%",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "8bab92b8-d8af-4816-acd1-0e8620b7612c",
      "label": "GPT-6.3 Astra (medium)",
      "tooltipLabel": "GPT-6.3 Astra (Medium)",
@@ -89,6 +125,15 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "label": "Claude Sonnet 5.6 (xhigh)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "value": 0.24645089828866223,
+     "displayValue": "24.6%",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
      "label": "Gemini 4 Neon (xhigh)",
      "tooltipLabel": "Gemini 4 Neon (Xhigh)",
@@ -96,6 +141,15 @@
      "displayValue": "24.6%",
      "url": "/models/gemini-4-neon",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "label": "Claude Opus 5.6 (high)",
+     "tooltipLabel": "Claude Opus 5.6 (High, Default Fallback)",
+     "value": 0.24361604491744546,
+     "displayValue": "24.4%",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
@@ -113,6 +167,15 @@
      "value": 0.2343570058839708,
      "displayValue": "23.4%",
      "url": "/models/claude-sonnet-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "label": "Claude Opus 5.6 (low)",
+     "tooltipLabel": "Claude Opus 5.6 (Low, Default Fallback)",
+     "value": 0.23322991153447242,
+     "displayValue": "23.3%",
+     "url": "/models/claude-opus-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -150,6 +213,15 @@
      "displayValue": "20.8%",
      "url": "/models/gemini-4-neon",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "label": "Claude Sonnet 5.6 (high)",
+     "tooltipLabel": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "value": 0.20729472527688447,
+     "displayValue": "20.7%",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
@@ -203,6 +275,15 @@
      "value": 0.1771000851666475,
      "displayValue": "17.7%",
      "url": "/models/claude-opus-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "label": "Claude Sonnet 5.6 (medium)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "value": 0.1722766840379317,
+     "displayValue": "17.2%",
+     "url": "/models/claude-sonnet-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -285,6 +366,15 @@
      "displayValue": "14.8%",
      "url": "/models/gemini-4-hydrogen",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "label": "Claude Sonnet 5.6 (low)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "value": 0.13861937527253781,
+     "displayValue": "13.9%",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -395,6 +485,15 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "label": "Muse Ember 1.1 (xhigh)",
+     "tooltipLabel": "Muse Ember 1.1 (Xhigh)",
+     "value": 0.07503605016529287,
+     "displayValue": "7.5%",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
      "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
      "label": "Muse Ember 1.1 (max)",
      "tooltipLabel": "Muse Ember 1.1 (Max)",
@@ -429,6 +528,15 @@
      "displayValue": "6.5%",
      "url": "/models/grok-4-7",
      "logo": "/img/logos/spacexai.svg"
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "label": "Muse Ember 1.1 (high)",
+     "tooltipLabel": "Muse Ember 1.1 (High)",
+     "value": 0.06466982546517132,
+     "displayValue": "6.5%",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -575,6 +683,15 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "label": "SubQ Savant 1.5",
+     "tooltipLabel": "SubQ Savant 1.5",
+     "value": 0.03004438084943828,
+     "displayValue": "3.0%",
+     "url": "/models/subq-savant-1-5",
+     "logo": "/img/logos/subquadratic.svg"
+    },
+    {
      "id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
      "label": "Claude Haiku 5.5 (xhigh)",
      "tooltipLabel": "Claude Haiku 5.5 (Xhigh)",
@@ -582,6 +699,15 @@
      "displayValue": "2.9%",
      "url": "/models/claude-haiku-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "50945556-858a-4154-83e5-8a9d0a211eae",
+     "label": "Mistral 5 Nano (max)",
+     "tooltipLabel": "Mistral 5 Nano (Max)",
+     "value": 0.028500968279008776,
+     "displayValue": "2.9%",
+     "url": "/models/mistral-5-0-nano",
+     "logo": "/img/logos/mistral.svg"
     },
     {
      "id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
@@ -949,6 +1075,22 @@
    "title": "FrontierPhysics: Score vs. Cost per Task",
    "items": [
     {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "slug": "claude-opus-5-6",
+     "name": "Claude Opus 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 20.14209998754277
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "slug": "claude-opus-5-6-xhigh",
+     "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "costPerTask": 7.307028975547485
+    },
+    {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
      "slug": "claude-fable-5-2",
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -963,6 +1105,22 @@
      "shortName": "GPT-6.3 Astra (max)",
      "creatorName": "OpenAI",
      "costPerTask": 20.783415956386982
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "slug": "claude-opus-5-6-high",
+     "name": "Claude Opus 5.6 (High, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (high)",
+     "creatorName": "Anthropic",
+     "costPerTask": 4.470648084100909
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 17.43172566463875
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -989,6 +1147,22 @@
      "costPerTask": 7.315419599027028
     },
     {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "slug": "claude-opus-5-6-medium",
+     "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "costPerTask": 3.3570694787714794
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "slug": "claude-opus-5-6-low",
+     "name": "Claude Opus 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (low)",
+     "creatorName": "Anthropic",
+     "costPerTask": 2.884559457458322
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "slug": "claude-fable-5-2-high",
      "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -1003,6 +1177,14 @@
      "shortName": "GPT-6.3 Astra (high)",
      "creatorName": "OpenAI",
      "costPerTask": 5.294229890558239
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "slug": "claude-sonnet-5-6-xhigh",
+     "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "costPerTask": 6.938233919078964
     },
     {
      "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -1035,6 +1217,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "costPerTask": 5.784042085206948
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "slug": "claude-sonnet-5-6-high",
+     "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (high)",
+     "creatorName": "Anthropic",
+     "costPerTask": 3.583100473190306
     },
     {
      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -1141,6 +1331,14 @@
      "costPerTask": 3.0097896531583337
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "slug": "claude-sonnet-5-6-medium",
+     "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "costPerTask": 1.7636729550430188
+    },
+    {
      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
      "slug": "gpt-6-2-sol-medium",
      "name": "GPT-6.2 Sol (Medium)",
@@ -1179,6 +1377,14 @@
      "shortName": "Claude Sonnet 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "costPerTask": 9.182264138654437
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "slug": "claude-sonnet-5-6-low",
+     "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (low)",
+     "creatorName": "Anthropic",
+     "costPerTask": 1.2438090048823058
     },
     {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -1277,6 +1483,14 @@
      "costPerTask": 3.6805858468211436
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "slug": "subq-savant-1-5",
+     "name": "SubQ Savant 1.5",
+     "shortName": "SubQ Savant 1.5",
+     "creatorName": "Subquadratic",
+     "costPerTask": 1.858163545864438
+    },
+    {
      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
      "slug": "glm-5-4",
      "name": "GLM-5.4 (Max)",
@@ -1349,6 +1563,14 @@
      "costPerTask": 1.1853509449706792
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "slug": "muse-ember-1-1-xhigh",
+     "name": "Muse Ember 1.1 (Xhigh)",
+     "shortName": "Muse Ember 1.1 (xhigh)",
+     "creatorName": "Meta",
+     "costPerTask": 0.12368970888192587
+    },
+    {
      "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
      "slug": "amazon-ergo",
      "name": "Amazon Ergo",
@@ -1381,12 +1603,28 @@
      "costPerTask": 0.44350651171889083
     },
     {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "slug": "muse-ember-1-1-high",
+     "name": "Muse Ember 1.1 (High)",
+     "shortName": "Muse Ember 1.1 (high)",
+     "creatorName": "Meta",
+     "costPerTask": 0.10312407987155556
+    },
+    {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
      "slug": "grok-4-7-high",
      "name": "Grok 4.7 (High)",
      "shortName": "Grok 4.7 (high)",
      "creatorName": "SpaceXAI",
      "costPerTask": 20.841801198573535
+    },
+    {
+     "id": "50945556-858a-4154-83e5-8a9d0a211eae",
+     "slug": "mistral-5-0-nano",
+     "name": "Mistral 5 Nano (Max)",
+     "shortName": "Mistral 5 Nano (max)",
+     "creatorName": "Mistral",
+     "costPerTask": 1.0190659221359348
     },
     {
      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -1634,7 +1872,7 @@
      "name": "Beam 1.0",
      "shortName": "Beam 1.0",
      "creatorName": "Reflection",
-     "costPerTask": 1.2622584870501734
+     "costPerTask": 1.5935653057508417
     },
     {
      "id": "d3592abd-9b12-48be-abef-69e77074771c",
@@ -1674,7 +1912,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "costPerTask": 0.26938181598381655
+     "costPerTask": 0.2675716759790219
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -1796,6 +2034,20 @@
      "tooltipLabel": "GPT-6 Luna (Medium)",
      "url": "/models/gpt-6-luna",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "label": "Muse Ember 1.1 (high)",
+     "tooltipLabel": "Muse Ember 1.1 (High)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "label": "Muse Ember 1.1 (xhigh)",
+     "tooltipLabel": "Muse Ember 1.1 (Xhigh)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -1952,6 +2204,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "50945556-858a-4154-83e5-8a9d0a211eae",
+     "label": "Mistral 5 Nano (max)",
+     "tooltipLabel": "Mistral 5 Nano (Max)",
+     "url": "/models/mistral-5-0-nano",
+     "logo": "/img/logos/mistral.svg"
+    },
+    {
      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
      "label": "DeepSeek V4.1 Flash 1017 (max)",
      "tooltipLabel": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -1987,11 +2246,11 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
-     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
-     "label": "Beam 1.0",
-     "tooltipLabel": "Beam 1.0",
-     "url": "/models/reflection-beam",
-     "logo": "/img/logos/reflection.svg"
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "label": "Claude Sonnet 5.6 (low)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
@@ -2050,6 +2309,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+     "label": "Beam 1.0",
+     "tooltipLabel": "Beam 1.0",
+     "url": "/models/reflection-beam",
+     "logo": "/img/logos/reflection.svg"
+    },
+    {
      "id": "44cb7922-27b5-4333-b054-108e6178a519",
      "label": "Mistral 5 Flash (max)",
      "tooltipLabel": "Mistral 5 Flash (Max)",
@@ -2085,6 +2351,13 @@
      "logo": "/img/logos/google.svg"
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "label": "Claude Sonnet 5.6 (medium)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
      "label": "Claude Sonnet 5.5 (medium)",
      "tooltipLabel": "Claude Sonnet 5.5 (Medium, Default Fallback)",
@@ -2104,6 +2377,13 @@
      "tooltipLabel": "Claude Haiku 5.5 (High)",
      "url": "/models/claude-haiku-5-5",
      "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "label": "SubQ Savant 1.5",
+     "tooltipLabel": "SubQ Savant 1.5",
+     "url": "/models/subq-savant-1-5",
+     "logo": "/img/logos/subquadratic.svg"
     },
     {
      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -2162,6 +2442,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "label": "Claude Opus 5.6 (low)",
+     "tooltipLabel": "Claude Opus 5.6 (Low, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "b25ac058-1e33-4c31-bbc9-a20c3ad0717a",
      "label": "GPT-6.1 Sol (max)",
      "tooltipLabel": "GPT-6.1 Sol (Max)",
@@ -2195,6 +2482,20 @@
      "tooltipLabel": "GPT-6.2 Astra (High)",
      "url": "/models/gpt-6-2-astra",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "label": "Claude Opus 5.6 (medium)",
+     "tooltipLabel": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "label": "Claude Sonnet 5.6 (high)",
+     "tooltipLabel": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
@@ -2243,6 +2544,13 @@
      "label": "Claude Opus 5.5 (medium)",
      "tooltipLabel": "Claude Opus 5.5 (Medium, Default Fallback)",
      "url": "/models/claude-opus-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "label": "Claude Opus 5.6 (high)",
+     "tooltipLabel": "Claude Opus 5.6 (High, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -2309,10 +2617,24 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "label": "Claude Sonnet 5.6 (xhigh)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
      "label": "Claude Fable 5.2 (low)",
      "tooltipLabel": "Claude Fable 5.2 (Low, Default Fallback)",
      "url": "/models/claude-fable-5-2",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "label": "Claude Opus 5.6 (xhigh)",
+     "tooltipLabel": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -2428,6 +2750,20 @@
      "logo": "/img/logos/zai.svg"
     },
     {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "label": "Claude Sonnet 5.6 (max)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "label": "Claude Opus 5.6 (max)",
+     "tooltipLabel": "Claude Opus 5.6 (Max, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "label": "Claude Fable 5.2 (high)",
      "tooltipLabel": "Claude Fable 5.2 (High, Default Fallback)",
@@ -2489,6 +2825,22 @@
    "title": "FrontierPhysics: Score vs. Release Date",
    "items": [
     {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "slug": "claude-opus-5-6",
+     "name": "Claude Opus 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "slug": "claude-opus-5-6-xhigh",
+     "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
      "slug": "claude-fable-5-2",
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -2503,6 +2855,22 @@
      "shortName": "GPT-6.3 Astra (max)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-12-11"
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "slug": "claude-opus-5-6-high",
+     "name": "Claude Opus 5.6 (High, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (high)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -2529,6 +2897,22 @@
      "releaseDate": "2026-12-11"
     },
     {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "slug": "claude-opus-5-6-medium",
+     "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "slug": "claude-opus-5-6-low",
+     "name": "Claude Opus 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (low)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "slug": "claude-fable-5-2-high",
      "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -2543,6 +2927,14 @@
      "shortName": "GPT-6.3 Astra (high)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-12-11"
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "slug": "claude-sonnet-5-6-xhigh",
+     "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -2575,6 +2967,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "releaseDate": "2026-12-18"
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "slug": "claude-sonnet-5-6-high",
+     "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (high)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -2681,6 +3081,14 @@
      "releaseDate": "2026-12-18"
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "slug": "claude-sonnet-5-6-medium",
+     "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
      "slug": "gpt-6-2-sol-medium",
      "name": "GPT-6.2 Sol (Medium)",
@@ -2727,6 +3135,14 @@
      "shortName": "Claude Sonnet 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-09-28"
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "slug": "claude-sonnet-5-6-low",
+     "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (low)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -2825,6 +3241,14 @@
      "releaseDate": "2026-09-28"
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "slug": "subq-savant-1-5",
+     "name": "SubQ Savant 1.5",
+     "shortName": "SubQ Savant 1.5",
+     "creatorName": "Subquadratic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
      "slug": "glm-5-4",
      "name": "GLM-5.4 (Max)",
@@ -2897,6 +3321,14 @@
      "releaseDate": "2026-12-14"
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "slug": "muse-ember-1-1-xhigh",
+     "name": "Muse Ember 1.1 (Xhigh)",
+     "shortName": "Muse Ember 1.1 (xhigh)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-12-08"
+    },
+    {
      "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
      "slug": "amazon-ergo",
      "name": "Amazon Ergo",
@@ -2929,12 +3361,28 @@
      "releaseDate": "2026-10-26"
     },
     {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "slug": "muse-ember-1-1-high",
+     "name": "Muse Ember 1.1 (High)",
+     "shortName": "Muse Ember 1.1 (high)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-12-08"
+    },
+    {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
      "slug": "grok-4-7-high",
      "name": "Grok 4.7 (High)",
      "shortName": "Grok 4.7 (high)",
      "creatorName": "SpaceXAI",
      "releaseDate": "2026-09-21"
+    },
+    {
+     "id": "50945556-858a-4154-83e5-8a9d0a211eae",
+     "slug": "mistral-5-0-nano",
+     "name": "Mistral 5 Nano (Max)",
+     "shortName": "Mistral 5 Nano (max)",
+     "creatorName": "Mistral",
+     "releaseDate": "2026-12-17"
     },
     {
      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",

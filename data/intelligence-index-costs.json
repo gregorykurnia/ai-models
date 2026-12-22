@@ -1,19 +1,35 @@
 {
   "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
-  "captured_at": "2026-12-19T00:00:00.000Z",
+  "captured_at": "2026-12-22T00:00:00.000Z",
   "metric": "Cost per Intelligence Index task",
   "metric_path": "intelligenceIndexCostPerTask",
-  "model_count": 178,
-  "cost_count": 176,
+  "model_count": 191,
+  "cost_count": 189,
   "carried_forward_count": 82,
   "records": [
+    {
+      "slug": "claude-opus-5-6",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 11.557824559869363,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-opus-5-6-xhigh",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 3.4770609930777407,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6-xhigh",
+      "profile_captured_at": "2026-12-22"
+    },
     {
       "slug": "claude-fable-5-2",
       "name": "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "provider": "Anthropic",
       "cost_usd": 32.62961090672733,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-3-astra",
@@ -21,7 +37,23 @@
       "provider": "OpenAI",
       "cost_usd": 8.064724848786053,
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-opus-5-6-high",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, High Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 2.198452817470491,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6-high",
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 7.886194832494178,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-neon",
@@ -29,7 +61,7 @@
       "provider": "Google",
       "cost_usd": 7.520994304010371,
       "url": "https://artificialanalysis.ai/models/gemini-4-neon",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-fable-5-2-xhigh",
@@ -37,7 +69,7 @@
       "provider": "Anthropic",
       "cost_usd": 18.259961335094822,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-3-astra-xhigh",
@@ -45,7 +77,23 @@
       "provider": "OpenAI",
       "cost_usd": 3.366666878696268,
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-opus-5-6-medium",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 1.6224370061720166,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6-medium",
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-opus-5-6-low",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 1.443153901265391,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6-low",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-fable-5-2-high",
@@ -53,7 +101,7 @@
       "provider": "Anthropic",
       "cost_usd": 11.003059116911079,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-3-astra-high",
@@ -61,7 +109,15 @@
       "provider": "OpenAI",
       "cost_usd": 2.391622841671564,
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-sonnet-5-6-xhigh",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 2.829016964280915,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6-xhigh",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-neon-high",
@@ -69,7 +125,7 @@
       "provider": "Google",
       "cost_usd": 4.38868099517253,
       "url": "https://artificialanalysis.ai/models/gemini-4-neon-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-opus-5-5",
@@ -77,7 +133,7 @@
       "provider": "Anthropic",
       "cost_usd": 12.222114525505983,
       "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-carbon",
@@ -85,7 +141,7 @@
       "provider": "Google",
       "cost_usd": 8.799811008672666,
       "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-helium",
@@ -93,7 +149,15 @@
       "provider": "Google",
       "cost_usd": 3.7997387860125786,
       "url": "https://artificialanalysis.ai/models/gemini-helium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-sonnet-5-6-high",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, High Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 1.4245657091622699,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6-high",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-2-sol",
@@ -101,7 +165,7 @@
       "provider": "OpenAI",
       "cost_usd": 1.142096342383229,
       "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-3-astra-medium",
@@ -109,7 +173,7 @@
       "provider": "OpenAI",
       "cost_usd": 1.2046366794000396,
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-opus-5-5-xhigh",
@@ -117,7 +181,7 @@
       "provider": "Anthropic",
       "cost_usd": 7.398021526556972,
       "url": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-fable-5-2-medium",
@@ -125,7 +189,7 @@
       "provider": "Anthropic",
       "cost_usd": 4.611611158657207,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-carbon-medium",
@@ -133,7 +197,7 @@
       "provider": "Google",
       "cost_usd": 7.526251186771976,
       "url": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-sonnet-5-5",
@@ -141,7 +205,7 @@
       "provider": "Anthropic",
       "cost_usd": 12.248178830218317,
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-2-sol-xhigh",
@@ -149,7 +213,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.7326194437725491,
       "url": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-2-sol-high",
@@ -157,7 +221,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.6483269773873895,
       "url": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-fable-5-2-low",
@@ -165,7 +229,7 @@
       "provider": "Anthropic",
       "cost_usd": 3.7400687168296955,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-neon-medium",
@@ -173,7 +237,7 @@
       "provider": "Google",
       "cost_usd": 2.1792960661412897,
       "url": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-carbon-low",
@@ -181,7 +245,7 @@
       "provider": "Google",
       "cost_usd": 8.010827956072456,
       "url": "https://artificialanalysis.ai/models/gemini-4-carbon-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-hydrogen",
@@ -189,7 +253,7 @@
       "provider": "Google",
       "cost_usd": 3.606091858262653,
       "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-helium-high",
@@ -197,7 +261,15 @@
       "provider": "Google",
       "cost_usd": 2.280243190094752,
       "url": "https://artificialanalysis.ai/models/gemini-helium-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-sonnet-5-6-medium",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 0.7409643101756117,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6-medium",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-2-sol-medium",
@@ -205,7 +277,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.47363610343910506,
       "url": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-opus-5-5-high",
@@ -213,7 +285,7 @@
       "provider": "Anthropic",
       "cost_usd": 4.166621663755001,
       "url": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra",
@@ -221,7 +293,7 @@
       "provider": "OpenAI",
       "cost_usd": 1.0823609654084305,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-hydrogen-high",
@@ -229,7 +301,7 @@
       "provider": "Google",
       "cost_usd": 2.1653767055079887,
       "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-sonnet-5-5-xhigh",
@@ -237,7 +309,15 @@
       "provider": "Anthropic",
       "cost_usd": 4.963604427944783,
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "claude-sonnet-5-6-low",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 0.5561813470750244,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6-low",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-opus-5-5-medium",
@@ -245,7 +325,7 @@
       "provider": "Anthropic",
       "cost_usd": 2.911699442759619,
       "url": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "kimi-k3-1-pro",
@@ -253,7 +333,7 @@
       "provider": "Kimi",
       "cost_usd": 4.59363842865948,
       "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "minimax-m4",
@@ -261,7 +341,7 @@
       "provider": "MiniMax",
       "cost_usd": 1.9069976887688869,
       "url": "https://artificialanalysis.ai/models/minimax-m4",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra-xhigh",
@@ -269,7 +349,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.459187080196894,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-helium-medium",
@@ -277,7 +357,7 @@
       "provider": "Google",
       "cost_usd": 0.9090321491124984,
       "url": "https://artificialanalysis.ai/models/gemini-helium-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "muse-wonder",
@@ -285,7 +365,7 @@
       "provider": "Meta",
       "cost_usd": 7.8260777668118156,
       "url": "https://artificialanalysis.ai/models/muse-wonder",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "qwen4-max",
@@ -293,7 +373,7 @@
       "provider": "Alibaba",
       "cost_usd": 3.715347234292452,
       "url": "https://artificialanalysis.ai/models/qwen4-max",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-neon-low",
@@ -301,7 +381,7 @@
       "provider": "Google",
       "cost_usd": 1.0164353217586686,
       "url": "https://artificialanalysis.ai/models/gemini-4-neon-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-3-astra-low",
@@ -309,7 +389,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.4077149403594932,
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra-high",
@@ -317,7 +397,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.31206547309018495,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "deepseek-v4-1-flash",
@@ -325,7 +405,7 @@
       "provider": "DeepSeek",
       "cost_usd": 0.9747266452306731,
       "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-sonnet-5-5-high",
@@ -333,7 +413,15 @@
       "provider": "Anthropic",
       "cost_usd": 1.9795951107128391,
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "subq-savant-1-5",
+      "name": "SubQ Savant 1.5",
+      "provider": "Subquadratic",
+      "cost_usd": 0.9072986940057095,
+      "url": "https://artificialanalysis.ai/models/subq-savant-1-5",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "glm-5-4",
@@ -341,7 +429,7 @@
       "provider": "Z.ai",
       "cost_usd": 6.624370321610778,
       "url": "https://artificialanalysis.ai/models/glm-5-4",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "muse-ember-1-1",
@@ -349,7 +437,7 @@
       "provider": "Meta",
       "cost_usd": 0.08817109958071742,
       "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "minimax-m4-low",
@@ -357,7 +445,7 @@
       "provider": "MiniMax",
       "cost_usd": 1.4928543856768544,
       "url": "https://artificialanalysis.ai/models/minimax-m4-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "mistral-5-0-flash",
@@ -365,7 +453,7 @@
       "provider": "Mistral",
       "cost_usd": 0.9909434467208634,
       "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "step-5",
@@ -373,7 +461,7 @@
       "provider": "StepFun",
       "cost_usd": 1.9294790807493976,
       "url": "https://artificialanalysis.ai/models/step-5",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "muse-wonder-high",
@@ -381,7 +469,7 @@
       "provider": "Meta",
       "cost_usd": 5.209641408775326,
       "url": "https://artificialanalysis.ai/models/muse-wonder-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-hydrogen-medium",
@@ -389,7 +477,7 @@
       "provider": "Google",
       "cost_usd": 0.9025166145486208,
       "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-2-sol-low",
@@ -397,7 +485,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.22011754333939446,
       "url": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "deepseek-v4-1-flash-1214-high",
@@ -405,7 +493,15 @@
       "provider": "DeepSeek",
       "cost_usd": 0.9594377198006997,
       "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "muse-ember-1-1-xhigh",
+      "name": "Muse Ember 1.1 (Xhigh)",
+      "provider": "Meta",
+      "cost_usd": 0.07328361630415231,
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1-xhigh",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "amazon-ergo",
@@ -413,7 +509,7 @@
       "provider": "Amazon",
       "cost_usd": 2.122195154847888,
       "url": "https://artificialanalysis.ai/models/amazon-ergo",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-haiku-5-5",
@@ -421,7 +517,7 @@
       "provider": "Anthropic",
       "cost_usd": 2.2806311846579312,
       "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "grok-4-7",
@@ -429,7 +525,7 @@
       "provider": "SpaceXAI",
       "cost_usd": 14.886069131806668,
       "url": "https://artificialanalysis.ai/models/grok-4-7",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra-medium",
@@ -437,7 +533,15 @@
       "provider": "OpenAI",
       "cost_usd": 0.20366863960818793,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
+    },
+    {
+      "slug": "muse-ember-1-1-high",
+      "name": "Muse Ember 1.1 (High)",
+      "provider": "Meta",
+      "cost_usd": 0.0629968007950791,
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1-high",
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "grok-4-7-high",
@@ -445,15 +549,15 @@
       "provider": "SpaceXAI",
       "cost_usd": 11.311905439521741,
       "url": "https://artificialanalysis.ai/models/grok-4-7-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "mistral-5-0-nano",
       "name": "Mistral 5 Nano (Max)",
       "provider": "Mistral",
-      "cost_usd": 0.5622542238039617,
+      "cost_usd": 0.57690051821272,
       "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "tencent-hy4",
@@ -461,7 +565,7 @@
       "provider": "Tencent",
       "cost_usd": 1.1883478037488475,
       "url": "https://artificialanalysis.ai/models/tencent-hy4",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-opus-5-5-low",
@@ -469,7 +573,7 @@
       "provider": "Anthropic",
       "cost_usd": 1.1643154296254485,
       "url": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "deepseek-v4-1-flash-1017",
@@ -477,7 +581,7 @@
       "provider": "DeepSeek",
       "cost_usd": 0.6884390766773791,
       "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-haiku-5-5-xhigh",
@@ -485,7 +589,7 @@
       "provider": "Anthropic",
       "cost_usd": 1.3288692979632148,
       "url": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "ling-3-2-flash",
@@ -493,7 +597,7 @@
       "provider": "InclusionAI",
       "cost_usd": 1.0479219543822276,
       "url": "https://artificialanalysis.ai/models/ling-3-2-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "ernie-5-5-flash",
@@ -501,7 +605,7 @@
       "provider": "Baidu",
       "cost_usd": 1.293424390823442,
       "url": "https://artificialanalysis.ai/models/ernie-5-5-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra-non-reasoning",
@@ -509,7 +613,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.2693965964200591,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-sonnet-5-5-medium",
@@ -517,7 +621,7 @@
       "provider": "Anthropic",
       "cost_usd": 0.9412243220212245,
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "grok-4-7-low",
@@ -525,7 +629,7 @@
       "provider": "SpaceXAI",
       "cost_usd": 4.276149266602067,
       "url": "https://artificialanalysis.ai/models/grok-4-7-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "inkling-2-small",
@@ -533,7 +637,7 @@
       "provider": "Thinking Machines",
       "cost_usd": 1.3730934271920248,
       "url": "https://artificialanalysis.ai/models/inkling-2-small",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "mimo-v2-6-pro",
@@ -541,7 +645,7 @@
       "provider": "Xiaomi",
       "cost_usd": 0.32291697156896065,
       "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "glm-5-4-low",
@@ -549,7 +653,7 @@
       "provider": "Z.ai",
       "cost_usd": 3.465782929704496,
       "url": "https://artificialanalysis.ai/models/glm-5-4-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-haiku-5-5-high",
@@ -557,7 +661,7 @@
       "provider": "Anthropic",
       "cost_usd": 0.8364541133045714,
       "url": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "glm-5-3-flash",
@@ -565,7 +669,7 @@
       "provider": "Z.ai",
       "cost_usd": 0.8080643187969901,
       "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-helium-low",
@@ -573,7 +677,7 @@
       "provider": "Google",
       "cost_usd": 0.2093064343202253,
       "url": "https://artificialanalysis.ai/models/gemini-helium-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-1-terra-low",
@@ -581,7 +685,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.07827097824045087,
       "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "mistral-large-4",
@@ -589,7 +693,7 @@
       "provider": "Mistral",
       "cost_usd": 2.7715834060577045,
       "url": "https://artificialanalysis.ai/models/mistral-large-4",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna",
@@ -597,7 +701,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.26957120690112585,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "qwen4-35b-a3b",
@@ -605,7 +709,7 @@
       "provider": "Alibaba",
       "cost_usd": 0.7082548275772973,
       "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-sonnet-5-5-low",
@@ -613,7 +717,7 @@
       "provider": "Anthropic",
       "cost_usd": 0.6284054090739423,
       "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "solar-mini-4-5",
@@ -621,7 +725,7 @@
       "provider": "Upstage",
       "cost_usd": 1.1602904127707567,
       "url": "https://artificialanalysis.ai/models/solar-mini-4-5",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "tencent-hy4-flash",
@@ -629,7 +733,7 @@
       "provider": "Tencent",
       "cost_usd": 0.06746067351712043,
       "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-haiku-5-5-medium",
@@ -637,7 +741,7 @@
       "provider": "Anthropic",
       "cost_usd": 0.46256959898253514,
       "url": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-4-hydrogen-low",
@@ -645,7 +749,7 @@
       "provider": "Google",
       "cost_usd": 0.41049526265382497,
       "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gemini-helium-minimal",
@@ -653,7 +757,7 @@
       "provider": "Google",
       "cost_usd": 0.14992334719473382,
       "url": "https://artificialanalysis.ai/models/gemini-helium-minimal",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna-xhigh",
@@ -661,7 +765,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.16002329633276635,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "inkling-2-mini",
@@ -669,7 +773,7 @@
       "provider": "Thinking Machines",
       "cost_usd": 0.7087971353076685,
       "url": "https://artificialanalysis.ai/models/inkling-2-mini",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna-high",
@@ -677,7 +781,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.10592468312255197,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna-high",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "claude-haiku-5-5-low",
@@ -685,7 +789,7 @@
       "provider": "Anthropic",
       "cost_usd": 0.18442353256215013,
       "url": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna-medium",
@@ -693,15 +797,15 @@
       "provider": "OpenAI",
       "cost_usd": 0.052368066757022366,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "reflection-beam",
       "name": "Beam 1.0",
       "provider": "Reflection",
-      "cost_usd": 0.4061308234205052,
+      "cost_usd": 0.501297745044219,
       "url": "https://artificialanalysis.ai/models/reflection-beam",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "qwen4-35b-a3b-non-reasoning",
@@ -709,7 +813,7 @@
       "provider": "Alibaba",
       "cost_usd": 0.9419206183978739,
       "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b-non-reasoning",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "nemotron-3-5-super-vl",
@@ -717,7 +821,7 @@
       "provider": "NVIDIA",
       "cost_usd": 0.8729801426436559,
       "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna-non-reasoning",
@@ -725,7 +829,7 @@
       "provider": "OpenAI",
       "cost_usd": 0.1602645343151088,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna-non-reasoning",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "gpt-6-luna-low",
@@ -733,15 +837,15 @@
       "provider": "OpenAI",
       "cost_usd": 0.00483402428209745,
       "url": "https://artificialanalysis.ai/models/gpt-6-luna-low",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "muse-glimmer",
       "name": "Muse Glimmer (High)",
       "provider": "Meta",
-      "cost_usd": 0.17159231482294302,
+      "cost_usd": 0.1685109966983786,
       "url": "https://artificialanalysis.ai/models/muse-glimmer",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "command-a-plus",
@@ -749,7 +853,7 @@
       "provider": "Cohere",
       "cost_usd": 0,
       "url": "https://artificialanalysis.ai/models/command-a-plus",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
       "slug": "north-mini-code",
@@ -757,262 +861,38 @@
       "provider": "Cohere",
       "cost_usd": 0,
       "url": "https://artificialanalysis.ai/models/north-mini-code",
-      "profile_captured_at": "2026-12-19"
+      "profile_captured_at": "2026-12-22"
     },
     {
-      "slug": "gpt-6-3-astra-persistent",
-      "name": "GPT-6.3 Astra (Persistent)",
-      "provider": "OpenAI",
-      "cost_usd": 18.533979625345363,
-      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
+      "slug": "qwen3-8-27b-low",
+      "name": "Qwen3.8 27B (Low)",
+      "provider": "Alibaba",
+      "cost_usd": 1.9059046111258202,
+      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-low",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "gpt-6-2-astra",
-      "name": "GPT-6.2 Astra (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 3.9979061566801852,
-      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "slug": "qwen3-8-27b-medium",
+      "name": "Qwen3.8 27B (Medium)",
+      "provider": "Alibaba",
+      "cost_usd": 2.50811174197104,
+      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-medium",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "gpt-6-2-astra-xhigh",
-      "name": "GPT-6.2 Astra (Xhigh)",
-      "provider": "OpenAI",
-      "cost_usd": 2.5211433764120375,
-      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
+      "slug": "qwen3-8-27b-non-reasoning",
+      "name": "Qwen3.8 27B (Non-reasoning)",
+      "provider": "Alibaba",
+      "cost_usd": 4.628748504041975,
+      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "gpt-6-2-astra-high",
-      "name": "GPT-6.2 Astra (High)",
-      "provider": "OpenAI",
-      "cost_usd": 2.073874957362806,
-      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-2-astra-medium",
-      "name": "GPT-6.2 Astra (Medium)",
-      "provider": "OpenAI",
-      "cost_usd": 1.6176877362867854,
-      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-astra",
-      "name": "GPT-6 Astra (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 7.0941968466716965,
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-astra-xhigh",
-      "name": "GPT-6 Astra (Xhigh)",
-      "provider": "OpenAI",
-      "cost_usd": 3.9127718562014864,
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-astra-high",
-      "name": "GPT-6 Astra (High)",
-      "provider": "OpenAI",
-      "cost_usd": 3.4493193675757365,
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-1-sol",
-      "name": "GPT-6.1 Sol (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 1.458138214822144,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-1-sol-xhigh",
-      "name": "GPT-6.1 Sol (Xhigh)",
-      "provider": "OpenAI",
-      "cost_usd": 0.8517274043686609,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-astra-medium",
-      "name": "GPT-6 Astra (Medium)",
-      "provider": "OpenAI",
-      "cost_usd": 2.995046571854212,
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gemini-4-argon",
-      "name": "Gemini 4 Argon (High)",
-      "provider": "Google",
-      "cost_usd": 7.061649020760525,
-      "url": "https://artificialanalysis.ai/models/gemini-4-argon",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-1-sol-high",
-      "name": "GPT-6.1 Sol (High)",
-      "provider": "OpenAI",
-      "cost_usd": 0.6408015452555449,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-fable-5-1-xhigh",
-      "name": "Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
-      "provider": "Anthropic",
-      "cost_usd": 10.847474706140272,
-      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-xhigh",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-fable-5-1",
-      "name": "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "provider": "Anthropic",
-      "cost_usd": 12.993997201178466,
-      "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gemini-4-argon-medium",
-      "name": "Gemini 4 Argon (Medium)",
-      "provider": "Google",
-      "cost_usd": 8.629243138175465,
-      "url": "https://artificialanalysis.ai/models/gemini-4-argon-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-fable-5-1-high",
-      "name": "Claude Fable 5.1 (Adaptive Reasoning, High Effort, Default Fallback)",
-      "provider": "Anthropic",
-      "cost_usd": 7.539956160226559,
-      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-1-sol-medium",
-      "name": "GPT-6.1 Sol (Medium)",
-      "provider": "OpenAI",
-      "cost_usd": 0.380058297330621,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-2-astra-low",
-      "name": "GPT-6.2 Astra (Low)",
-      "provider": "OpenAI",
-      "cost_usd": 0.661705400010306,
-      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-opus-5",
-      "name": "Claude Opus 5 (Max)",
-      "provider": "Anthropic",
-      "cost_usd": 11.821495652976125,
-      "url": "https://artificialanalysis.ai/models/claude-opus-5",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-sol",
-      "name": "GPT-6 Sol (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 3.278179502270123,
-      "url": "https://artificialanalysis.ai/models/gpt-6-sol",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-astra-low",
-      "name": "GPT-6 Astra (Low)",
-      "provider": "OpenAI",
-      "cost_usd": 1.535823112733084,
-      "url": "https://artificialanalysis.ai/models/gpt-6-astra-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-fable-5-1-medium",
-      "name": "Claude Fable 5.1 (Adaptive Reasoning, Medium Effort, Default Fallback)",
-      "provider": "Anthropic",
-      "cost_usd": 5.564264690221474,
-      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "minimax-m4-xhigh",
-      "name": "MiniMax-M4 (Xhigh)",
-      "provider": "MiniMax",
-      "cost_usd": 1.8075690529432475,
-      "url": "https://artificialanalysis.ai/models/minimax-m4-xhigh",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "minimax-m4-medium",
-      "name": "MiniMax-M4 (Medium)",
-      "provider": "MiniMax",
-      "cost_usd": 1.432046824675711,
-      "url": "https://artificialanalysis.ai/models/minimax-m4-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "minimax-m4-high",
-      "name": "MiniMax-M4 (High)",
-      "provider": "MiniMax",
-      "cost_usd": 1.5687936650648562,
-      "url": "https://artificialanalysis.ai/models/minimax-m4-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-fable-5-1-low",
-      "name": "Claude Fable 5.1 (Adaptive Reasoning, Low Effort, Default Fallback)",
-      "provider": "Anthropic",
-      "cost_usd": 4.471135894646431,
-      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "muse-spark-1-3",
-      "name": "Muse Spark 1.3 (Max)",
-      "provider": "Meta",
-      "cost_usd": 2.3857813858107244,
-      "url": "https://artificialanalysis.ai/models/muse-spark-1-3",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "muse-ember",
-      "name": "Muse Ember (Max)",
-      "provider": "Meta",
-      "cost_usd": 0.17652288594183632,
-      "url": "https://artificialanalysis.ai/models/muse-ember",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "glm-5-4-high",
-      "name": "GLM-5.4 (High)",
-      "provider": "Z AI",
-      "cost_usd": 3.3018272707974075,
-      "url": "https://artificialanalysis.ai/models/glm-5-4-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-6-1-sol-low",
-      "name": "GPT-6.1 Sol (Low)",
-      "provider": "OpenAI",
-      "cost_usd": 0.17311726456810117,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "muse-ember-xhigh",
-      "name": "Muse Ember (Xhigh)",
-      "provider": "Meta",
-      "cost_usd": 0.14590120560236808,
-      "url": "https://artificialanalysis.ai/models/muse-ember-xhigh",
+      "slug": "qwen3-8-27b",
+      "name": "Qwen3.8 27B (Xhigh)",
+      "provider": "Alibaba",
+      "cost_usd": 3.532290411998008,
+      "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1024,155 +904,11 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "gpt-5-6-terra",
-      "name": "GPT-5.6 Terra (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 3.8675021122192863,
-      "url": "https://artificialanalysis.ai/models/gpt-5-6-terra",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "glm-5-3",
-      "name": "GLM-5.3 (Max)",
-      "provider": "Z AI",
-      "cost_usd": 5.009264601719954,
-      "url": "https://artificialanalysis.ai/models/glm-5-3",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "grok-4-6-xhigh",
-      "name": "Grok 4.6 (Xhigh)",
-      "provider": "SpaceXAI",
-      "cost_usd": 6.258720692466306,
-      "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gemini-3-8-flash",
-      "name": "Gemini 3.8 Flash (High)",
-      "provider": "Google",
-      "cost_usd": 3.021722891154753,
-      "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gemini-3-8-flash-medium",
-      "name": "Gemini 3.8 Flash (Medium)",
-      "provider": "Google",
-      "cost_usd": 2.606414335838669,
-      "url": "https://artificialanalysis.ai/models/gemini-3-8-flash-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "ling-3-1-flash",
-      "name": "Ling 3.1 Flash 1019",
-      "provider": "InclusionAI",
-      "cost_usd": 3.185145018337793,
-      "url": "https://artificialanalysis.ai/models/ling-3-1-flash",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "minimax-m3-1-flash",
-      "name": "MiniMax-M3.1-Flash",
-      "provider": "MiniMax",
-      "cost_usd": 0.4920322621418618,
-      "url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "deepseek-v4-1-flash-1017-high",
-      "name": "DeepSeek V4.1 Flash 1017 (High)",
-      "provider": "DeepSeek",
-      "cost_usd": 0.45619449806633267,
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "step-5-preview",
-      "name": "Step 5 Preview",
-      "provider": "StepFun",
-      "cost_usd": 3.9375867636287922,
-      "url": "https://artificialanalysis.ai/models/step-5-preview",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
       "slug": "qwen3-8-flash-next",
       "name": "Qwen3.8-Flash-Next",
       "provider": "Alibaba",
       "cost_usd": 0.5715542774676015,
       "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "mimo-v2-6-flash",
-      "name": "MiMo-V2.6-Flash",
-      "provider": "Xiaomi",
-      "cost_usd": 0.12852987084014672,
-      "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "mistral-large-4-preview",
-      "name": "Mistral Large 4 Preview",
-      "provider": "Mistral",
-      "cost_usd": 4.208903290646695,
-      "url": "https://artificialanalysis.ai/models/mistral-large-4-preview",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "muse-spark-open",
-      "name": "Muse Spark Open (Xhigh)",
-      "provider": "Meta",
-      "cost_usd": 1.7656761794720652,
-      "url": "https://artificialanalysis.ai/models/muse-spark-open",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "agnes-2-5-pro-theta",
-      "name": "Agnes 2.5 Pro Theta",
-      "provider": "Sapiens AI",
-      "cost_usd": 0.4514779377103183,
-      "url": "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gpt-5-6-luna",
-      "name": "GPT-5.6 Luna (Max)",
-      "provider": "OpenAI",
-      "cost_usd": 0.3440029187415267,
-      "url": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "glm-5-3-low",
-      "name": "GLM-5.3 (Low)",
-      "provider": "Z AI",
-      "cost_usd": 1.5749301149593384,
-      "url": "https://artificialanalysis.ai/models/glm-5-3-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "quasar-1-2-358b",
-      "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
-      "provider": "Multiverse Computing",
-      "cost_usd": 0.13104090127418705,
-      "url": "https://artificialanalysis.ai/models/quasar-1-2-358b",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "mistral-large-4-medium",
-      "name": "Mistral Large 4 (Medium)",
-      "provider": "Mistral",
-      "cost_usd": 1.4120973060945472,
-      "url": "https://artificialanalysis.ai/models/mistral-large-4-medium",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro 0813 (Max)",
-      "provider": "DeepSeek",
-      "cost_usd": 1.7691338076407441,
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1192,75 +928,59 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "deepseek-v4-pro-high",
-      "name": "DeepSeek V4 Pro 0813 (High)",
-      "provider": "DeepSeek",
-      "cost_usd": 0.8485312855493328,
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-pro-high",
+      "slug": "claude-4-5-haiku-reasoning",
+      "name": "Claude 4.5 Haiku (Reasoning)",
+      "provider": "Anthropic",
+      "cost_usd": 0.5317769104171033,
+      "url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "qwen3-8-27b",
-      "name": "Qwen3.8 27B (Xhigh)",
-      "provider": "Alibaba",
-      "cost_usd": 3.532290411998008,
-      "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+      "slug": "claude-fable-5-1-high",
+      "name": "Claude Fable 5.1 (Adaptive Reasoning, High Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 7.539956160226559,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-high",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "minimax-m3",
-      "name": "MiniMax-M3",
-      "provider": "MiniMax",
-      "cost_usd": 1.2909654376317765,
-      "url": "https://artificialanalysis.ai/models/minimax-m3",
+      "slug": "claude-fable-5-1-low",
+      "name": "Claude Fable 5.1 (Adaptive Reasoning, Low Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 4.471135894646431,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-low",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "deepseek-v4-1-flash-1017-non-reasoning",
-      "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
-      "provider": "DeepSeek",
-      "cost_usd": 0.4254202455035728,
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
+      "slug": "claude-fable-5-1",
+      "name": "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 12.993997201178466,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "k2-horizon-375b-a23b",
-      "name": "K2 Horizon 375B A23B",
-      "provider": "Institute of Foundation Models",
-      "cost_usd": 0,
-      "url": "https://artificialanalysis.ai/models/k2-horizon-375b-a23b",
+      "slug": "claude-fable-5-1-medium",
+      "name": "Claude Fable 5.1 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 5.564264690221474,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-medium",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "qwen3-8-27b-medium",
-      "name": "Qwen3.8 27B (Medium)",
-      "provider": "Alibaba",
-      "cost_usd": 2.50811174197104,
-      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-medium",
+      "slug": "claude-fable-5-1-xhigh",
+      "name": "Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+      "provider": "Anthropic",
+      "cost_usd": 10.847474706140272,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-1-xhigh",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "kimi-k3-low",
-      "name": "Kimi K3 (Low)",
-      "provider": "Kimi",
-      "cost_usd": 2.368773852349091,
-      "url": "https://artificialanalysis.ai/models/kimi-k3-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "qwen3-8-27b-low",
-      "name": "Qwen3.8 27B (Low)",
-      "provider": "Alibaba",
-      "cost_usd": 1.9059046111258202,
-      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-low",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "solar-pro4",
-      "name": "Solar Pro 4",
-      "provider": "Upstage",
-      "cost_usd": 1.334721680308127,
-      "url": "https://artificialanalysis.ai/models/solar-pro4",
+      "slug": "claude-opus-5",
+      "name": "Claude Opus 5 (Max)",
+      "provider": "Anthropic",
+      "cost_usd": 11.821495652976125,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1272,11 +992,19 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "inkling-small",
-      "name": "Inkling Small",
-      "provider": "Thinking Machines",
-      "cost_usd": 0.20316116043899832,
-      "url": "https://artificialanalysis.ai/models/inkling-small",
+      "slug": "deepseek-v4-pro-high",
+      "name": "DeepSeek V4 Pro 0813 (High)",
+      "provider": "DeepSeek",
+      "cost_usd": 0.8485312855493328,
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-pro-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro 0813 (Max)",
+      "provider": "DeepSeek",
+      "cost_usd": 1.7691338076407441,
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1288,67 +1016,19 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "inkling",
-      "name": "Inkling (Xhigh)",
-      "provider": "Thinking Machines",
-      "cost_usd": 1.3519575079737436,
-      "url": "https://artificialanalysis.ai/models/inkling",
+      "slug": "deepseek-v4-1-flash-1017-high",
+      "name": "DeepSeek V4.1 Flash 1017 (High)",
+      "provider": "DeepSeek",
+      "cost_usd": 0.45619449806633267,
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-high",
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "nvidia-nemotron-3-ultra-550b-a55b",
-      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
-      "provider": "NVIDIA",
-      "cost_usd": 2.5044433452131756,
-      "url": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "gemini-3-5-flash-lite",
-      "name": "Gemini 3.5 Flash-Lite",
-      "provider": "Google",
-      "cost_usd": 0.6929018557975878,
-      "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "inkling-high",
-      "name": "Inkling (High)",
-      "provider": "Thinking Machines",
-      "cost_usd": 0.6169624656051849,
-      "url": "https://artificialanalysis.ai/models/inkling-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "minicpm5-15b-a2-5b",
-      "name": "MiniCPM5-15B-A2.5B",
-      "provider": "OpenBMB",
-      "cost_usd": 0,
-      "url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "qwen3-8-27b-non-reasoning",
-      "name": "Qwen3.8 27B (Non-reasoning)",
-      "provider": "Alibaba",
-      "cost_usd": 4.628748504041975,
-      "url": "https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "inkling-small-high",
-      "name": "Inkling Small (High)",
-      "provider": "Thinking Machines",
-      "cost_usd": 0.06138443576829821,
-      "url": "https://artificialanalysis.ai/models/inkling-small-high",
-      "profile_captured_at": "2026-12-11"
-    },
-    {
-      "slug": "claude-4-5-haiku-reasoning",
-      "name": "Claude 4.5 Haiku (Reasoning)",
-      "provider": "Anthropic",
-      "cost_usd": 0.5317769104171033,
-      "url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning",
+      "slug": "deepseek-v4-1-flash-1017-non-reasoning",
+      "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
+      "provider": "DeepSeek",
+      "cost_usd": 0.4254202455035728,
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1360,6 +1040,78 @@
       "profile_captured_at": "2026-12-11"
     },
     {
+      "slug": "gemini-3-5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "cost_usd": 0.6929018557975878,
+      "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash (High)",
+      "provider": "Google",
+      "cost_usd": 3.021722891154753,
+      "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gemini-3-8-flash-medium",
+      "name": "Gemini 3.8 Flash (Medium)",
+      "provider": "Google",
+      "cost_usd": 2.606414335838669,
+      "url": "https://artificialanalysis.ai/models/gemini-3-8-flash-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gemini-4-argon",
+      "name": "Gemini 4 Argon (High)",
+      "provider": "Google",
+      "cost_usd": 7.061649020760525,
+      "url": "https://artificialanalysis.ai/models/gemini-4-argon",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gemini-4-argon-medium",
+      "name": "Gemini 4 Argon (Medium)",
+      "provider": "Google",
+      "cost_usd": 8.629243138175465,
+      "url": "https://artificialanalysis.ai/models/gemini-4-argon-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gemma-4-26b-a4b",
+      "name": "Gemma 4 26B A4B (Reasoning)",
+      "provider": "Google",
+      "cost_usd": 0.15756767348150105,
+      "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "ling-3-1-flash",
+      "name": "Ling 3.1 Flash 1019",
+      "provider": "InclusionAI",
+      "cost_usd": 3.185145018337793,
+      "url": "https://artificialanalysis.ai/models/ling-3-1-flash",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "k2-horizon-375b-a23b",
+      "name": "K2 Horizon 375B A23B",
+      "provider": "Institute of Foundation Models",
+      "cost_usd": 0,
+      "url": "https://artificialanalysis.ai/models/k2-horizon-375b-a23b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "kimi-k3-low",
+      "name": "Kimi K3 (Low)",
+      "provider": "Kimi",
+      "cost_usd": 2.368773852349091,
+      "url": "https://artificialanalysis.ai/models/kimi-k3-low",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
       "slug": "lfm3-1-7b",
       "name": "LFM3-1.7B",
       "provider": "Liquid AI",
@@ -1368,11 +1120,99 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "nemotron-3-5-lightning",
-      "name": "Nemotron 3.5 Lightning",
-      "provider": "NVIDIA",
-      "cost_usd": 0.2377236614653212,
-      "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
+      "slug": "lfm3-vl-2b",
+      "name": "LFM3-VL-2B",
+      "provider": "Liquid AI",
+      "cost_usd": 0.12372622709334724,
+      "url": "https://artificialanalysis.ai/models/lfm3-vl-2b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "muse-ember",
+      "name": "Muse Ember (Max)",
+      "provider": "Meta",
+      "cost_usd": 0.17652288594183632,
+      "url": "https://artificialanalysis.ai/models/muse-ember",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "muse-ember-xhigh",
+      "name": "Muse Ember (Xhigh)",
+      "provider": "Meta",
+      "cost_usd": 0.14590120560236808,
+      "url": "https://artificialanalysis.ai/models/muse-ember-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "muse-spark-1-3",
+      "name": "Muse Spark 1.3 (Max)",
+      "provider": "Meta",
+      "cost_usd": 2.3857813858107244,
+      "url": "https://artificialanalysis.ai/models/muse-spark-1-3",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "muse-spark-open",
+      "name": "Muse Spark Open (Xhigh)",
+      "provider": "Meta",
+      "cost_usd": 1.7656761794720652,
+      "url": "https://artificialanalysis.ai/models/muse-spark-open",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "minimax-m3",
+      "name": "MiniMax-M3",
+      "provider": "MiniMax",
+      "cost_usd": 1.2909654376317765,
+      "url": "https://artificialanalysis.ai/models/minimax-m3",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "minimax-m3-1-flash",
+      "name": "MiniMax-M3.1-Flash",
+      "provider": "MiniMax",
+      "cost_usd": 0.4920322621418618,
+      "url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "minimax-m4-high",
+      "name": "MiniMax-M4 (High)",
+      "provider": "MiniMax",
+      "cost_usd": 1.5687936650648562,
+      "url": "https://artificialanalysis.ai/models/minimax-m4-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "minimax-m4-medium",
+      "name": "MiniMax-M4 (Medium)",
+      "provider": "MiniMax",
+      "cost_usd": 1.432046824675711,
+      "url": "https://artificialanalysis.ai/models/minimax-m4-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "minimax-m4-xhigh",
+      "name": "MiniMax-M4 (Xhigh)",
+      "provider": "MiniMax",
+      "cost_usd": 1.8075690529432475,
+      "url": "https://artificialanalysis.ai/models/minimax-m4-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "mistral-large-4-medium",
+      "name": "Mistral Large 4 (Medium)",
+      "provider": "Mistral",
+      "cost_usd": 1.4120973060945472,
+      "url": "https://artificialanalysis.ai/models/mistral-large-4-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "mistral-large-4-preview",
+      "name": "Mistral Large 4 Preview",
+      "provider": "Mistral",
+      "cost_usd": 4.208903290646695,
+      "url": "https://artificialanalysis.ai/models/mistral-large-4-preview",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1392,11 +1232,179 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "gemma-4-26b-a4b",
-      "name": "Gemma 4 26B A4B (Reasoning)",
-      "provider": "Google",
-      "cost_usd": 0.15756767348150105,
-      "url": "https://artificialanalysis.ai/models/gemma-4-26b-a4b",
+      "slug": "quasar-1-2-358b",
+      "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
+      "provider": "Multiverse Computing",
+      "cost_usd": 0.13104090127418705,
+      "url": "https://artificialanalysis.ai/models/quasar-1-2-358b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "nvidia-nemotron-3-ultra-550b-a55b",
+      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+      "provider": "NVIDIA",
+      "cost_usd": 2.5044433452131756,
+      "url": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "nemotron-3-5-lightning",
+      "name": "Nemotron 3.5 Lightning",
+      "provider": "NVIDIA",
+      "cost_usd": 0.2377236614653212,
+      "url": "https://artificialanalysis.ai/models/nemotron-3-5-lightning",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-5-6-luna",
+      "name": "GPT-5.6 Luna (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 0.3440029187415267,
+      "url": "https://artificialanalysis.ai/models/gpt-5-6-luna",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-5-6-terra",
+      "name": "GPT-5.6 Terra (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 3.8675021122192863,
+      "url": "https://artificialanalysis.ai/models/gpt-5-6-terra",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-astra-high",
+      "name": "GPT-6 Astra (High)",
+      "provider": "OpenAI",
+      "cost_usd": 3.4493193675757365,
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-astra-low",
+      "name": "GPT-6 Astra (Low)",
+      "provider": "OpenAI",
+      "cost_usd": 1.535823112733084,
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra-low",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-astra",
+      "name": "GPT-6 Astra (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 7.0941968466716965,
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-astra-medium",
+      "name": "GPT-6 Astra (Medium)",
+      "provider": "OpenAI",
+      "cost_usd": 2.995046571854212,
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-astra-xhigh",
+      "name": "GPT-6 Astra (Xhigh)",
+      "provider": "OpenAI",
+      "cost_usd": 3.9127718562014864,
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-sol",
+      "name": "GPT-6 Sol (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 3.278179502270123,
+      "url": "https://artificialanalysis.ai/models/gpt-6-sol",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-1-sol-high",
+      "name": "GPT-6.1 Sol (High)",
+      "provider": "OpenAI",
+      "cost_usd": 0.6408015452555449,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-1-sol-low",
+      "name": "GPT-6.1 Sol (Low)",
+      "provider": "OpenAI",
+      "cost_usd": 0.17311726456810117,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-low",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-1-sol",
+      "name": "GPT-6.1 Sol (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 1.458138214822144,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-1-sol-medium",
+      "name": "GPT-6.1 Sol (Medium)",
+      "provider": "OpenAI",
+      "cost_usd": 0.380058297330621,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-1-sol-xhigh",
+      "name": "GPT-6.1 Sol (Xhigh)",
+      "provider": "OpenAI",
+      "cost_usd": 0.8517274043686609,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "name": "GPT-6.2 Astra (High)",
+      "provider": "OpenAI",
+      "cost_usd": 2.073874957362806,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-2-astra-low",
+      "name": "GPT-6.2 Astra (Low)",
+      "provider": "OpenAI",
+      "cost_usd": 0.661705400010306,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra (Max)",
+      "provider": "OpenAI",
+      "cost_usd": 3.9979061566801852,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-2-astra-medium",
+      "name": "GPT-6.2 Astra (Medium)",
+      "provider": "OpenAI",
+      "cost_usd": 1.6176877362867854,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-2-astra-xhigh",
+      "name": "GPT-6.2 Astra (Xhigh)",
+      "provider": "OpenAI",
+      "cost_usd": 2.5211433764120375,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "gpt-6-3-astra-persistent",
+      "name": "GPT-6.3 Astra (Persistent)",
+      "provider": "OpenAI",
+      "cost_usd": 18.533979625345363,
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra-persistent",
       "profile_captured_at": "2026-12-11"
     },
     {
@@ -1408,11 +1416,107 @@
       "profile_captured_at": "2026-12-11"
     },
     {
-      "slug": "lfm3-vl-2b",
-      "name": "LFM3-VL-2B",
-      "provider": "Liquid AI",
-      "cost_usd": 0.12372622709334724,
-      "url": "https://artificialanalysis.ai/models/lfm3-vl-2b",
+      "slug": "minicpm5-15b-a2-5b",
+      "name": "MiniCPM5-15B-A2.5B",
+      "provider": "OpenBMB",
+      "cost_usd": 0,
+      "url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "agnes-2-5-pro-theta",
+      "name": "Agnes 2.5 Pro Theta",
+      "provider": "Sapiens AI",
+      "cost_usd": 0.4514779377103183,
+      "url": "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "grok-4-6-xhigh",
+      "name": "Grok 4.6 (Xhigh)",
+      "provider": "SpaceXAI",
+      "cost_usd": 6.258720692466306,
+      "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "step-5-preview",
+      "name": "Step 5 Preview",
+      "provider": "StepFun",
+      "cost_usd": 3.9375867636287922,
+      "url": "https://artificialanalysis.ai/models/step-5-preview",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "inkling-high",
+      "name": "Inkling (High)",
+      "provider": "Thinking Machines",
+      "cost_usd": 0.6169624656051849,
+      "url": "https://artificialanalysis.ai/models/inkling-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "inkling",
+      "name": "Inkling (Xhigh)",
+      "provider": "Thinking Machines",
+      "cost_usd": 1.3519575079737436,
+      "url": "https://artificialanalysis.ai/models/inkling",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "inkling-small",
+      "name": "Inkling Small",
+      "provider": "Thinking Machines",
+      "cost_usd": 0.20316116043899832,
+      "url": "https://artificialanalysis.ai/models/inkling-small",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "inkling-small-high",
+      "name": "Inkling Small (High)",
+      "provider": "Thinking Machines",
+      "cost_usd": 0.06138443576829821,
+      "url": "https://artificialanalysis.ai/models/inkling-small-high",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "solar-pro4",
+      "name": "Solar Pro 4",
+      "provider": "Upstage",
+      "cost_usd": 1.334721680308127,
+      "url": "https://artificialanalysis.ai/models/solar-pro4",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "mimo-v2-6-flash",
+      "name": "MiMo-V2.6-Flash",
+      "provider": "Xiaomi",
+      "cost_usd": 0.12852987084014672,
+      "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "glm-5-3-low",
+      "name": "GLM-5.3 (Low)",
+      "provider": "Z AI",
+      "cost_usd": 1.5749301149593384,
+      "url": "https://artificialanalysis.ai/models/glm-5-3-low",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "glm-5-3",
+      "name": "GLM-5.3 (Max)",
+      "provider": "Z AI",
+      "cost_usd": 5.009264601719954,
+      "url": "https://artificialanalysis.ai/models/glm-5-3",
+      "profile_captured_at": "2026-12-11"
+    },
+    {
+      "slug": "glm-5-4-high",
+      "name": "GLM-5.4 (High)",
+      "provider": "Z AI",
+      "cost_usd": 3.3018272707974075,
+      "url": "https://artificialanalysis.ai/models/glm-5-4-high",
       "profile_captured_at": "2026-12-11"
     }
   ]

@@ -4,8 +4,8 @@ import {join} from "node:path";
 import {mergeBriefcaseComponents} from "../src/lib/aa-briefcase.ts";
 import {mergeBriefcaseRubricRefresh} from "../src/lib/aa-briefcase-rubric-refresh.ts";
 import {mergeAaModelProfileOverlays} from "../src/lib/aa-model-profile-overlays.ts";
-import {evaluationMetricLabel,evaluationScoreDisplay} from "../src/lib/evaluation-display.ts";
-import {getIntelligenceIndexTaskCost} from "../src/lib/intelligence-index-costs.ts";
+import {evaluationMetricLabel,evaluationScoreDisplay,evaluationTaskCostDisplay,terminalBenchEvaluationId} from "../src/lib/evaluation-display.ts";
+import {getIntelligenceIndexTaskCost,intelligenceIndexCostCaptureLabel} from "../src/lib/intelligence-index-costs.ts";
 import {evaluationTimePerTask,getModelSpeed,formatTimePerTask,formatFirstAnswer} from "../src/lib/model-speed.ts";
 
 export const newModelNames=[
@@ -30,7 +30,19 @@ const dec19Names=[
   "Gemini Helium (Xhigh)",
   "Muse Glimmer 1.5 (Xhigh)",
 ];
+const claude56Names=["Opus","Sonnet"].flatMap(family=>
+  ["Low","Medium","High","Xhigh","Max"].map(effort=>`Claude ${family} 5.6 (Adaptive Reasoning, ${effort} Effort, Default Fallback)`),
+);
 const modelSets={
+  "claude-5.6":{
+    audit:"CLAUDE_5_6_COVERAGE.md",
+    names:claude56Names,
+    allNames:claude56Names,
+    pattern:/claude (?:opus|sonnet) 5\.6/i,
+    provider:()=>"Anthropic",
+    groups:[["Claude Opus 5.6","claude-opus-5-6",5],["Claude Sonnet 5.6","claude-sonnet-5-6",5]],
+    screenshots:["intelligence-index","terminal-bench-4-1"],
+  },
   dec19:{
     audit:"DEC19_COVERAGE.md",
     names:dec19Names,
@@ -298,7 +310,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
       assert.equal(rankDates.filter(text=>text.startsWith("Rank ·")).length,dataset.evaluations.length,"all rank headers have capture dates");
       assert(rankDates.filter(text=>text.startsWith("Rank ·")).every(text=>/^Rank · \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(text)),"rank dates use the same readable format as cost and timing dates");
       await section.scrollIntoViewIfNeeded();
-      assert.match(await section.locator(".master-cost small").first().innerText(),/^USD · AA\n\d{1,2} \w{3} \d{4}$/);
+      assert.equal(await section.locator(".master-cost small").first().innerText(),`USD · AA\n${intelligenceIndexCostCaptureLabel}`);
       const aligned=await section.locator("tbody tr").evaluateAll(rows=>rows.every(row=>{
         const number=element=>{const text=[...element.childNodes].find(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());const range=document.createRange();range.selectNodeContents(text);return range.getBoundingClientRect().y;};
         const aggregate=row.querySelector(".master-aggregate > span");
@@ -409,6 +421,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
 
   for(const {evaluation,entries} of evaluations)for(const width of [1440,390]){
     const id=evaluation.id;
+    const terminal=id===terminalBenchEvaluationId;
     await page.setViewportSize({width,height:width===390?844:1200});
     if(width===1440){
       const response=await page.goto(`${baseUrl}/leaderboards/${evaluation.slug}?q=${encodeURIComponent(groups.map(([query])=>query).join(", "))}`);
@@ -456,7 +469,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
       }),"the pinned model hides the whole cost value at the right edge");
     }
     if(width===390&&entries.length){
-      assert.equal(await rows.first().locator("dt").filter({hasText:"Cost /"}).innerText(),"Cost / Intelligence Index task");
+      assert.equal(await rows.first().locator("dt").filter({hasText:"Cost /"}).innerText(),terminal?"Cost / task":"Cost / Intelligence Index task");
       const direction=section.getByRole("button",{name:"Reverse sort order",exact:true});
       assert.equal(await direction.innerText(),"Asc ↑","evaluation and master phone controls use the same arrow order");
       assert.match(await direction.getAttribute("class"),/ui-button--secondary/);
@@ -489,7 +502,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
         title:text(".evaluation-card__head strong"),
         score:text(".evaluation-card__score"),
         scoring_status:text(".evaluation-card__status"),
-        cost_usd:metric("Cost / Intelligence Index task"),
+        cost_usd:metric("Cost /"),
         time_per_task:metric("Time per "),
         first_answer:metric("First Answer (s)"),
       };
@@ -510,7 +523,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
       assert.equal(row.model,entry.model,`${id}: ${width}px row ${index+1}`);
       if(width===390){
         assert.equal(row.title,`#${entry.source_rank} ${entry.model}`);
-        assert.equal(row.score,`${evaluationMetricLabel(evaluation)}: ${score}`,`${entry.model}: phone score`);
+        assert.equal(row.score,`${terminal?"Score":evaluationMetricLabel(evaluation)}: ${score}`,`${entry.model}: phone score`);
         const status=entry.scoring_status?`AA scoring status: ${entry.scoring_status}`:undefined;
         assert.equal(row.scoring_status,status,`${id}: phone uses the captured scoring status`);
       }else{
@@ -520,7 +533,8 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
       }
       const cost=getIntelligenceIndexTaskCost(entry.provider,entry.model),speed=getModelSpeed(entry.provider,entry.model);
       const metrics={
-        cost_usd:cost?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cost.cost_usd):"—",
+        cost_usd:terminal?evaluationTaskCostDisplay(entry.cost_usd??null):
+          cost?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(cost.cost_usd):"—",
         time_per_task:formatTimePerTask(evaluationTimePerTask(id,speed)),
         first_answer:formatFirstAnswer(speed?.first_answer_s),
       };
@@ -566,7 +580,7 @@ export async function checkNewModelsBrowser(page,baseUrl,output,setName="hydroge
   for(const width of [1440,390]){
     await page.setViewportSize({width,height:width===390?844:1000});
     await page.goto(`${baseUrl}/about/data`);
-    const refreshText=setName==="neon"||setName==="dec19"
+    const refreshText=["neon","dec19","claude-5.6"].includes(setName)
       ?`${date} Artificial Analysis refresh supplies ${dataset.evaluations.length} evaluation leaderboards`
       :`captured from Artificial Analysis on ${date}.`;
     assert((await page.locator(".ui-page-header").innerText()).includes(refreshText),`about data: displays ${date}`);

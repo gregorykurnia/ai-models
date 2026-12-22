@@ -1,16 +1,43 @@
 {
  "key": "swe-atlas-qna-aa",
  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
- "captured_at": "2026-12-19",
+ "captured_at": "2026-12-22",
  "selectors": 1,
  "charts": [
   {
    "title": "SWE-Atlas-QnA-AA: Score",
    "seriesKey": "swe-atlas-qna",
    "selectorLabels": [
-    "63 of 63 models"
+    "75 of 75 models"
    ],
    "items": [
+    {
+     "id": "9115a87edbd87b7b2f995af821cfd076",
+     "name": "Claude Code - Claude Opus 5.6 (Max, Default Fallback)",
+     "value": 0.575268817204301,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (Max, Default Fallback)",
+     "effort": "max"
+    },
+    {
+     "id": "7cc53b18fb8799f9f9d94206e0a1e756",
+     "name": "Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "value": 0.580645161290323,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "effort": "xhigh"
+    },
+    {
+     "id": "96588ad2db5805efa3a5d87f331bedd8",
+     "name": "Claude Code - Claude Opus 5.6 (High, Default Fallback)",
+     "value": 0.577956989247312,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (High, Default Fallback)",
+     "effort": "high"
+    },
     {
      "id": "f547ba043e9627fd184c2e7e5fb35998",
      "name": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
@@ -46,6 +73,42 @@
      "creatorName": "Anthropic",
      "modelName": "Claude Opus 5.5 (Max, Default Fallback)",
      "effort": "max"
+    },
+    {
+     "id": "7e60c926e3624461a40cc4da6a521621",
+     "name": "Claude Code - Claude Opus 5.6 (Medium, Default Fallback)",
+     "value": 0.57258064516129,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "effort": "medium"
+    },
+    {
+     "id": "df3dd3abed9b61ea287b058078ad63a6",
+     "name": "Claude Code - Claude Opus 5.6 (Low, Default Fallback)",
+     "value": 0.599462365591398,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (Low, Default Fallback)",
+     "effort": "low"
+    },
+    {
+     "id": "8fb6f172797411ec0ea6e2460f1531b7",
+     "name": "Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)",
+     "value": 0.543010752688172,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "effort": "max"
+    },
+    {
+     "id": "cf365b3f8db5cf7fd6d9806f1dd07691",
+     "name": "Claude Code - Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "value": 0.556451612903226,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "effort": "xhigh"
     },
     {
      "id": "4d278d53a18fbdcb5138d11466ea0b1b",
@@ -109,6 +172,15 @@
      "creatorName": "OpenAI",
      "modelName": "GPT-6.3 Astra (Xhigh)",
      "effort": "xhigh"
+    },
+    {
+     "id": "7512b515aa88cceb4d900a083846043f",
+     "name": "Claude Code - Claude Sonnet 5.6 (High, Default Fallback)",
+     "value": 0.516129032258065,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "effort": "high"
     },
     {
      "id": "0e83808f70b1124acfd892d02c7ac3f2",
@@ -201,6 +273,15 @@
      "effort": "max"
     },
     {
+     "id": "6f91d25e5a8e759b2db3d0ec09f1a915",
+     "name": "Claude Code - SubQ Savant 1.5",
+     "value": 0.736559139784946,
+     "agentCreator": "Anthropic",
+     "creatorName": "Subquadratic",
+     "modelName": "SubQ Savant 1.5",
+     "effort": "max"
+    },
+    {
      "id": "eda1b3d9096e5f5cda6b3b4b4228d387",
      "name": "Antigravity CLI - Gemini 4 Hydrogen (High)",
      "value": 0.545698924731183,
@@ -208,6 +289,15 @@
      "creatorName": "Google",
      "modelName": "Gemini 4 Hydrogen (High)",
      "effort": "high"
+    },
+    {
+     "id": "333c3f22d166b7e39dfd2a5337b3721d",
+     "name": "Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "value": 0.513440860215054,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "effort": "medium"
     },
     {
      "id": "e6d81713c081507d87f06f0f1f530544",
@@ -280,6 +370,15 @@
      "creatorName": "OpenAI",
      "modelName": "GPT-6.2 Sol (Max)",
      "effort": "max"
+    },
+    {
+     "id": "413c350e8c40ccca2c696ebb8fdc11a4",
+     "name": "Claude Code - Claude Sonnet 5.6 (Low, Default Fallback)",
+     "value": 0.483870967741935,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "effort": "low"
     },
     {
      "id": "09e56f8cd938c59b1a9a600141535ab0",
@@ -469,6 +568,15 @@
      "creatorName": "StepFun",
      "modelName": "Step 5 Preview",
      "effort": null
+    },
+    {
+     "id": "0c70e3c51d322e52abf51babf61600ed",
+     "name": "Muse Code - Muse Glimmer 1.5 (Xhigh)",
+     "value": 0.543010752688172,
+     "agentCreator": "Meta",
+     "creatorName": "Meta",
+     "modelName": "Muse Glimmer 1.5 (Xhigh)",
+     "effort": "xhigh"
     },
     {
      "id": "e7d93c34f5c806bec7608750fc56e91a",

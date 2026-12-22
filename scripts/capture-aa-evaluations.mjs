@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 
 const pages = [
   { key: "aa-briefcase", url: "https://artificialanalysis.ai/evaluations/aa-briefcase", scoreCharts: ["AA-Briefcase Elo"] },
-  { key: "automationbench-aa", url: "https://artificialanalysis.ai/evaluations/automationbench-aa", scoreCharts: ["AutomationBench-AA: Score"] },
+  { key: "automationbench-aa", url: "https://artificialanalysis.ai/evaluations/automationbench-aa", scoreCharts: ["AutomationBench-AA v1.5: Score"] },
   {
     key: "terminalbench-4-1", url: "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     scoreCharts: ["Terminal-Bench 4.1: Score"],

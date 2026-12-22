@@ -192,6 +192,7 @@ try {
     ["gpt-6.2",process.env.GPT_6_2_SCREENSHOT_DIR],
     ["neon",process.env.NEON_SCREENSHOT_DIR],
     ["dec19",process.env.DEC19_SCREENSHOT_DIR],
+    ["claude-5.6",process.env.CLAUDE_5_6_SCREENSHOT_DIR],
   ]){
     if(output){
       const {checkNewModelsBrowser}=await import("./check-new-models-browser.mjs");

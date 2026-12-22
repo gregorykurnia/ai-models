@@ -16,10 +16,24 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **19 Dec 2026.** AA lists 63 setups. The 49 previous scores are unchanged, with DeepSeek Harness renamed DSH. Of the 14 additions, 13 have a matching master row. Kimi K3.1 Pro (High) appears only on the agent chart, so it stays separate from the original Kimi K3.1 Pro. The 60 mapped setups determine ranks.
 
+**22 Dec 2026.** **Select all** shows **75 of 75 models**. The 63 earlier setups keep their names and scores. All 12 additions map to master rows: five Claude Code runs each of Claude Opus 5.6 and Claude Sonnet 5.6, Claude Code with SubQ Savant 1.5, and Muse Code with Muse Glimmer 1.5 (Xhigh). The 72 mapped setups determine ranks.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |
 | --- | ---: | --- |
+| Claude Code - Claude Opus 5.6 (Max, Default Fallback) | 57.5269% | Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) |
+| Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback) | 58.0645% | Claude Opus 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback) |
+| Claude Code - Claude Opus 5.6 (High, Default Fallback) | 57.7957% | Claude Opus 5.6 (Adaptive Reasoning, High Effort, Default Fallback) |
+| Claude Code - Claude Opus 5.6 (Medium, Default Fallback) | 57.2581% | Claude Opus 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback) |
+| Claude Code - Claude Opus 5.6 (Low, Default Fallback) | 59.9462% | Claude Opus 5.6 (Adaptive Reasoning, Low Effort, Default Fallback) |
+| Claude Code - Claude Sonnet 5.6 (Max, Default Fallback) | 54.3011% | Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) |
+| Claude Code - Claude Sonnet 5.6 (Xhigh, Default Fallback) | 55.6452% | Claude Sonnet 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback) |
+| Claude Code - Claude Sonnet 5.6 (High, Default Fallback) | 51.6129% | Claude Sonnet 5.6 (Adaptive Reasoning, High Effort, Default Fallback) |
+| Claude Code - SubQ Savant 1.5 | 73.6559% | SubQ Savant 1.5 |
+| Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback) | 51.3441% | Claude Sonnet 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback) |
+| Claude Code - Claude Sonnet 5.6 (Low, Default Fallback) | 48.3871% | Claude Sonnet 5.6 (Adaptive Reasoning, Low Effort, Default Fallback) |
+| Muse Code - Muse Glimmer 1.5 (Xhigh) | 54.3011% | Muse Glimmer 1.5 (Xhigh) |
 | Antigravity CLI - Gemini 4 Neon (High) | 59.4086% | Gemini 4 Neon (High) |
 | Antigravity CLI - Gemini 4 Hydrogen (High) | 54.5699% | Gemini 4 Hydrogen (High) |
 | Antigravity CLI - Gemini Helium (Xhigh) | 51.0753% | Gemini Helium (Xhigh) |

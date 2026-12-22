@@ -73,7 +73,7 @@ const critptV2Subsets = [
 const evaluationConfigs: EvaluationConfig[] = [
   // AA-Briefcase lists 91 tasks; its cost series (totalCost) is the total for the run, so divide to get cost per task.
   { id: "briefcase-v1-1", capture: "aa-briefcase", chart: "AA-Briefcase Elo", costChart: "AA-Briefcase Elo vs. Cost per Task", eloSeries: true, costDivisor: 91 },
-  { id: "automationbench-aa", sourceTitle: "AutomationBench-AA 1.5", capture: "automationbench-aa", chart: "AutomationBench-AA: Score", costChart: "AutomationBench-AA: Score vs. Cost per Task" },
+  { id: "automationbench-aa", sourceTitle: "AutomationBench-AA 1.5", capture: "automationbench-aa", chart: "AutomationBench-AA v1.5: Score", costChart: "AutomationBench-AA v1.5: Score vs. Cost per Task" },
   {
     id: terminalBenchRedirect.to, capture: "terminalbench-4-1",
     chart: "Terminal-Bench 4.1: Score", costChart: "Terminal-Bench 4.1: Score vs. Cost per Task",
@@ -127,6 +127,18 @@ const evaluationConfigs: EvaluationConfig[] = [
     },
     // The setup-to-model inventory is in docs/SWE_ATLAS_QNA_CAPTURE.md. Process this after the model evaluations.
     expectedRows: new Map([
+      ["Claude Code - Claude Opus 5.6 (Max, Default Fallback)", "Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)"],
+      ["Claude Code - Claude Opus 5.6 (Xhigh, Default Fallback)", "Claude Opus 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)"],
+      ["Claude Code - Claude Opus 5.6 (High, Default Fallback)", "Claude Opus 5.6 (Adaptive Reasoning, High Effort, Default Fallback)"],
+      ["Claude Code - Claude Opus 5.6 (Medium, Default Fallback)", "Claude Opus 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)"],
+      ["Claude Code - Claude Opus 5.6 (Low, Default Fallback)", "Claude Opus 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)"],
+      ["Claude Code - Claude Sonnet 5.6 (Max, Default Fallback)", "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)"],
+      ["Claude Code - Claude Sonnet 5.6 (Xhigh, Default Fallback)", "Claude Sonnet 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)"],
+      ["Claude Code - Claude Sonnet 5.6 (High, Default Fallback)", "Claude Sonnet 5.6 (Adaptive Reasoning, High Effort, Default Fallback)"],
+      ["Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback)", "Claude Sonnet 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)"],
+      ["Claude Code - Claude Sonnet 5.6 (Low, Default Fallback)", "Claude Sonnet 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)"],
+      ["Claude Code - SubQ Savant 1.5", "SubQ Savant 1.5"],
+      ["Muse Code - Muse Glimmer 1.5 (Xhigh)", "Muse Glimmer 1.5 (Xhigh)"],
       ["Antigravity CLI - Gemini 4 Neon (High)", "Gemini 4 Neon (High)"],
       ["Antigravity CLI - Gemini 4 Hydrogen (High)", "Gemini 4 Hydrogen (High)"],
       ["Antigravity CLI - Gemini Helium (Xhigh)", "Gemini Helium (Xhigh)"],

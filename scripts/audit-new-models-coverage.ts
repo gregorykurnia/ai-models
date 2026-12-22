@@ -10,7 +10,8 @@ import { aggregateMaster, masterIdentityKey } from "../src/lib/master";
 import { getIntelligenceIndexTaskCostMap } from "../src/lib/intelligence-index-costs";
 import { getModelSpeedMap } from "../src/lib/model-speed";
 
-type Model = { name: string; short: string; provider: string; slug: string };
+// aaName is the label in AA captures when the import stores a longer canonical name.
+type Model = { name: string; short: string; provider: string; slug: string; aaName?: string };
 
 const hydrogenModels: Model[] = [
   ...["Xhigh", "High", "Medium", "Low"].map(effort => ({
@@ -36,7 +37,23 @@ const neonModels: Model[] = ["Xhigh", "High", "Medium", "Low"].map(effort => ({
   provider: "Google",
   slug: "gemini-4-neon" + (effort === "Xhigh" ? "" : `-${effort.toLowerCase()}`),
 }));
+const claude56Models: Model[] = ["Opus", "Sonnet"].flatMap(family =>
+  ["Low", "Medium", "High", "Xhigh", "Max"].map(effort => ({
+    name: `Claude ${family} 5.6 (Adaptive Reasoning, ${effort} Effort, Default Fallback)`,
+    aaName: `Claude ${family} 5.6 (${effort}, Default Fallback)`,
+    short: `${family} ${effort}`,
+    provider: "Anthropic",
+    slug: `claude-${family.toLowerCase()}-5-6` + (effort === "Max" ? "" : `-${effort.toLowerCase()}`),
+  })),
+);
 const sets = {
+  "claude-5.6": {
+    models: claude56Models,
+    extra: [],
+    pattern: /claude (?:opus|sonnet) 5\.6/i,
+    title: "Claude Opus 5.6 and Sonnet 5.6 coverage audit",
+    report: "docs/CLAUDE_5_6_COVERAGE.md",
+  },
   dec19: {
     models: [
       { name: "DeepSeek V4.1 Flash 1214 (High)", short: "1214 High", provider: "DeepSeek", slug: "deepseek-v4-1-flash-1214-high" },
@@ -123,11 +140,12 @@ const sets = {
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10" && setName !== "dec19")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10|dec19]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10" && setName !== "dec19" && setName !== "claude-5.6")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10|dec19|claude-5.6]");
   process.exit(1);
 }
-const { models, extra, pattern, title, report } = sets[setName];
+const { extra, pattern, title, report } = sets[setName];
+const models: Model[] = sets[setName].models;
 
 const readJson = async <T>(path: string): Promise<T> => JSON.parse(await readFile(path, "utf8"));
 const [base, components, overlays, rubric] = await Promise.all([
@@ -204,7 +222,7 @@ for (const evaluation of merged.evaluations) {
       continue;
     }
     absent++;
-    if ([model.name.toLowerCase(), model.slug].some(label => source.includes(`"${label}"`))) {
+    if ([model.name, model.aaName ?? model.name, model.slug].map(label => label.toLowerCase()).some(label => source.includes(`"${label}"`))) {
       problems.push(`${evaluation.id} / ${model.name}: cell empty but ${file} mentions it.`);
     }
     cells.push(`not on AA (captured ${evaluation.captured_at})`);

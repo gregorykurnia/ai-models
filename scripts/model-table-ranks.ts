@@ -42,10 +42,10 @@ const cols = [
 ] as const;
 
 type Pair = [label: string, masterName: string];
-const claude = (m: string, e: string) => `Claude ${m.includes(" ") ? m : `${m} 5.5`} (Adaptive Reasoning, ${e} Effort, Default Fallback)`;
+const claude = (m: string, e: string) => `Claude ${m} (Adaptive Reasoning, ${e} Effort, Default Fallback)`;
 const efforts = ["Max", "Xhigh", "High", "Medium", "Low"];
 const groups: [string, Pair[]][] = [
-  ["Claude", ["Opus", "Sonnet", "Haiku"].flatMap(m => efforts.map((e): Pair => [`${m} 5.5 ${e === "Xhigh" ? "xHigh" : e}`, claude(m, e)]))],
+  ["Claude", ["Opus 5.6", "Sonnet 5.6", "Opus 5.5", "Sonnet 5.5", "Haiku 5.5"].flatMap(m => efforts.map((e): Pair => [`${m} ${e === "Xhigh" ? "xHigh" : e}`, claude(m, e)]))],
   ["Fable", [...[...efforts].reverse().map((e): Pair => [`Fable 5.2 ${e === "Xhigh" ? "xHigh" : e}`, claude("Fable 5.2", e)]), ["Fable 5.1 High", claude("Fable 5.1", "High")], ["Fable 5.1 Max", claude("Fable 5.1", "Max")]]],
   ["GPT", [
     ["Astra 6.3 Persistent", "GPT-6.3 Astra (Persistent)"],

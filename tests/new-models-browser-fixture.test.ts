@@ -130,10 +130,26 @@ test("December 19 coverage matches the browser fixture and keeps earlier builds 
   const coverage = await readFile(join(cwd, "docs/DEC19_COVERAGE.md"), "utf8");
   const { expected, evaluations } = newModelsExpectations(dataset, coverage, "dec19");
   assert.equal(expected.length, 10);
-  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 191);
+  assert.equal(evaluations.reduce((sum, { entries }) => sum + entries.length, 0), 192);
+  assert(evaluations.find(({ evaluation }) => evaluation.id === "swe-atlas-qna-aa")?.entries.some(entry => entry.model === "Muse Glimmer 1.5 (Xhigh)"));
   assert.equal(evaluations.find(({ evaluation }) => evaluation.id === "frontierphysics")?.entries.length, 10);
   for (const name of ["DeepSeek V4.1 Flash 1017 (Max)", "DeepSeek V4.1 Flash 1017 (High)", "Muse Glimmer (High)"]) {
     assert(dataset.entries.some(entry => entry.model === name));
     assert(!expected.some(entry => entry.model === name));
   }
+});
+
+test("Claude 5.6 coverage matches the browser fixture for all five Opus and Sonnet efforts", async () => {
+  await runAudit(cwd, "--set", "claude-5.6");
+  const coverage = await readFile(join(cwd, "docs/CLAUDE_5_6_COVERAGE.md"), "utf8");
+  const { expected, evaluations } = newModelsExpectations(dataset, coverage, "claude-5.6");
+  const names = ["Opus", "Sonnet"].flatMap(family => ["Low", "Medium", "High", "Xhigh", "Max"].map(effort =>
+    `Claude ${family} 5.6 (Adaptive Reasoning, ${effort} Effort, Default Fallback)`));
+  assert.deepEqual(expected.map(entry => entry.model).sort(), names.toSorted());
+  assert.equal(evaluations.length, dataset.evaluations.length);
+  for (const id of ["intelligence-index", "swe-atlas-qna-aa"]) {
+    assert.deepEqual(evaluations.find(({ evaluation }) => evaluation.id === id)?.entries.map(entry => entry.model).sort(), names.toSorted(), id);
+  }
+  const short = { ...dataset, entries: dataset.entries.filter(entry => entry.model !== names[0]) };
+  assert.throws(() => newModelsExpectations(short, coverage, "claude-5.6"), /claude-5.6: exact canonical family variants/);
 });

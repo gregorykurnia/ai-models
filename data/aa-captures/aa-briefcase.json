@@ -1,7 +1,7 @@
 {
  "key": "aa-briefcase",
  "source_url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
- "captured_at": "2026-12-19",
+ "captured_at": "2026-12-22",
  "selectors": 11,
  "charts": [
   {
@@ -28,13 +28,13 @@
      "url": "/models/claude-opus-5-5",
      "logo": "/img/logos/anthropic.svg",
      "mid": {
-      "value": 1789.02
+      "value": 1788.57
      },
      "lower": {
-      "value": 1779.87
+      "value": 1779.88
      },
      "upper": {
-      "value": 1798.83
+      "value": 1798.15
      }
     },
     {
@@ -43,13 +43,28 @@
      "url": "/models/claude-fable-5-2",
      "logo": "/img/logos/anthropic.svg",
      "mid": {
-      "value": 1776.23
+      "value": 1777.68
      },
      "lower": {
-      "value": 1765.76
+      "value": 1767.57
      },
      "upper": {
-      "value": 1787.57
+      "value": 1788.47
+     }
+    },
+    {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "label": "Claude Opus 5.6 (max)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1758.19
+     },
+     "lower": {
+      "value": 1746.95
+     },
+     "upper": {
+      "value": 1769.44
      }
     },
     {
@@ -113,6 +128,21 @@
      }
     },
     {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "label": "Claude Sonnet 5.6 (max)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1732.26
+     },
+     "lower": {
+      "value": 1721.14
+     },
+     "upper": {
+      "value": 1743.37
+     }
+    },
+    {
      "id": "76942526-cc96-46b0-bc27-29561c53ed70",
      "label": "Claude Fable 5.2 (xhigh)",
      "url": "/models/claude-fable-5-2",
@@ -158,18 +188,33 @@
      }
     },
     {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "label": "Claude Opus 5.6 (xhigh)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1701.67
+     },
+     "lower": {
+      "value": 1690.78
+     },
+     "upper": {
+      "value": 1712.55
+     }
+    },
+    {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
      "label": "Gemini 4 Neon (xhigh)",
      "url": "/models/gemini-4-neon",
      "logo": "/img/logos/google.svg",
      "mid": {
-      "value": 1692.37
+      "value": 1690.75
      },
      "lower": {
-      "value": 1682.71
+      "value": 1681.95
      },
      "upper": {
-      "value": 1702.02
+      "value": 1700.64
      }
     },
     {
@@ -203,6 +248,21 @@
      }
     },
     {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "label": "Claude Opus 5.6 (high)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1678.34
+     },
+     "lower": {
+      "value": 1668.05
+     },
+     "upper": {
+      "value": 1688.62
+     }
+    },
+    {
      "id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
      "label": "Claude Opus 5.5 (high)",
      "url": "/models/claude-opus-5-5",
@@ -223,13 +283,13 @@
      "url": "/models/mistral-5-0-flash",
      "logo": "/img/logos/mistral.svg",
      "mid": {
-      "value": 1674.12
+      "value": 1674.11
      },
      "lower": {
-      "value": 1663.3
+      "value": 1662.92
      },
      "upper": {
-      "value": 1686.22
+      "value": 1686.02
      }
     },
     {
@@ -245,6 +305,21 @@
      },
      "upper": {
       "value": 1682.46
+     }
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "label": "Claude Sonnet 5.6 (xhigh)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1665.78
+     },
+     "lower": {
+      "value": 1655.52
+     },
+     "upper": {
+      "value": 1676.04
      }
     },
     {
@@ -335,6 +410,21 @@
      },
      "upper": {
       "value": 1655.5
+     }
+    },
+    {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "label": "Claude Opus 5.6 (medium)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1646.68
+     },
+     "lower": {
+      "value": 1636.86
+     },
+     "upper": {
+      "value": 1656.5
      }
     },
     {
@@ -473,21 +563,6 @@
      }
     },
     {
-     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
-     "label": "MiniMax-M4 (max)",
-     "url": "/models/minimax-m4",
-     "logo": "/img/logos/minimax.svg",
-     "mid": {
-      "value": 1625.05
-     },
-     "lower": {
-      "value": 1614.47
-     },
-     "upper": {
-      "value": 1636.59
-     }
-    },
-    {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
      "label": "Grok 4.7 (high)",
      "url": "/models/grok-4-7",
@@ -500,6 +575,21 @@
      },
      "upper": {
       "value": 1632.35
+     }
+    },
+    {
+     "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+     "label": "MiniMax-M4 (max)",
+     "url": "/models/minimax-m4",
+     "logo": "/img/logos/minimax.svg",
+     "mid": {
+      "value": 1623.16
+     },
+     "lower": {
+      "value": 1613.11
+     },
+     "upper": {
+      "value": 1634.33
      }
     },
     {
@@ -548,6 +638,21 @@
      }
     },
     {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "label": "Claude Opus 5.6 (low)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1615.6
+     },
+     "lower": {
+      "value": 1605.71
+     },
+     "upper": {
+      "value": 1625.48
+     }
+    },
+    {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
      "label": "Claude Opus 5.5 (medium)",
      "url": "/models/claude-opus-5-5",
@@ -583,13 +688,13 @@
      "url": "/models/gpt-6-2-sol",
      "logo": "/img/logos/openai.svg",
      "mid": {
-      "value": 1607.42
+      "value": 1606.75
      },
      "lower": {
-      "value": 1598.23
+      "value": 1597.15
      },
      "upper": {
-      "value": 1617.48
+      "value": 1617.43
      }
     },
     {
@@ -605,6 +710,36 @@
      },
      "upper": {
       "value": 1615.08
+     }
+    },
+    {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "label": "SubQ Savant 1.5",
+     "url": "/models/subq-savant-1-5",
+     "logo": "/img/logos/subquadratic.svg",
+     "mid": {
+      "value": 1605.82
+     },
+     "lower": {
+      "value": 1596.2
+     },
+     "upper": {
+      "value": 1615.43
+     }
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "label": "Claude Sonnet 5.6 (high)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1605.08
+     },
+     "lower": {
+      "value": 1595.12
+     },
+     "upper": {
+      "value": 1615.04
      }
     },
     {
@@ -658,13 +793,13 @@
      "url": "/models/mistral-5-0-nano",
      "logo": "/img/logos/mistral.svg",
      "mid": {
-      "value": 1591.35
+      "value": 1591.08
      },
      "lower": {
-      "value": 1580.94
+      "value": 1581.41
      },
      "upper": {
-      "value": 1601.91
+      "value": 1601.83
      }
     },
     {
@@ -1223,6 +1358,21 @@
      }
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "label": "Claude Sonnet 5.6 (medium)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1496.41
+     },
+     "lower": {
+      "value": 1486.99
+     },
+     "upper": {
+      "value": 1505.84
+     }
+    },
+    {
      "id": "d4dd600d-0d8e-4d6e-ad18-0cb8f7d6c4d0",
      "label": "Agnes 2.5 Pro Theta",
      "url": "/models/agnes-2-5-pro-theta",
@@ -1538,6 +1688,21 @@
      }
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "label": "Muse Ember 1.1 (xhigh)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg",
+     "mid": {
+      "value": 1464.81
+     },
+     "lower": {
+      "value": 1456.08
+     },
+     "upper": {
+      "value": 1473.54
+     }
+    },
+    {
      "id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
      "label": "Gemini 4 Argon (medium)",
      "url": "/models/gemini-4-argon",
@@ -1685,6 +1850,36 @@
      },
      "upper": {
       "value": 1441.16
+     }
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "label": "Muse Ember 1.1 (high)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg",
+     "mid": {
+      "value": 1431.76
+     },
+     "lower": {
+      "value": 1422.21
+     },
+     "upper": {
+      "value": 1441.31
+     }
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "label": "Claude Sonnet 5.6 (low)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg",
+     "mid": {
+      "value": 1427.58
+     },
+     "lower": {
+      "value": 1418.14
+     },
+     "upper": {
+      "value": 1437.03
      }
     },
     {
@@ -5023,6 +5218,22 @@
    "title": "AA-Briefcase Elo vs. Cost per Task",
    "items": [
     {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "slug": "claude-opus-5-6",
+     "name": "Claude Opus 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (max)",
+     "creatorName": "Anthropic",
+     "totalCost": 2028.6105468525857
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "slug": "claude-opus-5-6-xhigh",
+     "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "totalCost": 590.6166894449276
+    },
+    {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
      "slug": "claude-fable-5-2",
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -5037,6 +5248,22 @@
      "shortName": "GPT-6.3 Astra (max)",
      "creatorName": "OpenAI",
      "totalCost": 1312.768417726786
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "slug": "claude-opus-5-6-high",
+     "name": "Claude Opus 5.6 (High, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (high)",
+     "creatorName": "Anthropic",
+     "totalCost": 407.9159671961708
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "totalCost": 1506.6185514044741
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -5063,6 +5290,22 @@
      "totalCost": 534.7716646150294
     },
     {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "slug": "claude-opus-5-6-medium",
+     "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "totalCost": 310.17393290193354
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "slug": "claude-opus-5-6-low",
+     "name": "Claude Opus 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (low)",
+     "creatorName": "Anthropic",
+     "totalCost": 278.49512575424205
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "slug": "claude-fable-5-2-high",
      "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -5077,6 +5320,14 @@
      "shortName": "GPT-6.3 Astra (high)",
      "creatorName": "OpenAI",
      "totalCost": 356.2172352329201
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "slug": "claude-sonnet-5-6-xhigh",
+     "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "totalCost": 473.23044670037575
     },
     {
      "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -5109,6 +5360,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "totalCost": 281.684652560475
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "slug": "claude-sonnet-5-6-high",
+     "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (high)",
+     "creatorName": "Anthropic",
+     "totalCost": 221.15304524172822
     },
     {
      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -5215,6 +5474,14 @@
      "totalCost": 189.58473634087508
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "slug": "claude-sonnet-5-6-medium",
+     "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "totalCost": 105.59229537455059
+    },
+    {
      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
      "slug": "gpt-6-2-sol-medium",
      "name": "GPT-6.2 Sol (Medium)",
@@ -5253,6 +5520,14 @@
      "shortName": "Claude Sonnet 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "totalCost": 634.7972705145587
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "slug": "claude-sonnet-5-6-low",
+     "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (low)",
+     "creatorName": "Anthropic",
+     "totalCost": 86.14235398949755
     },
     {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -5351,6 +5626,14 @@
      "totalCost": 297.6370772466987
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "slug": "subq-savant-1-5",
+     "name": "SubQ Savant 1.5",
+     "shortName": "SubQ Savant 1.5",
+     "creatorName": "Subquadratic",
+     "totalCost": 99.98507274517037
+    },
+    {
      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
      "slug": "glm-5-4",
      "name": "GLM-5.4 (Max)",
@@ -5423,6 +5706,14 @@
      "totalCost": 100.2090103156228
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "slug": "muse-ember-1-1-xhigh",
+     "name": "Muse Ember 1.1 (Xhigh)",
+     "shortName": "Muse Ember 1.1 (xhigh)",
+     "creatorName": "Meta",
+     "totalCost": 7.055410840968008
+    },
+    {
      "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
      "slug": "amazon-ergo",
      "name": "Amazon Ergo",
@@ -5453,6 +5744,14 @@
      "shortName": "GPT-6.1 Terra (medium)",
      "creatorName": "OpenAI",
      "totalCost": 16.719289546914894
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "slug": "muse-ember-1-1-high",
+     "name": "Muse Ember 1.1 (High)",
+     "shortName": "Muse Ember 1.1 (high)",
+     "creatorName": "Meta",
+     "totalCost": 7.381620198399997
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -5716,7 +6015,7 @@
      "name": "Beam 1.0",
      "shortName": "Beam 1.0",
      "creatorName": "Reflection",
-     "totalCost": 18.410601660264
+     "totalCost": 21.138601321764025
     },
     {
      "id": "d3592abd-9b12-48be-abef-69e77074771c",
@@ -5756,7 +6055,7 @@
      "name": "Muse Glimmer (High)",
      "shortName": "Muse Glimmer (high)",
      "creatorName": "Meta",
-     "totalCost": 6.310009354168157
+     "totalCost": 6.3179944396883165
     },
     {
      "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -6066,7 +6365,7 @@
      "name": "Nemotron 3.5 Lightning",
      "shortName": "Nemotron 3.5 Lightning",
      "creatorName": "NVIDIA",
-     "totalCost": 21.282204652420788
+     "totalCost": 24.520197037664513
     },
     {
      "id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -7287,7 +7586,7 @@
      "name": "DeepSeek V4 Flash 0731 (Max)",
      "shortName": "DeepSeek V4 Flash 0731 (max)",
      "creatorName": "DeepSeek",
-     "totalCost": 30.696714263616897
+     "totalCost": 29.987605101885123
     },
     {
      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -7514,11 +7813,25 @@
      "logo": "/img/logos/meta.svg"
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "label": "Muse Ember 1.1 (xhigh)",
+     "tooltipLabel": "Muse Ember 1.1 (Xhigh)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
+    },
+    {
      "id": "4928e950-7f37-4475-b0dc-c5bad781a321",
      "label": "Mistral Large 3",
      "tooltipLabel": "Mistral Large 3",
      "url": "/models/mistral-large-3",
      "logo": "/img/logos/mistral.svg"
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "label": "Muse Ember 1.1 (high)",
+     "tooltipLabel": "Muse Ember 1.1 (High)",
+     "url": "/models/muse-ember-1-1",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -7696,13 +8009,6 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
-     "label": "Beam 1.0",
-     "tooltipLabel": "Beam 1.0",
-     "url": "/models/reflection-beam",
-     "logo": "/img/logos/reflection.svg"
-    },
-    {
      "id": "a87fce42-eea3-4e45-a96d-fe057814f371",
      "label": "Qwen3.7 Plus",
      "tooltipLabel": "Qwen3.7 Plus",
@@ -7731,11 +8037,11 @@
      "logo": "/img/logos/liquidai.svg"
     },
     {
-     "id": "29976311-665a-4b2f-ac72-557c33e0758e",
-     "label": "Nemotron 3.5 Lightning",
-     "tooltipLabel": "Nemotron 3.5 Lightning",
-     "url": "/models/nemotron-3-5-lightning",
-     "logo": "/img/logos/nvidia.svg"
+     "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+     "label": "Beam 1.0",
+     "tooltipLabel": "Beam 1.0",
+     "url": "/models/reflection-beam",
+     "logo": "/img/logos/reflection.svg"
     },
     {
      "id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -7771,6 +8077,13 @@
      "tooltipLabel": "DeepSeek V4 Flash 0420 (High)",
      "url": "/models/deepseek-v4-flash-0420",
      "logo": "/img/logos/deepseek.svg"
+    },
+    {
+     "id": "29976311-665a-4b2f-ac72-557c33e0758e",
+     "label": "Nemotron 3.5 Lightning",
+     "tooltipLabel": "Nemotron 3.5 Lightning",
+     "url": "/models/nemotron-3-5-lightning",
+     "logo": "/img/logos/nvidia.svg"
     },
     {
      "id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -8235,6 +8548,13 @@
      "logo": "/img/logos/minimax.svg"
     },
     {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "label": "Claude Sonnet 5.6 (low)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "794f69b5-cede-482b-b1cc-d769478497cd",
      "label": "Grok 4.5 (high)",
      "tooltipLabel": "Grok 4.5 (High)",
@@ -8347,6 +8667,13 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "label": "SubQ Savant 1.5",
+     "tooltipLabel": "SubQ Savant 1.5",
+     "url": "/models/subq-savant-1-5",
+     "logo": "/img/logos/subquadratic.svg"
+    },
+    {
      "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
      "label": "DeepSeek V4.1 Flash 1214 (high)",
      "tooltipLabel": "DeepSeek V4.1 Flash 1214 (High)",
@@ -8379,6 +8706,13 @@
      "label": "Claude Opus 5.5 (low)",
      "tooltipLabel": "Claude Opus 5.5 (Low, Default Fallback)",
      "url": "/models/claude-opus-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "label": "Claude Sonnet 5.6 (medium)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -8676,6 +9010,13 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "label": "Claude Sonnet 5.6 (high)",
+     "tooltipLabel": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "b25ac058-1e33-4c31-bbc9-a20c3ad0717a",
      "label": "GPT-6.1 Sol (max)",
      "tooltipLabel": "GPT-6.1 Sol (Max)",
@@ -8732,6 +9073,13 @@
      "logo": "/img/logos/spacexai.svg"
     },
     {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "label": "Claude Opus 5.6 (low)",
+     "tooltipLabel": "Claude Opus 5.6 (Low, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "ea1d8234-bcd1-4106-98dd-e0cc5570011d",
      "label": "Gemini Helium (xhigh)",
      "tooltipLabel": "Gemini Helium (Xhigh)",
@@ -8779,6 +9127,13 @@
      "tooltipLabel": "Muse Spark 1.3 (Max)",
      "url": "/models/muse-spark-1-3",
      "logo": "/img/logos/meta.svg"
+    },
+    {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "label": "Claude Opus 5.6 (medium)",
+     "tooltipLabel": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
@@ -8893,6 +9248,13 @@
      "logo": "/img/logos/anthropic.svg"
     },
     {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "label": "Claude Opus 5.6 (high)",
+     "tooltipLabel": "Claude Opus 5.6 (High, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "63872e9c-3377-4a6b-b477-7bba244c38e9",
      "label": "Nemotron 3 Super",
      "tooltipLabel": "Nemotron 3 Super 120B A12B (Reasoning)",
@@ -8919,6 +9281,13 @@
      "tooltipLabel": "Grok 4.6 (Xhigh)",
      "url": "/models/grok-4-6",
      "logo": "/img/logos/spacexai.svg"
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "label": "Claude Sonnet 5.6 (xhigh)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
     },
     {
      "id": "ff51be8f-e362-4a7e-9043-687ba15de207",
@@ -8981,6 +9350,13 @@
      "label": "Claude Opus 5.5 (high)",
      "tooltipLabel": "Claude Opus 5.5 (High, Default Fallback)",
      "url": "/models/claude-opus-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "label": "Claude Opus 5.6 (xhigh)",
+     "tooltipLabel": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -9215,6 +9591,13 @@
      "logo": "/img/logos/openai.svg"
     },
     {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "label": "Claude Sonnet 5.6 (max)",
+     "tooltipLabel": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "url": "/models/claude-sonnet-5-6",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
      "id": "b8fc61f7-5e9a-49e6-8547-6ac56db24627",
      "label": "Claude Opus 5 (max)",
      "tooltipLabel": "Claude Opus 5 (Max)",
@@ -9247,6 +9630,13 @@
      "label": "Claude Opus 5.5 (max)",
      "tooltipLabel": "Claude Opus 5.5 (Max, Default Fallback)",
      "url": "/models/claude-opus-5-5",
+     "logo": "/img/logos/anthropic.svg"
+    },
+    {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "label": "Claude Opus 5.6 (max)",
+     "tooltipLabel": "Claude Opus 5.6 (Max, Default Fallback)",
+     "url": "/models/claude-opus-5-6",
      "logo": "/img/logos/anthropic.svg"
     },
     {
@@ -9283,6 +9673,20 @@
    "title": "AA-Briefcase Elo vs. Artificial Analysis Intelligence Index",
    "items": [
     {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "slug": "claude-opus-5-6",
+     "name": "Claude Opus 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (max)",
+     "creatorName": "Anthropic"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "slug": "claude-opus-5-6-xhigh",
+     "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (xhigh)",
+     "creatorName": "Anthropic"
+    },
+    {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
      "slug": "claude-fable-5-2",
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -9295,6 +9699,20 @@
      "name": "GPT-6.3 Astra (Max)",
      "shortName": "GPT-6.3 Astra (max)",
      "creatorName": "OpenAI"
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "slug": "claude-opus-5-6-high",
+     "name": "Claude Opus 5.6 (High, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (high)",
+     "creatorName": "Anthropic"
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -9318,6 +9736,20 @@
      "creatorName": "OpenAI"
     },
     {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "slug": "claude-opus-5-6-medium",
+     "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (medium)",
+     "creatorName": "Anthropic"
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "slug": "claude-opus-5-6-low",
+     "name": "Claude Opus 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (low)",
+     "creatorName": "Anthropic"
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "slug": "claude-fable-5-2-high",
      "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -9330,6 +9762,13 @@
      "name": "GPT-6.3 Astra (High)",
      "shortName": "GPT-6.3 Astra (high)",
      "creatorName": "OpenAI"
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "slug": "claude-sonnet-5-6-xhigh",
+     "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (xhigh)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -9358,6 +9797,13 @@
      "name": "Gemini Helium (Xhigh)",
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google"
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "slug": "claude-sonnet-5-6-high",
+     "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (high)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -9451,6 +9897,13 @@
      "creatorName": "Google"
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "slug": "claude-sonnet-5-6-medium",
+     "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (medium)",
+     "creatorName": "Anthropic"
+    },
+    {
      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
      "slug": "gpt-6-2-sol-medium",
      "name": "GPT-6.2 Sol (Medium)",
@@ -9490,6 +9943,13 @@
      "slug": "claude-sonnet-5-5-xhigh",
      "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
      "shortName": "Claude Sonnet 5.5 (xhigh)",
+     "creatorName": "Anthropic"
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "slug": "claude-sonnet-5-6-low",
+     "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (low)",
      "creatorName": "Anthropic"
     },
     {
@@ -9577,6 +10037,13 @@
      "creatorName": "Anthropic"
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "slug": "subq-savant-1-5",
+     "name": "SubQ Savant 1.5",
+     "shortName": "SubQ Savant 1.5",
+     "creatorName": "Subquadratic"
+    },
+    {
      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
      "slug": "glm-5-4",
      "name": "GLM-5.4 (Max)",
@@ -9640,6 +10107,13 @@
      "creatorName": "DeepSeek"
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "slug": "muse-ember-1-1-xhigh",
+     "name": "Muse Ember 1.1 (Xhigh)",
+     "shortName": "Muse Ember 1.1 (xhigh)",
+     "creatorName": "Meta"
+    },
+    {
      "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
      "slug": "amazon-ergo",
      "name": "Amazon Ergo",
@@ -9666,6 +10140,13 @@
      "name": "GPT-6.1 Terra (Medium)",
      "shortName": "GPT-6.1 Terra (medium)",
      "creatorName": "OpenAI"
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "slug": "muse-ember-1-1-high",
+     "name": "Muse Ember 1.1 (High)",
+     "shortName": "Muse Ember 1.1 (high)",
+     "creatorName": "Meta"
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -9960,6 +10441,22 @@
    "title": "AA-Briefcase Elo vs. Release Date",
    "items": [
     {
+     "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+     "slug": "claude-opus-5-6",
+     "name": "Claude Opus 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+     "slug": "claude-opus-5-6-xhigh",
+     "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "593f2d23-247b-41c9-a679-cebd225f0a9a",
      "slug": "claude-fable-5-2",
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -9974,6 +10471,22 @@
      "shortName": "GPT-6.3 Astra (max)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-12-11"
+    },
+    {
+     "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+     "slug": "claude-opus-5-6-high",
+     "name": "Claude Opus 5.6 (High, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (high)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -10000,6 +10513,22 @@
      "releaseDate": "2026-12-11"
     },
     {
+     "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+     "slug": "claude-opus-5-6-medium",
+     "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
+     "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+     "slug": "claude-opus-5-6-low",
+     "name": "Claude Opus 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Opus 5.6 (low)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
      "slug": "claude-fable-5-2-high",
      "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -10014,6 +10543,14 @@
      "shortName": "GPT-6.3 Astra (high)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-12-11"
+    },
+    {
+     "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+     "slug": "claude-sonnet-5-6-xhigh",
+     "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -10046,6 +10583,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "releaseDate": "2026-12-18"
+    },
+    {
+     "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+     "slug": "claude-sonnet-5-6-high",
+     "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (high)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -10152,6 +10697,14 @@
      "releaseDate": "2026-12-18"
     },
     {
+     "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+     "slug": "claude-sonnet-5-6-medium",
+     "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
      "slug": "gpt-6-2-sol-medium",
      "name": "GPT-6.2 Sol (Medium)",
@@ -10198,6 +10751,14 @@
      "shortName": "Claude Sonnet 5.5 (xhigh)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-09-28"
+    },
+    {
+     "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+     "slug": "claude-sonnet-5-6-low",
+     "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (low)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -10296,6 +10857,14 @@
      "releaseDate": "2026-09-28"
     },
     {
+     "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+     "slug": "subq-savant-1-5",
+     "name": "SubQ Savant 1.5",
+     "shortName": "SubQ Savant 1.5",
+     "creatorName": "Subquadratic",
+     "releaseDate": "2026-12-21"
+    },
+    {
      "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
      "slug": "glm-5-4",
      "name": "GLM-5.4 (Max)",
@@ -10368,6 +10937,14 @@
      "releaseDate": "2026-12-14"
     },
     {
+     "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+     "slug": "muse-ember-1-1-xhigh",
+     "name": "Muse Ember 1.1 (Xhigh)",
+     "shortName": "Muse Ember 1.1 (xhigh)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-12-08"
+    },
+    {
      "id": "d17d37b6-218d-4933-a82e-02a44da5d142",
      "slug": "amazon-ergo",
      "name": "Amazon Ergo",
@@ -10398,6 +10975,14 @@
      "shortName": "GPT-6.1 Terra (medium)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-10-26"
+    },
+    {
+     "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+     "slug": "muse-ember-1-1-high",
+     "name": "Muse Ember 1.1 (High)",
+     "shortName": "Muse Ember 1.1 (high)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-12-08"
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -12665,12 +13250,20 @@
      "3",
      "Anthropic",
      "Claude Fable 5.2 (Max, Default Fallback)",
-     "1776",
+     "1778",
      "-10 / +11",
      "Nov 2026"
     ],
     [
      "4",
+     "Anthropic",
+     "Claude Opus 5.6 (Max, Default Fallback)",
+     "1758",
+     "-11 / +11",
+     "Dec 2026"
+    ],
+    [
+     "5",
      "Anthropic",
      "Claude Opus 5.5 (Xhigh, Default Fallback)",
      "1753",
@@ -12678,7 +13271,7 @@
      "Sep 2026"
     ],
     [
-     "5",
+     "6",
      "Google",
      "Gemini Helium (Xhigh)",
      "1753",
@@ -12686,7 +13279,7 @@
      "Dec 2026"
     ],
     [
-     "6",
+     "7",
      "OpenAI",
      "GPT-6.3 Astra (Max)",
      "1750",
@@ -12694,7 +13287,7 @@
      "Dec 2026"
     ],
     [
-     "7",
+     "8",
      "OpenAI",
      "GPT-6.3 Astra (Persistent)",
      "1736",
@@ -12702,7 +13295,15 @@
      "Dec 2026"
     ],
     [
-     "8",
+     "9",
+     "Anthropic",
+     "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "1732",
+     "-11 / +11",
+     "Dec 2026"
+    ],
+    [
+     "10",
      "Anthropic",
      "Claude Fable 5.2 (Xhigh, Default Fallback)",
      "1731",
@@ -12710,7 +13311,7 @@
      "Nov 2026"
     ],
     [
-     "9",
+     "11",
      "Anthropic",
      "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
      "1730",
@@ -12718,7 +13319,7 @@
      "Sep 2026"
     ],
     [
-     "10",
+     "12",
      "Meta",
      "Muse Wonder Full (Max)",
      "1729",
@@ -12726,15 +13327,23 @@
      "Oct 2026"
     ],
     [
-     "11",
+     "13",
+     "Anthropic",
+     "Claude Opus 5.6 (Xhigh, Default Fallback)",
+     "1702",
+     "-11 / +11",
+     "Dec 2026"
+    ],
+    [
+     "14",
      "Google",
      "Gemini 4 Neon (Xhigh)",
-     "1692",
-     "-10 / +10",
+     "1691",
+     "-9 / +10",
      "Nov 2026"
     ],
     [
-     "12",
+     "15",
      "OpenAI",
      "GPT-6.3 Astra (Xhigh)",
      "1689",
@@ -12742,7 +13351,7 @@
      "Dec 2026"
     ],
     [
-     "13",
+     "16",
      "Alibaba",
      "Qwen4 Max",
      "1679",
@@ -12750,7 +13359,15 @@
      "Nov 2026"
     ],
     [
-     "14",
+     "17",
+     "Anthropic",
+     "Claude Opus 5.6 (High, Default Fallback)",
+     "1678",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "18",
      "Anthropic",
      "Claude Opus 5.5 (High, Default Fallback)",
      "1675",
@@ -12758,7 +13375,7 @@
      "Sep 2026"
     ],
     [
-     "15",
+     "19",
      "Mistral",
      "Mistral 5 Flash (Max)",
      "1674",
@@ -12766,7 +13383,7 @@
      "Dec 2026"
     ],
     [
-     "16",
+     "20",
      "Anthropic",
      "Claude Fable 5.2 (High, Default Fallback)",
      "1672",
@@ -12774,7 +13391,15 @@
      "Nov 2026"
     ],
     [
-     "17",
+     "21",
+     "Anthropic",
+     "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+     "1666",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "22",
      "Anthropic",
      "Claude Fable 5.1 (Max, Default Fallback)",
      "1664",
@@ -12782,7 +13407,7 @@
      "Sep 2026"
     ],
     [
-     "18",
+     "23",
      "Kimi",
      "Kimi K3.1 Pro",
      "1663",
@@ -12790,7 +13415,7 @@
      "Oct 2026"
     ],
     [
-     "19",
+     "24",
      "Meta",
      "Muse Wonder (Max)",
      "1659",
@@ -12798,7 +13423,7 @@
      "Oct 2026"
     ],
     [
-     "20",
+     "25",
      "Z.ai",
      "GLM-5.4 (Max)",
      "1653",
@@ -12806,7 +13431,7 @@
      "Dec 2026"
     ],
     [
-     "21",
+     "26",
      "Google",
      "Gemini Helium (High)",
      "1653",
@@ -12814,7 +13439,7 @@
      "Dec 2026"
     ],
     [
-     "22",
+     "27",
      "Anthropic",
      "Claude Opus 5 (Max)",
      "1649",
@@ -12822,7 +13447,15 @@
      "Jul 2026"
     ],
     [
-     "23",
+     "28",
+     "Anthropic",
+     "Claude Opus 5.6 (Medium, Default Fallback)",
+     "1647",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "29",
      "OpenAI",
      "GPT-6.3 Astra (High)",
      "1644",
@@ -12830,7 +13463,7 @@
      "Dec 2026"
     ],
     [
-     "24",
+     "30",
      "Anthropic",
      "Claude Fable 5.1 (Xhigh, Default Fallback)",
      "1644",
@@ -12838,7 +13471,7 @@
      "Sep 2026"
     ],
     [
-     "25",
+     "31",
      "OpenAI",
      "GPT-6.2 Astra (Max)",
      "1638",
@@ -12846,7 +13479,7 @@
      "Nov 2026"
     ],
     [
-     "26",
+     "32",
      "DeepSeek",
      "DeepSeek V4.1 Flash 1214 (Max)",
      "1634",
@@ -12854,7 +13487,7 @@
      "Dec 2026"
     ],
     [
-     "27",
+     "33",
      "SpaceXAI",
      "Grok 4.7 (Xhigh)",
      "1629",
@@ -12862,7 +13495,7 @@
      "Sep 2026"
     ],
     [
-     "28",
+     "34",
      "Amazon",
      "Amazon Ergo",
      "1628",
@@ -12870,7 +13503,7 @@
      "Dec 2026"
     ],
     [
-     "29",
+     "35",
      "Anthropic",
      "Claude Sonnet 5.5 (High, Default Fallback)",
      "1628",
@@ -12878,7 +13511,7 @@
      "Sep 2026"
     ],
     [
-     "30",
+     "36",
      "Google",
      "Gemini 4 Neon (High)",
      "1627",
@@ -12886,7 +13519,7 @@
      "Nov 2026"
     ],
     [
-     "31",
+     "37",
      "Anthropic",
      "Claude Opus 5 (Xhigh)",
      "1625",
@@ -12894,15 +13527,7 @@
      "Jul 2026"
     ],
     [
-     "32",
-     "MiniMax",
-     "MiniMax-M4 (Max)",
-     "1625",
-     "-11 / +12",
-     "Dec 2026"
-    ],
-    [
-     "33",
+     "38",
      "SpaceXAI",
      "Grok 4.7 (High)",
      "1625",
@@ -12910,7 +13535,15 @@
      "Sep 2026"
     ],
     [
-     "34",
+     "39",
+     "MiniMax",
+     "MiniMax-M4 (Max)",
+     "1623",
+     "-10 / +11",
+     "Dec 2026"
+    ],
+    [
+     "40",
      "DeepSeek",
      "DeepSeek V4.1 Flash 1214 (High)",
      "1622",
@@ -12918,7 +13551,7 @@
      "Dec 2026"
     ],
     [
-     "35",
+     "41",
      "Z.ai",
      "GLM-5.4 (High)",
      "1620",
@@ -12926,7 +13559,7 @@
      "Dec 2026"
     ],
     [
-     "36",
+     "42",
      "Anthropic",
      "Claude Fable 5.2 (Medium, Default Fallback)",
      "1617",
@@ -12934,7 +13567,15 @@
      "Nov 2026"
     ],
     [
-     "37",
+     "43",
+     "Anthropic",
+     "Claude Opus 5.6 (Low, Default Fallback)",
+     "1616",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "44",
      "Anthropic",
      "Claude Opus 5.5 (Medium, Default Fallback)",
      "1612",
@@ -12942,7 +13583,7 @@
      "Sep 2026"
     ],
     [
-     "38",
+     "45",
      "Google",
      "Gemini 4 Carbon (High)",
      "1611",
@@ -12950,15 +13591,15 @@
      "Oct 2026"
     ],
     [
-     "39",
+     "46",
      "OpenAI",
      "GPT-6.2 Sol (Max)",
      "1607",
-     "-9 / +10",
+     "-10 / +11",
      "Nov 2026"
     ],
     [
-     "40",
+     "47",
      "Meta",
      "Muse Wonder (High)",
      "1606",
@@ -12966,7 +13607,23 @@
      "Oct 2026"
     ],
     [
-     "41",
+     "48",
+     "Subquadratic",
+     "SubQ Savant 1.5",
+     "1606",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "49",
+     "Anthropic",
+     "Claude Sonnet 5.6 (High, Default Fallback)",
+     "1605",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "50",
      "Google",
      "Gemini 4 Carbon (Medium)",
      "1602",
@@ -12974,7 +13631,7 @@
      "Oct 2026"
     ],
     [
-     "42",
+     "51",
      "Alibaba",
      "Qwen3.8 Max (0902)",
      "1594",
@@ -12982,7 +13639,7 @@
      "Sep 2026"
     ],
     [
-     "43",
+     "52",
      "Reflection",
      "Beam 2.0 (Pre-RL Checkpoint)",
      "1594",
@@ -12990,7 +13647,7 @@
      "Dec 2026"
     ],
     [
-     "44",
+     "53",
      "Mistral",
      "Mistral 5 Nano (Max)",
      "1591",
@@ -12998,7 +13655,7 @@
      "Dec 2026"
     ],
     [
-     "45",
+     "54",
      "OpenAI",
      "GPT-6.2 Astra (Xhigh)",
      "1589",
@@ -13006,7 +13663,7 @@
      "Nov 2026"
     ],
     [
-     "46",
+     "55",
      "MiniMax",
      "MiniMax-M4 (Xhigh)",
      "1587",
@@ -13014,7 +13671,7 @@
      "Dec 2026"
     ],
     [
-     "47",
+     "56",
      "Meta",
      "Muse Spark 1.3 (Max)",
      "1581",
@@ -13022,7 +13679,7 @@
      "Sep 2026"
     ],
     [
-     "48",
+     "57",
      "MiniMax",
      "MiniMax-M4 (High)",
      "1576",
@@ -13030,7 +13687,7 @@
      "Dec 2026"
     ],
     [
-     "49",
+     "58",
      "Anthropic",
      "Claude Fable 5.1 (High, Default Fallback)",
      "1574",
@@ -13038,7 +13695,7 @@
      "Sep 2026"
     ],
     [
-     "50",
+     "59",
      "OpenAI",
      "GPT-6.2 Sol (Xhigh)",
      "1571",
@@ -13046,7 +13703,7 @@
      "Nov 2026"
     ],
     [
-     "51",
+     "60",
      "DeepSeek",
      "DeepSeek V4.1 Flash 1017 (Max)",
      "1570",
@@ -13054,7 +13711,7 @@
      "Oct 2026"
     ],
     [
-     "52",
+     "61",
      "Meta",
      "Muse Ember 1.1 (Max)",
      "1568",
@@ -13062,7 +13719,7 @@
      "Dec 2026"
     ],
     [
-     "53",
+     "62",
      "OpenAI",
      "GPT-6 Astra (Max)",
      "1567",
@@ -13070,7 +13727,7 @@
      "Sep 2026"
     ],
     [
-     "54",
+     "63",
      "Anthropic",
      "Claude Haiku 5.5 (Max)",
      "1567",
@@ -13078,7 +13735,7 @@
      "Oct 2026"
     ],
     [
-     "55",
+     "64",
      "Google",
      "Gemini 4 Carbon (Low)",
      "1567",
@@ -13086,7 +13743,7 @@
      "Oct 2026"
     ],
     [
-     "56",
+     "65",
      "Alibaba",
      "Qwen3.8-Flash-Next",
      "1563",
@@ -13094,7 +13751,7 @@
      "Aug 2026"
     ],
     [
-     "57",
+     "66",
      "Google",
      "Gemini 4 Hydrogen (Xhigh)",
      "1563",
@@ -13102,7 +13759,7 @@
      "Nov 2026"
     ],
     [
-     "58",
+     "67",
      "OpenAI",
      "GPT-6.2 Astra (High)",
      "1563",
@@ -13110,7 +13767,7 @@
      "Nov 2026"
     ],
     [
-     "59",
+     "68",
      "Anthropic",
      "Claude Fable 5.2 (Low, Default Fallback)",
      "1559",
@@ -13118,7 +13775,7 @@
      "Nov 2026"
     ],
     [
-     "60",
+     "69",
      "OpenAI",
      "GPT-6.1 Sol (Max)",
      "1555",
@@ -13126,7 +13783,7 @@
      "Sep 2026"
     ],
     [
-     "61",
+     "70",
      "Anthropic",
      "Claude Opus 5 (High)",
      "1553",
@@ -13134,7 +13791,7 @@
      "Jul 2026"
     ],
     [
-     "62",
+     "71",
      "MiniMax",
      "MiniMax-M4 (Medium)",
      "1548",
@@ -13142,7 +13799,7 @@
      "Dec 2026"
     ],
     [
-     "63",
+     "72",
      "Meta",
      "Muse Glimmer 1.5 (Xhigh)",
      "1545",
@@ -13150,7 +13807,7 @@
      "Dec 2026"
     ],
     [
-     "64",
+     "73",
      "OpenAI",
      "GPT-6 Astra (Xhigh)",
      "1542",
@@ -13158,7 +13815,7 @@
      "Sep 2026"
     ],
     [
-     "65",
+     "74",
      "OpenAI",
      "GPT-6.2 Sol (High)",
      "1536",
@@ -13166,7 +13823,7 @@
      "Nov 2026"
     ],
     [
-     "66",
+     "75",
      "SpaceXAI",
      "Grok 4.6 (Xhigh)",
      "1535",
@@ -13174,7 +13831,7 @@
      "Aug 2026"
     ],
     [
-     "67",
+     "76",
      "InclusionAI",
      "Ling 3.2 Flash",
      "1533",
@@ -13182,7 +13839,7 @@
      "Dec 2026"
     ],
     [
-     "68",
+     "77",
      "Anthropic",
      "Claude Fable 5 (Max, Opus 4.8 Fallback)",
      "1532",
@@ -13190,7 +13847,7 @@
      "Jun 2026"
     ],
     [
-     "69",
+     "78",
      "Thinking Machines",
      "Inkling 2 Small",
      "1527",
@@ -13198,7 +13855,7 @@
      "Nov 2026"
     ],
     [
-     "70",
+     "79",
      "SpaceXAI",
      "Grok 4.6 (High)",
      "1521",
@@ -13206,7 +13863,7 @@
      "Aug 2026"
     ],
     [
-     "71",
+     "80",
      "Meta",
      "Muse Ember (Xhigh)",
      "1520",
@@ -13214,7 +13871,7 @@
      "Nov 2026"
     ],
     [
-     "72",
+     "81",
      "Anthropic",
      "Claude Fable 5.1 (Medium, Default Fallback)",
      "1520",
@@ -13222,7 +13879,7 @@
      "Sep 2026"
     ],
     [
-     "73",
+     "82",
      "Google",
      "Gemini Helium (Medium)",
      "1518",
@@ -13230,7 +13887,7 @@
      "Dec 2026"
     ],
     [
-     "74",
+     "83",
      "Google",
      "Gemini 4 Neon (Medium)",
      "1517",
@@ -13238,7 +13895,7 @@
      "Nov 2026"
     ],
     [
-     "75",
+     "84",
      "Anthropic",
      "Claude Haiku 5.5 (Xhigh)",
      "1516",
@@ -13246,7 +13903,7 @@
      "Oct 2026"
     ],
     [
-     "76",
+     "85",
      "Meta",
      "Muse Ember (Max)",
      "1516",
@@ -13254,7 +13911,7 @@
      "Nov 2026"
     ],
     [
-     "77",
+     "86",
      "InclusionAI",
      "Ling 3.1 Flash 1019",
      "1512",
@@ -13262,7 +13919,7 @@
      "Oct 2026"
     ],
     [
-     "78",
+     "87",
      "Xiaomi",
      "MiMo-V2.6-Pro",
      "1508",
@@ -13270,7 +13927,7 @@
      "Sep 2026"
     ],
     [
-     "79",
+     "88",
      "OpenAI",
      "GPT-6.1 Sol (Xhigh)",
      "1505",
@@ -13278,7 +13935,7 @@
      "Sep 2026"
     ],
     [
-     "80",
+     "89",
      "OpenAI",
      "GPT-6 Astra (High)",
      "1503",
@@ -13286,7 +13943,7 @@
      "Sep 2026"
     ],
     [
-     "81",
+     "90",
      "MiniMax",
      "MiniMax-M4 (Low)",
      "1500",
@@ -13294,7 +13951,15 @@
      "Dec 2026"
     ],
     [
-     "82",
+     "91",
+     "Anthropic",
+     "Claude Sonnet 5.6 (Medium, Default Fallback)",
+     "1496",
+     "-9 / +9",
+     "Dec 2026"
+    ],
+    [
+     "92",
      "Sapiens AI",
      "Agnes 2.5 Pro Theta",
      "1496",
@@ -13302,7 +13967,7 @@
      "Nov 2026"
     ],
     [
-     "83",
+     "93",
      "Google",
      "Gemini 4 Hydrogen (High)",
      "1496",
@@ -13310,7 +13975,7 @@
      "Nov 2026"
     ],
     [
-     "84",
+     "94",
      "Z.ai",
      "GLM-5.3 (Max)",
      "1494",
@@ -13318,7 +13983,7 @@
      "Aug 2026"
     ],
     [
-     "85",
+     "95",
      "Kimi",
      "Kimi K3 (Max)",
      "1493",
@@ -13326,7 +13991,7 @@
      "Jul 2026"
     ],
     [
-     "86",
+     "96",
      "OpenAI",
      "GPT-6.2 Sol (Medium)",
      "1492",
@@ -13334,7 +13999,7 @@
      "Nov 2026"
     ],
     [
-     "87",
+     "97",
      "SpaceXAI",
      "Grok 4.7 (Low)",
      "1489",
@@ -13342,7 +14007,7 @@
      "Sep 2026"
     ],
     [
-     "88",
+     "98",
      "Alibaba",
      "Qwen4 35B A3B (High)",
      "1489",
@@ -13350,7 +14015,7 @@
      "Dec 2026"
     ],
     [
-     "89",
+     "99",
      "Alibaba",
      "Qwen4 35B A3B (Xhigh)",
      "1488",
@@ -13358,7 +14023,7 @@
      "Dec 2026"
     ],
     [
-     "90",
+     "100",
      "Xiaomi",
      "MiMo-V2.6-Flash",
      "1487",
@@ -13366,7 +14031,7 @@
      "Sep 2026"
     ],
     [
-     "91",
+     "101",
      "OpenAI",
      "GPT-6.3 Astra (Medium)",
      "1486",
@@ -13374,7 +14039,7 @@
      "Dec 2026"
     ],
     [
-     "92",
+     "102",
      "Z.ai",
      "GLM-5.4 (Low)",
      "1482",
@@ -13382,7 +14047,7 @@
      "Dec 2026"
     ],
     [
-     "93",
+     "103",
      "Google",
      "Gemini 4 Argon (High)",
      "1481",
@@ -13390,7 +14055,7 @@
      "Sep 2026"
     ],
     [
-     "94",
+     "104",
      "StepFun",
      "Step 5",
      "1475",
@@ -13398,7 +14063,7 @@
      "Nov 2026"
     ],
     [
-     "95",
+     "105",
      "Anthropic",
      "Claude Fable 5.1 (Low, Default Fallback)",
      "1475",
@@ -13406,7 +14071,7 @@
      "Sep 2026"
     ],
     [
-     "96",
+     "106",
      "Meta",
      "Muse Spark 1.3 (Xhigh)",
      "1475",
@@ -13414,7 +14079,7 @@
      "Sep 2026"
     ],
     [
-     "97",
+     "107",
      "OpenAI",
      "GPT-5.6 Sol (Max)",
      "1475",
@@ -13422,7 +14087,7 @@
      "Jul 2026"
     ],
     [
-     "98",
+     "108",
      "SpaceXAI",
      "Grok 4.6 (Medium)",
      "1473",
@@ -13430,7 +14095,7 @@
      "Aug 2026"
     ],
     [
-     "99",
+     "109",
      "MiniMax",
      "MiniMax-M3.1-Flash",
      "1472",
@@ -13438,7 +14103,7 @@
      "Oct 2026"
     ],
     [
-     "100",
+     "110",
      "Baidu",
      "ERNIE 5.5 Flash Preview",
      "1472",
@@ -13446,7 +14111,7 @@
      "Nov 2026"
     ],
     [
-     "101",
+     "111",
      "OpenAI",
      "GPT-6.1 Sol (High)",
      "1469",
@@ -13454,7 +14119,7 @@
      "Sep 2026"
     ],
     [
-     "102",
+     "112",
      "OpenAI",
      "GPT-6 Sol (Max)",
      "1469",
@@ -13462,7 +14127,15 @@
      "Sep 2026"
     ],
     [
-     "103",
+     "113",
+     "Meta",
+     "Muse Ember 1.1 (Xhigh)",
+     "1465",
+     "-9 / +9",
+     "Dec 2026"
+    ],
+    [
+     "114",
      "Google",
      "Gemini 4 Argon (Medium)",
      "1464",
@@ -13470,7 +14143,7 @@
      "Sep 2026"
     ],
     [
-     "104",
+     "115",
      "Alibaba",
      "Qwen4 35B A3B (Low)",
      "1460",
@@ -13478,7 +14151,7 @@
      "Dec 2026"
     ],
     [
-     "105",
+     "116",
      "OpenAI",
      "GPT-6 Astra (Medium)",
      "1460",
@@ -13486,7 +14159,7 @@
      "Sep 2026"
     ],
     [
-     "106",
+     "117",
      "Joy Future Academy",
      "JoyAI-VL-Preview",
      "1460",
@@ -13494,7 +14167,7 @@
      "Nov 2026"
     ],
     [
-     "107",
+     "118",
      "Z.ai",
      "GLM-5.3-Flash (Max)",
      "1446",
@@ -13502,7 +14175,7 @@
      "Aug 2026"
     ],
     [
-     "108",
+     "119",
      "Tencent",
      "Tencent Hy4",
      "1442",
@@ -13510,7 +14183,7 @@
      "Nov 2026"
     ],
     [
-     "109",
+     "120",
      "Shanghai Innovation Institute",
      "Nex N3-Flash-Preview (max)",
      "1437",
@@ -13518,7 +14191,7 @@
      "Dec 2026"
     ],
     [
-     "110",
+     "121",
      "OpenAI",
      "GPT-5.6 Sol (Xhigh)",
      "1435",
@@ -13526,7 +14199,7 @@
      "Jul 2026"
     ],
     [
-     "111",
+     "122",
      "Anthropic",
      "Claude Haiku 5.5 (High)",
      "1434",
@@ -13534,7 +14207,7 @@
      "Oct 2026"
     ],
     [
-     "112",
+     "123",
      "Anthropic",
      "Claude Sonnet 5.5 (Medium, Default Fallback)",
      "1433",
@@ -13542,7 +14215,23 @@
      "Sep 2026"
     ],
     [
-     "113",
+     "124",
+     "Meta",
+     "Muse Ember 1.1 (High)",
+     "1432",
+     "-10 / +10",
+     "Dec 2026"
+    ],
+    [
+     "125",
+     "Anthropic",
+     "Claude Sonnet 5.6 (Low, Default Fallback)",
+     "1428",
+     "-9 / +9",
+     "Dec 2026"
+    ],
+    [
+     "126",
      "DeepSeek",
      "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
      "1427",
@@ -13550,7 +14239,7 @@
      "Oct 2026"
     ],
     [
-     "114",
+     "127",
      "Anthropic",
      "Claude Opus 5 (Medium)",
      "1427",
@@ -13558,7 +14247,7 @@
      "Jul 2026"
     ],
     [
-     "115",
+     "128",
      "Alibaba",
      "Qwen3.8 2.4T A95B",
      "1426",
@@ -13566,7 +14255,7 @@
      "Aug 2026"
     ],
     [
-     "116",
+     "129",
      "StepFun",
      "Step 5 Preview",
      "1417",
@@ -13574,7 +14263,7 @@
      "Sep 2026"
     ],
     [
-     "117",
+     "130",
      "DeepSeek",
      "DeepSeek V4 Flash Vision (Max)",
      "1414",
@@ -13582,7 +14271,7 @@
      "Aug 2026"
     ],
     [
-     "118",
+     "131",
      "DeepSeek",
      "DeepSeek V4.1 Flash (Max)",
      "1414",
@@ -13590,7 +14279,7 @@
      "Sep 2026"
     ],
     [
-     "119",
+     "132",
      "DeepSeek",
      "DeepSeek V4.1 Flash 1017 (High)",
      "1409",
@@ -13598,7 +14287,7 @@
      "Oct 2026"
     ],
     [
-     "120",
+     "133",
      "OpenAI",
      "GPT-6.2 Astra (Medium)",
      "1406",
@@ -13606,7 +14295,7 @@
      "Nov 2026"
     ],
     [
-     "121",
+     "134",
      "OpenAI",
      "GPT-6.1 Terra (Max)",
      "1396",
@@ -13614,7 +14303,7 @@
      "Oct 2026"
     ],
     [
-     "122",
+     "135",
      "Mistral",
      "Mistral Large 4 Preview",
      "1392",
@@ -13622,7 +14311,7 @@
      "Oct 2026"
     ],
     [
-     "123",
+     "136",
      "Alibaba",
      "Qwen3.8 27B (Xhigh)",
      "1391",
@@ -13630,7 +14319,7 @@
      "Aug 2026"
     ],
     [
-     "124",
+     "137",
      "InclusionAI",
      "Ling 3.1 Flash",
      "1390",
@@ -13638,7 +14327,7 @@
      "Oct 2026"
     ],
     [
-     "125",
+     "138",
      "Alibaba",
      "Qwen3.8 Max",
      "1380",
@@ -13646,7 +14335,7 @@
      "Aug 2026"
     ],
     [
-     "126",
+     "139",
      "Alibaba",
      "Qwen3.8 27B (Medium)",
      "1367",
@@ -13654,7 +14343,7 @@
      "Aug 2026"
     ],
     [
-     "127",
+     "140",
      "OpenAI",
      "GPT-5.6 Sol (High)",
      "1366",
@@ -13662,7 +14351,7 @@
      "Jul 2026"
     ],
     [
-     "128",
+     "141",
      "Anthropic",
      "Claude Haiku 5.5 (Medium)",
      "1361",
@@ -13670,7 +14359,7 @@
      "Oct 2026"
     ],
     [
-     "129",
+     "142",
      "OpenAI",
      "GPT-6.1 Sol (Medium)",
      "1360",
@@ -13678,7 +14367,7 @@
      "Sep 2026"
     ],
     [
-     "130",
+     "143",
      "OpenAI",
      "GPT-6 Sol (Xhigh)",
      "1356",
@@ -13686,7 +14375,7 @@
      "Sep 2026"
     ],
     [
-     "131",
+     "144",
      "Anthropic",
      "Claude Sonnet 5 (Max)",
      "1353",
@@ -13694,7 +14383,7 @@
      "Jun 2026"
     ],
     [
-     "132",
+     "145",
      "Alibaba",
      "Qwen4 35B A3B (Non-reasoning)",
      "1347",
@@ -13702,7 +14391,7 @@
      "Dec 2026"
     ],
     [
-     "133",
+     "146",
      "Mistral",
      "Mistral Large 4 (High)",
      "1344",
@@ -13710,7 +14399,7 @@
      "Oct 2026"
     ],
     [
-     "134",
+     "147",
      "InclusionAI",
      "Ling-3.2-air",
      "1337",
@@ -13718,7 +14407,7 @@
      "Nov 2026"
     ],
     [
-     "135",
+     "148",
      "OpenAI",
      "GPT-5.6 Luna (Max)",
      "1336",
@@ -13726,7 +14415,7 @@
      "Jul 2026"
     ],
     [
-     "136",
+     "149",
      "OpenAI",
      "GPT-6 Luna (Max)",
      "1335",
@@ -13734,7 +14423,7 @@
      "Sep 2026"
     ],
     [
-     "137",
+     "150",
      "OpenAI",
      "GPT-6.1 Terra (Xhigh)",
      "1332",
@@ -13742,7 +14431,7 @@
      "Oct 2026"
     ],
     [
-     "138",
+     "151",
      "OpenAI",
      "GPT-5.6 Terra (Max)",
      "1331",
@@ -13750,7 +14439,7 @@
      "Jul 2026"
     ],
     [
-     "139",
+     "152",
      "OpenAI",
      "GPT-5.6 Terra (Xhigh)",
      "1328",
@@ -13758,7 +14447,7 @@
      "Jul 2026"
     ],
     [
-     "140",
+     "153",
      "Tencent",
      "Tencent Hy4 Flash",
      "1325",
@@ -13766,7 +14455,7 @@
      "Nov 2026"
     ],
     [
-     "141",
+     "154",
      "Upstage",
      "Solar Mini 4.5",
      "1320",
@@ -13774,7 +14463,7 @@
      "Dec 2026"
     ],
     [
-     "142",
+     "155",
      "Meta",
      "Muse Spark 1.2 (Xhigh)",
      "1319",
@@ -13782,7 +14471,7 @@
      "Aug 2026"
     ],
     [
-     "143",
+     "156",
      "Anthropic",
      "Claude Opus 4.8 (Max)",
      "1319",
@@ -13790,7 +14479,7 @@
      "May 2026"
     ],
     [
-     "144",
+     "157",
      "Multiverse Computing",
      "Quasar 1.2 358B (Max, Based on GLM-5.3)",
      "1313",
@@ -13798,7 +14487,7 @@
      "Oct 2026"
     ],
     [
-     "145",
+     "158",
      "Google",
      "Gemini 4 Hydrogen (Medium)",
      "1295",
@@ -13806,7 +14495,7 @@
      "Nov 2026"
     ],
     [
-     "146",
+     "159",
      "Google",
      "Gemini 4 Neon (Low)",
      "1292",
@@ -13814,7 +14503,7 @@
      "Nov 2026"
     ],
     [
-     "147",
+     "160",
      "Institute of Foundation Models",
      "K2 Horizon 375B A23B",
      "1289",
@@ -13822,7 +14511,7 @@
      "Sep 2026"
     ],
     [
-     "148",
+     "161",
      "SpaceXAI",
      "Grok 4.6 (Low)",
      "1283",
@@ -13830,7 +14519,7 @@
      "Aug 2026"
     ],
     [
-     "149",
+     "162",
      "Meta",
      "Muse Spark Open (Xhigh)",
      "1281",
@@ -13838,7 +14527,7 @@
      "Oct 2026"
     ],
     [
-     "150",
+     "163",
      "Anthropic",
      "Claude Opus 5.5 (Low, Default Fallback)",
      "1276",
@@ -13846,7 +14535,7 @@
      "Sep 2026"
     ],
     [
-     "151",
+     "164",
      "SpaceXAI",
      "Grok 4.5 (High)",
      "1275",
@@ -13854,7 +14543,7 @@
      "Jul 2026"
     ],
     [
-     "152",
+     "165",
      "Anthropic",
      "Claude Sonnet 5 (Xhigh)",
      "1270",
@@ -13862,7 +14551,7 @@
      "Jun 2026"
     ],
     [
-     "153",
+     "166",
      "Anthropic",
      "Claude Sonnet 5.5 (Low, Default Fallback)",
      "1268",
@@ -13870,7 +14559,7 @@
      "Sep 2026"
     ],
     [
-     "154",
+     "167",
      "Alibaba",
      "Qwen3.8 27B (Low)",
      "1265",
@@ -13878,7 +14567,7 @@
      "Aug 2026"
     ],
     [
-     "155",
+     "168",
      "OpenAI",
      "GPT-6 Sol (High)",
      "1265",
@@ -13886,7 +14575,7 @@
      "Sep 2026"
     ],
     [
-     "156",
+     "169",
      "OpenAI",
      "GPT-6.1 Terra (High)",
      "1264",
@@ -13894,7 +14583,7 @@
      "Oct 2026"
     ],
     [
-     "157",
+     "170",
      "OpenAI",
      "GPT-5.6 Luna (Xhigh)",
      "1264",
@@ -13902,7 +14591,7 @@
      "Jul 2026"
     ],
     [
-     "158",
+     "171",
      "Thinking Machines",
      "Inkling 2 Mini",
      "1263",
@@ -13910,7 +14599,7 @@
      "Nov 2026"
     ],
     [
-     "159",
+     "172",
      "OpenAI",
      "GPT-6 Astra (Low)",
      "1255",
@@ -13918,7 +14607,7 @@
      "Sep 2026"
     ],
     [
-     "160",
+     "173",
      "DeepSeek",
      "DeepSeek V4 Flash 0731 (Max)",
      "1252",
@@ -13926,7 +14615,7 @@
      "Jul 2026"
     ],
     [
-     "161",
+     "174",
      "DeepSeek",
      "DeepSeek V4 Pro 0813 (Max)",
      "1250",
@@ -13934,7 +14623,7 @@
      "Aug 2026"
     ],
     [
-     "162",
+     "175",
      "Anthropic",
      "Claude Opus 4.7 (Max)",
      "1249",
@@ -13942,7 +14631,7 @@
      "Apr 2026"
     ],
     [
-     "163",
+     "176",
      "OpenAI",
      "GPT-5.6 Sol (Medium)",
      "1238",
@@ -13950,7 +14639,7 @@
      "Jul 2026"
     ],
     [
-     "164",
+     "177",
      "OpenAI",
      "GPT-6 Luna (Xhigh)",
      "1233",
@@ -13958,7 +14647,7 @@
      "Sep 2026"
     ],
     [
-     "165",
+     "178",
      "OpenAI",
      "GPT-6.2 Sol (Low)",
      "1230",
@@ -13966,7 +14655,7 @@
      "Nov 2026"
     ],
     [
-     "166",
+     "179",
      "Z.ai",
      "GLM-5.2 (Max)",
      "1224",
@@ -13974,7 +14663,7 @@
      "Jun 2026"
     ],
     [
-     "167",
+     "180",
      "OpenAI",
      "GPT-6.1 Terra (Non-reasoning)",
      "1223",
@@ -13982,7 +14671,7 @@
      "Oct 2026"
     ],
     [
-     "168",
+     "181",
      "Google",
      "Gemini 3.8 Flash (High)",
      "1205",
@@ -13990,7 +14679,7 @@
      "Sep 2026"
     ],
     [
-     "169",
+     "182",
      "Anthropic",
      "Claude Opus 5 (Low)",
      "1205",
@@ -13998,7 +14687,7 @@
      "Jul 2026"
     ],
     [
-     "170",
+     "183",
      "OpenAI",
      "GPT-5.6 Terra (High)",
      "1200",
@@ -14006,7 +14695,7 @@
      "Jul 2026"
     ],
     [
-     "171",
+     "184",
      "Google",
      "Gemini Helium (Low)",
      "1197",
@@ -14014,7 +14703,7 @@
      "Dec 2026"
     ],
     [
-     "172",
+     "185",
      "OpenAI",
      "GPT-6.1 Terra (Medium)",
      "1193",
@@ -14022,7 +14711,7 @@
      "Oct 2026"
     ],
     [
-     "173",
+     "186",
      "Z.ai",
      "GLM-5.3 (Low)",
      "1188",
@@ -14030,7 +14719,7 @@
      "Aug 2026"
     ],
     [
-     "174",
+     "187",
      "Mistral",
      "Mistral Large 4 (Medium)",
      "1186",
@@ -14038,7 +14727,7 @@
      "Oct 2026"
     ],
     [
-     "175",
+     "188",
      "Google",
      "Gemini 3.8 Flash (Medium)",
      "1183",
@@ -14046,7 +14735,7 @@
      "Sep 2026"
     ],
     [
-     "176",
+     "189",
      "OpenAI",
      "GPT-6 Luna (High)",
      "1183",
@@ -14054,7 +14743,7 @@
      "Sep 2026"
     ],
     [
-     "177",
+     "190",
      "Anthropic",
      "Claude Sonnet 5 (High)",
      "1175",
@@ -14062,7 +14751,7 @@
      "Jun 2026"
     ],
     [
-     "178",
+     "191",
      "Institute of Foundation Models",
      "K2 Horizon 32B",
      "1174",
@@ -14070,7 +14759,7 @@
      "Sep 2026"
     ],
     [
-     "179",
+     "192",
      "OpenAI",
      "GPT-5.6 Luna (High)",
      "1169",
@@ -14078,7 +14767,7 @@
      "Jul 2026"
     ],
     [
-     "180",
+     "193",
      "OpenAI",
      "GPT-6.3 Astra (Low)",
      "1168",
@@ -14086,7 +14775,7 @@
      "Dec 2026"
     ],
     [
-     "181",
+     "194",
      "Institute of Foundation Models",
      "K2 Horizon MoVA 36B A4B",
      "1162",
@@ -14094,7 +14783,7 @@
      "Sep 2026"
     ],
     [
-     "182",
+     "195",
      "Nanbeige",
      "Nanbeige4.3-33B",
      "1162",
@@ -14102,7 +14791,7 @@
      "Oct 2026"
     ],
     [
-     "183",
+     "196",
      "OpenAI",
      "GPT-6 Sol (Medium)",
      "1148",
@@ -14110,7 +14799,7 @@
      "Sep 2026"
     ],
     [
-     "184",
+     "197",
      "DeepSeek",
      "DeepSeek V4 Pro 0813 (High)",
      "1146",
@@ -14118,7 +14807,7 @@
      "Aug 2026"
     ],
     [
-     "185",
+     "198",
      "OpenAI",
      "GPT-5.5 (Xhigh)",
      "1134",
@@ -14126,7 +14815,7 @@
      "Apr 2026"
     ],
     [
-     "186",
+     "199",
      "Google",
      "Gemini Helium (Minimal)",
      "1133",
@@ -14134,7 +14823,7 @@
      "Dec 2026"
     ],
     [
-     "187",
+     "200",
      "China Mobile",
      "JT-4.1 Flash 236B A21B",
      "1131",
@@ -14142,7 +14831,7 @@
      "Nov 2026"
     ],
     [
-     "188",
+     "201",
      "Multiverse Computing",
      "Quasar 438B (Max, Based on GLM-5.2)",
      "1123",
@@ -14150,7 +14839,7 @@
      "Aug 2026"
     ],
     [
-     "189",
+     "202",
      "DeepSeek",
      "DeepSeek V4.1 Flash (Non-reasoning)",
      "1117",
@@ -14158,7 +14847,7 @@
      "Sep 2026"
     ],
     [
-     "190",
+     "203",
      "Google",
      "Gemini 3.7 Flash (High)",
      "1115",
@@ -14166,7 +14855,7 @@
      "Aug 2026"
     ],
     [
-     "191",
+     "204",
      "OpenAI",
      "GPT-6.1 Sol (Low)",
      "1115",
@@ -14174,7 +14863,7 @@
      "Sep 2026"
     ],
     [
-     "192",
+     "205",
      "Anthropic",
      "Claude Haiku 5.5 (Low)",
      "1109",
@@ -14182,7 +14871,7 @@
      "Oct 2026"
     ],
     [
-     "193",
+     "206",
      "OpenAI",
      "GPT-6 Sol (Non-reasoning)",
      "1105",
@@ -14190,7 +14879,7 @@
      "Sep 2026"
     ],
     [
-     "194",
+     "207",
      "OpenAI",
      "GPT-6 Luna (Medium)",
      "1096",
@@ -14198,7 +14887,7 @@
      "Sep 2026"
     ],
     [
-     "195",
+     "208",
      "Upstage",
      "Solar Pro 4",
      "1093",
@@ -14206,7 +14895,7 @@
      "Aug 2026"
     ],
     [
-     "196",
+     "209",
      "China Mobile",
      "JT-4.1 Flash 236B A21B 0709 (Reasoning)",
      "1093",
@@ -14214,7 +14903,7 @@
      "Jul 2026"
     ],
     [
-     "197",
+     "210",
      "MiniMax",
      "MiniMax-M3",
      "1089",
@@ -14222,7 +14911,7 @@
      "Jun 2026"
     ],
     [
-     "198",
+     "211",
      "OpenAI",
      "GPT-5.5 (High)",
      "1086",
@@ -14230,7 +14919,7 @@
      "Apr 2026"
     ],
     [
-     "199",
+     "212",
      "OpenAI",
      "GPT-5.5 Instant (June 2026)",
      "1085",
@@ -14238,7 +14927,7 @@
      "Jun 2026"
     ],
     [
-     "200",
+     "213",
      "Sapiens AI",
      "Agnes 2.5 Pro Beta",
      "1072",
@@ -14246,7 +14935,7 @@
      "Aug 2026"
     ],
     [
-     "201",
+     "214",
      "Anthropic",
      "Claude Opus 4.7 (Non-reasoning, High)",
      "1068",
@@ -14254,7 +14943,7 @@
      "Apr 2026"
     ],
     [
-     "202",
+     "215",
      "Google",
      "Gemini 3.8 Flash (Low)",
      "1064",
@@ -14262,7 +14951,7 @@
      "Sep 2026"
     ],
     [
-     "203",
+     "216",
      "Anthropic",
      "Claude Sonnet 4.6 (Max)",
      "1062",
@@ -14270,7 +14959,7 @@
      "Feb 2026"
     ],
     [
-     "204",
+     "217",
      "Anthropic",
      "Claude Sonnet 5 (Medium)",
      "1059",
@@ -14278,7 +14967,7 @@
      "Jun 2026"
     ],
     [
-     "205",
+     "218",
      "OpenAI",
      "GPT-5.6 Sol (Low)",
      "1044",
@@ -14286,7 +14975,7 @@
      "Jul 2026"
     ],
     [
-     "206",
+     "219",
      "DeepSeek",
      "DeepSeek V4 Flash 0420 (High)",
      "1040",
@@ -14294,7 +14983,7 @@
      "Apr 2026"
     ],
     [
-     "207",
+     "220",
      "OpenAI",
      "GPT-5.6 Terra (Medium)",
      "1039",
@@ -14302,7 +14991,7 @@
      "Jul 2026"
     ],
     [
-     "208",
+     "221",
      "OpenAI",
      "GPT-6.2 Astra (Low)",
      "1038",
@@ -14310,7 +14999,7 @@
      "Nov 2026"
     ],
     [
-     "209",
+     "222",
      "OpenAI",
      "GPT-6.1 Terra (Low)",
      "1032",
@@ -14318,7 +15007,7 @@
      "Oct 2026"
     ],
     [
-     "210",
+     "223",
      "Apodex",
      "Apodex 1.1",
      "1014",
@@ -14326,7 +15015,7 @@
      "Aug 2026"
     ],
     [
-     "211",
+     "224",
      "OpenAI",
      "GPT-5.6 Terra (Low)",
      "1014",
@@ -14334,7 +15023,7 @@
      "Jul 2026"
     ],
     [
-     "212",
+     "225",
      "Institute of Foundation Models",
      "K2 Horizon 7B",
      "1013",
@@ -14342,7 +15031,7 @@
      "Sep 2026"
     ],
     [
-     "213",
+     "226",
      "OpenAI",
      "GPT-5.6 Sol (Non-reasoning)",
      "1006",
@@ -14350,7 +15039,7 @@
      "Jul 2026"
     ],
     [
-     "214",
+     "227",
      "OpenAI",
      "GPT-5.5 (Medium)",
      "1000",
@@ -14358,7 +15047,7 @@
      "Apr 2026"
     ],
     [
-     "215",
+     "228",
      "NVIDIA",
      "Nemotron 3.5 Super VL",
      "999",
@@ -14366,7 +15055,7 @@
      "Oct 2026"
     ],
     [
-     "216",
+     "229",
      "Motif Technologies",
      "Motif 3",
      "992",
@@ -14374,7 +15063,7 @@
      "Aug 2026"
     ],
     [
-     "217",
+     "230",
      "InclusionAI",
      "Ling-3.0-flash-VL",
      "985",
@@ -14382,7 +15071,7 @@
      "Sep 2026"
     ],
     [
-     "218",
+     "231",
      "Kimi",
      "Kimi K3 (Low)",
      "984",
@@ -14390,7 +15079,7 @@
      "Jul 2026"
     ],
     [
-     "219",
+     "232",
      "Reflection",
      "Beam 1.0",
      "976",
@@ -14398,7 +15087,7 @@
      "Oct 2026"
     ],
     [
-     "220",
+     "233",
      "Z.ai",
      "GLM-5.1 (Reasoning)",
      "964",
@@ -14406,7 +15095,7 @@
      "Apr 2026"
     ],
     [
-     "221",
+     "234",
      "Google",
      "Gemini 3.6 Flash (High)",
      "959",
@@ -14414,7 +15103,7 @@
      "Jul 2026"
     ],
     [
-     "222",
+     "235",
      "InclusionAI",
      "Ling-3.0-flash-Fin",
      "958",
@@ -14422,7 +15111,7 @@
      "Sep 2026"
     ],
     [
-     "223",
+     "236",
      "Tencent",
      "Hy3",
      "949",
@@ -14430,7 +15119,7 @@
      "Jul 2026"
     ],
     [
-     "224",
+     "237",
      "Google",
      "Gemini 4 Hydrogen (Low)",
      "947",
@@ -14438,7 +15127,7 @@
      "Nov 2026"
     ],
     [
-     "225",
+     "238",
      "OpenAI",
      "GPT-5.6 Terra (Non-reasoning)",
      "946",
@@ -14446,7 +15135,7 @@
      "Jul 2026"
     ],
     [
-     "226",
+     "239",
      "Shanghai Innovation Institute",
      "Nex-N2-Pro (Based on Qwen3.5-397B-A17B)",
      "941",
@@ -14454,7 +15143,7 @@
      "Jun 2026"
     ],
     [
-     "227",
+     "240",
      "OpenAI",
      "GPT-5.6 Luna (Medium)",
      "934",
@@ -14462,7 +15151,7 @@
      "Jul 2026"
     ],
     [
-     "228",
+     "241",
      "DeepSeek",
      "DeepSeek V4 Pro 0813 (Non-reasoning)",
      "931",
@@ -14470,7 +15159,7 @@
      "Aug 2026"
     ],
     [
-     "229",
+     "242",
      "Anthropic",
      "Claude Sonnet 5 (Low)",
      "930",
@@ -14478,7 +15167,7 @@
      "Jun 2026"
     ],
     [
-     "230",
+     "243",
      "DeepSeek",
      "DeepSeek V4 Pro 0424 (Max)",
      "923",
@@ -14486,7 +15175,7 @@
      "Apr 2026"
     ],
     [
-     "231",
+     "244",
      "Alibaba",
      "Qwen3.7 Max",
      "919",
@@ -14494,7 +15183,7 @@
      "May 2026"
     ],
     [
-     "232",
+     "245",
      "Alibaba",
      "Qwen3.7 Plus",
      "914",
@@ -14502,7 +15191,7 @@
      "Jun 2026"
     ],
     [
-     "233",
+     "246",
      "Thinking Machines",
      "Inkling Small",
      "914",
@@ -14510,7 +15199,7 @@
      "Jul 2026"
     ],
     [
-     "234",
+     "247",
      "NVIDIA",
      "Nemotron 3.5 Bolt 74B-A9B",
      "912",
@@ -14518,7 +15207,7 @@
      "Oct 2026"
     ],
     [
-     "235",
+     "248",
      "OpenAI",
      "GPT-6 Luna (Non-reasoning)",
      "906",
@@ -14526,7 +15215,7 @@
      "Sep 2026"
     ],
     [
-     "236",
+     "249",
      "Alibaba",
      "Qwen3.8 27B (Non-reasoning)",
      "900",
@@ -14534,7 +15223,7 @@
      "Aug 2026"
     ],
     [
-     "237",
+     "250",
      "Nanbeige",
      "Nanbeige4.3-3B",
      "893",
@@ -14542,7 +15231,7 @@
      "Dec 2026"
     ],
     [
-     "238",
+     "251",
      "Xiaomi",
      "MiMo-V2.5-Pro (Reasoning)",
      "886",
@@ -14550,7 +15239,7 @@
      "Apr 2026"
     ],
     [
-     "239",
+     "252",
      "OpenAI",
      "GPT-6 Sol (Low)",
      "885",
@@ -14558,7 +15247,7 @@
      "Sep 2026"
     ],
     [
-     "240",
+     "253",
      "Google",
      "Gemini 3.5 Flash (Medium)",
      "882",
@@ -14566,7 +15255,7 @@
      "May 2026"
     ],
     [
-     "241",
+     "254",
      "NVIDIA",
      "Nemotron 3 Ultra 550B A55B (Reasoning)",
      "881",
@@ -14574,7 +15263,7 @@
      "Jun 2026"
     ],
     [
-     "242",
+     "255",
      "Google",
      "Gemini 3.5 Flash (High)",
      "880",
@@ -14582,7 +15271,7 @@
      "May 2026"
     ],
     [
-     "243",
+     "256",
      "Upstage",
      "Solar Mini 4",
      "872",
@@ -14590,7 +15279,7 @@
      "Sep 2026"
     ],
     [
-     "244",
+     "257",
      "OpenAI",
      "GPT-5.3 Codex (Xhigh)",
      "870",
@@ -14598,7 +15287,7 @@
      "Feb 2026"
     ],
     [
-     "245",
+     "258",
      "Kimi",
      "Kimi K2.7 Code",
      "859",
@@ -14606,7 +15295,7 @@
      "Jun 2026"
     ],
     [
-     "246",
+     "259",
      "Meta",
      "Muse Spark 1.1 (Xhigh)",
      "855",
@@ -14614,7 +15303,7 @@
      "Jul 2026"
     ],
     [
-     "247",
+     "260",
      "DeepSeek",
      "DeepSeek V4 Flash 0420 (Max)",
      "838",
@@ -14622,7 +15311,7 @@
      "Apr 2026"
     ],
     [
-     "248",
+     "261",
      "Thinking Machines",
      "Inkling (Xhigh)",
      "835",
@@ -14630,7 +15319,7 @@
      "Jul 2026"
     ],
     [
-     "249",
+     "262",
      "Kimi",
      "Kimi K2.6 (Reasoning)",
      "824",
@@ -14638,7 +15327,7 @@
      "Apr 2026"
     ],
     [
-     "250",
+     "263",
      "Thinking Machines",
      "Inkling (High)",
      "822",
@@ -14646,7 +15335,7 @@
      "Jul 2026"
     ],
     [
-     "251",
+     "264",
      "Alibaba",
      "Qwen3.6 27B (Reasoning)",
      "820",
@@ -14654,7 +15343,7 @@
      "Apr 2026"
     ],
     [
-     "252",
+     "265",
      "InclusionAI",
      "Ling 3.0 Flash",
      "802",
@@ -14662,7 +15351,7 @@
      "Aug 2026"
     ],
     [
-     "253",
+     "266",
      "Institute of Foundation Models",
      "K2 Horizon 3.7B",
      "797",
@@ -14670,7 +15359,7 @@
      "Sep 2026"
     ],
     [
-     "254",
+     "267",
      "OpenBMB",
      "MiniCPM5-15B-A2.5B",
      "792",
@@ -14678,7 +15367,7 @@
      "Dec 2026"
     ],
     [
-     "255",
+     "268",
      "Korea Telecom",
      "Mi:dm K 3.0 Pro",
      "774",
@@ -14686,7 +15375,7 @@
      "Nov 2026"
     ],
     [
-     "256",
+     "269",
      "Thinking Machines",
      "Inkling Small (High)",
      "772",
@@ -14694,7 +15383,7 @@
      "Jul 2026"
     ],
     [
-     "257",
+     "270",
      "SpaceXAI",
      "Grok 4.3 (High)",
      "768",
@@ -14702,7 +15391,7 @@
      "Apr 2026"
     ],
     [
-     "258",
+     "271",
      "Xiaomi",
      "MiMo-V2.5",
      "759",
@@ -14710,7 +15399,7 @@
      "Apr 2026"
     ],
     [
-     "259",
+     "272",
      "LongCat",
      "LongCat 2.0",
      "744",
@@ -14718,7 +15407,7 @@
      "Jun 2026"
     ],
     [
-     "260",
+     "273",
      "OpenAI",
      "GPT-6 Luna (Low)",
      "744",
@@ -14726,7 +15415,7 @@
      "Sep 2026"
     ],
     [
-     "261",
+     "274",
      "OpenAI",
      "GPT-5.6 Luna (Low)",
      "744",
@@ -14734,7 +15423,7 @@
      "Jul 2026"
     ],
     [
-     "262",
+     "275",
      "SK Telecom",
      "A.X-K2",
      "744",
@@ -14742,7 +15431,7 @@
      "Aug 2026"
     ],
     [
-     "263",
+     "276",
      "SpaceXAI",
      "Grok 4.3 (Non-reasoning)",
      "727",
@@ -14750,7 +15439,7 @@
      "Apr 2026"
     ],
     [
-     "264",
+     "277",
      "OpenAI",
      "GPT-5.4 mini (Xhigh)",
      "725",
@@ -14758,7 +15447,7 @@
      "Mar 2026"
     ],
     [
-     "265",
+     "278",
      "MiniMax",
      "MiniMax-M2.7",
      "725",
@@ -14766,7 +15455,7 @@
      "Mar 2026"
     ],
     [
-     "266",
+     "279",
      "Anthropic",
      "Claude 4.5 Sonnet (Reasoning)",
      "719",
@@ -14774,7 +15463,7 @@
      "Sep 2025"
     ],
     [
-     "267",
+     "280",
      "Alibaba",
      "Qwen3.6 35B A3B (Reasoning)",
      "717",
@@ -14782,7 +15471,7 @@
      "Apr 2026"
     ],
     [
-     "268",
+     "281",
      "OpenAI",
      "GPT-5.6 Luna (Non-reasoning)",
      "710",
@@ -14790,7 +15479,7 @@
      "Jul 2026"
     ],
     [
-     "269",
+     "282",
      "OpenAI",
      "GPT-5.4 nano (Xhigh)",
      "682",
@@ -14798,7 +15487,7 @@
      "Mar 2026"
     ],
     [
-     "270",
+     "283",
      "InclusionAI",
      "Ring-2.6-1T",
      "663",
@@ -14806,7 +15495,7 @@
      "May 2026"
     ],
     [
-     "271",
+     "284",
      "Google",
      "Gemini 3.5 Flash-Lite",
      "659",
@@ -14814,7 +15503,7 @@
      "Jul 2026"
     ],
     [
-     "272",
+     "285",
      "LG AI Research",
      "K-EXAONE 2.0",
      "657",
@@ -14822,7 +15511,7 @@
      "Aug 2026"
     ],
     [
-     "273",
+     "286",
      "Meta",
      "Muse Spark",
      "654",
@@ -14830,7 +15519,7 @@
      "Apr 2026"
     ],
     [
-     "274",
+     "287",
      "Anthropic",
      "Claude 4.5 Haiku (Reasoning)",
      "622",
@@ -14838,7 +15527,7 @@
      "Oct 2025"
     ],
     [
-     "275",
+     "288",
      "KwaiKAT",
      "KAT-Coder-Pro V1",
      "609",
@@ -14846,7 +15535,7 @@
      "Nov 2025"
     ],
     [
-     "276",
+     "289",
      "Alibaba",
      "Qwen3.5 397B A17B (Reasoning)",
      "571",
@@ -14854,7 +15543,7 @@
      "Feb 2026"
     ],
     [
-     "277",
+     "290",
      "Mistral",
      "Mistral Medium 3.1",
      "540",
@@ -14862,7 +15551,7 @@
      "Aug 2025"
     ],
     [
-     "278",
+     "291",
      "Mistral",
      "Mistral Medium 3.5",
      "531",
@@ -14870,7 +15559,7 @@
      "Apr 2026"
     ],
     [
-     "279",
+     "292",
      "NVIDIA",
      "Nemotron 3.5 Lightning",
      "514",
@@ -14878,7 +15567,7 @@
      "Aug 2026"
     ],
     [
-     "280",
+     "293",
      "Alibaba",
      "Qwen3.5 122B A10B (Reasoning)",
      "506",
@@ -14886,7 +15575,7 @@
      "Feb 2026"
     ],
     [
-     "281",
+     "294",
      "Mistral",
      "Devstral Small 2",
      "504",
@@ -14894,7 +15583,7 @@
      "Dec 2025"
     ],
     [
-     "282",
+     "295",
      "Mistral",
      "Devstral 2",
      "492",
@@ -14902,7 +15591,7 @@
      "Dec 2025"
     ],
     [
-     "283",
+     "296",
      "Meta",
      "Muse Glimmer (High)",
      "487",
@@ -14910,7 +15599,7 @@
      "Aug 2026"
     ],
     [
-     "284",
+     "297",
      "InclusionAI",
      "Ling 3.0 Tiny",
      "483",
@@ -14918,7 +15607,7 @@
      "Aug 2026"
     ],
     [
-     "285",
+     "298",
      "DeepSeek",
      "DeepSeek V3.1 Terminus (Reasoning)",
      "467",
@@ -14926,7 +15615,7 @@
      "Sep 2025"
     ],
     [
-     "286",
+     "299",
      "Google",
      "Gemini 3.1 Pro Preview",
      "466",
@@ -14934,7 +15623,7 @@
      "Feb 2026"
     ],
     [
-     "287",
+     "300",
      "OpenAI",
      "GPT-5 mini (High)",
      "438",
@@ -14942,7 +15631,7 @@
      "Aug 2025"
     ],
     [
-     "288",
+     "301",
      "OpenBMB",
      "MiniCPM5-2B",
      "432",
@@ -14950,7 +15639,7 @@
      "Sep 2026"
     ],
     [
-     "289",
+     "302",
      "Alibaba",
      "Qwen3 Coder Next",
      "414",
@@ -14958,7 +15647,7 @@
      "Feb 2026"
     ],
     [
-     "290",
+     "303",
      "IBM",
      "Granite 4.2 30B",
      "405",
@@ -14966,7 +15655,7 @@
      "Aug 2026"
     ],
     [
-     "291",
+     "304",
      "Inception",
      "Mercury 2.5",
      "387",
@@ -14974,7 +15663,7 @@
      "Sep 2026"
     ],
     [
-     "292",
+     "305",
      "Google",
      "Gemma 4 31B (Reasoning)",
      "378",
@@ -14982,7 +15671,7 @@
      "Apr 2026"
     ],
     [
-     "293",
+     "306",
      "Cohere",
      "Command A+",
      "364",
@@ -14990,7 +15679,7 @@
      "May 2026"
     ],
     [
-     "294",
+     "307",
      "Alibaba",
      "Qwen3.5 9B (Reasoning)",
      "353",
@@ -14998,7 +15687,7 @@
      "Mar 2026"
     ],
     [
-     "295",
+     "308",
      "Google",
      "Gemma 4 26B A4B (Reasoning)",
      "327",
@@ -15006,7 +15695,7 @@
      "Apr 2026"
     ],
     [
-     "296",
+     "309",
      "Mistral",
      "Mistral Small 3.1",
      "324",
@@ -15014,7 +15703,7 @@
      "Mar 2025"
     ],
     [
-     "297",
+     "310",
      "IBM",
      "Granite 4.2 8B",
      "319",
@@ -15022,7 +15711,7 @@
      "Aug 2026"
     ],
     [
-     "298",
+     "311",
      "Google",
      "Gemini 2.5 Pro",
      "313",
@@ -15030,7 +15719,7 @@
      "Jun 2025"
     ],
     [
-     "299",
+     "312",
      "Inception",
      "Mercury 2",
      "275",
@@ -15038,7 +15727,7 @@
      "Feb 2026"
     ],
     [
-     "300",
+     "313",
      "Arcee AI",
      "Trinity Large Thinking",
      "267",
@@ -15046,7 +15735,7 @@
      "Apr 2026"
     ],
     [
-     "301",
+     "314",
      "Google",
      "Gemma 4 12B (Reasoning)",
      "261",
@@ -15054,7 +15743,7 @@
      "Jun 2026"
     ],
     [
-     "302",
+     "315",
      "Mistral",
      "Mistral Small 4 (Reasoning)",
      "250",
@@ -15062,7 +15751,7 @@
      "Mar 2026"
     ],
     [
-     "303",
+     "316",
      "Multiverse Computing",
      "HyperNova 60B 2605 (High, Based on gpt-oss-120b)",
      "242",
@@ -15070,7 +15759,7 @@
      "May 2026"
     ],
     [
-     "304",
+     "317",
      "Mistral",
      "Mistral Large 3",
      "238",
@@ -15078,7 +15767,7 @@
      "Dec 2025"
     ],
     [
-     "305",
+     "318",
      "Liquid AI",
      "LFM3-1.7B",
      "232",
@@ -15086,7 +15775,7 @@
      "Oct 2026"
     ],
     [
-     "306",
+     "319",
      "Cohere",
      "North Mini Code",
      "221",
@@ -15094,7 +15783,7 @@
      "Jun 2026"
     ],
     [
-     "307",
+     "320",
      "Google",
      "Gemini 3.1 Flash-Lite",
      "217",
@@ -15102,7 +15791,7 @@
      "Mar 2026"
     ],
     [
-     "308",
+     "321",
      "Alibaba",
      "Qwen3 235B A22B 2507 (Reasoning)",
      "179",
@@ -15110,7 +15799,7 @@
      "Jul 2025"
     ],
     [
-     "309",
+     "322",
      "Celeris",
      "Celeris-1",
      "161",
@@ -15118,7 +15807,7 @@
      "Jul 2026"
     ],
     [
-     "310",
+     "323",
      "OpenAI",
      "o3-mini (High)",
      "152",
@@ -15126,7 +15815,7 @@
      "Jan 2025"
     ],
     [
-     "311",
+     "324",
      "Mistral",
      "Ministral 3 14B",
      "140",
@@ -15134,7 +15823,7 @@
      "Dec 2025"
     ],
     [
-     "312",
+     "325",
      "DeepSeek",
      "DeepSeek R1 (Jan '25)",
      "137",
@@ -15142,7 +15831,7 @@
      "Jan 2025"
     ],
     [
-     "313",
+     "326",
      "Upstage",
      "Solar Pro 3",
      "109",
@@ -15150,7 +15839,7 @@
      "Apr 2026"
     ],
     [
-     "314",
+     "327",
      "IBM",
      "Granite 4.2 3B",
      "107",
@@ -15158,7 +15847,7 @@
      "Aug 2026"
     ],
     [
-     "315",
+     "328",
      "Mistral",
      "Ministral 3 8B",
      "88",
@@ -15166,7 +15855,7 @@
      "Dec 2025"
     ],
     [
-     "316",
+     "329",
      "NVIDIA",
      "NVIDIA Nemotron 3 Nano 30B A3B (Reasoning)",
      "86",
@@ -15174,7 +15863,7 @@
      "Dec 2025"
     ],
     [
-     "317",
+     "330",
      "DeepSeek",
      "DeepSeek V3 (Dec '24)",
      "86",
@@ -15182,7 +15871,7 @@
      "Dec 2024"
     ],
     [
-     "318",
+     "331",
      "DeepSeek",
      "DeepSeek V3 0324",
      "79",
@@ -15190,7 +15879,7 @@
      "Mar 2025"
     ],
     [
-     "319",
+     "332",
      "Institute of Foundation Models",
      "K2 Think V2",
      "16",
@@ -15198,7 +15887,7 @@
      "Dec 2025"
     ],
     [
-     "320",
+     "333",
      "Alibaba",
      "Qwen3 30B A3B 2507 (Reasoning)",
      "15",
@@ -15206,7 +15895,7 @@
      "Jul 2025"
     ],
     [
-     "321",
+     "334",
      "Liquid AI",
      "LFM3-VL-2B",
      "0",
@@ -15214,7 +15903,7 @@
      "Oct 2026"
     ],
     [
-     "322",
+     "335",
      "OpenAI",
      "gpt-oss-20b (High)",
      "0",
@@ -15222,7 +15911,7 @@
      "Aug 2025"
     ],
     [
-     "323",
+     "336",
      "Mistral",
      "Mistral Small 3.2",
      "0",
@@ -15230,7 +15919,7 @@
      "Jun 2025"
     ],
     [
-     "324",
+     "337",
      "Alibaba",
      "Qwen3 14B (Reasoning)",
      "0",
@@ -15238,7 +15927,7 @@
      "Apr 2025"
     ],
     [
-     "325",
+     "338",
      "NVIDIA",
      "Nemotron 3 Super 120B A12B (Reasoning)",
      "0",
@@ -15246,7 +15935,7 @@
      "Mar 2026"
     ],
     [
-     "326",
+     "339",
      "Mistral",
      "Ministral 3 3B",
      "0",
@@ -15254,7 +15943,7 @@
      "Dec 2025"
     ],
     [
-     "327",
+     "340",
      "Meta",
      "Llama 4 Maverick",
      "0",
@@ -15262,7 +15951,7 @@
      "Apr 2025"
     ],
     [
-     "328",
+     "341",
      "Alibaba",
      "Qwen3 8B (Reasoning)",
      "0",
@@ -15270,7 +15959,7 @@
      "Apr 2025"
     ],
     [
-     "329",
+     "342",
      "Institute of Foundation Models",
      "K2 Horizon 0.9B",
      "0",
@@ -15278,7 +15967,7 @@
      "Sep 2026"
     ],
     [
-     "330",
+     "343",
      "NVIDIA",
      "NVIDIA Nemotron 3 Nano 4B",
      "0",
@@ -15286,7 +15975,7 @@
      "Mar 2026"
     ],
     [
-     "331",
+     "344",
      "Meta",
      "Llama 4 Scout",
      "0",
@@ -15294,7 +15983,7 @@
      "Apr 2025"
     ],
     [
-     "332",
+     "345",
      "Alibaba",
      "Qwen3 32B (Reasoning)",
      "0",
@@ -15302,7 +15991,7 @@
      "Apr 2025"
     ],
     [
-     "333",
+     "346",
      "Google",
      "Gemma 4 E4B (Reasoning)",
      "0",
@@ -15310,7 +15999,7 @@
      "Apr 2026"
     ],
     [
-     "334",
+     "347",
      "OpenAI",
      "gpt-oss-120b (High)",
      "0",

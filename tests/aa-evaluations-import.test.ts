@@ -68,18 +68,19 @@ test("December 19 AA effort labels preserve build numbers and unrelated model na
   }
 });
 
-test("FrontierPhysics ranks the complete chart and the Nano profile together in percentage points", async () => {
+test("FrontierPhysics ranks the complete chart in percentage points, with Nano from the chart itself", async () => {
   const dataset = JSON.parse(await readFile("data/leaderboards.json", "utf8")) as Dataset;
   const chart = JSON.parse(await readFile("data/aa-captures/frontierphysics.json", "utf8")).charts[0];
   const evaluation = dataset.evaluations.find(row => row.id === "frontierphysics")!;
   const entries = dataset.entries.filter(row => row.evaluation_id === evaluation.id);
-  assert.equal(entries.length, chart.items.length + 1);
+  assert.equal(entries.length, chart.items.length);
   assert.equal(evaluation.row_count, entries.length);
   assert.equal(dataset.snapshots.find(row => row.id === evaluation.published_snapshot_id)?.row_count, entries.length);
   const nano = entries.find(row => row.model === "Mistral 5 Nano (Max)")!;
-  assert.equal(nano.score_value, 0.02850096827900878 * 100);
-  assert.equal(nano.source_sheet, "Artificial Analysis model profile");
-  assert.equal(nano.cost_usd, null);
+  const nanoItem = chart.items.find((item: { tooltipLabel: string }) => item.tooltipLabel === nano.model);
+  assert.equal(nano.score_value, nanoItem.value * 100);
+  assert.equal(nano.source_sheet, "Artificial Analysis: FrontierPhysics: Score");
+  assert.equal(nano.cost_status, "exact");
   assert.equal(entries.find(row => row.source_rank === 1)?.score_value, chart.items[0].value * 100);
   for (const entry of entries) {
     assert.equal(entry.source_rank, 1 + entries.filter(other => other.score_value > entry.score_value).length);

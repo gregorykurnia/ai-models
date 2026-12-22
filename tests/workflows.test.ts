@@ -422,27 +422,27 @@ test("the meeting workflow pins each independently checked pick and both runners
     const { pick, runnersUp } = stepPicks(step, personality, workflowModelList, masterRows);
     return [step.id, [pick, ...runnersUp].map(row => row?.model.identity_key)];
   });
-  // Recomputed from the 19 Dec 2026 benchmark cutoffs and 14 Dec personality percentiles.
+  // Recomputed from the 22 Dec 2026 benchmark cutoffs and personality percentiles.
   assert.deepEqual(picks, [
     ["1", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
       "anthropic\u0000claude fable 5.1 (max with fallback)",
-      "anthropic\u0000claude opus 5 (max)",
+      "openai\u0000gpt-6 astra (max)",
     ]],
     ["2", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude sonnet 5.5 (max with fallback)",
       "anthropic\u0000claude fable 5.2 (max with fallback)",
+      "openai\u0000gpt-6.2 sol (max)",
     ]],
     ["2a", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude sonnet 5.5 (max with fallback)",
       "anthropic\u0000claude fable 5.2 (max with fallback)",
+      "openai\u0000gpt-6.3 astra (max)",
     ]],
     ["2b", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
-      "anthropic\u0000claude sonnet 5.5 (max with fallback)",
       "anthropic\u0000claude fable 5.2 (max with fallback)",
+      "openai\u0000gpt-6.3 astra (max)",
     ]],
     ["3", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
@@ -450,9 +450,9 @@ test("the meeting workflow pins each independently checked pick and both runners
       "openai\u0000gpt-6.3 astra (max)",
     ]],
     ["4", [
-      "openai\u0000gpt-6.1 sol (max)",
       "anthropic\u0000claude opus 5.5 (max with fallback)",
       "anthropic\u0000claude sonnet 5.5 (max with fallback)",
+      "openai\u0000gpt-6 astra (max)",
     ]],
     ["5", [
       "openai\u0000gpt-6.2 astra (medium)",
@@ -461,15 +461,15 @@ test("the meeting workflow pins each independently checked pick and both runners
     ]],
     ["6", [
       "anthropic\u0000claude fable 5.1 (max with fallback)",
-      "anthropic\u0000claude opus 5 (max)",
       "anthropic\u0000claude opus 5.5 (max with fallback)",
+      "anthropic\u0000claude fable 5.2 (max with fallback)",
     ]],
   ]);
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.1 sol (max)", [
     "aa-briefcase-presentation-elo", "aa-briefcase-rubric-score",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 81, cohortSize: 334 },
-    "aa-briefcase-rubric-score": { rank: 42, cohortSize: 334 },
+    "aa-briefcase-presentation-elo": { rank: 90, cohortSize: 347 },
+    "aa-briefcase-rubric-score": { rank: 47, cohortSize: 347 },
   });
 });
 
@@ -481,7 +481,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   ]);
 
   const masterRows = await bundledMasterRows();
-  // Recomputed from the 19 Dec 2026 benchmark cutoffs and 14 Dec personality percentiles.
+  // Recomputed from the 22 Dec 2026 benchmark cutoffs and personality percentiles.
   const checkedPicks: Record<string, string[]> = {
     "0": [
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
@@ -509,8 +509,8 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
       "GPT-6.2 Sol (High)",
     ],
     "3c": [
-      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3d": [
@@ -545,8 +545,8 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     ],
     "7": [
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6.2 Sol (Medium)",
       "GPT-5.6 Sol (Max)",
+      "GPT-6.2 Sol (Medium)",
     ],
     "8": [
       "GPT-6.2 Astra (Medium)",
@@ -564,7 +564,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.2 sol (medium)", [
     "aa-briefcase-presentation-elo",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 52, cohortSize: 334 },
+    "aa-briefcase-presentation-elo": { rank: 61, cohortSize: 347 },
   });
 });
 

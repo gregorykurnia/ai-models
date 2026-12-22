@@ -1,7 +1,7 @@
 {
   "source_url": "https://artificialanalysis.ai/evaluations/aa-briefcase?results=rubric-score",
   "source_title": "AA-Briefcase v1.1: Agentic Knowledge Work Benchmark",
-  "captured_at": "2026-12-19",
+  "captured_at": "2026-12-22",
   "source_tabs": {
     "rubric": "AA-Briefcase Rubric Score",
     "quality_elos": "Analytical Quality & Presentation Elo"
@@ -32,17 +32,17 @@
       "name": "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-09-22",
       "rubric_score": 0.6121212121212121,
-      "analytical_quality_elo": 2096.39,
+      "analytical_quality_elo": 2096.12,
       "analytical_quality_ci": {
-        "elo": 2096.39,
-        "lower95ci": 2077.38,
-        "upper95ci": 2118.33
+        "elo": 2096.12,
+        "lower95ci": 2077.96,
+        "upper95ci": 2117.07
       },
-      "presentation_elo": 1718.43,
+      "presentation_elo": 1717.5,
       "presentation_ci": {
-        "elo": 1718.43,
-        "lower95ci": 1702.46,
-        "upper95ci": 1732.71
+        "elo": 1717.5,
+        "lower95ci": 1701.72,
+        "upper95ci": 1732.82
       }
     },
     {
@@ -84,22 +84,60 @@
       }
     },
     {
+      "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5808080808080808,
+      "analytical_quality_elo": 2024.06,
+      "analytical_quality_ci": {
+        "elo": 2024.06,
+        "lower95ci": 2000.79,
+        "upper95ci": 2047.33
+      },
+      "presentation_elo": 1685.75,
+      "presentation_ci": {
+        "elo": 1685.75,
+        "lower95ci": 1667.29,
+        "upper95ci": 1704.22
+      }
+    },
+    {
+      "id": "a2357475-4e83-47bf-91a7-bf69f9c24c90",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5838383838383838,
+      "analytical_quality_elo": 1994.18,
+      "analytical_quality_ci": {
+        "elo": 1994.18,
+        "lower95ci": 1971.45,
+        "upper95ci": 2016.91
+      },
+      "presentation_elo": 1766.18,
+      "presentation_ci": {
+        "elo": 1766.18,
+        "lower95ci": 1746.45,
+        "upper95ci": 1785.91
+      }
+    },
+    {
       "id": "44cb7922-27b5-4333-b054-108e6178a519",
       "provider": "Mistral",
       "name": "Mistral 5 Flash (Max)",
       "release_date": "2026-12-17",
       "rubric_score": 0.5424242424242425,
-      "analytical_quality_elo": 1986.39,
+      "analytical_quality_elo": 1986.3,
       "analytical_quality_ci": {
-        "elo": 1986.39,
-        "lower95ci": 1964.86,
-        "upper95ci": 2010.38
+        "elo": 1986.3,
+        "lower95ci": 1963.85,
+        "upper95ci": 2010.61
       },
-      "presentation_elo": 1596.78,
+      "presentation_elo": 1596.9,
       "presentation_ci": {
-        "elo": 1596.78,
-        "lower95ci": 1578.4,
-        "upper95ci": 1616.89
+        "elo": 1596.9,
+        "lower95ci": 1578.6,
+        "upper95ci": 1615.8
       }
     },
     {
@@ -108,17 +146,17 @@
       "name": "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "release_date": "2026-11-09",
       "rubric_score": 0.6608247422680412,
-      "analytical_quality_elo": 1982.08,
+      "analytical_quality_elo": 1983.09,
       "analytical_quality_ci": {
-        "elo": 1982.08,
-        "lower95ci": 1963.57,
-        "upper95ci": 2001.67
+        "elo": 1983.09,
+        "lower95ci": 1965.57,
+        "upper95ci": 2002
       },
-      "presentation_elo": 1708.72,
+      "presentation_elo": 1711.96,
       "presentation_ci": {
-        "elo": 1708.72,
-        "lower95ci": 1690.84,
-        "upper95ci": 1727.07
+        "elo": 1711.96,
+        "lower95ci": 1694.58,
+        "upper95ci": 1729.68
       }
     },
     {
@@ -255,6 +293,25 @@
       }
     },
     {
+      "id": "54a371c8-20a4-4ea9-a615-61d0cc549c63",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5737373737373738,
+      "analytical_quality_elo": 1931.37,
+      "analytical_quality_ci": {
+        "elo": 1931.37,
+        "lower95ci": 1908.9,
+        "upper95ci": 1953.85
+      },
+      "presentation_elo": 1703.47,
+      "presentation_ci": {
+        "elo": 1703.47,
+        "lower95ci": 1684.87,
+        "upper95ci": 1722.07
+      }
+    },
+    {
       "id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
       "provider": "MiniMax",
       "name": "MiniMax-M4 (Xhigh)",
@@ -274,22 +331,41 @@
       }
     },
     {
+      "id": "48835014-e7ce-46c1-b892-c0c32a1cb157",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5505050505050505,
+      "analytical_quality_elo": 1919.51,
+      "analytical_quality_ci": {
+        "elo": 1919.51,
+        "lower95ci": 1899.29,
+        "upper95ci": 1939.74
+      },
+      "presentation_elo": 1624.39,
+      "presentation_ci": {
+        "elo": 1624.39,
+        "lower95ci": 1606.66,
+        "upper95ci": 1642.12
+      }
+    },
+    {
       "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
       "provider": "MiniMax",
       "name": "MiniMax-M4 (Max)",
       "release_date": "2026-12-03",
       "rubric_score": 0.5474747474747474,
-      "analytical_quality_elo": 1921.74,
+      "analytical_quality_elo": 1917.6,
       "analytical_quality_ci": {
-        "elo": 1921.74,
-        "lower95ci": 1897.95,
-        "upper95ci": 1944.35
+        "elo": 1917.6,
+        "lower95ci": 1895.85,
+        "upper95ci": 1940.34
       },
-      "presentation_elo": 1516.82,
+      "presentation_elo": 1516.64,
       "presentation_ci": {
-        "elo": 1516.82,
-        "lower95ci": 1499.54,
-        "upper95ci": 1534.56
+        "elo": 1516.64,
+        "lower95ci": 1498.26,
+        "upper95ci": 1535.43
       }
     },
     {
@@ -404,6 +480,25 @@
         "elo": 1518.2,
         "lower95ci": 1505.19,
         "upper95ci": 1531.97
+      }
+    },
+    {
+      "id": "8dbfd68d-413f-4bfa-85e2-f862679a7268",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, High Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5737373737373738,
+      "analytical_quality_elo": 1891.74,
+      "analytical_quality_ci": {
+        "elo": 1891.74,
+        "lower95ci": 1871.83,
+        "upper95ci": 1911.65
+      },
+      "presentation_elo": 1666.65,
+      "presentation_ci": {
+        "elo": 1666.65,
+        "lower95ci": 1648.44,
+        "upper95ci": 1684.86
       }
     },
     {
@@ -578,6 +673,25 @@
       }
     },
     {
+      "id": "1eb28e69-c8b9-46bb-b40e-0faf2b8c8ed9",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5575757575757576,
+      "analytical_quality_elo": 1863.29,
+      "analytical_quality_ci": {
+        "elo": 1863.29,
+        "lower95ci": 1844.88,
+        "upper95ci": 1881.71
+      },
+      "presentation_elo": 1629.84,
+      "presentation_ci": {
+        "elo": 1629.84,
+        "lower95ci": 1612.16,
+        "upper95ci": 1647.52
+      }
+    },
+    {
       "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
       "provider": "Anthropic",
       "name": "Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
@@ -594,6 +708,25 @@
         "elo": 1491.77,
         "lower95ci": 1477.85,
         "upper95ci": 1507.3
+      }
+    },
+    {
+      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, High Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5323232323232323,
+      "analytical_quality_elo": 1841.1,
+      "analytical_quality_ci": {
+        "elo": 1841.1,
+        "lower95ci": 1821.56,
+        "upper95ci": 1860.65
+      },
+      "presentation_elo": 1563.1,
+      "presentation_ci": {
+        "elo": 1563.1,
+        "lower95ci": 1545.79,
+        "upper95ci": 1580.42
       }
     },
     {
@@ -632,6 +765,25 @@
         "elo": 1506.39,
         "lower95ci": 1491.28,
         "upper95ci": 1520.17
+      }
+    },
+    {
+      "id": "a4420f12-6102-455f-a699-d3fd4487be86",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5282828282828282,
+      "analytical_quality_elo": 1830.02,
+      "analytical_quality_ci": {
+        "elo": 1830.02,
+        "lower95ci": 1811.47,
+        "upper95ci": 1848.56
+      },
+      "presentation_elo": 1614.73,
+      "presentation_ci": {
+        "elo": 1614.73,
+        "lower95ci": 1596.95,
+        "upper95ci": 1632.52
       }
     },
     {
@@ -735,17 +887,17 @@
       "name": "Mistral 5 Nano (Max)",
       "release_date": "2026-12-17",
       "rubric_score": 0.4797979797979798,
-      "analytical_quality_elo": 1796.66,
+      "analytical_quality_elo": 1795.45,
       "analytical_quality_ci": {
-        "elo": 1796.66,
-        "lower95ci": 1777.08,
-        "upper95ci": 1817.79
+        "elo": 1795.45,
+        "lower95ci": 1773.89,
+        "upper95ci": 1815.18
       },
-      "presentation_elo": 1619.37,
+      "presentation_elo": 1619.85,
       "presentation_ci": {
-        "elo": 1619.37,
-        "lower95ci": 1600.08,
-        "upper95ci": 1640.72
+        "elo": 1619.85,
+        "lower95ci": 1601.61,
+        "upper95ci": 1641
       }
     },
     {
@@ -882,25 +1034,6 @@
       }
     },
     {
-      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
-      "provider": "Google",
-      "name": "Gemini 4 Neon (Xhigh)",
-      "release_date": "2026-11-18",
-      "rubric_score": 0.6202020202020202,
-      "analytical_quality_elo": 1730.94,
-      "analytical_quality_ci": {
-        "elo": 1730.94,
-        "lower95ci": 1715.69,
-        "upper95ci": 1749.98
-      },
-      "presentation_elo": 1765.93,
-      "presentation_ci": {
-        "elo": 1765.93,
-        "lower95ci": 1746.22,
-        "upper95ci": 1785.11
-      }
-    },
-    {
       "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
       "provider": "DeepSeek",
       "name": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -936,6 +1069,25 @@
         "elo": 1309.96,
         "lower95ci": 1294.43,
         "upper95ci": 1325.01
+      }
+    },
+    {
+      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
+      "provider": "Google",
+      "name": "Gemini 4 Neon (Xhigh)",
+      "release_date": "2026-11-18",
+      "rubric_score": 0.6202020202020202,
+      "analytical_quality_elo": 1729.62,
+      "analytical_quality_ci": {
+        "elo": 1729.62,
+        "lower95ci": 1714.02,
+        "upper95ci": 1746.52
+      },
+      "presentation_elo": 1763.56,
+      "presentation_ci": {
+        "elo": 1763.56,
+        "lower95ci": 1744.65,
+        "upper95ci": 1782.05
       }
     },
     {
@@ -993,6 +1145,25 @@
         "elo": 1751.98,
         "lower95ci": 1732.85,
         "upper95ci": 1772.33
+      }
+    },
+    {
+      "id": "73d020ae-d00f-4285-b185-d163d464b33c",
+      "provider": "Subquadratic",
+      "name": "SubQ Savant 1.5",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.5474747474747474,
+      "analytical_quality_elo": 1750.54,
+      "analytical_quality_ci": {
+        "elo": 1750.54,
+        "lower95ci": 1732.92,
+        "upper95ci": 1768.16
+      },
+      "presentation_elo": 1605.37,
+      "presentation_ci": {
+        "elo": 1605.37,
+        "lower95ci": 1587.65,
+        "upper95ci": 1623.09
       }
     },
     {
@@ -1167,6 +1338,25 @@
       }
     },
     {
+      "id": "ba23f5c7-86e7-4292-913b-f6602720d8cd",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.4938650306748466,
+      "analytical_quality_elo": 1721.49,
+      "analytical_quality_ci": {
+        "elo": 1721.49,
+        "lower95ci": 1704.42,
+        "upper95ci": 1738.57
+      },
+      "presentation_elo": 1413.31,
+      "presentation_ci": {
+        "elo": 1413.31,
+        "lower95ci": 1396.31,
+        "upper95ci": 1430.31
+      }
+    },
+    {
       "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
       "provider": "Anthropic",
       "name": "Claude Fable 5.2 (Adaptive Reasoning, Low Effort, Default Fallback)",
@@ -1248,17 +1438,17 @@
       "name": "GPT-6.2 Sol (Max)",
       "release_date": "2026-11-17",
       "rubric_score": 0.5272727272727272,
-      "analytical_quality_elo": 1699.2,
+      "analytical_quality_elo": 1697.9,
       "analytical_quality_ci": {
-        "elo": 1699.2,
-        "lower95ci": 1681.63,
-        "upper95ci": 1718.45
+        "elo": 1697.9,
+        "lower95ci": 1680.87,
+        "upper95ci": 1715.62
       },
-      "presentation_elo": 1696.68,
+      "presentation_elo": 1698.22,
       "presentation_ci": {
-        "elo": 1696.68,
-        "lower95ci": 1678.72,
-        "upper95ci": 1715.53
+        "elo": 1698.22,
+        "lower95ci": 1680.89,
+        "upper95ci": 1717.42
       }
     },
     {
@@ -1547,6 +1737,25 @@
       }
     },
     {
+      "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
+      "provider": "Meta",
+      "name": "Muse Ember 1.1 (Xhigh)",
+      "release_date": "2026-12-08",
+      "rubric_score": 0.49797979797979797,
+      "analytical_quality_elo": 1640.97,
+      "analytical_quality_ci": {
+        "elo": 1640.97,
+        "lower95ci": 1623.16,
+        "upper95ci": 1658.78
+      },
+      "presentation_elo": 1384.78,
+      "presentation_ci": {
+        "elo": 1384.78,
+        "lower95ci": 1372.25,
+        "upper95ci": 1397.3
+      }
+    },
+    {
       "id": "3b84fee3-b70a-41bc-819e-5fbdef9a0042",
       "provider": "OpenAI",
       "name": "GPT-6.1 Sol (High)",
@@ -1563,6 +1772,25 @@
         "elo": 1399.73,
         "lower95ci": 1383.81,
         "upper95ci": 1415.99
+      }
+    },
+    {
+      "id": "16a28c51-9618-4dda-9924-da1c3a9aa219",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Adaptive Reasoning, Low Effort, Default Fallback)",
+      "release_date": "2026-12-21",
+      "rubric_score": 0.4659206510681587,
+      "analytical_quality_elo": 1640.48,
+      "analytical_quality_ci": {
+        "elo": 1640.48,
+        "lower95ci": 1623.38,
+        "upper95ci": 1657.57
+      },
+      "presentation_elo": 1340.02,
+      "presentation_ci": {
+        "elo": 1340.02,
+        "lower95ci": 1322.9,
+        "upper95ci": 1357.14
       }
     },
     {
@@ -2171,6 +2399,25 @@
         "elo": 1287.55,
         "lower95ci": 1274.56,
         "upper95ci": 1300.63
+      }
+    },
+    {
+      "id": "0149249d-beff-42ff-86b7-0282a10d3560",
+      "provider": "Meta",
+      "name": "Muse Ember 1.1 (High)",
+      "release_date": "2026-12-08",
+      "rubric_score": 0.4797979797979798,
+      "analytical_quality_elo": 1553.74,
+      "analytical_quality_ci": {
+        "elo": 1553.74,
+        "lower95ci": 1535.81,
+        "upper95ci": 1571.67
+      },
+      "presentation_elo": 1392.23,
+      "presentation_ci": {
+        "elo": 1392.23,
+        "lower95ci": 1375.14,
+        "upper95ci": 1409.32
       }
     },
     {

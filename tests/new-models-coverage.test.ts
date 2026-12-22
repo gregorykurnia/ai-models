@@ -47,7 +47,8 @@ test("both sets write their own report and GPT-6.2 covers every bundled evaluati
   }
   const speedRows = report.match(/^\| GPT-6\.2 .* \| `gpt-6-2-[^`]+` \| \$[\d.]+ \| [\d.]+ \| [\d.]+ \|$/gm);
   assert.equal(speedRows?.length, 5);
-  assert.equal(report.match(/^\| GPT-6\.2 Astra .* \| `gpt-6-2-[^`]+` \| - \| - \| [\d.]+ \|$/gm)?.length, 5);
+  // Astra keeps its last known price even when the current Index omits its task time.
+  assert.equal(report.match(/^\| GPT-6\.2 Astra .* \| `gpt-6-2-[^`]+` \| \$[\d.]+ \| - \| [\d.]+ \|$/gm)?.length, 5);
 
   await audit(cwd);
   assert.equal(await readFile(join(cwd, hydrogenReport), "utf8"), legacyReport);
@@ -114,4 +115,23 @@ test("Neon audit cleans up a failed replacement and overlapping retries reproduc
   for (const { stdout } of runs) assert.match(stdout, /4 master rows matching \/neon\/i, 74 filled, 10 absent/);
   assert.deepEqual(await readdir(join(cwd, "docs")), [filename]);
   assert.equal(await readFile(report, "utf8"), expected);
+});
+
+test("Claude 5.6 audit rejects a missing effort and a dropped row that AA lists under its short label", async t => {
+  const cwd = await auditWorkspace(t);
+  const file = join(cwd, "data/leaderboards.json");
+  await rm(file);
+  const max = "Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)";
+  // The Business capture has the AA label but no model slug, so only the label can reveal the dropped row.
+  for (const [dropped, error] of [
+    [(entry: Dataset["entries"][number]) => entry.model === max,
+      /intelligence-index \/ Claude Opus 5\.6 .*Max Effort.*: cell empty but .* mentions it/],
+    [(entry: Dataset["entries"][number]) => entry.model === max && entry.evaluation_id === "aa-omniscience-business",
+      /aa-omniscience-business \/ Claude Opus 5\.6 .*Max Effort.*: cell empty but .* mentions it/],
+  ] as const) {
+    assert(base.entries.some(dropped), "bundled data includes the row this case drops");
+    await writeFile(file, JSON.stringify({ ...base, entries: base.entries.filter(entry => !dropped(entry)) }));
+    await assert.rejects(audit(cwd, "--set", "claude-5.6"), { code: 1, stderr: error });
+    assert.deepEqual(await readdir(join(cwd, "docs")), []);
+  }
 });
