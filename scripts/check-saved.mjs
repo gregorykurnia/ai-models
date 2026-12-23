@@ -601,7 +601,8 @@ CHECKS.save = {
     assert.deepEqual(mine[0].task.evaluation_weights.map(w => w.weight), [60, 40]);
   },
   "the longest and shortest names fit at 320, on a turned phone and with the keyboard up": async page => {
-    const long = "Quarterly-reporting " + "for clients ".repeat(6), title = long.slice(0, 79) + "x", category = "Reports for clients ".repeat(4).slice(0, 59) + "y";
+    const title = "Quarterly-reporting summaries for clients, regulators and the investment bankers", category = "Reports for clients, regulators and the investment committee";
+    assert.deepEqual([title.length, category.length], [80, 60], "as long as the fields allow");
     await startSave(page);
     await field(page, "category").selectOption("+");
     await field(page, "newCategory").fill(category);

@@ -38,3 +38,6 @@
 - A sheet that has been scrolled fades out over a small grey arrow under its title, so the first row can be half gone or a faint trace. The arrow is gone at the top.
 - A field you are typing in has a red outline, in every sheet. Only one with a red sentence under it has something wrong.
 - On a saved comparison a short message can lie over a row of the ranking for about 3 seconds, such as "It couldn’t be saved for everyone…".
+- A name longer than its field shows its end when the save sheet opens, so it can start mid-word: the cursor is at the end, ready to type. The page's title behind the sheet has it whole.
+- In the save sheet a category longer than its field is cut with "…" before the arrow. The saved comparison's page has it whole.
+- A close-up cut out of a bigger picture, often beside others on a bright pink ground, can cut through text and rows at its own edges.
