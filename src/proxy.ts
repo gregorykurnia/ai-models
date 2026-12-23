@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { terminalBenchRedirect } from "./lib/leaderboard-redirects";
 import { newAddress } from "./lib/old-addresses";
 
 export function proxy(request: NextRequest) {
@@ -10,9 +11,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL("/404", request.url));
   }
 
-  // Temporary: a browser remembers a permanent one, and the site before the redesign would break after a rollback.
   const next = newAddress(pathname, searchParams);
-  return next ? NextResponse.redirect(new URL(next, request.url), 307) : NextResponse.next();
+  if (!next) return NextResponse.next();
+  // Only the old slug change survives a rollback. A config redirect runs too early to spot repeated searches.
+  const permanent = pathname === `/leaderboards/${terminalBenchRedirect.from}` && searchParams.getAll("q").length <= 1
+    && !["sort", "direction", "page", "size"].some(key => searchParams.has(key));
+  return NextResponse.redirect(new URL(next, request.url), permanent ? 308 : 307);
 }
 
 // Next.js reads this without running it, so every address is written out. `/` and `/personality` are here only with a key of

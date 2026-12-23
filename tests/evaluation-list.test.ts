@@ -46,6 +46,17 @@ test("pages that ask at once share one read, later ones use the kept list, and a
   assert.equal(reads, 2);
 });
 
+test("a retired Briefcase component stays retired after expiry, even with a bundled copy", async () => {
+  const id = "aa-briefcase-rubric-score";
+  assert.ok(await has(id)); // no remote document yet
+  for (const entry of kept.values()) entry.isStale = true;
+  answer = async () => [{ id }, evaluation("fresh")]; // retirement deletes the snapshot pointer
+  assert.equal(await has(id), false);
+  assert.equal(await has(id), false);
+  assert.ok(await has("fresh"));
+  assert.equal(reads, 2);
+});
+
 test("while Firestore can't answer the bundled list is served, and it isn't kept", async () => {
   for (const code of [4, 8, 14]) {
     answer = fail(code);
@@ -56,6 +67,19 @@ test("while Firestore can't answer the bundled list is served, and it isn't kept
   answer = async () => [evaluation("back")];
   assert.ok(await has("back"));
   assert.ok(!await has("intelligence-index"));
+});
+
+test("callers share a failed read but keep their own fallback policy on a timeout", async () => {
+  answer = fail(4);
+  const [bundled] = await Promise.all([
+    has("intelligence-index"),
+    assert.rejects(getEvaluations({ allowFallback: false }), { code: 4 }),
+  ]);
+  assert.ok(bundled);
+  assert.equal(reads, 1);
+  answer = async () => [evaluation("back")];
+  assert.ok(await has("back"));
+  assert.equal(reads, 2);
 });
 
 test("any other failure is not hidden, and the next page reads again", async () => {

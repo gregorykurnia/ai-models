@@ -32,6 +32,7 @@ test("the old main table opens the full table", () => goes({
   "/?mq=a&mp=X&mf=1&ms=critpt&md=desc": "/table?q=a&provider=X&starred=1&sort=critpt&direction=desc",
   "/?mq=opus": "/table?q=opus&sort=intelligence-index&direction=asc",
   "/?mp=OpenAI&mp=Z.ai&mp=OpenAI&mp=": "/table?provider=OpenAI&provider=Z.ai&sort=intelligence-index&direction=asc",
+  "/?mp=&mp=OpenAI": "/table?provider=OpenAI&sort=intelligence-index&direction=asc",
   "/?mf=1": "/table?starred=1&sort=intelligence-index&direction=asc",
   "/?mf=yes": "/table?sort=intelligence-index&direction=asc",
   "/?md=desc": "/table?sort=intelligence-index&direction=desc",
@@ -56,6 +57,8 @@ test("a ranking keeps the orders it has, and the others open its table", () => g
   "/leaderboards/critpt?sort=cost_usd&starred=1&show=all": null, "/leaderboards/critpt?direction=asc": null,
   "/leaderboards/critpt?sort=": null, "/leaderboards/critpt?sort=nope": null, "/leaderboards/critpt?utm_source=x": null,
   "/leaderboards/critpt?page=2": "/leaderboards/critpt", "/leaderboards/critpt?size=100&q=a": "/leaderboards/critpt?q=a",
+  "/leaderboards/critpt?page=&page=3&size=": "/leaderboards/critpt",
+  "/leaderboards/critpt?sort=model&provider=OpenAI&provider=Anthropic&size=&page=": "/table/critpt?sort=model&provider=OpenAI&provider=Anthropic&direction=asc",
   "/leaderboards/critpt?page=1&sort=cost_usd&direction=asc": "/leaderboards/critpt?sort=cost_usd&direction=asc",
   "/leaderboards/critpt?direction=desc": "/table/critpt?direction=desc&sort=source_rank",
   "/leaderboards/critpt?sort=nope&direction=desc": "/table/critpt?sort=source_rank&direction=desc",
@@ -93,6 +96,8 @@ test("an old Personality address opens the style or trait it was about", () => g
   "/personality?p=OpenAI&p=Z.ai&p=OpenAI": "/personality?provider=OpenAI&provider=Z.ai", "/personality?f=1": "/personality?starred=1", "/personality?f=0": "/personality",
   "/personality?i=2": "/personality", "/personality?z=50&q=a": "/personality?q=a",
   "/personality?index=warmth&index=slop": "/personality/warmth",
+  "/personality?p=&p=Anthropic": "/personality?provider=Anthropic",
+  "/personality?index=slop&s=elo&d=desc&f=1&p=A&p=B&z=50": "/personality/slop?provider=A&provider=B&starred=1&sort=least",
 }));
 
 test("the old planner's addresses open Compare and Saved", () => goes({

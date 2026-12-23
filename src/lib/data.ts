@@ -33,27 +33,28 @@ const remoteEntries=unstable_cache(async(snapshotId:string)=>{
 let listRead:Promise<Evaluation[]>|undefined;
 async function readList(){
   console.log("Firestore: reading the evaluation list"); // scripts/check-reads.mjs counts these
-  return (await adminDb().collection("evaluations").get()).docs.map(d=>d.data() as Evaluation).filter(e=>!!e.published_snapshot_id);
+  return (await adminDb().collection("evaluations").get()).docs.map(d=>d.data() as Evaluation);
 }
 const remoteEvaluations=unstable_cache(()=>listRead??=readList().finally(()=>{listRead=undefined;}),["published-evaluations"],{revalidate:300});
 export const getEvaluations=cache(async({ allowFallback = true } = {}):Promise<Evaluation[]>=>{
   if(process.env.DATA_SOURCE==="firestore"){
-    let published:Evaluation[];
-    try{published=await remoteEvaluations();}
+    let remote:Evaluation[];
+    try{remote=await remoteEvaluations();}
     catch(error){
       const code=(error as {code?:number}).code;
       if(!allowFallback||![4,8,14].includes(code??-1))throw error;
       console.warn("Firestore catalog temporarily unavailable; serving bundled published snapshots",{code});
       return local().evaluations;
     }
-    const byId=new Map(published.map(evaluation=>[evaluation.id,evaluation]));
+    // A missing document can use the bundled component. A document without a snapshot explicitly retires it.
+    const byId=new Map(remote.map(evaluation=>[evaluation.id,evaluation]));
     try{
       for(const evaluation of local().evaluations.filter(item=>item.metric_group==="aa-briefcase-components")){
         const publishedEvaluation=byId.get(evaluation.id);
         if(!publishedEvaluation||publishedEvaluation.published_snapshot_id===evaluation.published_snapshot_id)byId.set(evaluation.id,evaluation);
       }
     }catch(error){if((error as NodeJS.ErrnoException).code!=="ENOENT")throw error;}
-    return [...byId.values()].sort((a,b)=>a.display_name.localeCompare(b.display_name));
+    return [...byId.values()].filter(e=>!!e.published_snapshot_id).sort((a,b)=>a.display_name.localeCompare(b.display_name));
   }
   try{return local().evaluations;}catch(error){if((error as NodeJS.ErrnoException).code==="ENOENT")return [];throw error;}
 });

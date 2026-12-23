@@ -44,7 +44,7 @@ function leaderboard(slug: string, old: URLSearchParams) {
   const next = new URLSearchParams(old);
   // The old page took the last of a repeated key, the new one takes the first.
   for (const name of ["q", "sort", "direction"]) if (old.getAll(name).length > 1) next.set(name, old.getAll(name).at(-1)!);
-  for (const name of ["page", "size"]) if (old.get(name)) next.delete(name);
+  for (const name of ["page", "size"]) next.delete(name);
   const sort = next.get("sort") ?? "", descending = next.get("direction") === "desc";
   const column = leaderboardColumns.includes(sort) ? sort : "source_rank";
   const now = slug === terminalBenchRedirect.from ? terminalBenchRedirect.to : slug;
@@ -87,7 +87,7 @@ function saved(old: URLSearchParams) {
  * still encoded. proxy.ts calls it for the addresses that can be old: its `matcher` lists them, by the same names as here.
  */
 export function newAddress(path: string, old: URLSearchParams): string | null {
-  const has = (...names: string[]) => names.some(name => old.get(name));
+  const has = (...names: string[]) => names.some(name => old.getAll(name).some(Boolean));
   const [, section, id, ...rest] = path.split("/");
   if (rest.length) return null;
   if (path === "/") return has("mq", "mp", "mf", "ms", "md", "mi", "mz", "mview") ? master(old) : null;
