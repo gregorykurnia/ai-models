@@ -1,9 +1,12 @@
+import OldPage from "@/components/old-page";
 import {Card, PageHeader} from "@/components/ui/primitives";
 import {getPersonalityDataset, personalityCaptureLabel} from "@/lib/personality";
 
+export const metadata = { title: "About the data" };
+
 export default function DataPage() {
   const personality = getPersonalityDataset();
-  return <article className="prose">
+  return <OldPage><article className="prose">
     <PageHeader>
     <div className="eyebrow">Source and methodology</div>
     <h1>About the data</h1>
@@ -42,5 +45,5 @@ export default function DataPage() {
 
     <h2>Snapshot history and updates</h2>
     <p>The 22 Dec 2026 refresh adds five efforts each of Claude Opus 5.6 and Claude Sonnet 5.6, SubQ Savant 1.5, and the Xhigh and High efforts of Muse Ember 1.1. The 19 Dec refresh added DeepSeek V4.1 Flash 1214, Mistral 5 Flash and Nano, Gemini Helium and Muse Glimmer 1.5. The 11 Dec refresh added six GPT-6.3 Astra configurations, including Persistent. The 10 Dec refresh added Amazon Ergo, GLM-5.4, Ling 3.2 Flash and MiniMax-M4. The 1 Dec refresh added ERNIE 5.5 Flash Preview and Step 5. The 25 Nov refresh replaced Terminal-Bench 4.0 with 4.1 and brought in Intelligence Index v5.0.2. The 19 Nov refresh added AA-Omniscience Business and brought Gemini 4 Neon into the evaluations that scored it. The 18 Nov capture added SWE-Atlas-QnA and separate leaderboards for the CritPt v2 Full Set and Hard Subset alongside legacy CritPt. Earlier snapshots, including the 29 Sep 2026 workbook, the 30 Sep and 7 Oct AA-Briefcase captures, the 11, 20, 25 and 29 Oct evaluation captures, and the 7, 10, 18 and 19 Nov captures, remain in the published history. Later imports create immutable snapshots. Failed imports preserve the last published data.</p>
-  </article>;
+  </article></OldPage>;
 }

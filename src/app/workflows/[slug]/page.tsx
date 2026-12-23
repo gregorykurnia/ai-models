@@ -1,3 +1,4 @@
+import OldPage from "@/components/old-page";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/primitives";
@@ -15,6 +16,11 @@ export function generateStaticParams() {
   return workflows.map(({ slug }) => ({ slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return { title: workflows.find(item => item.slug === slug)?.title ?? notFound() };
+}
+
 export default async function WorkflowPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const workflow = workflows.find(item => item.slug === slug);
@@ -23,7 +29,7 @@ export default async function WorkflowPage({ params }: { params: Promise<{ slug:
   const dataset = getPersonalityDataset();
   const masterRows = workflow.steps.some(step => step.evaluations?.length) ? (await getMasterDataset()).rows : [];
 
-  return <>
+  return <OldPage>
     <PageHeader>
       <div className="breadcrumb"><Link href="/workflows">Workflows</Link> / {workflow.title}</div>
       <h1>{workflow.title}</h1>
@@ -38,5 +44,5 @@ export default async function WorkflowPage({ params }: { params: Promise<{ slug:
     </PageHeader>
     <WorkflowView workflow={workflow} dataset={dataset} masterRows={masterRows} />
     <WorkflowAnchor />
-  </>;
+  </OldPage>;
 }

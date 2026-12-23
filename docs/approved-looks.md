@@ -8,3 +8,7 @@
 - A quiet dash means the source has no value. It is never a zero, and a cost of zero reads "Free".
 - Below 1120 px a bar with the page's main controls stays at the bottom of the screen and covers the content under it. The page scrolls on beneath it.
 - A picture one screen tall can cut through a row, a table or a sheet at its bottom edge; the page continues below.
+- Below 1120 px the footer has an empty band under its last line. A short message appears there for a moment, so it covers no text at the end of a page.
+- Below 1120 px a thin strip of the page's own colour shows between the footer and the bar at the bottom.
+- While a page loads, the grey rows and the red dot slowly fade in and out, so a picture can catch the dot half faded with the red line showing through it.
+- Until row 3.5 is done, pages that aren't rebuilt yet show unstyled content inside the new header, footer and bar.

@@ -76,6 +76,9 @@ adds it, so rankings must accept slugs the build didn't know. If a cold unknown 
 `src/app/atlas.css` is the prototype's stylesheet, same class names. New components go in
 `src/atlas/`, and pure logic in `src/lib/` with a test. `src/components/` is old code only, gone after 3.5.
 
+Every page returns `<Page dock={…}>` from `src/atlas/frame.tsx`; `old-page.tsx` holds the ones not rebuilt yet. A waiting
+page is a one-line `loading.tsx` that exports `src/atlas/waiting.tsx`. There is none at the top of `app/`: with it, `/leaderboards/nope` answered 200.
+
 ### Data flow
 
 - **Every page here is static with `revalidate = 300`**, and so is the `/compare/data` route (route handlers aren't cached unless told to be).
@@ -132,7 +135,7 @@ The defaults, shown to the owner again at O1:
 | 1.1b | **Record the old site: fixtures and page weights** [no look] | GPT-6.3 Astra Medium | Runs and records; tries the runner in Codex | 23 Dec 2026 |
 | 1.2 | **Names, costs, scores and ranking maths** [no look] | GPT-6.3 Astra Medium | Pure code with tests | 23 Dec 2026 |
 | 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | 23 Dec 2026 |
-| 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | |
+| 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | 23 Dec 2026 |
 | 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | |
 | 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
 | R1 | **Phase 1 review** | GPT-6.3 Astra High | Mostly Claude-built | |

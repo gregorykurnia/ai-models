@@ -1,7 +1,8 @@
+import OldPage from "@/components/old-page";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Loading from "@/app/loading";
+import { Ghost } from "@/atlas/frame";
 import { getEvaluationDataset, getEvaluations } from "@/lib/data";
 import type { Evaluation } from "@/lib/contract";
 import Leaderboard from "@/components/leaderboard";
@@ -42,6 +43,12 @@ export async function generateStaticParams() {
   return (await getEvaluations()).map(({ slug }) => ({ evaluationSlug: slug }));
 }
 
+// Says "not found" here too, or the browser puts the site's name over the not-found page's title.
+export async function generateMetadata({ params }: { params: Promise<{ evaluationSlug: string }> }) {
+  const { evaluationSlug } = await params;
+  return { title: (await getEvaluations()).find(({ slug }) => slug === evaluationSlug)?.display_name ?? notFound() };
+}
+
 export default async function Page({ params }: { params: Promise<{ evaluationSlug: string }> }) {
   const { evaluationSlug } = await params;
   const dataset = await getEvaluationDataset(evaluationSlug);
@@ -54,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ evaluationSlu
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   });
 
-  return <>
+  return <OldPage>
     <PageHeader className="evaluation-page-header">
     <div className="breadcrumb"><Link href="/">Evaluations</Link> / {evaluation.display_name}</div>
     <h1>{evaluation.display_name}</h1>
@@ -63,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ evaluationSlu
       : "Source: supplied workbook"}</p>
     <p>Artificial Analysis (AA) timings · {modelSpeedCaptureLabel}</p>
     </PageHeader>
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<Ghost />}>
       <Leaderboard entries={entries} evaluation={evaluation} taskCosts={taskCosts} speeds={speeds} costCapturedLabel={benchmarkCost ? capturedDate : intelligenceIndexCostCaptureLabel} />
     </Suspense>
     {evaluation.metric_group && <ComponentIndexNav active={evaluation} evaluations={evaluations} />}
@@ -78,5 +85,5 @@ export default async function Page({ params }: { params: Promise<{ evaluationSlu
         {evaluation.notes && <p>{evaluation.notes}</p>}
       </div>
     </details>
-  </>;
+  </OldPage>;
 }

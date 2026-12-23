@@ -1,29 +1,36 @@
-import "./globals.css";
-import AppShell from "@/components/app-shell";
-import {Geist, Geist_Mono} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk } from "next/font/google";
+import { FrameFacts } from "@/atlas/frame";
+import { IconSprite } from "@/atlas/icons";
+import { Toast } from "@/atlas/toast";
+import { getSiteFacts } from "@/lib/site-facts";
+import "./atlas.css";
 
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+export const revalidate = 300;
 
-export const metadata = {
-  title: "Model Atlas",
-  description: "Compare AI model evaluations, rankings, and task suitability.",
-  icons: { icon: "/icon.svg" },
-  // Point AI assistants at the plain-text copy of the data (see /llms.txt).
-  alternates: { types: { "text/markdown": "/llms-full.txt" } },
+export async function generateMetadata(): Promise<Metadata> {
+  const facts = await getSiteFacts();
+  return {
+    title: { default: "Model Atlas", template: "%s – Model Atlas" },
+    description: `Browse how AI models rank across ${facts ? facts.evaluations : "many"} evaluations.`,
+    icons: { icon: "/icon.svg" },
+    // Point AI assistants at the plain-text copy of the data (see /llms.txt).
+    alternates: { types: { "text/markdown": "/llms-full.txt" } },
+  };
+}
+
+// The browser's own bar takes the page's colour, --bg in atlas.css.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#14151b" }],
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${geist.variable} ${geistMono.variable}`}><body><AppShell>{children}</AppShell></body></html>;
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className={hanken.variable}><body>
+    <IconSprite />
+    <FrameFacts value={await getSiteFacts()}>{children}</FrameFacts>
+    <Toast />
+  </body></html>;
 }

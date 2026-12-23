@@ -1,11 +1,14 @@
+import OldPage from "@/components/old-page";
 import {Suspense} from "react";
 import PersonalityLeaderboard from "@/components/personality-leaderboard";
 import {getPersonalityDataset,personalityCaptureLabel} from "@/lib/personality";
 import {PageHeader,Spinner} from "@/components/ui/primitives";
 
+export const metadata={title:"Personality"};
+
 export default function PersonalityPage(){
   const dataset=getPersonalityDataset();
-  return <>
+  return <OldPage>
     <PageHeader className="personality-page-header">
       <div className="eyebrow">AA-PersonalityBench · how models write</div>
       <h1>Personality</h1>
@@ -15,5 +18,5 @@ export default function PersonalityPage(){
     <Suspense fallback={<div className="ui-loading-state"><Spinner label="Loading personality table"/><span>Loading personality table…</span></div>}>
       <PersonalityLeaderboard dataset={dataset}/>
     </Suspense>
-  </>;
+  </OldPage>;
 }

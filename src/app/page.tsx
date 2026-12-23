@@ -1,3 +1,4 @@
+import OldPage from "@/components/old-page";
 import Link from "next/link";
 import {Suspense} from "react";
 import MasterLeaderboard from "@/components/master-leaderboard";
@@ -14,7 +15,7 @@ const chartMarkerLabels={bar:"AA chart · green bar",circle:"AA chart · blue ci
 
 export default async function Home(){
   const {evaluations,rows,intelligenceIndexCostCaptureLabel}=await getMasterDataset();
-  return <>
+  return <OldPage>
     <PageHeader>
     <div className="eyebrow">Artificial Analysis · leaderboard snapshots</div>
     <h1>Compare model ranks across evaluations.</h1>
@@ -50,5 +51,5 @@ export default async function Home(){
         </Section>}
 
     <p className={styles.dataNote}>Intelligence Index includes workbook estimates and documented provider mapping. <Link href="/about/data">Read the data notes</Link>.</p>
-  </>;
+  </OldPage>;
 }

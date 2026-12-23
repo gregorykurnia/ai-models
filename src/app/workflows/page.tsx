@@ -1,10 +1,13 @@
+import OldPage from "@/components/old-page";
 import { Badge, Card, EmptyState, LinkButton, PageHeader } from "@/components/ui/primitives";
 import { WorkflowModelsCard } from "@/components/workflow-view";
 import { getPersonalityDataset } from "@/lib/personality";
 import { workflowModelList, workflows } from "@/lib/workflow-registry";
 
+export const metadata = { title: "Workflows" };
+
 export default function WorkflowsPage() {
-  return <>
+  return <OldPage>
     <PageHeader><h1>Workflows</h1></PageHeader>
     {workflows.length === 0
       ? <Card><EmptyState title="No workflows yet" /></Card>
@@ -21,5 +24,5 @@ export default function WorkflowsPage() {
           ))}
         </div>}
     <WorkflowModelsCard list={workflowModelList} dataset={getPersonalityDataset()} />
-  </>;
+  </OldPage>;
 }
