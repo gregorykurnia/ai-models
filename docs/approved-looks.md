@@ -43,3 +43,4 @@
 - A close-up cut out of a bigger picture, often beside others on a bright pink ground, can cut through text and rows at its own edges.
 - A saved comparison can have two grey strips under its title, each with one sentence and one action: whose change yours clashed with, and that yours is only in this browser.
 - In a comparison's options, “Saved in …” under the category is grey, and a category that couldn’t be changed says so in red.
+- From 720 to 1119 px a sheet in the middle is centred in the space above the bar at the bottom, so it sits about 36 px higher than the prototype’s, which is centred in the whole window.

@@ -841,6 +841,7 @@ CHECKS.options = {
     assert.ok((await page.request.delete(new URL(`/api/suitability/tasks/${id}`, site).href, { data: { expected_updated_at: task.updated_at } })).ok());
     await button(sheet(page), "Save for everyone").click();
     await strip(page, /^This comparison was deleted for everyone\. It’s kept in this browser\./).waitFor();
+    await toast(page).getByText("so it wasn’t deleted").waitFor({ state: "hidden", timeout: 500 }); // no longer true
     assert.equal(await button(page, "Share it now").count(), 0);
     await shootStrips(page, "deleted");
     const file = page.waitForEvent("download");

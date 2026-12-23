@@ -26,10 +26,12 @@ import { Side } from "./side-list";
 import { NO_STARS, useStars } from "./star";
 import { Strips } from "./strip";
 import { rememberList } from "./tab-memory";
-import { say } from "./toast";
+import { say, unsay } from "./toast";
 import { useModels } from "./use-models";
 import Waiting from "./waiting";
 import { Methodology, Weights } from "./weights";
+
+const NOT_DELETED = "It was changed somewhere else, so it wasn’t deleted.";
 
 type Props = { id: string; choices: Choice[] };
 
@@ -73,6 +75,8 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
   const [picking, setPicking] = useState<string | null>(null), turn = useRef(0), here = useRef(false);
   useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   useEffect(() => { rememberList({ name: task.title, href: `/saved/${id}`, search: false }); }, [id, task.title]);
+  // Someone else may delete it moments after a delete here was refused.
+  useEffect(() => { if (saved.shared_deleted_at) unsay(NOT_DELETED); }, [saved.shared_deleted_at]);
 
   const { data } = useModels(today), stars = useStars() ?? NO_STARS;
   const choices = useMemo(() => choicesWith(today, saved), [today, saved]);
@@ -124,7 +128,7 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
     if (result.status === "changed") {
       if (here.current) page.refresh();
       question.close();
-      say("It was changed somewhere else, so it wasn’t deleted.");
+      say(NOT_DELETED);
       return null;
     }
     const gone = open.shared !== null && result.open.shared === null;
