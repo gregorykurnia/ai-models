@@ -8,7 +8,7 @@ import { plural } from "@/lib/compare";
 import { OLD_LIST } from "@/lib/comparison-edit";
 import type { OpenComparison } from "@/lib/comparison-flows";
 import { modelName } from "@/lib/model-names";
-import { createSavedLibrary } from "@/lib/saved-categories";
+import { createSavedLibrary, withTodaysCategory } from "@/lib/saved-categories";
 import type { SavedItem } from "@/lib/saved-order";
 import { createSavedSharing } from "@/lib/saved-sharing";
 import { formatCost } from "@/lib/score-format";
@@ -19,7 +19,7 @@ import { DeleteSheet } from "./delete-sheet";
 import { Dock, Tap } from "./dock";
 import { Ghost, Page } from "./frame";
 import { Icon } from "./icons";
-import { api, flows, forget, opened } from "./saved-memory";
+import { api, flows, forget, moveListed, opened } from "./saved-memory";
 import { Sheet, useSheet } from "./sheet";
 import { Side } from "./side-list";
 import { Strip } from "./strip";
@@ -37,7 +37,7 @@ async function load() {
     api.list().catch(() => null),
     readBrowserCopies((_, title) => damaged.push(title)).catch(() => null),
   ]);
-  const library = createSavedLibrary(shared ?? [], local?.copies ?? [], { api });
+  const library = createSavedLibrary(shared ?? [], local?.copies ?? [], { api, move: moveListed });
   await Promise.all([library.loadCategories(), library.order.load()]);
   return { library, down: !shared, unread: !local, old: local?.oldListDamaged, damaged };
 }
@@ -188,7 +188,7 @@ export function SavedList() {
       reload();
       return;
     }
-    if (!remove) return downloadBackup(result.open.comparison);
+    if (!remove) return downloadBackup(withTodaysCategory(result.open.comparison, library?.categories));
     flushSync(() => confirm(result.open));
     question.open();
   }
@@ -293,10 +293,7 @@ export function SavedList() {
             const id = e.target.value || null;
             run(async () => {
               const turn = currentOptions.current;
-              if (await library.assign(task.id, id)) {
-                opened.delete(task.id);
-                if (turn === currentOptions.current) options.close();
-              }
+              if (await library.assign(task.id, id) && turn === currentOptions.current) options.close();
             });
           }}>
             <option value="">No category</option>
@@ -315,6 +312,6 @@ export function SavedList() {
         </div>
       </>}
     </Sheet>
-    {deleting && <DeleteSheet sheet={question} open={deleting} remove={remove} />}
+    {deleting && <DeleteSheet sheet={question} open={{ ...deleting, comparison: withTodaysCategory(deleting.comparison, library?.categories) }} remove={remove} />}
   </Page>;
 }

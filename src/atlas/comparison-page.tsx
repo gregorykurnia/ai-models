@@ -7,6 +7,7 @@ import { draftOf } from "@/lib/comparison-draft";
 import { bestFirst, choicesWith, modelsWith, OLD_LIST, savedSentence, stripsOf, type StripMessage } from "@/lib/comparison-edit";
 import type { OpenComparison, SaveResult } from "@/lib/comparison-flows";
 import { day } from "@/lib/day";
+import { withTodaysCategory } from "@/lib/saved-categories";
 import { sectionOf } from "@/lib/site-nav";
 import { downloadBackup, downloadOldList } from "./backup";
 import Compare from "./compare";
@@ -27,6 +28,7 @@ import { NO_STARS, useStars } from "./star";
 import { Strips } from "./strip";
 import { rememberList } from "./tab-memory";
 import { say, unsay } from "./toast";
+import { useCategories } from "./use-categories";
 import { useModels } from "./use-models";
 import Waiting from "./waiting";
 import { Methodology, Weights } from "./weights";
@@ -73,7 +75,10 @@ export function SavedComparisonPage({ id, choices }: Props) {
 }
 
 function Shown({ id, choices: today, open, page }: Props & { open: OpenComparison; page: PageState }) {
-  const saved = open.comparison, { task } = saved, router = useRouter();
+  const { comparison } = open, inCategory = !!comparison.category_id, router = useRouter();
+  // What is stored with it keeps the name its category had then.
+  const { categories, setCategories, unread } = useCategories(inCategory, comparison.category_id ?? undefined);
+  const saved = useMemo(() => withTodaysCategory(comparison, categories), [comparison, categories]), { task } = saved;
   const [order, keepOrder] = useState<Order>(() => orders.get(id) ?? bestFirst);
   const setOrder = (next: Order) => { orders.set(id, next); keepOrder(next); };
   /** The pick on its way to being saved. */
@@ -193,15 +198,15 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
       {!!all.length && !rows.length && <NoneRanked evaluations={task.evaluation_weights.length} show={() => setOrder({ ...order, full: false })} />}
       <div className="in" style={{ paddingTop: 28 }}><Methodology /></div>
     </section><Side title="What matters">{weights}
-      <p className="small" style={{ paddingTop: 14 }}>{plural(task.candidate_model_ids.length, "model")}. Saved {open.place === "browser" && "in this browser "}{day(task.updated_at.slice(0, 10))}. {saved.category_name || "No category"}.</p>
+      <p className="small" style={{ paddingTop: 14 }}>{plural(task.candidate_model_ids.length, "model")}. Saved {open.place === "browser" && "in this browser "}{day(task.updated_at.slice(0, 10))}.{(!inCategory || categories || unread) && ` ${saved.category_name || "No category"}.`}</p>
     </Side></div>
     <Sheet sheet={weightSheet} title="What matters" done="Done">{weights}</Sheet>
     <MatchWhy sheet={why} row={all.find(r => r.model_id === explained)} model={models.get(explained)} choices={choices}
       picked={pick === explained} choose={() => void choose(explained)} />
-    <OptionsSheet sheet={options} comparison={saved} move={move} remove={event => {
+    <OptionsSheet sheet={options} comparison={saved} heard={setCategories} move={move} remove={event => {
       question.open(event);
       if (open.place === "browser") page.refresh(); // another tab may have shared it, which the question has to say
     }} />
-    <DeleteSheet sheet={question} open={open} remove={remove} />
+    <DeleteSheet sheet={question} open={{ ...open, comparison: saved }} remove={remove} />
   </Page>;
 }

@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createComparisonApi } from "../src/lib/comparison-api";
 import { createComparisonFlows } from "../src/lib/comparison-flows";
-import { buildComparison, newDraft, type ComparisonDraft } from "../src/lib/comparison-draft";
+import { buildComparison, newDraft, summarizeComparison, type ComparisonDraft } from "../src/lib/comparison-draft";
 import { savedComparisonSchema, TASK_STORAGE_KEY, type PlannerData, type SavedComparison } from "../src/lib/suitability-storage";
 import { isDeletedSharedTask, isLiveSharedTask, isSharedTaskVersion, planSharedTaskDelete, SHARED_TASK_DELETED_CODE } from "../src/lib/suitability-task-deletion";
 
@@ -80,6 +80,8 @@ export function fakeServer() {
   const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
   const server = {
     rows, requests,
+    /** The categories there are today. Null: every one anybody asks for. */
+    categories: null as null | { id: string; name: string }[],
     count: (method: string) => requests.filter(item => item.method === method).length,
     get: (id: string) => { const row = rows.get(id); return row && isLiveSharedTask(row) ? row.comparison : undefined; },
     put: (comparison: SavedComparison) => { rows.set(comparison.task.id, { task: comparison.task, active_version: "v", comparison }); },
@@ -88,7 +90,9 @@ export function fakeServer() {
     /** Runs after the server did its work. Throwing loses the answer. */
     after: undefined as undefined | ((method: string, id: string) => void | Promise<void>),
     handle(method: string, id: string, body: any): Response {
-      const row = rows.get(id);
+      const row = rows.get(id), gone = (category: string | null | undefined) => !!category && !!server.categories && !server.categories.some(item => item.id === category);
+      if (method === "GET" && id === "categories") return reply(200, (server.categories ?? []).map(item => ({ ...item, normalized_name: item.name.toLowerCase(), created_at: "2026-01-01T00:00:00.000Z", updated_at: "2026-01-01T00:00:00.000Z" })));
+      if (method === "GET" && id === "tasks") return reply(200, [...rows.values()].filter(isLiveSharedTask).map(item => summarizeComparison(item.comparison)));
       if (method === "GET") return row && isLiveSharedTask(row) ? reply(200, row.comparison) : reply(404, { error: "This shared task could not be found." });
       if (method === "DELETE") {
         const plan = planSharedTaskDelete(row, body.expected_updated_at);
@@ -101,8 +105,10 @@ export function fakeServer() {
         if (!row || !isLiveSharedTask(row)) return reply(503, { error: "This saved task could not be found." });
         const revision = row.comparison.category_revision ?? 0, { category_id } = body;
         if (revision !== body.expected_revision) return reply(409, { error: "This task's category changed in another tab." });
+        if (gone(category_id)) return reply(409, { error: "This category is no longer available." });
         const updated_at = new Date(Math.max(Date.now(), Date.parse(row.task.updated_at) + 1)).toISOString(), category_name = category_id && `Name of ${category_id}`;
-        server.put({ ...row.comparison, category_id, category_name, category_revision: revision + 1, task: { ...row.comparison.task, updated_at } });
+        // As the real one: the stored name stays the one from before.
+        server.put({ ...row.comparison, category_id, category_revision: revision + 1, task: { ...row.comparison.task, updated_at } });
         return reply(200, { category_id, category_name, category_revision: revision + 1, updated_at });
       }
       const { expected_updated_at: expected } = body, comparison = savedComparisonSchema.parse(body) as SavedComparison;
@@ -110,6 +116,7 @@ export function fakeServer() {
       const revision = row?.comparison.category_revision ?? 0;
       if ((expected === null ? !!row : !isSharedTaskVersion(row, expected)) || (row && revision !== comparison.category_revision))
         return reply(409, { error: "This task changed while you were editing." });
+      if (gone(comparison.category_id)) return reply(409, { error: "This category is no longer available." });
       const category_revision = row && row.comparison.category_id === comparison.category_id ? revision : revision + 1;
       server.put({ ...comparison, category_revision });
       return reply(200, { taskId: id, category_revision, category_name: comparison.category_name ?? null });

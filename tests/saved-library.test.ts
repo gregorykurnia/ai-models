@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ComparisonConflictError, NoAnswerError } from "../src/lib/comparison-api";
+import { createComparisonFlows } from "../src/lib/comparison-flows";
 import { summarizeComparison } from "../src/lib/comparison-draft";
-import { afterAssignment, createSavedLibrary } from "../src/lib/saved-categories";
+import { createSavedLibrary } from "../src/lib/saved-categories";
 import { validateCategoryName } from "../src/lib/suitability-categories";
 import { SAVED_TASK_LAYOUT_STORAGE_KEY as key, type SavedTaskLayout, type SavedTaskLayoutOperation } from "../src/lib/suitability-layout";
-import { build, draft, fakeServer, installBrowser, tab } from "./comparison-helpers";
+import { build, draft, installBrowser } from "./comparison-helpers";
 
 const date = "2020-01-01T00:00:00.000Z";
 const cat = { id: "real", name: "No category", normalized_name: "no category", created_at: date, updated_at: date };
@@ -42,7 +43,8 @@ function setup(rows = [copy("a"), copy("b")], copies = [copy("c")]) {
         ...(op.type === "move" ? { task_ids: op.task_ids } : { collapsed: op.collapsed }) } } };
     },
   };
-  const open = () => createSavedLibrary(rows.map(summarizeComparison), copies, { api });
+  const flows = createComparisonFlows({ api: { ...api, save: fail, read: fail, remove: fail, assignCategory: (...args) => api.assignCategory(...args) } });
+  const open = () => createSavedLibrary(rows.map(summarizeComparison), copies, { api, move: (row, category) => flows.moveListed(row, category, []) });
   const library = open();
   return { db, api, calls, open, library, order: library.order, reads: () => reads,
     stale: () => { layout = { revision: 8, categories: { real: { task_ids: ["b", "a"], collapsed: true } } }; } };
@@ -160,27 +162,6 @@ test("server name errors stay visible and a lost create reply reloads the confir
   await first;
   assert.deepEqual(library.categories?.map(c => c.name), ["New", cat.name]);
   assert.ok(library.error);
-});
-
-for (const operation of ["save", "remove"]) test("assignment carries the new version and revision to " + operation, async () => {
-  const original = copy("a");
-  const { library, api } = setup([original], []);
-  await library.loadCategories();
-  const server = fakeServer(), flows = tab(server);
-  const assign = api.assignCategory;
-  api.assignCategory = async (...args) => {
-    const { updated_at, ...fields } = await assign(...args);
-    server.put({ ...original, ...fields, task: { ...original.task, updated_at } });
-    return { ...fields, updated_at };
-  };
-  const row = await library.assign("a", null);
-  assert.ok(row);
-  const open = afterAssignment({ comparison: original, shared: date, inBrowser: null, place: "shared" }, row);
-  assert.equal(open.comparison.category_revision, 1);
-  assert.equal(open.shared, server.get("a")?.task.updated_at);
-  if (operation === "save") assert.equal((await flows.save(open, open.comparison)).status, "shared");
-  else assert.equal((await flows.remove(open)).status, "deleted");
-  assert.equal(server.requests[0].body.expected_updated_at, open.shared);
 });
 
 test("browser assignment won't overwrite an edit, revive a deletion or report a failed save", async () => {

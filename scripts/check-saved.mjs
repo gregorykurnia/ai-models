@@ -1,4 +1,4 @@
-// npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/check-saved.mjs --only compare,save,options,reload,delete,list" (add --webkit for Safari)
+// npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/check-saved.mjs --only compare,save,options,reload,delete,list,category" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -9,7 +9,7 @@ import localHost from "./local-host.cjs";
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
 const folders = new WeakMap(); // where each page's pictures go
-const FOLDERS = { list: "redesign/shots/3.5", compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1", delete: "redesign/shots/3.F3" };
+const FOLDERS = { list: "redesign/shots/3.5", compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1", delete: "redesign/shots/3.F3", category: "redesign/shots/3.F5" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
@@ -1536,6 +1536,121 @@ CHECKS.list = {
     await rowOf(page, other.task.id).waitFor();
     assert.equal(await rowOf(page, copy.task.id).count(), 0);
     assert.equal((await page.request.get(tasks + "?taskId=" + copy.task.id)).status(), 404);
+  },
+};
+
+const categoriesAt = new URL("/api/suitability/categories", site).href;
+const addCategory = async (page, name) => (await page.request.post(categoriesAt, { data: { name } })).json();
+const side = page => page.locator(".stage > .side");
+/** Leaves an edit with other weights open, and moves the comparison from its line in the list. */
+async function editThenMove(page, id, category, between = async () => {}) {
+  await page.getByRole("link", { name: "Edit", exact: true }).click();
+  await page.waitForURL("**/edit");
+  await page.locator(".side input").first().fill("80");
+  await page.locator(".side input").last().fill("20");
+  await between();
+  await page.locator("nav.site").getByRole("link", { name: "Saved", exact: true }).click();
+  await rowOf(page, id).locator(".st").click();
+  await sheet(page).locator("select").selectOption(category.id);
+  await sheet(page).waitFor({ state: "hidden" });
+  await page.locator(".group", { hasText: category.name }).locator(`a[href="/saved/${id}"]`).click();
+  await page.waitForURL(`**/saved/${id}`);
+  await side(page).getByText(`${category.name}.`).waitFor();
+  await page.getByRole("link", { name: "Edit", exact: true }).click();
+  await page.waitForURL("**/edit");
+  assert.deepEqual(await page.locator(".side input").evaluateAll(els => els.map(el => el.value)), ["80", "20"], "the edit is still open");
+  await button(page, "Save changes").click();
+}
+const lines = async (page, title) => { await visitList(page, "?q=" + encodeURIComponent(title)); return page.locator(".keep a").allInnerTexts(); };
+
+CHECKS.category = {
+  "a renamed category shows today's name, and after it is deleted a pick saves in No category": async page => {
+    const stamp = Date.now(), category = await addCategory(page, `Before ${stamp}`), today = `Client work renamed since, as long as it can be ${stamp}`.slice(0, 60);
+    await page.setViewportSize(desktop);
+    await startSave(page, `?category=${category.id}`);
+    await finishSave(page, `Named ${stamp}`);
+    const id = comparisonId(page);
+    await side(page).getByText(`${category.name}.`).waitFor();
+    assert.ok((await page.request.patch(`${categoriesAt}/${category.id}`, { data: { name: today } })).ok());
+    await page.reload();
+    await side(page).getByText(`${today}.`).waitFor();
+    assert.equal(await side(page).getByText(category.name).count(), 0);
+    assert.equal((await stored(page, id)).category_name, category.name, "what is stored still has the old one");
+    await page.waitForTimeout(3300);
+    await shot(page, "renamed-1440");
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await noSideways(page);
+    await shot(page, "renamed-1180-dark");
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.setViewportSize(phone);
+    await openOptions(page);
+    await page.waitForFunction(name => document.querySelector("dialog[open] select")?.selectedOptions[0].text === name, today);
+    await shot(page, "renamed-options-390");
+    const file = page.waitForEvent("download");
+    await button(sheet(page), "Download a backup").click();
+    const chunks = [];
+    for await (const chunk of await (await file).createReadStream()) chunks.push(chunk);
+    assert.equal(JSON.parse(Buffer.concat(chunks)).category_name, today);
+
+    assert.ok((await page.request.delete(`${categoriesAt}/${category.id}`)).ok());
+    await page.reload();
+    await page.setViewportSize(desktop);
+    await side(page).getByText("No category.").waitFor();
+    const second = page.locator(".rows .row").nth(1), name = await second.locator("b button").innerText();
+    await second.locator("b button").click();
+    await button(sheet(page), "Make it your pick").click();
+    await toast(page).getByText("is now your pick").waitFor();
+    await page.reload();
+    await page.locator(".row", { hasText: "Your pick" }).getByText(name).waitFor();
+    await side(page).getByText("No category.").waitFor();
+    const after = await stored(page, id);
+    assert.ok(after.task.implementor_model_id);
+    assert.equal(after.category_id, null);
+    await shot(page, "pick-after-delete-1440");
+    await page.setViewportSize(phone);
+    await shot(page, "pick-after-delete-390");
+  },
+  ...Object.fromEntries(["shared", "browser", "newer"].map(kind => [`a move from the list reaches an edit left open: ${kind}`, async page => {
+    const title = `Moved ${kind} ${Date.now()}`, category = await addCategory(page, `For ${title}`);
+    let id;
+    if (kind !== "newer") await page.setViewportSize(desktop);
+    if (kind === "newer") { id = await editKeptHere(page, title, `${title} edited`); await page.setViewportSize(desktop); }
+    else {
+      await startSave(page);
+      await finishSave(page, title, ...kind === "browser" ? ["Keep in this browser", "Saved in this browser."] : []);
+      id = comparisonId(page);
+    }
+    await editThenMove(page, id, category);
+    assert.equal(await field(page, "category").locator("option:checked").innerText(), category.name);
+    if (kind === "shared") {
+      await shot(page, "edit-after-move-1440");
+      await page.setViewportSize(phone);
+      await shot(page, "edit-after-move-390");
+      await page.setViewportSize(desktop);
+    }
+    await button(sheet(page), "Save for everyone").or(button(sheet(page), "Save")).click();
+    await page.waitForURL(`**/saved/${id}`);
+    await toast(page).getByText("Saved.", { exact: true }).waitFor();
+    const copy = await stored(page, id);
+    assert.deepEqual([copy.category_id, copy.task.evaluation_weights.map(w => w.weight)], [category.id, [80, 20]]);
+    assert.deepEqual(await lines(page, title), [kind === "newer" ? `${title} edited` : title], "no second copy");
+    assert.equal(await page.locator(".keep .only").count(), 0);
+    if (kind === "shared") { await page.setViewportSize(phone); await shot(page, "list-after-save-390"); await page.setViewportSize(desktop); }
+  }])),
+  "someone else's change before a move from the list still keeps the edit as a copy": async page => {
+    await page.setViewportSize(desktop);
+    const title = `Theirs ${Date.now()}`, category = await addCategory(page, `For ${title}`);
+    await startSave(page);
+    await finishSave(page, `${title} first`);
+    const id = comparisonId(page);
+    await editThenMove(page, id, category, () => changeElsewhere(page, id, title));
+    await button(sheet(page), "Save for everyone").click();
+    await page.getByRole("heading", { name: `${title} first (browser copy)` }).waitFor();
+    await shot(page, "copy-after-theirs-1440");
+    const theirs = await stored(page, id);
+    assert.deepEqual([theirs.task.title, theirs.category_id, theirs.task.evaluation_weights.map(w => w.weight)], [title, category.id, [50, 50]]);
+    assert.deepEqual((await lines(page, title)).sort(), [title, `${title} first (browser copy)`]);
   },
 };
 

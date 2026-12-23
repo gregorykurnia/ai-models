@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, type MouseEvent } from "react";
-import type { SavedComparison } from "@/lib/suitability-storage";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import type { SavedComparison, SuitabilityCategory } from "@/lib/suitability-storage";
 import { downloadBackup } from "./backup";
 import { Icon } from "./icons";
 import { Sheet, type SheetState } from "./sheet";
@@ -9,17 +9,18 @@ import { useCategories } from "./use-categories";
 
 type Category = { id: string; name: string } | null;
 
-/** What can be done with one saved comparison. `move` answers whether the category was saved. */
-type Props = { comparison: SavedComparison; move: (category: Category) => Promise<boolean>; remove: (event: MouseEvent) => void };
+/** What can be done with one saved comparison. `move` answers whether the category was saved. `heard` gets today's categories. */
+type Props = { comparison: SavedComparison; heard: (categories: SuitabilityCategory[]) => void; move: (category: Category) => Promise<boolean>; remove: (event: MouseEvent) => void };
 
 export function OptionsSheet({ sheet, ...props }: Props & { sheet: SheetState }) {
   return <Sheet sheet={sheet} title={props.comparison.task.title}><Options {...props} /></Sheet>;
 }
 
 /** Drawn anew each time the sheet opens. */
-function Options({ comparison, move, remove }: Props) {
+function Options({ comparison, heard, move, remove }: Props) {
   const { task, category_id, category_name } = comparison;
   const { categories, reload, problem } = useCategories(true);
+  useEffect(() => { if (categories) heard(categories); }, [categories, heard]);
   /** The category on its way to being saved. */
   const [moving, setMoving] = useState<{ to: Category } | null>(null), working = useRef(false), [said, say] = useState<{ bad: boolean; text: string } | null>(null);
   const saved: Category = category_id ? { id: category_id, name: category_name || "The category you chose" } : null;

@@ -1,5 +1,5 @@
 import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "./browser-suitability-tasks";
-import { ComparisonConflictError, ComparisonNotFoundError, createComparisonApi, NoAnswerError, type ComparisonApi } from "./comparison-api";
+import { ComparisonConflictError, ComparisonNotFoundError, createComparisonApi, NoAnswerError, type CategoryAssignment, type ComparisonApi } from "./comparison-api";
 import { asOwnCopy, comparisonContent, movedId, needsCostOrIdentity, withCostsAndIdentity } from "./comparison-draft";
 import type { PlannerData, SavedComparison } from "./suitability-storage";
 import { markDeletedCopy, SharedServiceUnavailableError, SharedTaskDeletedError } from "./suitability-task-deletion";
@@ -43,8 +43,16 @@ export type DeleteResult =
   /** Nothing was deleted. "changed": the shared one isn't the version shown. "edited-here": this browser has an edit that wasn't shown. */
   | { status: "changed" | "edited-here" | "not-deleted"; open: OpenComparison; reason: string };
 
+/** A line of the Saved list: the shared version and category revision it shows, and this browser's copy under that id. */
+export type ListedComparison = { id: string; shared: boolean; revision: number; copy: SavedComparison | null };
+/**
+ * `open` is the moved version when this tab knows all of it, for an edit left open. `copy` is this browser's copy from now on.
+ * `assigned` is what the server answered, for a shared one.
+ */
+export type ListMove = { open: OpenComparison | null; copy: SavedComparison | null; assigned: CategoryAssignment | null };
+
 export type BrowserCopies = { read: typeof readBrowserCopy; replace: typeof replaceBrowserCopy; remove: typeof removeBrowserCopy };
-type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "deleted" | "refused"; reason: string } | { kind: "changed"; reason: string; stored?: SavedComparison };
+type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "deleted" | "refused"; reason: string; conflict?: boolean } | { kind: "changed"; reason: string; stored?: SavedComparison };
 
 const versionOf = (comparison: SavedComparison) => comparison.task.updated_at;
 const revisionOf = (comparison: SavedComparison) => comparison.category_revision ?? 0;
@@ -55,7 +63,7 @@ const onlyHere = (copy: SavedComparison): OpenComparison => ({ comparison: copy,
 const CHANGED = "This comparison was changed somewhere else.", EDITED_HERE = "This browser has another edit of it.";
 
 export function createComparisonFlows({ api = createComparisonApi(), browser = { read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy }, now = Date.now }: {
-  api?: Pick<ComparisonApi, "save" | "read" | "remove" | "assignCategory">; browser?: BrowserCopies; now?: () => number;
+  api?: Pick<ComparisonApi, "save" | "read" | "remove" | "assignCategory" | "categories">; browser?: BrowserCopies; now?: () => number;
 } = {}) {
   // A browser-only page can still be on screen when the list sends its copy, even if the reply is lost.
   const sentFromList = new Set<string>();
@@ -199,7 +207,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         // The version it expected is still there: the server had another reason, or never got the request.
         if (found === expected && (!conflict || revision === (next.category_revision ?? 0))) {
           if (conflict) own.delete(version);
-          return { kind: "refused", reason };
+          return { kind: "refused", reason, conflict };
         }
         if (!conflict && isKnown(stored)) return { kind: "refused", reason };
         own.delete(version);
@@ -210,6 +218,18 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     }
   }
 
+  /** A category deleted since would make the server refuse every pick, so the comparison goes to "No category" with it. */
+  async function sendPick(next: SavedComparison, open: OpenComparison): Promise<Sent> {
+    const sent = await send(next, open);
+    if (sent.kind !== "refused" || !sent.conflict || !next.category_id) return sent;
+    const today = await api.categories().catch(() => null);
+    if (!today || today.some(category => category.id === next.category_id)) return sent;
+    return send({ ...next, category_id: null, category_name: null }, open);
+  }
+
+  /** Whether a move brought back nothing but the category. An edit that never saw someone else's change may not follow it. */
+  const onlyMoved = (from: SavedComparison, to: SavedComparison) => sameContent({ ...from, category_id: null }, { ...to, category_id: null });
+
   /** Moves the shared comparison, not a version of it. What someone else changed in the meantime stays, and is what comes back. */
   async function sendCategory(next: SavedComparison, open: OpenComparison): Promise<Sent> {
     const { id } = next.task, wanted = next.category_id ?? null, revision = open.comparison.category_revision ?? 0;
@@ -218,7 +238,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     try {
       const stored = await api.read(id);
       // A lost answer to a move that landed looks like this too.
-      if ((stored.category_id ?? null) === wanted && (!problem || stored.category_revision === revision + 1)) return { kind: "shared", comparison: stored };
+      if ((stored.category_id ?? null) === wanted && (!problem || stored.category_revision === revision + 1)) return { kind: "shared", comparison: { ...stored, category_name: next.category_name } }; // its stored name is the one from before
       return { kind: "refused", reason: problem ? reasonOf(problem) : CHANGED };
     } catch (cause) {
       return { kind: cause instanceof ComparisonNotFoundError ? "deleted" : "refused", reason: reasonOf(problem ?? cause) };
@@ -377,7 +397,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         if ((task.implementor_model_id ?? null) === modelId)
           return { status: open.place === "shared" ? "shared" : open.comparison.shared_deleted_at ? "deleted-elsewhere" : "browser-only", open, reason: null };
         const next = dated({ ...open.comparison, task: { ...task, implementor_model_id: modelId } }, open);
-        return follow(task.id, open, comparisonContent(next), await store(next, open, open.place === "browser" ? "browser" : "field"), true);
+        return follow(task.id, open, comparisonContent(next), await store(next, open, open.place === "browser" ? "browser" : "field", () => sendPick(next, open)), true);
       });
     },
 
@@ -390,9 +410,55 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           return { status: place === "shared" ? "shared" : comparison.shared_deleted_at ? "deleted-elsewhere" : "browser-only", open, reason: null };
         const next = dated({ ...comparison, category_id: wanted, category_name: category?.name ?? null }, open);
         const result = await store(next, open, place === "browser" ? "browser" : "field", place === "browser" ? undefined : () => sendCategory(next, open));
-        // If someone else's change came back with it, an edit that never saw that change may not follow this version.
-        const same = result.open && comparisonContent({ ...result.open.comparison, category_id: wanted }) === comparisonContent(next);
-        return same || result.status !== "shared" ? follow(task.id, open, comparisonContent(next), result, true) : result;
+        return result.status !== "shared" || onlyMoved(next, result.open!.comparison) ? follow(task.id, open, comparisonContent(next), result, true) : result;
+      });
+    },
+
+    /**
+     * Moves a comparison from its line in the Saved list. `known` are the versions this tab still holds, such as the one an open edit
+     * started from. Throws the reason if it wasn't moved, and a NoAnswerError if nobody can tell.
+     */
+    moveListed({ id, shared, revision, copy }: ListedComparison, category: { id: string; name: string } | null, known: (OpenComparison | null | undefined)[]): Promise<ListMove> {
+      const wanted = category?.id ?? null, category_name = category?.name ?? null;
+      return inTurn(id, async () => {
+        const held = known.flatMap(open => open?.comparison.task.id === id ? [catchUp(id, open).open!] : []);
+        const carried = (from: OpenComparison[], open: OpenComparison) => {
+          for (const start of from) follow(id, start, comparisonContent(open.comparison), { status: open.place === "shared" ? "shared" : "browser-only", open, reason: null }, true);
+        };
+        if (!shared) {
+          if (!copy) throw new Error("This comparison is no longer available.");
+          const isCopy = (open: OpenComparison) => open.place === "browser" && open.comparison.task.id === id && versionOf(open.comparison) === versionOf(copy) && sameContent(open.comparison, copy);
+          // One made in this tab says which shared version it started from.
+          const from = [...held, ...[...followed.values()].map(step => step.result.open)].filter(isCopy), start = from[0];
+          const next = dated({ ...copy, category_id: wanted, category_name, category_revision: revisionOf(start?.comparison ?? copy) }, start ?? onlyHere(copy));
+          if (await browser.replace(next, versionOf(copy), undefined, true) !== "saved") throw new Error("The browser copy changed in another tab.");
+          await dropMoved(copy);
+          if (!start) return { open: null, copy: next, assigned: null };
+          const open: OpenComparison = { ...start, comparison: next, inBrowser: versionOf(next), ...next.shared_deleted_at ? { shared: null } : {} };
+          carried(from, open);
+          return { open, copy: next, assigned: null };
+        }
+
+        let assigned: CategoryAssignment | null = null, stored: SavedComparison | null = null;
+        try { assigned = await api.assignCategory(id, wanted, revision); }
+        catch (cause) {
+          if (!(cause instanceof NoAnswerError)) throw cause;
+          stored = await api.read(id).catch(() => null);
+          if (!stored || (stored.category_id ?? null) !== wanted || stored.category_revision !== revision + 1) throw cause;
+          assigned = { category_id: wanted, category_name, category_revision: revision + 1, updated_at: versionOf(stored) };
+        }
+        // The line's own copy said the same as the shared one. Left behind, it would look like an edit.
+        let left = copy;
+        if (copy) try { await browser.remove(id, [versionOf(copy)]); left = null; } catch { /* Opening it tells. */ }
+        // With nothing of it open, nobody needs the rest.
+        const from = held.filter(open => open.place === "shared" && revisionOf(open.comparison) === revision);
+        if (from.length) stored ??= await api.read(id).catch(() => null);
+        if (!from.length || !stored) return { open: null, copy: left, assigned };
+        // Changed again before it was read.
+        if (versionOf(stored) !== assigned.updated_at || revisionOf(stored) !== assigned.category_revision) return { open: null, copy: left, assigned };
+        const open: OpenComparison = { comparison: { ...stored, category_name: assigned.category_name }, place: "shared", shared: versionOf(stored), inBrowser: left && versionOf(left) };
+        carried(from.filter(start => onlyMoved(start.comparison, stored)), open);
+        return { open, copy: left, assigned };
       });
     },
 

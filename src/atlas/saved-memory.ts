@@ -4,7 +4,7 @@ import type { Order } from "@/lib/compare";
 import { createComparisonApi } from "@/lib/comparison-api";
 import { draftChanged } from "@/lib/comparison-draft";
 import { carryChange, noteOf, type Note, type Session } from "@/lib/comparison-edit";
-import { createComparisonFlows, type OpenComparison, type SaveResult } from "@/lib/comparison-flows";
+import { createComparisonFlows, type ListedComparison, type OpenComparison, type SaveResult } from "@/lib/comparison-flows";
 import { matchCategory } from "@/lib/saved-sharing";
 import { currentCandidates } from "./use-models";
 
@@ -32,10 +32,19 @@ export function remember(from: string, result: SaveResult, onlyBrowser = false) 
   opened.set(id, open);
   if (note) notes.set(id, note); else if (open.place === "shared" || onlyBrowser) notes.delete(id);
 }
-/** Tells an edit left open about a change made on the comparison's own page. */
+/** Tells an edit left open about a change made on the comparison's own page or in the list. */
 export function carry(open: OpenComparison) {
   const { id } = open.comparison.task, session = sessions.get(id);
-  if (session?.given && flows.follows(session.given, open)) sessions.set(id, carryChange(session, open));
+  if (!session?.given || !flows.follows(session.given, open)) return;
+  const carried = carryChange(session, open);
+  sessions.set(id, carried);
+  onScreen.get(id)?.(carried);
+}
+/** Moves a comparison from the Saved list, and tells what this tab still has open of it. */
+export async function moveListed(row: ListedComparison, category: { id: string; name: string } | null) {
+  const { id } = row, moved = await flows.moveListed(row, category, [sessions.get(id)?.given, opened.get(id)]);
+  if (moved.open) { opened.set(id, moved.open); carry(moved.open); } else opened.delete(id);
+  return moved;
 }
 export function forget(id: string) { for (const map of [opened, orders, sessions, notes]) map.delete(id); }
 

@@ -18,6 +18,6 @@ export function useCategories(isOpen: boolean, chosen?: string) {
       () => { if (!left.signal.aborted) setUnread(true); });
     return () => left.abort();
   }, [isOpen, attempt, missing]);
-  return { categories, setCategories, reload: () => again(n => n + 1),
+  return { categories, setCategories, unread, reload: () => again(n => n + 1),
     problem: unread && !categories && <div role="alert"><Strip inSheet text="Categories didn’t load." button="Try again" act={() => { setUnread(false); again(n => n + 1); }} /></div> };
 }
