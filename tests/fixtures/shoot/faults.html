@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every fault the audit has to find</title>
+<link rel="stylesheet" href="font.css">
+<style>
+  body { margin: 0; padding: 16px 16px 80px; font: 16px/1.4 "Hanken Grotesk"; color: #191a24; background: #fff }
+  .box { width: 120px; white-space: nowrap }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 100px; background: #eee }
+</style>
+</head>
+<body>
+<main>
+  <h1>Faults</h1>
+  <p class="box" style="overflow:hidden">Clipped without a trace here</p>
+  <p class="box" style="overflow:hidden;text-overflow:ellipsis">Ended with three dots here</p>
+  <p class="box" style="background:#eee">Spills out of its own box</p>
+  <p style="height:20px;overflow:hidden;width:120px">Two lines in a box that is only one line high</p>
+  <p style="white-space:nowrap;margin-left:calc(100vw - 100px)">Runs past the window’s edge</p>
+  <p><input aria-label="Search" style="width:90px;font:inherit" placeholder="Names, split by commas"></p>
+  <p style="font-size:12px">Twelve pixels tall</p>
+  <p style="color:#c8c8c8">Grey on white</p>
+  <p style="position:relative"><button type="button" style="font:inherit">Wholly covered</button><span id="lid" style="position:absolute;inset:0;background:#ddd"></span></p>
+  <button type="button" style="font:inherit;height:44px;position:absolute;left:16px;bottom:80px">Half under the bar</button>
+</main>
+<div class="bar"></div>
+<script>console.error("Planted console error"); setTimeout(() => { throw new Error("Planted exception"); });</script>
+</body>
+</html>

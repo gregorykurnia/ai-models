@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things that look like faults and aren’t</title>
+<link rel="stylesheet" href="font.css">
+<style>
+  body { margin: 0; padding: 16px 16px 120px; font: 16px/1.4 "Hanken Grotesk"; color: #191a24; background: #fff }
+  .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-size: 10px }
+  .side { overflow-x: auto; width: 280px }
+  .side td, .side th { min-width: 120px; padding: 8px }
+  .side tr > :first-child { position: sticky; left: 0; background: #fff }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 100px; background: #eee }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clean</h1>
+  <p>Seen <span class="unseen">Only a screen reader gets this long line</span></p>
+  <div class="side" tabindex="0" role="region" aria-label="A table that scrolls sideways">
+    <table><tr><th><button type="button">First</button></th><th><button type="button">Second</button></th><th><button type="button">Third</button></th><th><button type="button">Fourth</button></th></tr>
+    <tr><td>One</td><td>Two</td><td>Three</td><td>Four, reached by scrolling</td></tr></table>
+  </div>
+  <p style="font-size:13px">Thirteen pixels tall</p>
+  <p style="width:120px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">A summary that is cut after two lines on purpose, with dots</p>
+  <div style="overflow:hidden;width:60px;height:24px"><span style="position:absolute">Placed outside the box that clips</span></div>
+  <p style="width:120px">See <a href="#more">a link that wraps over two lines</a></p>
+  <label style="position:relative;display:block;height:44px"><input type="checkbox" style="position:absolute;left:0;top:10px"><span style="position:absolute;inset:0;padding-left:30px">A label over its checkbox</span></label>
+  <p><input aria-label="Search" style="width:240px;font:inherit" placeholder="Names, split by commas"></p>
+  <dialog style="font-size:10px"><button type="button">Closed, so not there</button></dialog>
+  <div style="height:900px"></div>
+  <button type="button" id="more">The last control clears the bar</button>
+</main>
+<div class="bar" style="position:fixed"></div>
+</body>
+</html>

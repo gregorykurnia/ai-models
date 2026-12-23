@@ -131,7 +131,7 @@ The defaults, shown to the owner again at O1:
 | 1.1 | **Safe local runner, rules** [no look] | Opus 5.6 High | Risky rotation: guards production | 23 Dec 2026 |
 | 1.1b | **Record the old site: fixtures and page weights** [no look] | GPT-6.3 Astra Medium | Runs and records; tries the runner in Codex | 23 Dec 2026 |
 | 1.2 | **Names, costs, scores and ranking maths** [no look] | GPT-6.3 Astra Medium | Pure code with tests | 23 Dec 2026 |
-| 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | |
+| 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | 23 Dec 2026 |
 | 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | |
 | 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | |
 | 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
