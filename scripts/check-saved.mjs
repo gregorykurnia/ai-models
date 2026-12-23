@@ -61,6 +61,18 @@ async function lastItem(page) {
   assert.ok((await box(last)).bottom <= (await box(dialog)).bottom + 1);
 }
 
+async function centeredAction(page) {
+  const action = sheet(page).locator(".bar button");
+  await visible(page, action);
+  const balance = await action.evaluate(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect(), button = el.getBoundingClientRect();
+    return (text.left - button.left) - (button.right - text.right);
+  });
+  assert.ok(Math.abs(balance) <= 2, `sheet action padding differs by ${balance}px`);
+}
+
 const API = "**/api/suitability/**";
 const toast = page => page.locator(".toast");
 const field = (page, name) => sheet(page).locator(`[name=${name}]`);
@@ -148,6 +160,28 @@ const noSideways = async page => assert.ok(await page.evaluate(() => document.do
 
 const CHECKS = {
   compare: {
+    "3.F6 sheet buttons stay centred on rankings, a saved match and its edit": async page => {
+      for (const [name, path, opener] of [
+        ["filters", "/", () => page.locator(".dock button", { hasText: "Filter" })],
+        ["match", "/saved/sample-0", () => page.locator(".rows .row b button").first()],
+        ["edit", "/saved/sample-0/edit", () => button(page, "Save changes")],
+      ]) {
+        await page.setViewportSize(phone);
+        await page.goto(new URL(path, site).href, { waitUntil: "networkidle" });
+        await opener().press("Enter");
+        const action = sheet(page).locator(".bar button");
+        await action.focus();
+        for (const size of WIDTHS) {
+          const [width, height] = size.split("x").map(Number);
+          await page.setViewportSize({ width, height });
+          for (const colorScheme of ["light", "dark"]) {
+            await page.emulateMedia({ colorScheme });
+            await centeredAction(page);
+            await shot(page, `sheet-${name}-${width}-${colorScheme}`);
+          }
+        }
+      }
+    },
     "3.F6 Back keeps the sheet category, including No category, over the link": async page => {
       const [a, b] = await (await page.request.get(categoriesAt)).json();
       await startSave(page, "?category=" + a.id);
@@ -363,6 +397,7 @@ const CHECKS = {
       await page.locator(".dock .pick").click();
       await button(dialog, "Change evaluations").click();
       await lastItem(page);
+      await centeredAction(page);
       await shot(page, "end-evaluations-390");
       await close(page);
       await button(page, "Start over").click();
@@ -432,6 +467,14 @@ const CHECKS = {
         return el.matches(":focus-visible") && parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
       });
       assert.ok(ring > 0 && ring <= 2, "the focus ring stays clear of the company below");
+      const clearance = await last.evaluate(row => {
+        const button = row.querySelector("b button"), bounds = button.getBoundingClientRect();
+        const label = document.createRange();
+        label.selectNodeContents(button);
+        const text = label.getBoundingClientRect();
+        return Math.min(text.left - bounds.left, bounds.right - text.right, row.querySelector(".co").getBoundingClientRect().top - bounds.bottom);
+      });
+      assert.ok(clearance >= 3, `the name and company need space around the ring, got ${clearance}px`);
       await last.evaluate(el => el.scrollIntoView({ block: "center" }));
       await visible(page, last);
       await apart(page, [last, page.locator(".dock")]);
@@ -1509,18 +1552,23 @@ CHECKS.list = {
     await page.route(tasks, route => route.fulfill({ json: data }));
     await page.route("**/api/suitability/categories", route => route.fulfill({ json: categories }));
     await visitList(page, "?category=" + item.task.category_id);
-    for (const width of [320, 390, 1024, 1440]) {
-      await page.setViewportSize({ width, height: width === 320 ? 640 : 844 });
+    for (const size of ["320x640", ...WIDTHS]) {
+      const [width, height] = size.split("x").map(Number);
+      await page.setViewportSize({ width, height });
       const row = rowOf(page, "sample-0");
       assert.equal(await row.locator(".v").textContent(), "––");
+      assert.equal(await row.locator(".mod").innerText(), "No model preview");
       assert.equal(await row.locator("a").innerText(), title);
       await page.evaluate(() => scrollTo(0, 0));
+      if (width !== 320) await shot(page, "missing-preview-" + width);
       if (width === 320) {
         await page.reload();
         await row.waitFor();
         await page.evaluate(() => document.fonts.ready);
         await shot(page, "long-reloaded-320");
         const dock = await box(page.locator(".dock"));
+        const category = page.locator(".dock .pick");
+        assert.ok((await box(category.locator("b"))).top - (await box(category.locator("small"))).bottom >= 4, "the category clears its label");
         assert.ok(await page.locator(".group h2 span:last-of-type").evaluate(el => {
           const digits = document.createRange();
           digits.selectNodeContents(el);

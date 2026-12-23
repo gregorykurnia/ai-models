@@ -55,7 +55,7 @@ function Comparison({ item, offline, options }: { item: SavedItem; offline: bool
           offline ? "Saved in this browser" : item.hasShared ? "Changes only in this browser" : "Only in this browser"}</span>}
       </div>
       <div className="mod">{model && preview ? <>{model.name} <i>{model.setting}</i>
-        <small>{preview.model_id === task.implementor_model_id ? "Your pick" : "Best match"}{ranked !== undefined && ranked < total && `, ranked in ${ranked} of ${total}`}</small></> : "–"}</div>
+        <small>{preview.model_id === task.implementor_model_id ? "Your pick" : "Best match"}{ranked !== undefined && ranked < total && `, ranked in ${ranked} of ${total}`}</small></> : "No model preview"}</div>
     </div>
     <span className="v"><span className="s">{preview?.score?.toFixed(1) ?? "–"}</span><span className="c">{formatCost(preview?.intelligence_index_cost?.cost_usd ?? null)}</span></span>
     <button className="st" type="button" aria-haspopup="dialog" aria-label={`Options for ${task.title}`} onClick={options}><Icon name="dots" /></button>

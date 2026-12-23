@@ -222,7 +222,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
   .weigh .rows:has(.tag){--max:48px}
   .weigh .rows:has(.tag):has(.way em){--max:54px}
   .weigh .rows:has(.tag) .row{--gap:12px}
-  .weigh .rows .who b button:focus-visible{outline-offset:0}
+  .weigh .rows .who:has(.tag) b{padding-bottom:3px}
+  .weigh .rows .who b button:focus-visible{outline-offset:0;padding-inline:4px;margin-inline:-4px}
   .weigh .rows .row:has(.tag) .who,.weigh .rows .row:has(.tag) .v{align-content:start}
   .weigh .rows .row:has(.tag) .v{padding:10px 0 10px 12px}
   .weigh .rows .first:has(.tag) .s{line-height:1.15}
@@ -342,6 +343,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
   body:has(.big,.weigh,.heads) .dock .tap{width:48px}
   body:has(.weigh,.heads) .dock .pick{height:auto;min-height:54px;padding-block:9px}
   body:has(.weigh,.heads) .dock .pick b{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  body:has(.heads) .dock .pick{row-gap:4px}
   body:has(.heads) .dock .pick b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 }
 
@@ -390,7 +392,8 @@ dialog>.end,.side>.end{display:block}
 .bar{position:sticky;top:0;z-index:2;background:var(--up);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
 /* room above and below a title of several lines; one line keeps the 64 px */
 .bar h2{padding:14px 0;overflow-wrap:anywhere}
-.bar button{min-height:44px;font-weight:600;padding-left:16px;flex:none}
+/* Centre the focus ring without moving the label away from the right text edge. */
+.bar button{min-height:44px;font-weight:600;padding-inline:8px;margin-inline:8px -8px;flex:none}
 /* scrolled: a row on its way under the title fades out, so no half of it is left standing there, and an arrow says there is more */
 dialog.down{scroll-padding-top:100px}
 dialog.down>.bar::after{content:"";position:absolute;top:100%;left:0;right:0;height:48px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237d7d88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.2 5-5 5 5'/%3E%3C/svg%3E") center top 3px/20px no-repeat,linear-gradient(to top,transparent,var(--up) 50%)}
