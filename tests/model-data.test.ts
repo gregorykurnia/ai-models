@@ -32,6 +32,16 @@ test("strictly beaten share orders places ahead of raw rank and ignores blank an
   }
 });
 
+test("only the ranked evaluations used in the average are marked, including partial coverage", () => {
+  const data = source([entry(a, "Test", 1), entry(index, "Test", 7)]);
+  const profile = modelData("test", data, people)!;
+  assert.deepEqual(profile.places.filter(p => p.inAverage).map(p => p.rank), [7]);
+  assert.deepEqual(profile.average, { count: 1, score: 7 });
+  const without = modelData("test", source([entry(a, "Test", 1)]), people)!;
+  assert.equal(without.average, null);
+  assert.ok(without.places.every(p => !p.inAverage));
+});
+
 test("Index cost wins even if free, else name the widest measured run, never a missing price", () => {
   const data = source([entry(a, "Test", 1, 1), entry(b, "Test", 1, .002), entry(b, "Other", 2, 2)]);
   const model = modelData("test", data, people)!;

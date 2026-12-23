@@ -13,8 +13,8 @@ export function Writing({ voice }: { voice: NonNullable<ModelData["voice"]> }) {
     window.scrollTo(0, top);
   }
   return <div className="writes">
-    <div className="in"><h2 className="sub">How it writes</h2>
-      <p className="order">Percentiles among {voice.models} models. Closer to the line means more of it; for Slop, less.</p>
+    <div className="in"><h2 className="sub">How it writes · Percentiles</h2>
+      <p className="order">Higher numbers mean more of each trait among {voice.models} models. Dots closer to the line mean more, except for Slop.</p>
     </div>
     <ol id="writing">{voice.lines.map(({ key, label, value, low, about, deep }) => {
       if (deep && !open) return null;

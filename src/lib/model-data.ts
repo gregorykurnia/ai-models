@@ -40,7 +40,7 @@ export function modelData(slug: string, source: Source, people: PersonalityDatas
     return other.key !== model.key && other.name === model.name && other.company === model.company;
   });
   const settings: Settings[] = [], missing: string[] = [];
-  const places: (RankingTarget & { rank: number; total: number; beaten: number; distance: number })[] = [];
+  const places: (RankingTarget & { rank: number; total: number; beaten: number; distance: number; inAverage: boolean })[] = [];
   const indexCost = row?.intelligence_index_cost?.cost_usd;
   let cost = indexCost == null ? null : { name: "", value: formatCost(indexCost) };
   let mostCosts = 0, released = null, mostSettings = 0;
@@ -54,7 +54,8 @@ export function modelData(slug: string, source: Source, people: PersonalityDatas
       const ranked = rows.filter(r => r.cells[id]);
       const rank = entry.source_rank, total = ranked.length;
       const beaten = total === 1 ? 1 : ranked.filter(r => r.cells[id].entry.source_rank > rank).length / (total - 1);
-      places.push({ ...target, rank, total, beaten, distance: rank === 1 ? 0 : 1 - beaten });
+      const inAverage = aggregateDimensionIds.some(dimension => dimension === id);
+      places.push({ ...target, rank, total, beaten, distance: rank === 1 ? 0 : 1 - beaten, inAverage });
     } else missing.push(name);
 
     const kin = siblings.filter(r => r.cells[id]);

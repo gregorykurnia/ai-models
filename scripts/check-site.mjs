@@ -30,6 +30,25 @@ async function modelShot(page, state) {
   await page.screenshot({ path: join(folder, `model-${state}-${page.viewportSize().width}-light-site.png`) });
 }
 
+// Baselines alone can't detect a raised dash in larger type. Compare the ink in the light-mode row.
+async function checkDash(page) {
+  const row = page.locator(".facts dl div").filter({ hasText: "Time per task" });
+  if (!await row.locator("dd.na").count()) return;
+  const { data, info: { width, height, channels } } = await sharp(await row.screenshot()).raw().toBuffer({ resolveWithObject: true });
+  const middle = (start, end) => {
+    let first = height, last = -1;
+    for (let y = 0; y < height; y++) for (let x = start; x < end; x++) {
+      if (data[(y * width + x) * channels] < 190) {
+        first = Math.min(first, y);
+        last = y;
+      }
+    }
+    assert.ok(last >= first, "no ink found in the fact row");
+    return (first + last) / 2;
+  };
+  assert.ok(Math.abs(middle(0, width - 24) - middle(width - 24, width)) <= 2, "dash sits above or below its label");
+}
+
 /** Follows a link to another page and waits for its title to have the focus. */
 const landed = (page, title) => page.waitForFunction(title => document.activeElement?.tagName === "H1" && document.activeElement.textContent === title, title);
 
@@ -237,14 +256,18 @@ const CHECKS = {
     } : {},
     "facts, every source rank and all styles arrive without scripts": async open => {
       const page = await open("/models/claude-opus-5-6-max", LAPTOP, 200, { javaScriptEnabled: false });
-      assert.deepEqual(await page.locator(".facts dt").allTextContents(), ["Cost per task", "Time per task", "First answer after", "Average rank"]);
+      await checkDash(page);
       const { require: load } = await import("tsx/cjs/api");
       const { getMasterDataset } = load("../src/lib/data.ts", import.meta.url);
       const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
       const { rows, evaluations } = await getMasterDataset();
       const model = buildCatalogue(rows, []).bySlug.get("claude-opus-5-6-max");
       const { cells, speed, intelligence_index_cost } = rows.find(r => r.identity_key === model.key);
-      const { averageMasterRank } = load("../src/lib/master.ts", import.meta.url);
+      const { aggregateDimensionIds, averageMasterRank } = load("../src/lib/master.ts", import.meta.url);
+      const included = aggregateDimensionIds.filter(id => cells[id]);
+      assert.deepEqual(await page.locator(".facts dt").allTextContents(), [
+        "Cost per task", "Time per task", "First answer after", `Average rank (${included.length} evaluations)`,
+      ]);
       const { formatCost } = load("../src/lib/score-format.ts", import.meta.url);
       assert.deepEqual(await page.locator(".facts dd").allTextContents(), [
         formatCost(intelligence_index_cost.cost_usd),
@@ -255,6 +278,11 @@ const CHECKS = {
       const ranks = await page.locator(".places > ol li").evaluateAll(items => items.map(li => [li.querySelector("a").pathname, Number(li.querySelector(".n").textContent)]));
       assert.deepEqual(ranks.sort(), evaluations.filter(e => cells[e.id]).map(e =>
         [e.slug === "intelligence-index" ? "/" : "/leaderboards/" + e.slug, cells[e.id].entry.source_rank]).sort());
+      const marked = await page.locator('.places a[aria-describedby="in-average"]').evaluateAll(links =>
+        links.map(link => [link.pathname, link.nextElementSibling?.textContent]));
+      assert.deepEqual(marked.sort(), evaluations.filter(e => included.includes(e.id)).map(e =>
+        [e.slug === "intelligence-index" ? "/" : "/leaderboards/" + e.slug, "*"]).sort());
+      assert.match(await page.locator(".writes h2").textContent(), /Percentiles/);
       assert.equal(await page.locator(".writes li").count(), 8);
     },
     "Back and settings follow the ranking across models, Search opens it, reload forgets it": async open => {
@@ -267,6 +295,10 @@ const CHECKS = {
       assert.equal(await page.locator(".dock b").textContent(), "Terminal-Bench 4.1");
       await page.locator(".sets").evaluate(el => el.scrollIntoView({ block: "center" }));
       await modelShot(page, "opus-terminal");
+      // The step and the name use different backgrounds. Their bottom hairlines must join without a pale pixel.
+      const edge = await box(page.locator(".writes .way > i").nth(-2));
+      const line = await page.screenshot({ clip: { x: Math.round(edge.right) - 2, y: Math.round(edge.bottom) - 1, width: 4, height: 1 } });
+      assert.ok((await sharp(line).stats()).channels.every(c => c.max - c.min <= 2), "gap in the style divider");
       assert.ok(requested.every(url => new URL(url).pathname === "/models/claude-opus-5-6-max"));
       await page.locator(".sets a").first().click();
       await page.waitForURL(url => !url.pathname.endsWith("-max"));
@@ -281,6 +313,7 @@ const CHECKS = {
       assert.equal(await page.locator(".sets caption").textContent(), "Other settings in Intelligence Index");
       await page.evaluate(() => scrollTo(0, 0));
       await modelShot(page, "opus-reload");
+      await checkDash(page);
     },
     "toggle traits without scrolling, facts at 1120, dock and open menu clear the last line": async open => {
       for (const viewport of [PHONE, { width: 844, height: 390 }, { width: 1119, height: 800 }, { width: 1120, height: 800 }]) {
@@ -307,6 +340,12 @@ const CHECKS = {
         assert.ok((await box(page.locator(".foot p"))).bottom <= bar.top);
         await page.locator(".dock button", { hasText: "Menu" }).click();
         const sheet = page.locator("dialog[open]");
+        assert.equal(await sheet.evaluate(el => el.scrollTop), 0);
+        assert.equal(await sheet.locator("a").first().textContent(), "Rankings");
+        if (viewport.height === 390) {
+          await page.locator("dialog[open].more").waitFor();
+          await modelShot(page, "opus-menu-start");
+        }
         await sheet.evaluate(el => { el.scrollTop = el.scrollHeight; });
         if (viewport.width < 720) assert.equal(await page.locator(".dock").isVisible(), false);
         else assert.ok((await box(sheet)).bottom <= bar.top);
