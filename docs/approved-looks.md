@@ -39,7 +39,7 @@
 - A field you are typing in has a red outline, in every sheet. Only one with a red sentence under it has something wrong.
 - On a saved comparison a short message can lie over a row of the ranking for about 3 seconds, such as "It couldn’t be saved for everyone…".
 - A name longer than its field shows its end when the save sheet opens, so it can start mid-word: the cursor is at the end, ready to type. The page's title behind the sheet has it whole.
-- In the save sheet a category longer than its field is cut with "…" before the arrow. The saved comparison's page has it whole.
+- In the save sheet and a comparison's options sheet, a category longer than its field is cut with "…" before the arrow. The saved comparison's page has it whole.
 - A close-up cut out of a bigger picture, often beside others on a bright pink ground, can cut through text and rows at its own edges.
 - A saved comparison can have two grey strips under its title, each with one sentence and one action: whose change yours clashed with (also after a reload), and that yours is only in this browser or couldn’t be shared. An old list that can’t be read adds a third.
 - In a comparison's options, “Saved in …” under the category is grey, and a category that couldn’t be changed says so in red.
@@ -50,3 +50,4 @@
 - In Saved, every action in the options sheet ends with a thin rule, including Delete at the bottom.
 - Saved descriptions use Hanken Grotesk. The small space after the f in “for”, “full” and “from” matches the prototype.
 - On a phone, a row partway through scrolling can pass behind the Saved bar. The last row and footer clear it at the end.
+- In Saved, a category name that takes two or three lines has its count and arrow at the right edge. The bar at the bottom still cuts that name with "…".

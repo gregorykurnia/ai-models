@@ -1593,6 +1593,18 @@ CHECKS.category = {
     for await (const chunk of await (await file).createReadStream()) chunks.push(chunk);
     assert.equal(JSON.parse(Buffer.concat(chunks)).category_name, today);
 
+    const there = page.url();
+    await visitList(page, "?category=" + category.id);
+    for (const [width, height] of [[320, 640], [390, 844], [760, 1000], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      const label = page.locator(".group h2 span:first-child");
+      assert.equal(await label.innerText(), today);
+      assert.ok(await label.evaluate(el => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1), `the whole category name shows at ${width}`);
+      await noSideways(page);
+      await shot(page, `renamed-list-${width}`);
+    }
+    await page.goto(there);
+
     assert.ok((await page.request.delete(`${categoriesAt}/${category.id}`)).ok());
     await page.reload();
     await page.setViewportSize(desktop);
@@ -1609,6 +1621,8 @@ CHECKS.category = {
     assert.equal(after.category_id, null);
     await shot(page, "pick-after-delete-1440");
     await page.setViewportSize(phone);
+    const left = loc => loc.evaluate(el => { const text = document.createRange(); text.selectNodeContents(el); return text.getBoundingClientRect().left; });
+    assert.ok(Math.abs(await left(page.locator(".rows .note em")) - await left(page.locator(".rows").locator("xpath=preceding::h1[1]"))) < 1, "the note starts where the title does");
     await shot(page, "pick-after-delete-390");
   },
   ...Object.fromEntries(["shared", "browser", "newer"].map(kind => [`a move from the list reaches an edit left open: ${kind}`, async page => {
