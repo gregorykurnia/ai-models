@@ -16,7 +16,8 @@ before(async () => {
   const { default: localHost } = await import("../scripts/local-host.cjs");
   localHost.assertLocalEmulator(process.env);
   ({ browser, blocked } = await (await import("../scripts/browser.mjs")).openBrowser() as { browser: Browser; blocked: string[] });
-  const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";`, resolveDir: process.cwd(), loader: "ts" },
+  const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";
+    export { readBrowserCopies } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
     bundle: true, write: false, format: "iife", globalName: "atlas", platform: "browser", target: "es2022" });
   script = `${built.outputFiles[0].text}; window.atlas = atlas; window.flows = atlas.createComparisonFlows();`;
 });
@@ -99,6 +100,44 @@ test("a comparison read while it is saved again and again is always whole", { sk
   await saves;
   seen.delete("503 "); // Three saves in a row can still outrun it. It then says so.
   assert.deepEqual([...seen], [`200 ${comparison.entries.length}`]);
+});
+
+test("a lost reply and closing before a reply leave one shared comparison on reload", { skip }, async () => {
+  const context = await browser.newContext(), page = await open(context);
+  try {
+    const comparison = build(draft("Lost reply")), { id } = comparison.task;
+    await run(page, `
+      const send = window.fetch;
+      window.fetch = async (...args) => {
+        const response = await send(...args);
+        if (args[1]?.method === "POST" && response.ok) throw new Error("Reply lost");
+        return response;
+      };`);
+    assert.equal((await create(page, comparison)).status, "shared");
+    await reload(page);
+    assert.equal((await load(page, id)).place, "shared");
+    // Stop after the route commits but before the editor can remove its browser copy.
+    await run(page, `
+      const send = window.fetch;
+      await new Promise((resolve, reject) => {
+        window.fetch = async (...args) => {
+          const response = await send(...args);
+          if (args[1]?.method !== "POST") return response;
+          if (response.ok) resolve(); else reject(new Error("Save failed"));
+          return new Promise(() => {});
+        };
+        const next = structuredClone(window.current.comparison);
+        next.task.title = "Closed";
+        flows.save(window.current, next).then(reject, reject);
+      });`);
+    await page.close();
+    const again = await open(context);
+    const restored = await load(again, id);
+    assert.deepEqual([restored.title, restored.place], ["Closed", "shared"]);
+    assert.equal(await run(again, "return (await atlas.readBrowserCopies()).copies.length"), 0);
+    assert.equal((await rename(again, "Next edit")).status, "shared");
+    assert.equal((await (await read(id)).json()).task.title, "Next edit");
+  } finally { await context.close(); }
 });
 
 test("on two devices, a pick and an edit of one version: the second is kept as its own comparison", { skip }, async () => {

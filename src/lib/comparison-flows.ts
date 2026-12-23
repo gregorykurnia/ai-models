@@ -55,7 +55,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   const followed = new Map<string, { content: string; result: SaveResult & { open: OpenComparison }; oneField: boolean }>();
   let saidDamaged = false;
 
-  const stepKey = (id: string, open: OpenComparison | null) => `${id} ${open ? versionOf(open.comparison) : ""}`;
+  // A category move advances its revision even if the server clock repeats the editor's timestamp.
+  const stepKey = (id: string, open: OpenComparison | null) => `${id} ${open ? versionOf(open.comparison) : ""} ${open?.comparison.category_revision ?? 0}`;
   function catchUp(id: string, open: OpenComparison | null) {
     let oneField = true, step = followed.get(stepKey(id, open));
     while (step) {
@@ -116,6 +117,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         const found = versionOf(stored), revision = stored.category_revision ?? 0;
         if (found === version) {
           unanswered.delete(id);
+          // Two editors can stamp different changes in the same millisecond.
+          if (comparisonContent(stored) !== comparisonContent(next)) return { kind: "changed", reason: CHANGED };
           return { kind: "shared", comparison: { ...next, category_revision: revision, category_name: stored.category_name ?? null } };
         }
         if (conflict && !again && found !== expected && isOwn(found)) {
@@ -212,6 +215,11 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   }
 
   return {
+    /** Only carry a confirmed change from this tab, never a version fetched along with someone else's edit. */
+    follows(given: OpenComparison, next: OpenComparison) {
+      return followed.get(stepKey(given.comparison.task.id, given))?.result.open === next;
+    },
+
     /**
      * Saves what `buildComparison` made. `given` is the comparison the form was opened with, or null for a new one.
      * `onlyBrowser` ("Keep in this browser") makes no request of any kind.
@@ -223,8 +231,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       const result = inTurn(id, async () => {
         const done = followed.get(from);
         // Pressed again after it was done. One that reached only this browser is tried again.
-        if (done && done.content === content && !done.oneField && (done.result.status !== "browser-only" || onlyBrowser)) return done.result;
         const { open, oneField } = catchUp(id, given);
+        if (done && done.result.open === open && done.content === content && !done.oneField && (done.result.status !== "browser-only" || onlyBrowser)) return done.result;
         let next = wanted;
         if (open && open !== given) {
           const { task } = open.comparison, before = given?.comparison.task.implementor_model_id ?? null;

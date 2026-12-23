@@ -33,7 +33,7 @@ export function remember(from: string, result: SaveResult, onlyBrowser = false) 
 /** Tells an edit left open about a change made on the comparison's own page. */
 export function carry(open: OpenComparison) {
   const { id } = open.comparison.task, session = sessions.get(id);
-  if (session) sessions.set(id, carryChange(session, open));
+  if (session?.given && flows.follows(session.given, open)) sessions.set(id, carryChange(session, open));
 }
 export function forget(id: string) { for (const map of [opened, orders, sessions, notes]) map.delete(id); }
 

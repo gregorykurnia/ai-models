@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
+import { carry, flows as pageFlows, sessions } from "../src/atlas/saved-memory";
 import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "../src/lib/browser-suitability-tasks";
 import { draftOf, withPick } from "../src/lib/comparison-draft";
 import type { OpenComparison } from "../src/lib/comparison-flows";
@@ -155,6 +156,15 @@ test("two tabs saving the same version at the same moment: one wins, the other i
   assert.deepEqual(new Set([server.get(id)!.task.title, browser.all()[0].task.title.replace(" (browser copy)", "")]), new Set(["A", "B"]));
 });
 
+test("a 409 with the same millisecond but different content is not a receipt", async () => {
+  const { open, id } = await shared(), now = () => Date.parse(open.comparison.task.updated_at) + 1;
+  await tab(server, { now }).save(open, edit(open, "Theirs"));
+  const mine = await tab(server, { now }).save(open, edit(open, "Mine"));
+  assert.equal(mine.status, "kept-as-copy");
+  assert.equal(server.get(id)?.task.title, "Theirs");
+  assert.equal(browser.get(mine.open!.comparison.task.id)?.task.title, "Mine (browser copy)");
+});
+
 test("a copy another tab saves before the server's yes stays", async () => {
   const wanted = build(draft()), { id } = wanted.task, newer = at({ ...wanted, task: { ...wanted.task, title: "Newer" } }, "2030-01-01T00:00:00.000Z");
   server.after = method => { if (method === "POST") browser.put(newer); };
@@ -243,6 +253,15 @@ test("a second save with other text waits its turn and follows the first", async
   const flows = tab(server), form = draft();
   const [, last] = await Promise.all([flows.save(null, build(form)), flows.save(null, build({ ...form, title: "Corrected" }))]);
   assert.deepEqual([last.status, server.rows.size, server.get(form.id)?.task.title, browser.all().length], ["shared", 1, "Corrected", 0]);
+});
+
+test("returning to the first title after a second save from the same form writes it again", async () => {
+  const { flows, open, id } = await shared();
+  for (const title of ["A", "B", "A"]) {
+    const saved = await flows.save(open, edit(open, title));
+    assert.equal(saved.status, "shared");
+    assert.equal(server.get(id)?.task.title, title);
+  }
 });
 
 test("two picks at once end on the last, and one made while saving loses neither", async () => {
@@ -348,6 +367,16 @@ test("a pick stays a draft's, saves at once on a shared one, and stays here on a
 });
 
 const work = { id: "work", name: "Work" };
+test("a category move stamped in the original millisecond cannot point back to itself", async () => {
+  const { flows, open, id } = await shared();
+  // The category route uses the server clock, which can match the editor's previous timestamp.
+  server.after = method => { if (method === "PATCH") server.put(at(server.get(id)!, open.shared!)); };
+  const moved = (await flows.setCategory(open, work)).open!;
+  assert.equal(flows.follows(open, moved), true);
+  assert.equal(flows.follows(moved, moved), false);
+  assert.equal((await flows.setPick(moved, first)).status, "shared");
+});
+
 test("a category is changed where the comparison is, and an edit or pick that started before keeps it", async () => {
   const { flows, open, id } = await shared(), form = edit(open, "Renamed");
   const [moved, picked] = await Promise.all([flows.setCategory(open, work), flows.setPick(open, first)]);
@@ -371,6 +400,23 @@ test("moving a comparison someone else edited keeps their edit, and this tab's o
   assert.deepEqual([moved.status, moved.open?.comparison.task.title, server.get(id)?.category_id], ["shared", "Theirs", "work"]);
   assert.equal((await flows.save(open, edit(open, "Mine"))).status, "kept-as-copy");
   assert.equal(server.get(id)?.task.title, "Theirs");
+});
+
+test("a move that brings back someone else's title cannot advance a parked edit", async t => {
+  const { open, id } = await shared();
+  t.mock.method(globalThis, "fetch", server.fetch);
+  const draft = { ...draftOf(open.comparison), request: "A different job" };
+  sessions.set(id, { given: open, draft, fields: {}, order: { sort: "score", full: false } });
+  try {
+    const picked = (await pageFlows.setPick(open, first)).open!;
+    carry(picked);
+    assert.equal(sessions.get(id)?.draft.pick, first);
+    await tab(server).save(picked, edit(picked, "Theirs"));
+    carry((await pageFlows.setCategory(picked, work)).open!);
+    const parked = sessions.get(id)!;
+    assert.equal((await pageFlows.save(parked.given, build(parked.draft))).status, "kept-as-copy");
+    assert.equal(server.get(id)?.task.title, "Theirs");
+  } finally { sessions.delete(id); }
 });
 
 test("a category that couldn't be saved is never shown as saved, and a lost yes is found", async () => {

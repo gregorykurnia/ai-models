@@ -466,7 +466,11 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 | 3.3 | **Compare page** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 | 3.4a | **Save sheet, one saved comparison and its edit page** [look] | Opus 5.6 High | Screen rotation; writes saved data | 23 Dec 2026 |
 | 3.4b | **Its options, delete question and every message** [look] | Opus 5.6 High | Split from 3.4a, same pick | 23 Dec 2026 |
-| 3.4c | **Crossed review of the save code** [no look] | GPT-6.3 Astra High | Opus built 3.1, 3.4a and 3.4b, and does R3 | |
+| 3.4c | **Crossed review of the save code** [no look] | GPT-6.3 Astra High | Opus built 3.1, 3.4a and 3.4b, and does R3 | 23 Dec 2026 |
+| 3.F1 | **Protect unseen shared edits after reload and restore** [look] Follow the reload decision in `redesign/reviews/phase-3-save-review.md`. Cover `comparison-flows.ts`, `saved-sharing.ts` and the saved page. Done when tests of reload, offline open, restored backup and same-time different titles keep both edits through open, save, share one, share all and retry. Genuine leftovers still clear. On the emulator the existing clash strip opens the other version. | Opus 5.6 High | Two stores, risk of overwriting work | |
+| 3.F2 | **Avoid a duplicate when a tab closes after saving** [no look] In `comparison-flows.ts` and browser storage, handle a different local edit already under the original id. Done when an emulator test closes the saving tab after POST commits but before its reply, then reopens and retries. Each edit in 3.F2 of `redesign/reviews/phase-3-save-review.md` survives exactly once, also when the reply is lost or cleanup fails. | Opus 5.6 High | Crash recovery across two stores | |
+| 3.F3 | **Delete only the versions shown** [look] In `comparison-flows.ts`, `browser-suitability-tasks.ts` and the delete question, protect an unseen browser edit even if older and detect changes during deletion. Done when both 3.F3 cases in `redesign/reviews/phase-3-save-review.md` pass on the emulator. The other edit opens after reload, the message says what remains, and repeating a confirmed delete stays safe. | Opus 5.6 High | Risk of deleting unseen work | |
+| 3.F4 | **Keep late category replies with the action that asked** [no look] In `saved-memory.ts`, `save-sheet.tsx` and the comparison flows, cover category lookup and creation while saving. Done when tests delay those requests as in 3.F4 of `redesign/reviews/phase-3-save-review.md`. Share followed by Delete leaves nothing published after reload, a new draft keeps its own category, and retry never creates two categories. | Opus 5.6 High | Overlapping writes and deletion | |
 | 3.5 | **Saved list** [look] | GPT-6.3 Astra High | Screen rotation | |
 | 3.6 | **Phase 3 check run on the emulator** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
 | R3 | **Phase 3 review** | Opus 5.6 High | Mostly GPT-built | |
@@ -631,8 +635,7 @@ Flows take the API and browser store as arguments, for testing. Each returns wha
 
 ### Brief 3.4c: Crossed review of the save code
 
-From 3.4b: a browser edit doesn't store which shared version it started from. After a reload, "Share them now" can replace a change someone else shared
-in between, if that change is older than the edit. In the tab that made the edit it becomes a copy. Decide what the page should say or do.
+Findings and reload decision for R3: [save review](reviews/phase-3-save-review.md). Fixes continue at 3.F5 after the four rows above.
 
 Read the code and tests of 3.1, 3.4a and 3.4b, and the four exceptions, before any commit message. Hunt for a comparison lost, doubled, overwritten or wrongly shown as saved: overlapping saves, late and
 lost replies, retries, a page closed right after saving. Fix what's quick; the rest become rows `3.F1`… here, and R3 carries on the numbering.
