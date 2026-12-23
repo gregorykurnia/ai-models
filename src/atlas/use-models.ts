@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Choice, CompareData } from "@/lib/compare";
 
 // Like the last ranking, this lives only until the tab reloads.
 let loaded: CompareData | undefined;
 
 async function load(signal: AbortSignal): Promise<CompareData> {
-  if (loaded) return loaded;
   const response = await fetch("/compare/data", { signal });
   if (!response.ok) throw new Error("Models unavailable");
   const value: CompareData = await response.json();
@@ -25,14 +24,19 @@ function whole({ planner: { evaluations, entries, availableSnapshotIds } }: Comp
 }
 
 /** Today's models, for old browser copies that were saved without costs. */
-export const currentCandidates = async () => (await load(AbortSignal.timeout(30_000))).planner.candidates;
+export const currentCandidates = async () => (loaded ?? await load(AbortSignal.timeout(30_000))).planner.candidates;
 
 /** Every model that can be compared, with its ranks. */
 export function useModels(choices: Choice[]) {
-  const [data, setData] = useState<CompareData | undefined>(loaded);
+  const [models, setData] = useState(loaded);
+  // A later page in this tab can offer an evaluation the cached ranks don't cover.
+  // Withhold them on that very render, before the effect starts a fresh download.
+  const data = useMemo(() => models && whole(models, choices) ? models : undefined, [models, choices]);
   const [failed, fail] = useState(false), [attempt, tryAgain] = useState(0);
   useEffect(() => {
-    if (loaded) return;
+    if (data) return;
+    if (loaded === models) loaded = undefined;
+    fail(false);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30_000);
     let current = true;
@@ -41,6 +45,6 @@ export function useModels(choices: Choice[]) {
       if (current) setData(loaded = value);
     }).catch(() => { if (current) fail(true); }).finally(() => clearTimeout(timer));
     return () => { current = false; controller.abort(); clearTimeout(timer); };
-  }, [attempt, choices]);
+  }, [attempt, choices, data, models]);
   return { data, failed, retry: () => { fail(false); tryAgain(n => n + 1); } };
 }

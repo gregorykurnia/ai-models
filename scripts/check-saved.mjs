@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { openBrowser } from "./browser.mjs";
 import { prepareCompare } from "./compare-states.mjs";
+import { WIDTHS } from "./shoot.mjs";
 import localHost from "./local-host.cjs";
 
 const site = process.env.BASE_URL;
@@ -18,6 +19,19 @@ const shot = async (page, name) => {
   await page.mouse.move(0, 0);
   await page.screenshot({ path: `${folders.get(page)}/${name}${values.webkit ? "-webkit" : ""}.png` });
 };
+async function views(page, name) {
+  for (const size of WIDTHS) {
+    const [width, height] = size.split("x").map(Number);
+    await page.setViewportSize({ width, height });
+    for (const colorScheme of ["light", "dark"]) {
+      await page.emulateMedia({ colorScheme });
+      await noSideways(page);
+      await shot(page, `${name}-${width}-${colorScheme}`);
+    }
+  }
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.setViewportSize(phone);
+}
 /** Ready once it asks for its models. Not when the network is quiet: from the second visit on, Chromium refreshes its own copy too, which takes 30 seconds to end. */
 const open = (page, suffix = "") => Promise.all([page.waitForRequest("**/compare/data"), page.goto(new URL("/compare" + suffix, site).href)]);
 const box = loc => loc.evaluate(el => {
@@ -123,6 +137,45 @@ const noSideways = async page => assert.ok(await page.evaluate(() => document.do
 
 const CHECKS = {
   compare: {
+    "3.F6 Back keeps the sheet category, including No category, over the link": async page => {
+      const [a, b] = await (await page.request.get(categoriesAt)).json();
+      await startSave(page, "?category=" + a.id);
+      const category = field(page, "category");
+      assert.equal(await category.inputValue(), a.id);
+      for (const choice of [b.id, ""]) {
+        await category.selectOption(choice);
+        await close(page);
+        await page.locator(".rows .first b button").click();
+        await sheet(page).getByText("See all its ranks").click();
+        await page.waitForURL("**/models/*");
+        await page.goBack();
+        await button(page, "Save").click();
+        await category.locator(`option[value="${b.id}"]`).waitFor({ state: "attached" });
+        assert.equal(await category.inputValue(), choice);
+      }
+    },
+    "3.F6 Compare refreshes models for an evaluation published since opening Saved": async page => {
+      await page.setViewportSize(desktop);
+      // The first server page and its ranks predate Terminal-Bench. Navigate within the tab
+      // so Compare gets today's choices but still has yesterday's in-memory model list.
+      const data = await (await page.request.get(new URL("/compare/data", site).href)).json();
+      const { id } = data.planner.evaluations.find(e => e.id.startsWith("terminal-bench"));
+      const oldData = JSON.stringify(data).replaceAll(id, "retired");
+      await page.route("**/saved/sample-0", async route => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: (await response.text()).replaceAll(id, "retired") });
+      });
+      let calls = 0;
+      await page.route("**/compare/data", route => ++calls === 1 ? route.fulfill({ contentType: "application/json", body: oldData }) : route.continue());
+      await page.goto(new URL("/saved/sample-0", site).href);
+      await page.locator(".rows .row").first().waitFor();
+      await page.waitForLoadState("networkidle");
+      assert.equal(calls, 1);
+      await page.locator(".site a[href='/compare']").click();
+      await prepareCompare(page, "live");
+      assert.equal(calls, 2);
+      await page.locator(".rows .first .s").waitFor();
+    },
     "leaving a slow request cannot replace the next visit's results": async page => {
       let release, calls = 0;
       const delayed = new Promise(resolve => { release = resolve; });
@@ -343,6 +396,7 @@ const CHECKS = {
       }, {
         button: false, opacity: "1", fill: "none", aligned: true, space: true, explainsScore: true, explainsSymbols: true,
       }, JSON.stringify(alignment));
+      await views(page, "picked");
       await best.click();
       const link = dialog.locator("tbody a").last(), href = await link.getAttribute("href");
       assert.match(href, /^\/leaderboards\//);
@@ -1233,6 +1287,62 @@ const publish = async (page, data) => {
 };
 
 CHECKS.list = {
+  "3.F6 Saved distinguishes an unshared edit from a browser-only comparison": async page => {
+    const edit = await stored(page, "sample-40"), local = await example(page, "Private");
+    edit.task.title = "Revised here";
+    edit.task.updated_at = new Date(Date.parse(edit.task.updated_at) + 1000).toISOString();
+    const shared = (await (await page.request.get(tasks)).json()).filter(row => row.task.id === edit.task.id);
+    await page.route(tasks, route => route.fulfill({ json: shared }));
+    await seedLocal(page, [edit, local]);
+    await visitList(page);
+    assert.equal(await rowOf(page, edit.task.id).locator(".only").innerText(), "Changes only in this browser");
+    assert.match(await page.locator(".strip").first().innerText(), /2 unshared versions/);
+    assert.equal(await rowOf(page, local.task.id).locator(".only").innerText(), "Only in this browser");
+    await views(page, "versions");
+    await seedLocal(page, [edit]);
+    await visitList(page);
+    await strip(page, "Everyone else still sees the shared version").waitFor();
+    await shot(page, "edit-only-390");
+    await page.route(tasks, down);
+    await visitList(page);
+    assert.equal(await rowOf(page, edit.task.id).locator(".only").innerText(), "Saved in this browser");
+    await shot(page, "offline-edit-390");
+  },
+  "3.F6 import identifies a bad file, unavailable models and full browser storage, then retries": async page => {
+    const copy = await example(page, "Import-retry");
+    await page.route(tasks, route => route.fulfill({ json: [] }));
+    await visitList(page);
+    const restore = async (text, reason, name) => {
+      await page.locator('input[type=file]').setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: Buffer.from(text) });
+      const message = strip(page, /couldn’t be imported|was imported/);
+      await message.waitFor();
+      const result = await message.innerText();
+      if (name) await shootStrips(page, "import-" + name);
+      await button(message, "Dismiss").click();
+      assert.match(result, reason);
+    };
+    const good = JSON.stringify(copy);
+    await restore("{broken", /file/, "file");
+    await page.route("**/compare/data", down);
+    await restore(good, /today’s models/, "models");
+    await page.unroute("**/compare/data");
+    await page.evaluate(() => {
+      const transaction = IDBDatabase.prototype.transaction;
+      IDBDatabase.prototype.transaction = function (...args) {
+        if (args[1] === "readwrite") {
+          window.writeBlocked = true;
+          throw new DOMException("Full", "QuotaExceededError");
+        }
+        return transaction.apply(this, args);
+      };
+    });
+    await restore(good, /browser storage/, "storage");
+    assert.equal(await page.evaluate(() => window.writeBlocked), true);
+    await page.reload();
+    await page.getByText(/^Nothing saved yet/).waitFor();
+    await restore(good, /was imported/);
+    await rowOf(page, copy.task.id).waitFor();
+  },
   "first and last options, category editor and footer clear the pinned controls": async page => {
     const data = await (await page.request.get(new URL("/api/suitability/categories", site).href)).json();
     await page.route("**/api/suitability/categories", route => route.fulfill({ json: [...data, ...Array.from({ length: 22 }, (_, i) =>
@@ -1396,6 +1506,7 @@ CHECKS.list = {
       if (width < 1120) await close(page);
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       const last = await box(page.locator(".keep").last());
+      await shot(page, "long-end-" + width);
       if (width < 1120) assert.ok(last.bottom <= (await box(page.locator(".dock"))).top);
       else assert.ok(last.right <= (await box(page.locator(".side"))).left);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

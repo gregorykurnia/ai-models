@@ -3,7 +3,7 @@ import test from "node:test";
 import { createComparisonFlows } from "../src/lib/comparison-flows";
 import { createComparisonApi } from "../src/lib/comparison-api";
 import { summarizeComparison } from "../src/lib/comparison-draft";
-import { addRankedCounts, createSavedSharing, mergeSaved } from "../src/lib/saved-sharing";
+import { addRankedCounts, createSavedSharing, BackupImportError, mergeSaved } from "../src/lib/saved-sharing";
 import { readSavedTaskSummaries, type SavedComparison } from "../src/lib/suitability-storage";
 import { withoutDeletedMarker } from "../src/lib/suitability-task-deletion";
 import { removeBrowserCopy } from "../src/lib/browser-suitability-tasks";
@@ -128,10 +128,10 @@ test("bad JSON, shape, blank, duplicate, missing inputs, empty cohort or older b
   const { db, importBackup } = setup();
   const copy = recording("equal").backup;
   const restore = (value: unknown) => importBackup(JSON.stringify(value), recorded.candidates);
-  await assert.rejects(importBackup("{", []));
+  await assert.rejects(importBackup("{", []), BackupImportError);
   for (const bad of [{}, { ...copy, task: { ...copy.task, title: " " } }, { ...copy, candidates: [...copy.candidates,copy.candidates[0]] },
     { ...copy, availableSnapshotIds: [] }, { ...copy, candidates: copy.candidates.slice(1) },
-    { ...copy, entries: copy.entries.filter(e => e.evaluation_id !== copy.task.evaluation_weights[0].evaluation_id) }]) await assert.rejects(restore(bad));
+    { ...copy, entries: copy.entries.filter(e => e.evaluation_id !== copy.task.evaluation_weights[0].evaluation_id) }]) await assert.rejects(restore(bad), BackupImportError);
   db.put(version(copy, later));
   await assert.rejects(restore(copy), /newer/);
   assert.equal(db.writes, 0);

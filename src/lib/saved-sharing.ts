@@ -76,6 +76,8 @@ const reason = (error: unknown) => error instanceof Error ? error.message : "Sha
 const sameContent = (left: SavedComparison, right: SavedComparison) => comparisonContent(left) === comparisonContent(right);
 const changed = "The browser copy changed in another tab.";
 
+export class BackupImportError extends Error {}
+
 /**
  * `startedFrom` says whether a copy was made from this shared version, which only the tab that made it knows
  * (`flows.startedFrom`). Any other copy that differs from the shared one is shared as a comparison of its own.
@@ -84,20 +86,25 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
   api?: ShareApi; browser?: typeof browserStore; startedFrom?: (copy: SavedComparison, shared: SavedComparison) => boolean;
 } = {}) {
   async function importBackup(text: string, current: PlannerData["candidates"], categories?: Category[]) {
-    const copy = withCostsAndIdentity(withoutDeletedMarker(savedComparisonSchema.parse(JSON.parse(text))), current);
-    validate(copy);
+    let copy: SavedComparison;
+    try {
+      copy = withCostsAndIdentity(withoutDeletedMarker(savedComparisonSchema.parse(JSON.parse(text))), current);
+      validate(copy);
+    } catch (cause) {
+      throw new BackupImportError("This backup couldn’t be imported. Check the file and try again.", { cause });
+    }
     const result = categories ? matchCategory(copy, categories) : { comparison: copy, categoryDropped: false };
     const { copy: existing } = await browser.read(copy.task.id);
     const expected = existing?.task.updated_at ?? null;
-    if (expected && Date.parse(expected) > Date.parse(copy.task.updated_at)) throw new Error("A newer copy is already saved in this browser.");
+    if (expected && Date.parse(expected) > Date.parse(copy.task.updated_at)) throw new BackupImportError("A newer copy is already saved in this browser.");
     if (existing && !sameContent(existing, result.comparison)) {
       // An edit nobody else has may be in the way, so both stay. The same backup again adds nothing.
       const separate = asOwnCopy(result.comparison), { copies } = await browser.list(() => {});
       const already = copies.find(item => sameContent(item, separate));
-      if (!already && await browser.replace(separate, null) !== "saved") throw new Error(changed);
+      if (!already && await browser.replace(separate, null) !== "saved") throw new BackupImportError(changed);
       return { ...result, comparison: already ?? separate };
     }
-    if (await browser.replace(result.comparison, expected) !== "saved") throw new Error(changed);
+    if (await browser.replace(result.comparison, expected) !== "saved") throw new BackupImportError(changed);
     return result;
   }
 

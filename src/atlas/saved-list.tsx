@@ -10,7 +10,7 @@ import type { OpenComparison } from "@/lib/comparison-flows";
 import { modelName } from "@/lib/model-names";
 import { createSavedLibrary, withTodaysCategory } from "@/lib/saved-categories";
 import type { SavedItem } from "@/lib/saved-order";
-import { createSavedSharing } from "@/lib/saved-sharing";
+import { BackupImportError, createSavedSharing } from "@/lib/saved-sharing";
 import { formatCost } from "@/lib/score-format";
 import { UNCATEGORIZED_LAYOUT_ID as none } from "@/lib/suitability-layout";
 import { downloadBackup, downloadOldList } from "./backup";
@@ -42,7 +42,7 @@ async function load() {
   return { library, down: !shared, unread: !local, old: local?.oldListDamaged, damaged };
 }
 
-function Comparison({ item, options }: { item: SavedItem; options: () => void }) {
+function Comparison({ item, offline, options }: { item: SavedItem; offline: boolean; options: () => void }) {
   const { task, preview, ranked_evaluations: ranked } = item.summary;
   const model = preview && modelName(preview.model), total = task.evaluation_weights.length;
   return <li className="keep">
@@ -51,7 +51,8 @@ function Comparison({ item, options }: { item: SavedItem; options: () => void })
         position = { href: location.href, y: scrollY };
       }}>{task.title || "Untitled comparison"}</Link></b>
         <p>{task.request}</p>
-        {!item.shared && <span className="only">{item.localComparison?.shared_deleted_at ? "Deleted from the shared list, kept in this browser" : "Only in this browser"}</span>}
+        {!item.shared && <span className="only">{item.localComparison?.shared_deleted_at ? "Deleted from the shared list, kept in this browser" :
+          offline ? "Saved in this browser" : item.hasShared ? "Changes only in this browser" : "Only in this browser"}</span>}
       </div>
       <div className="mod">{model && preview ? <>{model.name} <i>{model.setting}</i>
         <small>{preview.model_id === task.implementor_model_id ? "Your pick" : "Best match"}{ranked !== undefined && ranked < total && `, ranked in ${ranked} of ${total}`}</small></> : "–"}</div>
@@ -97,14 +98,18 @@ export function SavedList() {
   const chosen = choices.find(c => c.id === category);
   const groups = !query.trim() ? all : library?.order.groups(query).groups ?? [];
   const shown = groups.filter(g => g.tasks.length && (!chosen || (g.id ?? none) === chosen.id));
-  const local = rows.filter(row => !row.shared && !row.localComparison?.shared_deleted_at).length;
+  const unshared = rows.filter(row => !row.shared && !row.localComparison?.shared_deleted_at);
+  const local = unshared.length;
+  const shareMessage = unshared.some(row => row.hasShared)
+    ? local === 1 ? "Your changes are only in this browser. Everyone else still sees the shared version." : `This browser has ${local} unshared versions. Share them to open them on your other devices.`
+    : local === 1 ? "One comparison is only in this browser. Share it to open it on your other devices." : `${local} comparisons are only in this browser. Share them to open them on your other devices.`;
   const row = rows.find(item => item.task.id === selected), group = row && all.find(g => g.tasks.includes(row));
   const task = row?.task;
   const hasList = !!rows.length;
   const failed = data && (data.down || data.unread || data.old || data.damaged.length > 0);
 
-  // Back restores the exact place. On a short phone, a category link can start at the
-  // page title so that even a long first comparison clears the bar.
+  // Back restores the exact place. On a short phone, start at the title or, if
+  // even that leaves the first comparison under the bar, at the category.
   useLayoutEffect(() => {
     if (!hasList) return;
     const previous = position;
@@ -116,8 +121,12 @@ export function SavedList() {
     if (!category || scrollY || !heading.current) return;
     const first = heading.current.parentElement?.querySelector(".keep");
     const bar = document.querySelector(".dock");
-    if (first && bar?.getClientRects().length && first.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) {
-      heading.current.scrollIntoView({ block: "start" });
+    if (first && bar?.getClientRects().length) {
+      const overflow = first.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+      if (overflow > 0) {
+        const start = overflow <= heading.current.getBoundingClientRect().top ? heading.current : heading.current.parentElement?.querySelector(".heads");
+        start?.scrollIntoView({ block: "start" });
+      }
     }
   }, [hasList, category]);
 
@@ -147,15 +156,20 @@ export function SavedList() {
 
   function restore(backup: File) {
     run(async () => {
+      let problem = "This backup couldn’t be imported because the file couldn’t be read. Try again.";
       try {
-        const result = await sharing.importBackup(await backup.text(), await currentCandidates(), library?.categories ?? undefined);
+        const text = await backup.text();
+        problem = "This backup couldn’t be imported because today’s models didn’t load. Try again.";
+        const candidates = await currentCandidates();
+        problem = "This backup couldn’t be imported. Check that browser storage is available and has enough space.";
+        const result = await sharing.importBackup(text, candidates, library?.categories ?? undefined);
         const { id, title } = result.comparison.task;
         opened.delete(id);
         report([`“${title}” was imported into this browser${result.categoryDropped ? " without its old category" : ""}.`]);
         if (file.current) address("", "");
         reload();
       } catch (cause) {
-        report([cause instanceof Error && cause.message.startsWith("A newer copy") ? cause.message : "This backup couldn’t be imported. Check the file and try again."]);
+        report([cause instanceof BackupImportError ? cause.message : problem]);
       }
     }, "import");
   }
@@ -257,7 +271,7 @@ export function SavedList() {
           {!!data?.damaged.length && again(`These browser copies couldn’t be read: ${data.damaged.join(", ")}.`)}
           {library?.error && again(library.error)}
           {library?.order.error && again(library.order.error)}
-          {!!local && !data?.down && <Strip text={local === 1 ? "One comparison is only in this browser. Share it to open it on your other devices." : `${local} comparisons are only in this browser. Share them to open them on your other devices.`}
+          {!!local && !data?.down && <Strip text={shareMessage}
             button={busy === "share" ? "Sharing…" : local === 1 ? "Share it now" : "Share them now"} busy={!!busy} act={() => run(share, "share")} />}
           {messages.map((text, i) => <Strip key={i} text={text} button="Dismiss" act={() => report(messages.filter((_, j) => i !== j))} />)}
         </div>
@@ -272,7 +286,7 @@ export function SavedList() {
                 onClick={() => !orderOff(g.remote) && run(async () => { await library.order.change(g.id, { type: "collapse" }, query); })}>
                 <span title={g.name}>{g.name}</span> <span>{g.tasks.length}</span><Icon name="down" />
               </button></h2>
-              {!g.collapsed && <ul>{g.tasks.map(item => <Comparison key={item.task.id} item={item} options={() => {
+              {!g.collapsed && <ul>{g.tasks.map(item => <Comparison key={item.task.id} item={item} offline={!!data?.down} options={() => {
                 currentOptions.current++; select(item.task.id); options.open();
               }} />)}</ul>}
             </section>)}

@@ -9,7 +9,7 @@ import type { SavedComparison } from "./suitability-storage";
  * One comparison being made or edited. `given` is the saved one it started from.
  * `form` stays through every change. Starting over, or opening an edit again, gives another.
  */
-export type Session = { form: number; draft: ComparisonDraft; fields: Record<string, string>; order: Order; given: OpenComparison | null };
+export type Session = { form: number; draft: ComparisonDraft; fields: Record<string, string>; order: Order; given: OpenComparison | null; linkedCategory?: string | null };
 export const bestFirst: Order = { sort: "score", full: false };
 let forms = 0;
 export const newSession = (): Session => ({ form: ++forms, draft: newDraft(), fields: {}, order: bestFirst, given: null });

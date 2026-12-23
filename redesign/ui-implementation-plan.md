@@ -475,7 +475,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 | 3.6 | **Phase 3 check run on the emulator** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | R3 | **Phase 3 review** | Opus 5.6 High | Mostly GPT-built | 23 Dec 2026 |
 | 3.F5 | **Category changes reach the comparison's page and an open edit** [look] First three findings of `redesign/reviews/phase-3-review.md`. In `saved-list.tsx`, `saved-categories.ts`, `comparison-flows.ts` and `comparison-page.tsx`, make a move from the Saved list go through the flows and carry it into an open edit, only when no one else's change came with it. A pick on a comparison whose category is gone saves it in "No category". Its page shows today's category name. Use or remove `afterAssignment`. Done when tests that failed before cover a move from the list with an unsaved edit open (shared, browser-only, and the browser's newer edit of a shared one): the edit saves over its own comparison, with the new category and no second copy, and someone else's change in between still gives a copy. Emulator checks cover the pick after deleting the category and the name after a rename. Then tick 3.4a under Coverage. | Opus 5.6 High | Saved data, two stores | 23 Dec 2026 |
-| 3.F6 | **Compare and Saved on Safari, and four small faults** [look] The 3.F6 findings of `redesign/reviews/phase-3-review.md`, in `compare.tsx`, `use-models.ts`, `saved-list.tsx` and `atlas.css`. Done when `check-saved.mjs --webkit --only compare,list` passes on fresh seed data with both checks as strict as now, and new checks that failed before show: a category chosen in the sheet survives a model and Back on `/compare?category=…`; an evaluation published while the tab is open loads the models again instead of failing; an import says whether the file, today's models or browser storage was the problem; the list tells a newer edit of a shared comparison from one that is only in this browser. Then tick 3.3 and 3.5 under Coverage. | GPT-6.3 Astra High | Screen rotation | |
+| 3.F6 | **Compare and Saved on Safari, and four small faults** [look] The 3.F6 findings of `redesign/reviews/phase-3-review.md`, in `compare.tsx`, `use-models.ts`, `saved-list.tsx` and `atlas.css`. Done when `check-saved.mjs --webkit --only compare,list` passes on fresh seed data with both checks as strict as now, and new checks that failed before show: a category chosen in the sheet survives a model and Back on `/compare?category=…`; an evaluation published while the tab is open loads the models again instead of failing; an import says whether the file, today's models or browser storage was the problem; the list tells a newer edit of a shared comparison from one that is only in this browser. Then tick 3.3 and 3.5 under Coverage. | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 
 **Frozen in this phase:** `savedComparisonSchema`, `pinComparison`, `calculateSuitability`, `buildPlannerData`, every stored shape and storage key, the backup format, and the API
 routes. Four exceptions, none of which changes what is stored:
@@ -803,10 +803,10 @@ Ticked by the phase reviews.
 - [x] **2.2:** style, trait, Slop, Sycophantic, least first
 - [x] **2.3:** table of ranks, styles, evaluation, trait; export
 - [x] **2.4:** Workflows, one workflow, longer list, why sheet, no pick; About
-- [ ] **3.3:** Compare start, live, weights off, all zero, no models, order, why; bulk add and remove
+- [x] **3.3:** Compare start, live, weights off, all zero, no models, order, why; bulk add and remove
 - [x] **3.4a:** save sheet, missing name, new category; comparison, its order; edit, leave without saving
 - [x] **3.4b:** options, backup, delete question, every strip message (`&state=local`)
-- [ ] **3.5:** Saved, one category, collapsed, empty with import, no result; categories, delete category
+- [x] **3.5:** Saved, one category, collapsed, empty with import, no result; categories, delete category
 - [x] **1.3b, 3.5:** waiting (`&state=loading`)
 - [x] **1.3b, 2.1, 3.3, 3.4a, 3.5:** didn't load (`&state=down`)
 - [x] **1.3b, 1.4, 2.2, 2.4, 3.3, 3.5:** phone bar and sheets from 960 to 1119 px

@@ -28,8 +28,10 @@ function Address({ restore }: { restore: (value: Session) => void }) {
   const category = useSearchParams()?.get("category");
   useEffect(() => {
     let session = sessions.get(NEW) ?? newSession();
-    if (category && category !== session.draft.category?.id)
+    // A link preselects once. Back to that link keeps even an explicit "No category".
+    if (category && category !== session.linkedCategory && category !== session.draft.category?.id)
       session = { ...session, draft: { ...session.draft, category: { id: category, name: "" } } };
+    session = { ...session, linkedCategory: category };
     sessions.set(NEW, session);
     restore(session);
   }, [category, restore]);
@@ -61,7 +63,8 @@ export default function Compare({ choices: today, given }: { choices: Choice[]; 
   const { data, failed, retry } = useModels(today);
   const choices = useMemo(() => choicesWith(today, saved), [today, saved]);
   // A saved comparison has all it needs for its own ranking, so an edit can start before today's models are here.
-  const planner = useMemo(() => data ? workingData(data.planner, saved) : saved, [data, saved]);
+  const current = useMemo(() => data && workingData(data.planner, saved), [data, saved]);
+  const planner = current ?? (saved && weights.every(w => saved.evaluations.some(e => e.id === w.evaluation_id)) ? saved : null);
   const known = useMemo(() => modelsWith(data?.models ?? [], saved), [data, saved]);
   const models = useMemo(() => new Map(known.map(m => [m.id, m])), [known]);
   const stars = useStars() ?? NO_STARS;
