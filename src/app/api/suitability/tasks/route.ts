@@ -5,7 +5,7 @@ import { savedComparisonSchema, savedTaskSummarySchema, type SavedComparison, ty
 import { FieldValue, type DocumentSnapshot } from "firebase-admin/firestore";
 import { masterIdentityKey } from "@/lib/master";
 import { getIntelligenceIndexTaskCost, getIntelligenceIndexTaskCostCapturedAt } from "@/lib/intelligence-index-costs";
-import { assertSharedTaskAcceptsWrites, isLiveSharedTask, SHARED_TASK_DELETED_CODE, SharedTaskDeletedError } from "@/lib/suitability-task-deletion";
+import { assertSharedTaskAcceptsWrites, isLiveSharedTask, isSharedTaskVersion, SHARED_TASK_DELETED_CODE, SharedTaskDeletedError } from "@/lib/suitability-task-deletion";
 import { removeVersion } from "@/lib/suitability-shared-versions";
 
 export const runtime = "nodejs";
@@ -13,11 +13,14 @@ export const dynamic = "force-dynamic";
 
 const taskCollection = () => adminDb().collection("sharedSuitabilityTasks");
 
-async function readComparison(snapshot: DocumentSnapshot): Promise<SavedComparison> {
+/** Null when stored rows are missing, which would otherwise change the ranking without a word. */
+async function readComparison(snapshot: DocumentSnapshot): Promise<SavedComparison | null> {
   const data = snapshot.data()!;
   const activeVersion = data.active_version;
   if (typeof activeVersion !== "string") throw new Error("The saved task has no active data version.");
-  const chunks = await snapshot.ref.collection("versions").doc(activeVersion).collection("entryChunks").get();
+  const versionRef = snapshot.ref.collection("versions").doc(activeVersion);
+  const [version, chunks] = await Promise.all([versionRef.get(), versionRef.collection("entryChunks").get()]);
+  if (chunks.size !== version.get("chunk_count")) return null;
   const entries = chunks.docs.sort((a, b) => a.id.localeCompare(b.id))
     .flatMap(chunk => chunk.get("entries") as SuitabilityEntry[]);
   const comparison = savedComparisonSchema.parse({
@@ -51,11 +54,18 @@ export async function GET(request: Request) {
     const taskId = new URL(request.url).searchParams.get("taskId");
     if (taskId !== null) {
       if (!/^[A-Za-z0-9_-]{1,128}$/.test(taskId)) return Response.json({ error: "The task ID is invalid." }, { status: 400 });
-      const snapshot = await taskCollection().doc(taskId).get();
-      if (!snapshot.exists || !isLiveSharedTask(snapshot.data()))
-        return Response.json({ error: "This shared task could not be found." }, { status: 404 });
-      const comparison = await readComparison(snapshot);
-      return Response.json(comparison, { headers: { "Cache-Control": "private, no-store" } });
+      let tried: unknown;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const snapshot = await taskCollection().doc(taskId).get();
+        if (!snapshot.exists || !isLiveSharedTask(snapshot.data()))
+          return Response.json({ error: "This shared task could not be found." }, { status: 404 });
+        const comparison = await readComparison(snapshot);
+        if (comparison) return Response.json(comparison, { headers: { "Cache-Control": "private, no-store" } });
+        // A save that lands in between removes the version just read, so look again at the new one.
+        if (snapshot.get("active_version") === tried) break;
+        tried = snapshot.get("active_version");
+      }
+      return Response.json({ error: "Part of this saved comparison is missing from the database." }, { status: 503, headers: { "Cache-Control": "private, no-store" } });
     }
 
     const snapshots = await taskCollection().get();
@@ -100,6 +110,10 @@ export async function POST(request: Request) {
 
     const comparison = parsed.data;
     const taskId = comparison.task.id;
+    // The version this save replaces: null when there should be none, left out by callers that don't check.
+    const expected = (input as { expected_updated_at?: unknown }).expected_updated_at;
+    if (expected !== undefined && expected !== null && typeof expected !== "string")
+      return Response.json({ error: "The saved task data is invalid." }, { status: 400 });
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(taskId))
       return Response.json({ error: "The task ID is invalid." }, { status: 400 });
     if (comparison.category_id && !/^[A-Za-z0-9_-]{1,128}$/.test(comparison.category_id))
@@ -151,6 +165,8 @@ export async function POST(request: Request) {
         const existing = await transaction.get(ref);
         const previousData = existing.data();
         assertSharedTaskAcceptsWrites(previousData);
+        if (expected === null ? existing.exists : expected !== undefined && !isSharedTaskVersion(previousData, expected))
+          throw new Error("This task changed while you were editing. Reload the comparison and try again.");
         const currentRevision = Number(previousData?.category_revision ?? 0);
         if (existing.exists && currentRevision !== Number(comparison.category_revision ?? 0))
           throw new Error("This task changed while you were editing. Reload the comparison and try again.");

@@ -33,6 +33,11 @@ export function assertSharedTaskAcceptsWrites(data: SharedTaskData): void {
   if (isDeletedSharedTask(data)) throw new SharedTaskDeletedError();
 }
 
+/** A save or delete names the version it saw, so it can't touch a newer one. */
+export function isSharedTaskVersion(data: SharedTaskData, expectedUpdatedAt: string): boolean {
+  return (data?.task as { updated_at?: unknown } | undefined)?.updated_at === expectedUpdatedAt;
+}
+
 export type SharedTaskDeletePlan = "delete" | "already-deleted" | "changed" | "not-found";
 
 /**
@@ -43,8 +48,7 @@ export function planSharedTaskDelete(data: SharedTaskData, expectedUpdatedAt: st
   if (!data) return "not-found";
   if (isDeletedSharedTask(data)) return "already-deleted";
   if (typeof data.active_version !== "string") return "not-found";
-  const task = data.task as { updated_at?: unknown } | undefined;
-  return task?.updated_at === expectedUpdatedAt ? "delete" : "changed";
+  return isSharedTaskVersion(data, expectedUpdatedAt) ? "delete" : "changed";
 }
 
 /** A browser copy whose shared task was deleted stays on this device. It may hold edits, so it is never discarded automatically. */

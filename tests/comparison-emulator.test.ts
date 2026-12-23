@@ -1,0 +1,153 @@
+// The comparison flows against the real routes, a Firestore emulator and real browser storage. Skipped without the runner:
+//   npm run site -- --run "node --import tsx --test tests/comparison-emulator.test.ts"
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { build as bundle } from "esbuild";
+import type { Browser, BrowserContext, Page } from "playwright";
+import { TASK_STORAGE_KEY, type SavedComparison } from "../src/lib/suitability-storage";
+import { build, draft, recorded, recordedList } from "./comparison-helpers";
+
+const site = process.env.BASE_URL, skip = !process.env.FIRESTORE_EMULATOR_HOST || !site ? "needs the runner's emulator" : false;
+const [first] = recorded.candidates.map(item => item.model_id);
+let browser: Browser, blocked: string[], script: string;
+
+before(async () => {
+  if (skip) return;
+  const { default: localHost } = await import("../scripts/local-host.cjs");
+  localHost.assertLocalEmulator(process.env);
+  ({ browser, blocked } = await (await import("../scripts/browser.mjs")).openBrowser() as { browser: Browser; blocked: string[] });
+  const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";`, resolveDir: process.cwd(), loader: "ts" },
+    bundle: true, write: false, format: "iife", globalName: "atlas", platform: "browser", target: "es2022" });
+  script = `${built.outputFiles[0].text}; window.atlas = atlas; window.flows = atlas.createComparisonFlows();`;
+});
+after(async () => { await browser?.close(); });
+
+const documents = async () => (await import("../src/lib/admin")).adminDb().collection("sharedSuitabilityTasks");
+const post = (body: unknown) => fetch(`${site}/api/suitability/tasks`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const read = (id: string) => fetch(`${site}/api/suitability/tasks?taskId=${id}`);
+async function open(context: BrowserContext): Promise<Page> {
+  const page = await context.newPage();
+  await page.goto(`${site}/robots.txt`);
+  await page.evaluate(script);
+  return page;
+}
+async function reload(page: Page) { await page.reload(); await page.evaluate(script); }
+/** Runs in the page, where `flows` are its own and `window.open_` is what it has open. */
+const run = <T>(page: Page, code: string, argument?: unknown): Promise<T> => page.evaluate(`(async argument => { ${code} })(${JSON.stringify(argument) ?? "undefined"})`);
+const load = (page: Page, id: string) => run<{ status: string; title?: string; place?: string; damaged: boolean; reason?: string; problem?: string | null }>(page,
+  `const r = await flows.open(argument); window.current = r.open; return { status: r.status, title: r.open?.comparison.task.title, place: r.open?.place, damaged: r.oldListDamaged, reason: r.reason, problem: r.sharedProblem };`, id);
+const rename = (page: Page, title: string, onlyBrowser = false) => run<{ status: string; id: string }>(page,
+  `const next = structuredClone(window.current.comparison); next.task.title = argument.title; const r = await flows.save(window.current, next, { onlyBrowser: argument.onlyBrowser }); window.current = r.open; return { status: r.status, id: r.open?.comparison.task.id };`, { title, onlyBrowser });
+const pick = (page: Page, model: string) => run<{ status: string }>(page, `const r = await flows.setPick(window.current, argument); window.current = r.open; return { status: r.status };`, model);
+const create = (page: Page, comparison: SavedComparison, onlyBrowser = false) => run<{ status: string }>(page,
+  `const r = await flows.save(null, argument.comparison, { onlyBrowser: argument.onlyBrowser }); window.current = r.open; return { status: r.status };`, { comparison, onlyBrowser });
+
+test("the save route checks the version it is given, stores nothing extra, and without one behaves as before", { skip }, async () => {
+  const comparison = build(draft("Route")), { id, updated_at } = comparison.task, ref = (await documents()).doc(id);
+  assert.equal((await post({ ...comparison, expected_updated_at: updated_at })).status, 409, "a version of something that isn't there");
+  assert.equal((await post({ ...comparison, expected_updated_at: null })).status, 200);
+  assert.equal((await post({ ...comparison, expected_updated_at: 7 })).status, 400);
+  const next = { ...comparison, category_revision: 1, task: { ...comparison.task, title: "Next", updated_at: "2030-01-01T00:00:00.000Z" } };
+  for (const expected_updated_at of [null, "2000-01-01T00:00:00.000Z", ""]) assert.equal((await post({ ...next, expected_updated_at })).status, 409);
+  assert.equal((await ref.get()).get("task.title"), "Route");
+  assert.equal((await ref.collection("versions").listDocuments()).length, 1, "a refused save leaves no version behind");
+  assert.equal((await post({ ...next, expected_updated_at: updated_at })).status, 200);
+  assert.equal((await post({ ...next, task: { ...next.task, title: "Unchecked" } })).status, 200);
+  const stored = (await ref.get()).data()!;
+  assert.equal(stored.task.title, "Unchecked");
+  assert(!("expected_updated_at" in stored));
+});
+
+test("two saves of one version at the same moment: one is stored", { skip }, async () => {
+  const comparison = build(draft("Race")), { id, updated_at } = comparison.task;
+  await post({ ...comparison, expected_updated_at: null });
+  const answers = await Promise.all(["A", "B"].map((title, index) => post({ ...comparison, category_revision: 1, expected_updated_at: updated_at,
+    task: { ...comparison.task, title, updated_at: `2030-01-0${index + 1}T00:00:00.000Z` } })));
+  assert.deepEqual(answers.map(item => item.status).sort(), [200, 409]);
+  const stored = await (await read(id)).json() as SavedComparison;
+  assert.equal(stored.task.title, answers[0].status === 200 ? "A" : "B");
+  assert.equal(stored.entries.length, comparison.entries.length);
+});
+
+test("missing chunks answer 503, never fewer rows, and a browser copy opens instead", { skip }, async () => {
+  const comparison = build(draft("Chunks")), { id } = comparison.task, ref = (await documents()).doc(id);
+  assert(comparison.entries.length > 200);
+  await post(comparison);
+  const { active_version } = (await ref.get()).data()!, version = ref.collection("versions").doc(active_version);
+  const page = await open(await browser.newContext());
+  await version.collection("entryChunks").doc("000001").delete();
+  const answer = await read(id);
+  assert.deepEqual([answer.status, await answer.json()], [503, { error: "Part of this saved comparison is missing from the database." }]);
+  const failed = await load(page, id);
+  assert.deepEqual([failed.status, failed.reason], ["not-loaded", "Part of this saved comparison is missing from the database."]);
+  await create(page, comparison, true);
+  await reload(page);
+  const opened = await load(page, id);
+  assert.deepEqual([opened.status, opened.place, opened.problem], ["opened", "browser", "Part of this saved comparison is missing from the database."]);
+  await version.delete();
+  assert.equal((await read(id)).status, 503, "also when the whole version is gone");
+  await page.context().close();
+});
+
+test("a comparison read while it is saved again and again is always whole", { skip }, async () => {
+  const comparison = build(draft("Busy")), { id } = comparison.task;
+  await post(comparison);
+  let saving = true;
+  const saves = (async () => { for (let count = 0; count < 12; count += 1) assert.equal((await post({ ...comparison, category_revision: 1 })).status, 200); saving = false; })();
+  const seen = new Set<string>();
+  while (saving) { const answer = await read(id); seen.add(`${answer.status} ${answer.status === 200 ? (await answer.json() as SavedComparison).entries.length : ""}`); }
+  await saves;
+  seen.delete("503 "); // Three saves in a row can still outrun it. It then says so.
+  assert.deepEqual([...seen], [`200 ${comparison.entries.length}`]);
+});
+
+test("on two devices, a pick and an edit of one version: the second is kept as its own comparison", { skip }, async () => {
+  const [one, two] = await Promise.all([1, 2].map(async () => open(await browser.newContext())));
+  const comparison = build(draft("Shared")), { id } = comparison.task;
+  assert.equal((await create(one, comparison)).status, "shared");
+  assert.equal((await load(two, id)).place, "shared");
+  assert.equal((await pick(two, first)).status, "shared");
+  const mine = await rename(one, "Mine");
+  assert.equal(mine.status, "kept-as-copy");
+  await reload(one);
+  assert.equal((await load(one, id)).title, "Shared");
+  assert.equal(await run(one, "return window.current.comparison.task.implementor_model_id"), first);
+  const copy = await load(one, mine.id);
+  assert.deepEqual([copy.title, copy.place], ["Mine (browser copy)", "browser"]);
+  assert.equal((await rename(one, "Mine")).status, "shared");
+  assert.equal((await load(two, mine.id)).title, "Mine");
+  // Deleted on one device while the other edits it.
+  await load(one, id); await load(two, id);
+  assert.equal(await run(two, "return (await flows.remove(window.current)).status"), "deleted");
+  assert.equal((await rename(one, "Late")).status, "deleted-elsewhere");
+  assert.equal((await read(id)).status, 404);
+  await reload(one);
+  assert.equal((await load(one, id)).title, "Late");
+  assert(await run(one, "return window.current.comparison.shared_deleted_at"));
+  await Promise.all([one, two].map(page => page.context().close()));
+});
+
+test("in two tabs of one browser, both edits are there after a reload, beside a damaged old list", { skip }, async () => {
+  const context = await browser.newContext(), one = await open(context), two = await open(context), damaged = recordedList("damaged");
+  await one.evaluate(([key, value]) => localStorage.setItem(key, value), [TASK_STORAGE_KEY, damaged]);
+  const requests: string[] = [];
+  context.on("request", request => { if (request.method() !== "GET") requests.push(request.url()); });
+  const { id } = await (async () => { const comparison = build(draft("Here")); await create(one, comparison, true); return comparison.task; })();
+  assert.equal((await load(two, id)).damaged, true);
+  assert.equal((await rename(two, "Tab two", true)).status, "browser-only");
+  const kept = await rename(one, "Tab one", true);
+  assert.equal(kept.status, "kept-as-copy");
+  assert.deepEqual(requests, []);
+  await reload(one);
+  assert.equal((await load(one, id)).title, "Tab two");
+  assert.equal((await rename(one, "Tab two")).status, "shared");
+  assert.equal((await load(one, kept.id)).title, "Tab one (browser copy)");
+  const left = await one.evaluate(async () => {
+    const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open("model-benchmarks:suitability"); request.onsuccess = () => resolve(request.result); });
+    return new Promise<string[]>(resolve => { const request = database.transaction("tasks").objectStore("tasks").getAllKeys(); request.onsuccess = () => { database.close(); resolve(request.result as string[]); }; });
+  });
+  assert.deepEqual(left, [kept.id], "the shared one left the browser");
+  assert.equal(await one.evaluate(key => localStorage.getItem(key), TASK_STORAGE_KEY), damaged);
+  await context.close();
+  assert.deepEqual(blocked, []);
+});

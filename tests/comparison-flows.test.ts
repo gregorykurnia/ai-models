@@ -1,0 +1,447 @@
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "../src/lib/browser-suitability-tasks";
+import { draftOf, withPick } from "../src/lib/comparison-draft";
+import type { OpenComparison } from "../src/lib/comparison-flows";
+import { TASK_STORAGE_KEY, type SavedComparison } from "../src/lib/suitability-storage";
+import { build, draft, fakeServer, installBrowser, never, recorded, recordedList, recording, refuse, tab } from "./comparison-helpers";
+
+let browser: ReturnType<typeof installBrowser>, server: ReturnType<typeof fakeServer>;
+beforeEach(() => { browser = installBrowser(); server = fakeServer(); });
+
+const [first, second] = recorded.candidates.map(item => item.model_id);
+const version = (comparison?: SavedComparison) => comparison?.task.updated_at;
+const edit = (open: OpenComparison, title: string) => build({ ...draftOf(open.comparison), title });
+const freeze = <T>(value: T): T => { if (value && typeof value === "object" && !Object.isFrozen(value)) { Object.freeze(value); Object.values(value).forEach(freeze); } return value; };
+const at = (comparison: SavedComparison, updated_at: string): SavedComparison => ({ ...comparison, task: { ...comparison.task, updated_at } });
+/** A comparison saved for everyone, opened in a tab of its own. */
+async function shared(title = "Draft review") {
+  const flows = tab(server), saved = await flows.save(null, build(draft(title)));
+  assert.equal(saved.status, "shared");
+  server.requests.length = 0;
+  return { flows, open: saved.open!, id: saved.open!.comparison.task.id };
+}
+async function opened(flows: ReturnType<typeof tab>, id: string) {
+  const result = await flows.open(id);
+  assert(result.status === "opened", result.status);
+  return result;
+}
+
+test("the browser copy is written and read back first, removed after the yes, and never rewritten in between", async () => {
+  const steps: string[] = [], wanted = build(draft()), { id } = wanted.task;
+  const flows = tab(server, { browser: {
+    read: readBrowserCopy,
+    replace: async (...args) => { const result = await replaceBrowserCopy(...args); steps.push(`kept ${!!browser.get(id)}`); return result; },
+    remove: async (...args) => { steps.push("remove"); return removeBrowserCopy(...args); },
+  } });
+  server.after = method => { steps.push(method); assert.equal(version(browser.get(id)), version(server.get(id))); };
+  const saved = await flows.save(null, wanted);
+  assert.deepEqual(steps, ["kept true", "POST", "remove"]);
+  assert.deepEqual([saved.status, saved.open?.place, saved.open?.shared, saved.open?.inBrowser], ["shared", "shared", version(server.get(id)), null]);
+  assert.equal(saved.open?.comparison.category_revision, 1);
+  assert.equal(browser.get(id), undefined);
+  // The revision it came back with makes the next save work.
+  assert.equal((await flows.save(saved.open, edit(saved.open!, "Again"))).status, "shared");
+  assert.equal(server.get(id)?.task.title, "Again");
+});
+
+test("a server that refuses leaves the browser copy, says why, and is never called saved", async () => {
+  for (const [status, reason] of [[503, "Firestore's quota is exhausted."], [413, "This task is too large to sync."], [400, "The saved task data is invalid."]] as const) {
+    server.before = refuse(status, reason);
+    server.requests.length = 0;
+    const flows = tab(server), saved = await flows.save(null, build(draft())), { id } = saved.open!.comparison.task;
+    assert.deepEqual([saved.status, saved.reason, saved.open?.place], ["browser-only", reason, "browser"]);
+    assert.equal(version(browser.get(id)), version(saved.open!.comparison));
+    assert.equal(server.requests.length, 1);
+    server.before = undefined;
+    assert.equal((await flows.save(saved.open, edit(saved.open!, "Second try"))).status, "shared");
+    assert.deepEqual([server.get(id)?.task.title, browser.get(id)], ["Second try", undefined]);
+  }
+});
+
+test("a server that doesn't answer in time leaves the browser copy", async () => {
+  server.before = never;
+  const saved = await tab(server, { limitMs: 20 }).save(null, build(draft()));
+  assert.deepEqual([saved.status, saved.reason], ["browser-only", "The server took too long to answer."]);
+  assert.deepEqual([server.count("POST"), server.count("GET"), browser.all().length], [1, 1, 1]);
+});
+
+test("a lost, late or unreadable yes is found by one read, with the server's revision, and the next save works", async () => {
+  const lost: [string, () => void | Promise<void>][] = [["no answer", () => { throw new Error("offline"); }], ["timeout", () => never()]];
+  for (const [name, after] of lost) {
+    server.after = method => method === "POST" ? after() : undefined;
+    server.requests.length = 0;
+    const flows = tab(server, { limitMs: 30 }), saved = await flows.save(null, build(draft())), { id } = saved.open!.comparison.task;
+    assert.deepEqual([saved.status, saved.open?.comparison.category_revision, browser.get(id)], ["shared", 1, undefined], name);
+    assert.deepEqual([server.count("POST"), server.count("GET")], [1, 1], name);
+    server.after = undefined;
+    assert.equal((await flows.save(saved.open, edit(saved.open!, "Next"))).status, "shared", name);
+  }
+  server.before = method => method === "POST" ? new Response("<html>") : undefined;
+  assert.equal((await tab(server).save(null, build(draft()))).status, "browser-only");
+});
+
+test("a save that landed though nobody could tell is followed by the next one, in this tab and after a reload", async () => {
+  for (const reload of [false, true]) {
+    let flows = tab(server);
+    server.after = () => { throw new Error("offline"); };
+    const saved = await flows.save(null, build(draft())), { id } = saved.open!.comparison.task;
+    assert.deepEqual([saved.status, version(server.get(id))], ["browser-only", version(saved.open!.comparison)]);
+    server.after = undefined;
+    let open = saved.open!;
+    if (reload) { flows = tab(server); ({ open } = await opened(flows, id)); assert.deepEqual([open.place, browser.get(id)], ["shared", undefined]); }
+    assert.equal((await flows.save(open, edit(open, "Next"))).status, "shared");
+    assert.deepEqual([server.get(id)?.task.title, browser.all().length], ["Next", 0]);
+  }
+});
+
+test("a change made elsewhere is never replaced: the edit becomes a comparison of its own", async () => {
+  const { open, id } = await shared(), other = tab(server);
+  const theirs = await other.setPick((await opened(other, id)).open, second);
+  assert.equal(theirs.status, "shared");
+  const mine = await tab(server).save(open, freeze(edit(open, "My edit")));
+  assert.equal(mine.status, "kept-as-copy");
+  const copy = mine.open!.comparison;
+  assert.deepEqual([copy.task.title, mine.open?.shared, copy.category_revision], ["My edit (browser copy)", null, 0]);
+  assert.notEqual(copy.task.id, id);
+  assert.deepEqual([server.get(id)?.task.title, server.get(id)?.task.implementor_model_id], ["Draft review", second]);
+  // After a reload both open, and sharing the copy adds it.
+  const later = tab(server);
+  assert.equal((await opened(later, id)).open.comparison.task.title, "Draft review");
+  const reopened = (await opened(later, copy.task.id)).open;
+  assert.equal(reopened.place, "browser");
+  assert.equal((await later.save(reopened, build(draftOf(reopened.comparison)))).status, "shared");
+  assert.deepEqual([server.rows.size, server.get(id)?.task.title], [2, "Draft review"]);
+});
+
+test("a pick on a version that changed elsewhere follows the same rule", async () => {
+  const { open, id } = await shared(), other = tab(server);
+  await other.save((await opened(other, id)).open, edit(open, "Theirs"));
+  const mine = await tab(server).setPick(open, first);
+  assert.deepEqual([mine.status, mine.open?.comparison.task.implementor_model_id], ["kept-as-copy", first]);
+  assert.deepEqual([server.get(id)?.task.title, server.get(id)?.task.implementor_model_id], ["Theirs", null]);
+  assert.deepEqual(browser.all().map(item => item.task.title), ["Draft review (browser copy)"]);
+});
+
+test("a comparison moved to another category elsewhere is a change too", async () => {
+  const { open, id } = await shared();
+  server.put({ ...server.get(id)!, category_revision: 2 });
+  assert.equal((await tab(server).save(open, edit(open, "Mine"))).status, "kept-as-copy");
+});
+
+test("a 409 for another reason keeps the edit under its own id, with the reason", async () => {
+  const { flows, open, id } = await shared();
+  server.before = method => method === "POST" ? refuse(409, "This category is no longer available.")() : undefined;
+  const saved = await flows.save(open, edit(open, "Mine"));
+  assert.deepEqual([saved.status, saved.reason, saved.open?.comparison.task.id], ["browser-only", "This category is no longer available.", id]);
+});
+
+test("copies changed in two tabs of one browser are both kept, without a request", async () => {
+  const one = tab(server), two = tab(server);
+  const start = (await one.save(null, build(draft()), { onlyBrowser: true })).open!, { id } = start.comparison.task;
+  const theirs = (await opened(two, id)).open;
+  assert.equal((await two.save(theirs, edit(theirs, "Tab two"), { onlyBrowser: true })).status, "browser-only");
+  assert.equal((await one.save(start, edit(start, "Tab one"), { onlyBrowser: true })).status, "kept-as-copy");
+  assert.deepEqual(browser.all().map(item => item.task.title).sort(), ["Tab one (browser copy)", "Tab two"]);
+  assert.equal((await one.setPick(start, first)).status, "browser-only", "the tab goes on with its own copy");
+  assert.equal(server.count("POST"), 0);
+});
+
+test("two tabs saving the same version at the same moment: one wins, the other is kept", async () => {
+  const { open, id } = await shared();
+  const results = await Promise.all(["A", "B"].map(title => tab(server).save(open, edit(open, title))));
+  assert.deepEqual(results.map(item => item.status).sort(), ["kept-as-copy", "shared"]);
+  assert.equal(browser.all().length, 1);
+  assert.deepEqual(new Set([server.get(id)!.task.title, browser.all()[0].task.title.replace(" (browser copy)", "")]), new Set(["A", "B"]));
+});
+
+test("a copy another tab saves before the server's yes stays", async () => {
+  const wanted = build(draft()), { id } = wanted.task, newer = at({ ...wanted, task: { ...wanted.task, title: "Newer" } }, "2030-01-01T00:00:00.000Z");
+  server.after = method => { if (method === "POST") browser.put(newer); };
+  const saved = await tab(server).save(null, wanted);
+  assert.equal(saved.status, "shared");
+  assert.deepEqual(browser.get(id), newer);
+});
+
+test("a copy this editor never saw stays when it saves for everyone", async () => {
+  const { flows, open, id } = await shared(), hidden = at({ ...open.comparison, task: { ...open.comparison.task, title: "Hidden" } }, "2026-01-01T00:00:00.000Z");
+  browser.put(hidden);
+  assert.equal((await flows.save(open, edit(open, "Mine"))).status, "shared");
+  assert.deepEqual(browser.all(), [hidden]);
+  server.before = refuse(503, "Down.");
+  const current = server.get(id)!;
+  const kept = await flows.save({ ...open, comparison: current, shared: version(current) }, build({ ...draftOf(current), title: "Later" }));
+  assert.deepEqual([kept.status, kept.reason], ["kept-as-copy", "Down."]);
+  assert.deepEqual(browser.all().map(item => item.task.title).sort(), ["Hidden", "Later (browser copy)"]);
+});
+
+test("a full browser still saves for everyone, and if both fail nothing is said to be saved", async () => {
+  browser.full = true;
+  const flows = tab(server), saved = await flows.save(null, build(draft()));
+  assert.equal(saved.status, "shared");
+  const wanted = freeze(edit(saved.open!, "Mine")), before = JSON.stringify(wanted);
+  server.before = refuse(503, "Down.");
+  const failed = await flows.save(saved.open, wanted);
+  assert.deepEqual([failed.status, failed.reason, failed.open], ["not-saved", "Down. Browser storage is full.", saved.open]);
+  assert.equal(JSON.stringify(wanted), before);
+  assert.equal((await tab(server).save(null, build(draft()))).open, null);
+  browser.full = false; server.before = undefined;
+  assert.equal((await flows.save(failed.open, wanted)).status, "shared");
+});
+
+test("a full browser that held an older edit doesn't let it come back", async () => {
+  const flows = tab(server), start = (await flows.save(null, build(draft()), { onlyBrowser: true })).open!;
+  browser.full = true;
+  assert.equal((await flows.save(start, edit(start, "Shared"))).status, "shared");
+  assert.equal(browser.all().length, 0);
+});
+
+test("Keep in this browser makes no request, and says so when storage fails", async () => {
+  const flows = tab(server), saved = await flows.save(null, build(draft()), { onlyBrowser: true });
+  assert.deepEqual([saved.status, saved.open?.shared], ["browser-only", null]);
+  browser.full = true;
+  assert.deepEqual((await flows.save(saved.open, edit(saved.open!, "More"), { onlyBrowser: true })), { status: "not-saved", open: saved.open, reason: "Browser storage is full." });
+  browser.blocked = true;
+  assert.equal((await flows.save(null, build(draft()), { onlyBrowser: true })).status, "not-saved");
+  assert.equal(server.requests.length, 0);
+});
+
+test("a comparison deleted elsewhere while it was edited is kept here, marked, and not brought back", async () => {
+  for (const pick of [false, true]) {
+    const { flows, open, id } = await shared(), other = tab(server);
+    assert.equal((await other.remove((await opened(other, id)).open)).status, "deleted");
+    const kept = pick ? await flows.setPick(open, first) : await flows.save(open, edit(open, "Mine"));
+    assert.equal(kept.status, "deleted-elsewhere");
+    assert(browser.get(id)?.shared_deleted_at && kept.open?.comparison.shared_deleted_at);
+    server.requests.length = 0;
+    const again = await flows.save(kept.open, edit(kept.open!, "More"));
+    assert.deepEqual([again.status, browser.get(id)?.task.title, server.requests.length], ["deleted-elsewhere", "More", 0]);
+    assert(browser.get(id)?.shared_deleted_at);
+    assert.equal(server.get(id), undefined);
+    assert.deepEqual([(await flows.remove(again.open!)).status, server.requests.length, browser.get(id)], ["deleted", 0, undefined]);
+  }
+  const { flows, open } = await shared();
+  server.rows.clear();
+  assert.equal((await flows.save(open, edit(open, "Mine"))).status, "deleted-elsewhere", "also when nothing is left of it");
+});
+
+test("pressing Save twice is one request, during the save and after it", async () => {
+  const flows = tab(server), form = draft();
+  const [one, two] = await Promise.all([flows.save(null, build(form)), flows.save(null, build(form))]);
+  assert.equal(one, two);
+  assert.equal((await flows.save(null, build(form))).open, one.open);
+  assert.deepEqual([server.requests.length, server.rows.size], [1, 1]);
+  server.before = refuse(503, "Down.");
+  const next = edit(one.open!, "Next");
+  await Promise.all([flows.save(one.open, next), flows.save(one.open, next)]);
+  assert.equal(server.requests.length, 2);
+  server.before = undefined;
+  assert.equal((await flows.save(one.open, next)).status, "shared", "a failed one is tried again");
+});
+
+test("a second save with other text waits its turn and follows the first", async () => {
+  const flows = tab(server), form = draft();
+  const [, last] = await Promise.all([flows.save(null, build(form)), flows.save(null, build({ ...form, title: "Corrected" }))]);
+  assert.deepEqual([last.status, server.rows.size, server.get(form.id)?.task.title, browser.all().length], ["shared", 1, "Corrected", 0]);
+});
+
+test("two picks at once end on the last, and one made while saving loses neither", async () => {
+  const { flows, open, id } = await shared();
+  const [, last] = await Promise.all([flows.setPick(open, first), flows.setPick(open, second)]);
+  assert.deepEqual([last.status, server.get(id)?.task.implementor_model_id], ["shared", second]);
+  await Promise.all([flows.save(last.open, edit(last.open!, "Edited")), flows.setPick(last.open!, first)]);
+  assert.deepEqual([server.get(id)?.task.title, server.get(id)?.task.implementor_model_id], ["Edited", first]);
+  const current = (await opened(flows, id)).open;
+  await Promise.all([flows.setPick(current, second), flows.save(current, edit(current, "Again"))]);
+  assert.deepEqual([server.get(id)?.task.title, server.get(id)?.task.implementor_model_id, browser.all().length], ["Again", second, 0]);
+});
+
+test("versions go up even when this device's clock runs behind", async () => {
+  const { id } = await shared(), late = tab(server, { now: () => Date.parse("2020-01-01T00:00:00Z") });
+  const { open } = await opened(late, id);
+  const kept = await late.save(open, edit(open, "Mine"), { onlyBrowser: true });
+  assert(version(kept.open!.comparison)! > version(open.comparison)!);
+  assert.equal((await opened(tab(server), id)).open.comparison.task.title, "Mine");
+});
+
+test("opening: a newer browser copy wins, one of the same age is a leftover, an older one stays out of sight", async () => {
+  const { open, id } = await shared(), stored = server.get(id)!;
+  browser.put(stored);
+  let result = await opened(tab(server), id);
+  assert.deepEqual([result.open.place, browser.get(id)], ["shared", undefined]);
+  const older = at(stored, "2026-01-01T00:00:00.000Z");
+  browser.put(older);
+  result = await opened(tab(server), id);
+  assert.deepEqual([result.open.place, result.open.inBrowser, browser.get(id)], ["shared", null, older]);
+  const newer = at({ ...stored, task: { ...stored.task, title: "Newer" } }, "2030-01-01T00:00:00Z");
+  browser.put(newer);
+  result = await opened(tab(server), id);
+  assert.deepEqual([result.open.place, result.open.comparison.task.title, result.open.shared], ["browser", "Newer", version(open.comparison)]);
+  const flows = tab(server);
+  assert.equal((await flows.save((await opened(flows, id)).open, edit(result.open, "Shared"))).status, "shared");
+  assert.deepEqual([server.get(id)?.task.title, browser.all().length], ["Shared", 0]);
+});
+
+test("opening when the shared one doesn't load or isn't there", async () => {
+  const { open, id } = await shared();
+  server.before = refuse(503, "Part of this saved comparison is missing from the database.");
+  assert.deepEqual(await tab(server).open(id), { status: "not-loaded", reason: "Part of this saved comparison is missing from the database.", oldListDamaged: false });
+  const copy = at(open.comparison, "2030-01-01T00:00:00.000Z");
+  browser.put(copy);
+  const flows = tab(server), result = await opened(flows, id);
+  assert.deepEqual([result.sharedProblem, result.open.place, result.open.shared], ["Part of this saved comparison is missing from the database.", "browser", undefined]);
+  // Back up: the shared version is looked at before anything replaces it.
+  server.before = undefined;
+  assert.equal((await flows.save(result.open, edit(result.open, "Mine"))).status, "shared");
+  browser.put(copy); server.rows.clear();
+  const alone = await opened(tab(server), id);
+  assert.deepEqual([alone.sharedProblem, alone.open.place, alone.open.shared], [null, "browser", null]);
+  await removeBrowserCopy(id, [version(copy)!]);
+  assert.equal((await tab(server).open(id)).status, "not-found");
+  browser.blocked = true;
+  assert.deepEqual(await tab(server).open(id), { status: "not-loaded", reason: "This browser's copy could not be read.", oldListDamaged: false });
+});
+
+test("a copy opened while the server was down doesn't replace a newer shared one", async () => {
+  const { open, id } = await shared();
+  browser.put(open.comparison);
+  server.before = refuse(503, "Down.");
+  const flows = tab(server), result = await opened(flows, id);
+  server.before = undefined;
+  server.put(at({ ...open.comparison, task: { ...open.comparison.task, title: "Theirs" } }, "2029-01-01T00:00:00.000Z"));
+  assert.equal((await flows.remove(result.open)).status, "changed");
+  assert.equal((await flows.save(result.open, edit(result.open, "Mine"))).status, "kept-as-copy");
+  assert.equal(server.get(id)?.task.title, "Theirs");
+});
+
+test("a late reply for a comparison the user has left changes nothing", async () => {
+  const { id } = await shared();
+  browser.put(server.get(id)!);
+  const left = new AbortController(), writes = browser.writes;
+  server.after = () => { left.abort(); };
+  const candidates = () => { throw new Error("asked"); };
+  assert.deepEqual(await tab(server).open(id, { left: left.signal, currentCandidates: candidates }), { status: "left", oldListDamaged: false });
+  assert.deepEqual([browser.writes, browser.all().length], [writes, 1]);
+  const already = await tab(server).open(id, { left: AbortSignal.abort() });
+  assert.equal(already.status, "left");
+});
+
+test("a pick stays a draft's, saves at once on a shared one, and stays here on a browser one", async () => {
+  assert.equal(withPick(draft(), first).pick, first);
+  assert.deepEqual([server.requests.length, browser.writes], [0, 0]);
+  const { flows, open, id } = await shared(), picked = await flows.setPick(open, first);
+  assert.deepEqual([picked.status, server.get(id)?.task.implementor_model_id], ["shared", first]);
+  for (const [name, before] of [["refused", refuse(503, "Down.")], ["offline", () => { throw new Error("offline"); }]] as const) {
+    server.before = before as () => Response;
+    const failed = await flows.setPick(picked.open!, second);
+    assert.deepEqual([failed.status, failed.open], ["not-saved", picked.open], name);
+    assert.equal(browser.all().length, 0, name);
+  }
+  server.before = undefined;
+  assert.equal((await flows.setPick(picked.open!, "unknown")).status, "not-saved");
+  assert.equal((await flows.setPick(picked.open!, null)).open?.comparison.task.implementor_model_id, null);
+  server.requests.length = 0;
+  const local = (await flows.save(null, build(draft()), { onlyBrowser: true })).open!, here = await flows.setPick(local, first);
+  assert.deepEqual([here.status, browser.get(local.comparison.task.id)?.task.implementor_model_id, server.requests.length], ["browser-only", first, 0]);
+  browser.full = true;
+  assert.deepEqual((await flows.setPick(here.open!, second)).open, here.open);
+});
+
+test("deleting: only the version shown, the shared one first, and again without harm", async () => {
+  const { flows, open, id } = await shared();
+  browser.put(at(open.comparison, "2026-01-01T00:00:00.000Z"));
+  assert.equal((await flows.remove(open)).status, "deleted");
+  assert.deepEqual([server.get(id), browser.get(id), server.requests.map(item => item.method)], [undefined, undefined, ["DELETE"]]);
+  assert.equal((await flows.remove(open)).status, "deleted");
+  assert.equal((await flows.open(id)).status, "not-found");
+});
+
+test("deleting a version that changed elsewhere deletes nothing", async () => {
+  const { flows, open, id } = await shared(), other = tab(server);
+  await other.setPick((await opened(other, id)).open, first);
+  assert.equal((await flows.remove(open)).status, "changed");
+  assert(server.get(id));
+  // A newer copy from another tab of this browser.
+  const now = (await opened(other, id)).open;
+  browser.put(at(now.comparison, "2030-01-01T00:00:00.000Z"));
+  assert.equal((await other.remove(now)).status, "changed");
+  assert(server.get(id) && browser.get(id));
+});
+
+test("a delete that fails keeps both, and one whose answer is lost is checked", async () => {
+  const { flows, open, id } = await shared();
+  server.before = refuse(503, "Down.");
+  const failed = await flows.remove(open);
+  assert.deepEqual([failed.status, "reason" in failed && failed.reason], ["not-deleted", "Down."]);
+  assert(server.get(id));
+  server.before = undefined;
+  server.after = method => { if (method === "DELETE") throw new Error("offline"); };
+  assert.equal((await flows.remove(open)).status, "deleted");
+});
+
+test("a delete right after sharing in the same tab sends one", async () => {
+  const flows = tab(server), local = (await flows.save(null, build(draft()), { onlyBrowser: true })).open!;
+  const { open } = await flows.save(local, build(draftOf(local.comparison)));
+  server.requests.length = 0;
+  assert.equal((await flows.remove(open!)).status, "deleted");
+  assert.deepEqual([server.count("DELETE"), server.get(open!.comparison.task.id)], [1, undefined]);
+});
+
+test("a delete after a save that landed unseen deletes the shared one too", async () => {
+  const flows = tab(server);
+  server.after = () => { throw new Error("offline"); };
+  const saved = await flows.save(null, build(draft())), { id } = saved.open!.comparison.task;
+  assert.equal(saved.status, "browser-only");
+  server.after = undefined;
+  assert.equal((await flows.remove(saved.open!)).status, "deleted");
+  assert.deepEqual([server.get(id), browser.all().length], [undefined, 0]);
+});
+
+test("a copy in the old list opens, is shared and leaves the list, and the others stay", async () => {
+  browser.old.set(TASK_STORAGE_KEY, recordedList("legacy"));
+  const [task, ...others] = JSON.parse(recordedList("legacy")) as SavedComparison[], flows = tab(server);
+  const { open } = await opened(flows, task.task.id);
+  assert.equal(open.comparison.task.title, task.task.title);
+  assert.equal((await flows.setPick(open, first)).status, "browser-only");
+  assert.deepEqual(JSON.parse(browser.old.get(TASK_STORAGE_KEY)!).map((item: SavedComparison) => item.task.id), others.map(item => item.task.id));
+  const current = (await opened(flows, task.task.id)).open;
+  assert.equal((await flows.save(current, build(draftOf(current.comparison)))).status, "shared");
+  assert.equal(browser.all().length, 0);
+});
+
+test("beside a damaged old list a good copy opens, is shared and cleaned up, and the list is reported once and left alone", async () => {
+  const damaged = recordedList("damaged"), { backup } = recording("browser"), flows = tab(server);
+  browser.old.set(TASK_STORAGE_KEY, damaged);
+  browser.put(backup);
+  const result = await opened(flows, backup.task.id);
+  assert.equal(result.oldListDamaged, true);
+  assert.equal((await flows.open(backup.task.id)).oldListDamaged, false);
+  const saved = await flows.save(result.open, build(draftOf(result.open.comparison)));
+  assert.deepEqual([saved.status, saved.open?.inBrowser, browser.all().length], ["shared", null, 0]);
+  assert.equal((await flows.remove(saved.open!)).status, "deleted");
+  assert.equal(browser.old.get(TASK_STORAGE_KEY), damaged);
+});
+
+test("an old copy without costs or identity keys gets both when it opens, and only then", async () => {
+  const { backup } = recording("browser"), { id } = backup.task;
+  const bare = { ...backup, candidates: backup.candidates.map(({ identity_key: _key, intelligence_index_cost: _cost, ...item }) => item) };
+  browser.put(bare);
+  const failed = await tab(server).open(id, { currentCandidates: () => Promise.reject(new Error("offline")) });
+  assert(failed.status === "opened");
+  assert.deepEqual([failed.open.comparison.candidates, browser.get(id)], [bare.candidates, bare], "no cost is written as missing when it isn't known");
+  const result = await tab(server).open(id, { currentCandidates: async () => recorded.candidates });
+  assert(result.status === "opened");
+  assert.deepEqual(result.open.comparison.candidates.map(item => [item.identity_key, item.intelligence_index_cost]), backup.candidates.map(item => [item.identity_key, item.intelligence_index_cost]));
+  assert.deepEqual(browser.get(id)?.candidates.length, 3);
+  assert(browser.get(id)?.candidates.every(item => item.identity_key));
+});
+
+test("a copy that can't be read is never written over", async () => {
+  const wanted = build(draft()), { id } = wanted.task, broken = { task: { id, updated_at: "2026-01-01T00:00:00.000Z" } };
+  browser.put(broken);
+  assert.equal((await tab(server).open(id)).status, "not-loaded");
+  assert.equal(await replaceBrowserCopy(wanted, null), "changed");
+  // One broken copy doesn't stop the others.
+  assert.equal((await tab(server).save(null, build(draft()), { onlyBrowser: true })).status, "browser-only");
+  assert.deepEqual(browser.get(id), broken);
+});

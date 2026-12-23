@@ -460,7 +460,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 
 | Phase | Task | Pick | Why | Done |
 |---|---|---|---|---|
-| 3.1 | **Logic for saving, opening and deleting one comparison** [no look] | Opus 5.6 High | Hardest risky code: saved data, two stores | |
+| 3.1 | **Logic for saving, opening and deleting one comparison** [no look] | Opus 5.6 High | Hardest risky code: saved data, two stores | 23 Dec 2026 |
 | 3.2a | **Logic for sharing browser copies and importing backups** [no look] | GPT-6.3 Astra Medium | Risky rotation | |
 | 3.2b | **Logic for order, collapse and categories** [no look] | GPT-6.3 Astra Medium | Split from 3.2a, same pick | |
 | 3.3 | **Compare page** [look] | GPT-6.3 Astra High | Screen rotation | |
@@ -473,7 +473,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 
 **Frozen in this phase:** `savedComparisonSchema`, `pinComparison`, `calculateSuitability`, `buildPlannerData`, every stored shape and storage key, the backup format, and the API
 routes. Four exceptions, none of which changes what is stored:
-- The save route accepts `expected_updated_at` beside the comparison, and answers 409 if the stored one has another (3.1). Without the field it behaves as today.
+- The save route accepts `expected_updated_at` beside the comparison, and answers 409 if the stored one has another (3.1). `null` means none should exist yet. Without the field it behaves as today.
 - Opening a comparison answers 503 if stored chunks are missing (3.1).
 - The list adds a derived count (3.2a).
 - `browser-suitability-tasks.ts` can replace a record only if its version is the expected one, and says when the old localStorage list is damaged (3.1).
@@ -665,7 +665,7 @@ lost replies, retries, a page closed right after saving. Fix what's quick; the r
 
 *Saving is tested end to end on a stand-in database, with copies made by the old site.*
 
-A check run of all of `check-saved.mjs`, `check-suitability-emulator.ts`, the saved and suitability unit tests, and `shoot.mjs --only compare,saved,comparison`, into `phase-3-check.md`.
+A check run of all of `check-saved.mjs`, `check-suitability-emulator.ts`, `tests/comparison-emulator.test.ts` (skipped outside the runner), the saved and suitability unit tests, and `shoot.mjs --only compare,saved,comparison`, into `phase-3-check.md`.
 
 **Done when:**
 - Two tabs, one deleting while the other edits, then one sharing while the other moves: nothing is lost or doubled.
