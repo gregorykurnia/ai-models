@@ -67,7 +67,12 @@ export const PAGES = {
     longest: { site: "/models/gemini-2-5-flash-lite-preview-sep-25-non-reasoning", proto: "m=277" },
     full: { site: "/models/claude-sonnet-5-5-medium", proto: "m=73" },
   } },
-  personality: { row: "2.2", pages: { expressiveness: { site: "/personality", proto: "p=expressiveness", old: "/personality" } } },
+  personality: { row: "2.2", pages: {
+    expressiveness: { site: "/personality", proto: "p=expressiveness", states: ["sheet", "filters", "search", "end"], old: "/personality" },
+    "emotionally-intelligent": { site: "/personality/emotionallyIntelligent", proto: "p=emotionallyIntelligent", states: ["sheet", "least"] },
+    slop: { site: "/personality/slop", proto: "p=slop", states: ["least"] },
+    sycophantic: { site: "/personality/sycophantic", proto: "p=sycophantic" },
+  } },
   table: { row: "2.3", pages: { ranks: { site: "/table", proto: "table", old: "/" } } },
   workflows: { row: "2.4", pages: {
     list: { site: "/workflows", proto: "workflows" },
@@ -90,6 +95,7 @@ export const STATES = {
   sheet: { below: 1120, act: page => page.locator(".dock .pick").click() },
   filters: { act: openFilters },
   cheapest: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Cheapest first" }).click(); await page.locator("dialog[open] .bar button").click(); } },
+  least: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button").nth(1).click(); await page.locator("dialog[open] .bar button").click(); } }, // Personality's other order
   search: { whole: true, act: page => search(page, "sonnet, astra") },
   nothing: { whole: true, act: page => search(page, "no such model") },
   starred: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Starred only" }).click(); await page.locator("dialog[open] .bar button").click(); } },

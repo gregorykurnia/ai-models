@@ -21,6 +21,9 @@ export function useStars(): ReadonlySet<string> | null {
   }, [text]);
 }
 
+/** While the stars can't be read. */
+export const NO_STARS: ReadonlySet<string> = new Set();
+
 export function setStar(key: string, on: boolean) {
   const result = setModelFavorite(key, on);
   if (result === "saved") Object.values(FAILED).forEach(unsay);

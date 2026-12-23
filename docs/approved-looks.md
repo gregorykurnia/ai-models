@@ -22,3 +22,6 @@
 - On a landscape phone the menu opens at Rankings. A shot scrolled to the end shows only the last links under the fixed title, with the earlier links above the viewport.
 - A short message, such as "That star couldn’t be saved…", lies over whatever is at the bottom of the window for about 3 seconds, then goes. It can cover part of a ranking row, and from 1120 px the middle of the footer's small print.
 - On the narrowest phones (320 px) the small line in the dark button of the bottom bar is cut with "…" ("One of 21 …"). The name under it is what matters, and the button opens the full list.
+- In the dark button of the bottom bar a name longer than the button ends with "…" ("Emotionally Intelli…"). The page's title has it whole.
+- On a Personality page that starts with the least, the number at an open dot says how much more than the first a model has: "+59" on a phone, "59 more" on wider windows.
+- On Slop and Sycophantic the list starts with the lowest Elo, because less is better there.

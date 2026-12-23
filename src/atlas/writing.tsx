@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import type { ModelData } from "@/lib/model-data";
+import { personalityHref } from "@/lib/personality-ranking";
 
 export function Writing({ voice }: { voice: NonNullable<ModelData["voice"]> }) {
   const [open, setOpen] = useState(false);
@@ -22,7 +23,7 @@ export function Writing({ voice }: { voice: NonNullable<ModelData["voice"]> }) {
       return <li key={key} className={deep ? "row deep" : "row"} style={{ "--g": distance.toFixed(4) } as CSSProperties}>
         <span className="n">{Math.round(value)}</span>
         <span className="way"><i /><span className="who">
-          <b><Link href={key === "expressiveness" ? "/personality" : `/personality/${key}`} prefetch={false}>{label}</Link></b>
+          <b><Link href={personalityHref(key)} prefetch={false}>{label}</Link></b>
           {about && <span className="co">{about}</span>}
         </span></span>
         <span className="v" />

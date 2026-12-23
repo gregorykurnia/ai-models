@@ -36,11 +36,11 @@ export function Tools({ controls, sorts, finding, field, sheet }: {
 }
 
 /** The line over the rows: how many there are, "Clear", and what the columns hold. */
-export function Caption({ controls: { filters, clear }, count, total, score, cost }: { controls: FilterControls; count: number; total: number; score: string; cost: string }) {
+export function Caption({ controls: { filters, clear }, count, total, score, cost }: { controls: FilterControls; count: number; total: number; score: string; cost?: string }) {
   const filtering = isFiltering(filters);
   return <p className="cap">
     <span><span aria-live="polite">{filtering ? `${count} of ${total}` : `${total} model${total === 1 ? "" : "s"}`}</span>{filtering && <button className="clear" type="button" onClick={clear}>Clear</button>}</span>
-    <span className="cols"><span className="c0">{score}</span> <span className="c1">{cost}</span></span>
+    <span className="cols"><span className="c0">{score}</span>{cost && <> <span className="c1">{cost}</span></>}</span>
   </p>;
 }
 

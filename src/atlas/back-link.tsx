@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import type { RankingTarget } from "@/lib/model-data";
 import { Dock, Tap } from "./dock";
 import { Icon } from "./icons";
-import { useLastRanking } from "./tab-memory";
+import { useLastList } from "./tab-memory";
 
 export function BackLink({ fallback, dock }: { fallback: RankingTarget; dock?: boolean }) {
-  const { href, name } = useLastRanking(fallback);
+  const { href, name } = useLastList(fallback);
   const router = useRouter();
   if (dock) return <Dock small="Back to" name={name} back={href}>
     <Tap icon="find" onClick={() => router.push(href + "#find")}>Search</Tap>

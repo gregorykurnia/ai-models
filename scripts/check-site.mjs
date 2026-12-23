@@ -21,13 +21,14 @@ const focused = page => page.evaluate(() => {
 const box = locator => locator.evaluate(el => { const { left, top, right, bottom, width } = el.getBoundingClientRect(); return { left, top, right, bottom, width }; });
 
 // Real viewports complement shoot.mjs's full pages, where the dock is moved to the end.
-async function modelShot(page, state) {
-  const folder = "redesign/shots/2.1";
+const modelShot = (page, state) => shot(page, "2.1", `model-${state}`);
+async function shot(page, row, name) {
+  const folder = `redesign/shots/${row}`;
   await mkdir(folder, { recursive: true });
   // An open menu can otherwise light up the link that replaced the Menu button under the pointer.
-  await page.mouse.move(0, 0);
+  await page.mouse.move(page.viewportSize().width - 1, 0); // the left edge can be a row of a scrolled list
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.screenshot({ path: join(folder, `model-${state}-${page.viewportSize().width}-light-site.png`) });
+  await page.screenshot({ path: join(folder, `${name}-${page.viewportSize().width}-light-site.png`) });
 }
 
 // Baselines alone can't detect a raised dash in larger type. Compare the ink in the light-mode row.
@@ -52,6 +53,9 @@ async function checkDash(page) {
 /** Follows a link to another page and waits for its title to have the focus. */
 const landed = (page, title) => page.waitForFunction(title => document.activeElement?.tagName === "H1" && document.activeElement.textContent === title, title);
 
+/** The same for a list, whose title is also the button that opens the others. */
+const arrived = (page, name) => page.waitForFunction(name => document.activeElement?.id === "h" && document.activeElement.querySelector(".wide")?.textContent === name, name);
+
 /** Runs in the page from its first moment: notes every row that is on screen in any frame, in `rowsSeen`. */
 function watchRows() {
   const seen = /** @type {any} */ (window).rowsSeen = [], known = new Set();
@@ -70,7 +74,7 @@ function watchRows() {
 const CHECKS = {
   frame: {
     "an unknown address says so, with status 404": async open => {
-      for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope"]) {
+      for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ"]) {
         const page = await open(address, PHONE, 404);
         assert.equal(await page.locator("h1").textContent(), "There’s nothing here");
         assert.equal(await page.title(), "Page not found – Model Atlas");
@@ -147,12 +151,12 @@ const CHECKS = {
       assert.equal((await focused(page)).tag, "BODY", "the first page leaves the focus alone");
       await page.locator(".dock .tap", { hasText: "Menu" }).click();
       await page.locator("dialog[open] a", { hasText: "Personality" }).click();
-      await landed(page, "Personality");
+      await arrived(page, "Expressiveness");
       assert.equal(await page.locator("dialog[open]").count(), 0);
       await page.locator(".foot a", { hasText: "Models for each step" }).click();
       await landed(page, "Workflows");
       await page.goBack();
-      await landed(page, "Personality");
+      await arrived(page, "Expressiveness");
       // The menu's link to the page you are on only closes it.
       await page.locator(".dock .tap", { hasText: "Menu" }).click();
       await page.locator("dialog[open] a", { hasText: "Personality" }).click();
@@ -653,6 +657,7 @@ const CHECKS = {
         // From here on every frame of the ranking notes how far down it is.
         const watch = () => { const seen = /** @type {any} */ (window).depths = []; (function look() { if (location.pathname.startsWith("/leaderboards") && document.querySelector(".foot")) seen.push(scrollY); requestAnimationFrame(look); })(); };
         await page.addInitScript(watch);
+        await page.evaluate(watch); // the model opens without a new document
         if (by === "the model") { await row.locator("a").click(); await page.waitForURL("**/models/*", { waitUntil: "networkidle" }); }
         else {
           await page.evaluate(() => /** @type {any} */ (document.querySelector(".foot a[href='/about/data']")).click());
@@ -833,6 +838,223 @@ const CHECKS = {
       assert.ok(rows.right <= side.left && side.top >= 0 && side.bottom <= 700, JSON.stringify({ side, rows }));
       await page.locator(".side a").last().focus();
       assert.ok((await box(page.locator(".side a").last())).bottom <= 700, "the last evaluation can be reached");
+    },
+  },
+  personality: {
+    "every style and trait answers with its name and its first 25 models with scripts off": async open => {
+      const { indexes, models } = JSON.parse(await readFile(new URL("../data/aa-personalitybench.json", import.meta.url), "utf8"));
+      const { require: load } = await import("tsx/cjs/api");
+      const { modelName } = load("../src/lib/model-names.ts", import.meta.url);
+      const page = await open("/personality", PHONE, 200, { javaScriptEnabled: false });
+      assert.equal(await page.locator("h1 .narrow").textContent(), "Expressiveness");
+      const lists = indexes.flatMap(style => [
+        ...style.traits.length > 1 ? [{ ...style, about: style.description, value: m => m.index_percentiles[style.key] }] : [],
+        ...style.traits.map(trait => ({ ...trait, about: trait.definition, low: trait.lower_is_better, value: m => m.traits[trait.key].elo, second: m => m.traits[trait.key].percentile })),
+      ]);
+      assert.equal(lists.length, 37);
+      for (const { key, label, about, low, value, second } of lists) {
+        const address = key === "expressiveness" ? "/personality" : `/personality/${key}`;
+        assert.equal((await page.goto(new URL(address, page.url()).href)).status(), 200, address);
+        assert.equal(await page.locator("h1 .narrow").textContent(), label);
+        const say = await page.locator(".say").textContent();
+        assert.ok(say.startsWith(about), `${address}: ${say}`);
+        const sorted = models.toSorted((a, b) => low ? value(a) - value(b) : value(b) - value(a));
+        assert.ok(say.includes(`${modelName(sorted[0].name).name} `), `${address}: ${say}`);
+        const seen = await page.locator(".rows .row:visible").evaluateAll(rows => rows.map(row => [".who a", ".s", ".c"].map(part => row.querySelector(part).textContent)));
+        const read = x => Math.round(x).toLocaleString("en-US").replace("-", "−");
+        assert.deepEqual(seen, sorted.slice(0, 25).map(m => [modelName(m.name).name, read(value(m)), second ? read(second(m)) : ""]), address);
+        assert.equal(await page.locator(".ghost:visible").count(), 0, address);
+      }
+      for (const key of ["nope", "Warmth", "warmth/sincere", "%ZZ", "constructor"]) {
+        const response = await page.goto(new URL(`/personality/${key}`, page.url()).href);
+        assert.equal(response.status(), 404, key);
+      }
+      await page.goto(new URL("/personality/expressiveness", page.url()).href);
+      assert.equal(new URL(await page.locator("link[rel=canonical]").getAttribute("href")).pathname, "/personality");
+      assert.equal(await page.title(), "Expressiveness – Model Atlas");
+    },
+    "the side list opens the current style's traits, the sheet opens all, and both mark the current one": async open => {
+      const page = await open("/personality/sincere", LAPTOP), side = page.locator(".side");
+      assert.deepEqual(await side.locator(".deep a").allTextContents(), ["Friendly", "Humorous", "Sincere", "Emotionally Intelligent"]);
+      assert.deepEqual(await side.locator("[aria-current]").allTextContents(), ["Sincere"]);
+      const dot = await side.locator("[aria-current]").evaluate(el => { const { width, height, backgroundColor } = getComputedStyle(el, "::before"); return { width, height, backgroundColor }; });
+      assert.ok(parseFloat(dot.width) >= 6 && parseFloat(dot.height) >= 6 && /^rgb\((1[5-9]\d|2\d\d), \d{1,2}, \d{1,2}\)$/.test(dot.backgroundColor), JSON.stringify(dot));
+      await side.locator("a", { hasText: "Slop" }).click();
+      await arrived(page, "Slop");
+      assert.equal(await side.locator(".deep").count(), 0);
+      assert.deepEqual(await side.locator("[aria-current]").allTextContents(), ["Slop1 trait"]);
+
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await page.locator(".dock .pick").click();
+      const sheet = page.locator("dialog[open]");
+      assert.equal(await sheet.locator("h2").textContent(), "8 styles, 30 traits");
+      assert.equal(await sheet.locator(".list a").count(), 37);
+      assert.deepEqual(await sheet.locator("[aria-current]").allTextContents(), ["Slop1 trait"]);
+      await sheet.locator("a", { hasText: "Emotionally Intelligent" }).click();
+      await arrived(page, "Emotionally Intelligent");
+      assert.equal(await page.locator("dialog[open]").count(), 0);
+      assert.equal(await page.locator(".dock .pick").innerText().then(text => text.replace(/\s+/g, " ")), "A trait of Warmth Emotionally Intelligent");
+    },
+    "less is better only for Slop and Sycophantic, and the other order turns the list and its sentence round": async open => {
+      for (const [address, first, second, better] of /** @type {const} */ ([["/personality/warmth", "Most first", "Least first", false], ["/personality/friendly", "Most first", "Least first", false], ["/personality/slop", "Least first", "Most first", true], ["/personality/sycophantic", "Least first", "Most first", true]])) {
+        const page = await open(`${address}?show=all`, LAPTOP), say = () => page.locator(".say").textContent();
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 25);
+        const leader = () => page.locator(".rows .row").first().locator(".who a").textContent();
+        const values = () => page.locator(".rows .s").evaluateAll(all => all.map(el => Number(el.textContent.replace(/,/g, "").replace("−", "-"))));
+        assert.deepEqual(await page.locator(".tools option").allTextContents(), [first, second]);
+        const usual = await values();
+        assert.ok(usual.every((value, i) => !i || (better ? value >= usual[i - 1] : value <= usual[i - 1])), address);
+        assert.ok((await say()).includes(`${await leader()} `) && (await say()).includes(better ? "shows the least, and less is better here." : "shows the most."), await say());
+        const before = await leader();
+        await page.locator(".tools select").selectOption({ label: second });
+        await page.waitForURL("**/*sort=least*");
+        await page.locator(".rest button", { hasText: "Show all" }).click();
+        assert.deepEqual(await values(), usual.toReversed());
+        assert.notEqual(await leader(), before);
+        assert.ok((await say()).includes(`${await leader()} `) && (await say()).includes(better ? "shows the most." : "shows the least."), await say());
+        assert.ok(!(await say()).includes("less is better"));
+        // Past the strip a list that starts with the least counts up, the other one down.
+        const far = () => page.locator(".rows .over em").evaluateAll(all => [...new Set(all.map(em => `${getComputedStyle(em, "::before").content} ${em.querySelector("span").textContent.trim()}`))]);
+        assert.deepEqual(await far(), [better ? "none behind" : "none more"]);
+        await page.setViewportSize(PHONE);
+        assert.deepEqual(await far(), [better ? '"−" behind' : '"+" more']);
+      }
+    },
+    "search, company, starred and order stay in the address, and follow to another trait": async open => {
+      const page = await open("/personality/warmth", LAPTOP);
+      await page.locator(".tools > button").first().click();
+      await page.locator("dialog[open] label", { hasText: "Anthropic" }).click();
+      await page.keyboard.press("Escape");
+      await page.locator(".find input").fill("claude");
+      await page.waitForURL("**/personality/warmth?q=claude&provider=Anthropic");
+      await page.locator(".tools select").selectOption({ label: "Least first" });
+      await page.waitForURL("**/personality/warmth?q=claude&provider=Anthropic&sort=least");
+      const seen = await page.locator(".rows").innerText();
+      assert.ok(await page.locator(".rows .row:not(.ref)").count() > 1);
+      assert.equal(await page.locator(".rows .ref .far").textContent(), "First, for reference");
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(await page.locator(".rows").innerText(), seen);
+      await shot(page, "2.2", "personality-filtered-reloaded");
+      await shot(await open(new URL(page.url()).pathname + new URL(page.url()).search, PHONE), "2.2", "personality-filtered-link");
+      await page.locator(".side .deep a", { hasText: "Sincere" }).click();
+      await arrived(page, "Sincere");
+      assert.equal(new URL(page.url()).search, "?q=claude&provider=Anthropic&sort=least");
+      // "Least first" is Slop's usual order, so it stays on screen without a word in the address.
+      await page.locator(".side a", { hasText: "Slop" }).click();
+      await arrived(page, "Slop");
+      assert.equal(new URL(page.url()).search, "?q=claude&provider=Anthropic");
+      assert.equal(await page.locator(".tools select option:checked").textContent(), "Least first");
+      await page.locator(".cap .clear").click();
+      await page.waitForURL("**/personality/slop");
+      assert.equal(await page.locator(".rows .row").count(), 25);
+    },
+    "a filtered address never shows an unfiltered row, opened fresh, reloaded or by a link": async open => {
+      const page = await open("/personality", LAPTOP), slow = await page.context().newCDPSession(page);
+      await page.context().addInitScript(watchRows);
+      await slow.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+      const { models } = JSON.parse(await readFile(new URL("../data/aa-personalitybench.json", import.meta.url), "utf8"));
+      const { require: load } = await import("tsx/cjs/api");
+      const { modelName } = load("../src/lib/model-names.ts", import.meta.url);
+      const least = new Set(models.toSorted((a, b) => a.traits.sincere.elo - b.traits.sincere.elo).slice(0, 25).map(m => modelName(m.name).name));
+      for (const [search, right] of /** @type {const} */ ([["?q=haiku", row => /haiku/i.test(row.name)], ["?provider=Google", row => row.company === "Google"], ["?sort=least", row => least.has(row.name)]])) {
+        const address = new URL(`/personality/sincere${search}`, page.url()).href;
+        const wrong = async how => {
+          await page.locator(".stage:not(.built) .rows .row").first().waitFor({ timeout: 30_000 });
+          const seen = (await page.evaluate(() => /** @type {any} */ (window).rowsSeen)).filter(row => row.path === "/personality/sincere");
+          assert.ok(seen.length > 0, `${search} ${how}: nothing was watched`);
+          assert.deepEqual(seen.filter(row => !row.pinned && !right(row)).slice(0, 3), [], `${search} ${how}`);
+        };
+        await page.goto(address, { waitUntil: "networkidle" });
+        await wrong("opened fresh");
+        await page.reload({ waitUntil: "networkidle" });
+        await wrong("reloaded");
+      }
+      const address = new URL("/personality/sincere?q=haiku", page.url()).href;
+      await page.goto(new URL("/personality/warmth?q=haiku", address).href, { waitUntil: "networkidle" });
+      await page.locator(".side .deep a", { hasText: "Sincere" }).click();
+      await page.waitForURL(address, { timeout: 30_000 });
+      await page.locator("h1 .wide", { hasText: "Sincere" }).waitFor({ state: "attached", timeout: 30_000 });
+      const seen = await page.evaluate(() => /** @type {any} */ (window).rowsSeen);
+      assert.ok(seen.length > 0);
+      assert.deepEqual(seen.filter(row => !row.pinned && !/haiku/i.test(row.name)).slice(0, 3), [], "by a link");
+    },
+    "Back from a model returns to the same trait and row, and its own link does too": async open => {
+      for (const window of [PHONE, LAPTOP]) {
+        const page = await open("/personality/slop?sort=least", window);
+        await page.locator(".rest button").first().click();
+        await page.waitForURL("**show=50");
+        const row = page.locator(".rows .row").nth(39), name = await row.locator(".who").textContent();
+        await row.scrollIntoViewIfNeeded();
+        await page.evaluate(() => scrollBy(0, 200));
+        await page.waitForTimeout(200);
+        const { top } = await box(row);
+        await row.locator("a").click();
+        await page.waitForURL("**/models/*", { waitUntil: "networkidle" });
+        const back = page.locator(".back");
+        await back.filter({ hasText: "Slop" }).waitFor();
+        assert.equal(await back.getAttribute("href"), "/personality/slop?sort=least&show=50");
+        await page.goBack();
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length === 50);
+        await page.waitForTimeout(500);
+        assert.equal(await row.locator(".who").textContent(), name);
+        assert.ok(Math.abs((await box(row)).top - top) <= 1, `${window.width}: row 40 was at ${top}, now ${(await box(row)).top}`);
+      }
+    },
+    "a model opened from a style goes back there, and still shows the last ranking's other settings": async open => {
+      const page = await open("/leaderboards/terminal-bench-4-1", LAPTOP);
+      await page.locator(".site a", { hasText: "Personality" }).click();
+      await arrived(page, "Expressiveness");
+      await page.locator(".find input").fill("Claude Opus 5.6 max");
+      await page.waitForURL("**/personality?q=*");
+      await page.locator(".rows a[href='/models/claude-opus-5-6-max']").first().click();
+      await page.locator(".sets caption", { hasText: "Terminal-Bench" }).waitFor();
+      assert.match(await page.locator(".back").getAttribute("href"), /^\/personality\?q=/);
+      assert.equal(await page.locator(".back").textContent(), "Expressiveness");
+    },
+    "a star set on a ranking shows here, and removing it under Starred empties the list": async open => {
+      const page = await open("/?q=claude opus 5.6 max", LAPTOP), star = page.locator(".rows .row:not(.ref) .st").first();
+      const label = await star.getAttribute("aria-label");
+      await star.click();
+      await page.locator(".site a", { hasText: "Personality" }).click();
+      await arrived(page, "Expressiveness");
+      await page.locator(".tools button", { hasText: "Starred" }).click();
+      const starred = page.locator(".rows .row:not(.ref)");
+      assert.equal(await starred.count(), 1);
+      assert.equal(await starred.locator(".st").getAttribute("aria-label"), label);
+      assert.equal(await starred.locator(".st").getAttribute("aria-pressed"), "true");
+      await shot(page, "2.2", "personality-one-star");
+      await starred.locator(".st").click();
+      await page.locator(".none-found").waitFor();
+      await shot(page, "2.2", "personality-no-star");
+      assert.equal(await page.locator(".rows > li").count(), 0);
+      assert.match(await page.locator(".none-found p").textContent(), /^Nothing starred yet\./);
+      await page.locator(".none-found button").click();
+      assert.equal(await page.locator(".rows .row").count(), 25);
+    },
+    "every name and sentence fits at 320 px, and at the end the bar and side list cover nothing": async open => {
+      const page = await open("/personality", { width: 320, height: 640 });
+      const { indexes } = JSON.parse(await readFile(new URL("../data/aa-personalitybench.json", import.meta.url), "utf8"));
+      for (const key of [...indexes, ...indexes.flatMap(style => style.traits)].map(({ key }) => key)) {
+        await page.goto(new URL(`/personality/${key}`, page.url()).href, { waitUntil: "networkidle" });
+        const cut = await page.evaluate(() => [...document.querySelectorAll("h1 .narrow, .say, .cap, .rows .row, .source")].filter(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth || el.getBoundingClientRect().left < 0).map(el => `${el.className} ${el.textContent.slice(0, 60)}`));
+        assert.deepEqual(cut, [], key);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, key);
+      }
+      for (const window of [PHONE, { width: 1024, height: 768 }, { width: 844, height: 390 }]) {
+        const page = await open("/personality/emotionallyIntelligent", window);
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        assert.ok((await box(page.locator(".foot p"))).bottom <= (await box(page.locator(".dock"))).top);
+        await shot(page, "2.2", "personality-bottom");
+      }
+      const wide = await open("/personality/truthful", { width: 1120, height: 600 });
+      await wide.evaluate(() => scrollTo(0, 900));
+      const side = await box(wide.locator(".side")), rows = await box(wide.locator(".rows"));
+      assert.ok(rows.right <= side.left && side.top >= 0 && side.bottom <= 600, JSON.stringify({ side, rows }));
+      await wide.locator(".side a").last().focus();
+      assert.ok((await box(wide.locator(".side a").last())).bottom <= 600, "the last style can be reached");
+      const ring = await wide.locator(".side a").last().evaluate(el => el.getBoundingClientRect().right + 5 - el.closest(".side").getBoundingClientRect().right);
+      assert.ok(ring <= 0, "the mark around a focused link is cut off");
+      await shot(wide, "2.2", "personality-side-scrolled");
     },
   },
 };
