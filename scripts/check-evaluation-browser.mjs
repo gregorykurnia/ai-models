@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { evaluationTaskCostDisplay } from "../src/lib/evaluation-display.ts";
 import { evaluationTimePerTask, getModelSpeed } from "../src/lib/model-speed.ts";
+// Can't run any more: row 1.4 replaced the page and deleted these two scripts. Kept until row 2.3 as the list of columns to cover.
 import { checkSweAtlasEvaluation, sweAtlasSlug } from "./check-swe-atlas-qna-browser.mjs";
 import { businessSlug, checkBusinessEvaluation } from "./check-omniscience-business-browser.mjs";
 

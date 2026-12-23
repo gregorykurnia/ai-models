@@ -26,9 +26,23 @@ const TALLEST = 12000; // a picture stops here: Chromium's go wrong past 16,384 
 export const WIDTHS = ["390x844", "760x1024", "1024x768", "1180x820", "1440x900"];
 export const EDGES = ["320x640", "359x740", "360x740", "719x900", "720x900", "959x900", "960x900", "1119x900", "1120x900", "1359x900", "1360x900", "1680x1050", "844x390"];
 
+/** Adds the made-up ranking of tests/fixtures to the prototype's own data, on its way in. */
+async function twelveModels(page, side) {
+  if (side !== "prototype") return;
+  await page.addInitScript(({ name, rows }) => {
+    const hook = (key, add) => { let held; Object.defineProperty(window, key, { get: () => held, set(value) { add(value); held = value; } }); };
+    hook("ATLAS", data => {
+      const at = data.evals.length;
+      data.evals = [...data.evals, { id: "fixture", name, captured: "2026-12-22", n: rows.length, avg: false, unit: "pct", mul: 100, cost: "own", dec: 2 }];
+      data.models.push(...rows.map(row => [row.name, row.setting, row.name, row.company, null, 0, null, null, null, { [at]: [row.rank, row.score] }]));
+    });
+    hook("ATLAS_MORE", more => { more.sources[Object.keys(more.sources).length] = "https://artificialanalysis.ai/"; });
+  }, JSON.parse(await readFile(join(ROOT, "tests/fixtures/ranking-twelve.json"), "utf8")));
+}
+
 /**
  * What can be pictured. A row that builds a page adds it here, with the states its brief names.
- * `row`: its folder. `site`: address on the site. `proto`: what follows # in the prototype. `states`: from STATES, on top of
+ * `before`: as in STATES, for this page in every state. `row`: its folder. `site`: address on the site. `proto`: what follows # in the prototype. `states`: from STATES, on top of
  * the plain page. `status`: the expected answer, if not 200. `old`: the old site's address its weight is held against.
  */
 export const PAGES = {
@@ -37,11 +51,13 @@ export const PAGES = {
     home: { site: "/", proto: "e=intelligence-index", states: ["menu", "end"] },
   } },
   ranking: { row: "1.4", pages: {
-    "intelligence-index": { site: "/", proto: "e=intelligence-index", states: ["sheet"], old: "/leaderboards/intelligence-index" },
+    "intelligence-index": { site: "/", proto: "e=intelligence-index", states: ["sheet", "filters", "cheapest", "search", "nothing", "starred"], old: "/leaderboards/intelligence-index" },
     "presentation-elo": { site: "/leaderboards/aa-briefcase-presentation-elo", proto: "e=aa-briefcase-presentation-elo" },
     "swe-atlas-qna": { site: "/leaderboards/swe-atlas-qna-aa", proto: "e=swe-atlas-qna-aa" },
     "omniscience-accuracy": { site: "/leaderboards/aa-omniscience-accuracy", proto: "e=aa-omniscience-accuracy" },
     critpt: { site: "/leaderboards/critpt", proto: "e=critpt", old: "/leaderboards/critpt" },
+    // Made-up data, so only in a site built for it: SITE_FIXTURES=1 npm run site -- --run "…"
+    ...process.env.SITE_FIXTURES ? { twelve: { site: "/fixture/ranking", proto: "e=fixture", before: twelveModels } } : {},
   } },
   model: { row: "2.1", pages: { opus: { site: "/models/claude-opus-5-6-max", proto: "m=58" } } },
   personality: { row: "2.2", pages: { expressiveness: { site: "/personality", proto: "p=expressiveness", old: "/personality" } } },
@@ -65,8 +81,24 @@ export const STATES = {
   plain: { whole: true },
   menu: { below: 1120, act: page => page.locator(".dock button", { hasText: "Menu" }).last().click() },
   sheet: { below: 1120, act: page => page.locator(".dock .pick").click() },
+  filters: { act: openFilters },
+  cheapest: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Cheapest first" }).click(); await page.locator("dialog[open] .bar button").click(); } },
+  search: { whole: true, act: page => search(page, "sonnet, astra") },
+  nothing: { whole: true, act: page => search(page, "no such model") },
+  starred: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Starred only" }).click(); await page.locator("dialog[open] .bar button").click(); } },
   end: { act: page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)) },
 };
+
+/** @param {import("playwright").Page} page */
+const onPhone = page => page.locator(".dock").isVisible();
+async function openFilters(page) {
+  await (await onPhone(page) ? page.locator(".dock button", { hasText: "Filter" }) : page.locator(".tools > button").first()).click();
+}
+async function search(page, names) {
+  if (await onPhone(page)) await page.locator(".dock button", { hasText: "Search" }).click();
+  await page.locator(".find input").fill(names);
+  await page.locator(".clear").waitFor(); // it searches once the typing pauses
+}
 
 // ---- The prototype, on a small server of its own
 
@@ -179,7 +211,7 @@ async function sideBySide(left, right) {
 const first = (text, length = 300) => text.length > length ? `${text.slice(0, length)}…` : text;
 
 /** Opens a page in a fresh window, brings it into its state and hands it to `use`. Returns the browser's own complaints. */
-async function visit(browser, { url, status = 200, state, side, size, mode }, use) {
+async function visit(browser, { url, status = 200, before, state, side, size, mode }, use) {
   const [width, height] = size.split("x").map(Number);
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: mode, reducedMotion: "reduce", deviceScaleFactor: 1 });
   try {
@@ -191,6 +223,7 @@ async function visit(browser, { url, status = 200, state, side, size, mode }, us
       // A page that should answer 404 makes the browser complain about exactly that.
       if (message.type() === "error" && !(status !== 200 && message.location().url === url)) faults.push({ kind: "console", what: first(message.text()) });
     });
+    await before?.(page, side);
     await state.before?.(page, side);
     const response = await page.goto(url, { waitUntil: "networkidle" });
     if (response.status() !== status) faults.push({ kind: "answer", what: `the page answered ${response.status()}, not ${status}` });
@@ -285,7 +318,7 @@ export async function shootPages({ browser, site, prototype, pages, sizes, state
       if (wanted) await Promise.all(["site", "prototype", "pair", "diff"].map(part => rm(file(part), { force: true })));
       const look = async about => {
         let shot;
-        const audited = [], complaints = await visit(browser, { ...about, state, size, mode }, async opened => {
+        const audited = [], complaints = await visit(browser, { ...about, before: page.before, state, size, mode }, async opened => {
           if (wanted) shot = await picture(opened, state.whole);
           audited.push(...await audit(opened));
         });

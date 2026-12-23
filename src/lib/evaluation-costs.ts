@@ -30,10 +30,3 @@ export function evaluationCosts(id: string, entries: readonly CostEntry[], keys:
   const decimals = known.filter(c => c > 0 && c < .01).length > known.length / 5 ? 3 : 2;
   return { source, costs, decimals, count: known.length };
 }
-
-export function formatCost(value: number | null | undefined, decimals = 2) {
-  if (value == null) return "–";
-  if (value === 0) return "Free";
-  const minimum = 10 ** -decimals;
-  return value < minimum ? "<$" + minimum.toFixed(decimals) : "$" + value.toFixed(decimals);
-}

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluationCosts, formatCost } from "../src/lib/evaluation-costs";
+import { evaluationCosts } from "../src/lib/evaluation-costs";
 import { masterIdentityKey } from "../src/lib/master";
+import { formatCost } from "../src/lib/score-format";
 
 const keys = ["a", "b", "c", "d", "e"].map(m => masterIdentityKey("A", m));
 const index = new Map(keys.map(k => [k, 2]));

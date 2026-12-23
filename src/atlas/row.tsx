@@ -1,0 +1,46 @@
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+
+type RowProps = {
+  model: { name: string; setting: string; company: string };
+  /** Where the name leads. */
+  href: string;
+  /** The number on the left. */
+  place: ReactNode;
+  /** How far behind the leader: 0 on the line, 1 at the end of the strip. Past it the dot opens and `behind` says how far. */
+  distance?: number;
+  behind?: string;
+  /** The leader: bigger, with the red dot on the line. */
+  first?: boolean;
+  /** A leader the filter leaves out, kept at the top to compare with. `far` says so. */
+  reference?: boolean;
+  far?: string;
+  score: ReactNode;
+  cost?: string;
+  /** What ends the row, such as the star. */
+  children?: ReactNode;
+};
+
+/** One row of any ranking. */
+export function Row({ model, href, place, distance = 0, behind, first, reference, far, score, cost, children }: RowProps) {
+  const over = !first && distance > 1;
+  const at = Math.min(first ? 0 : Math.max(distance, .03), 1).toFixed(4);
+  return <li className={["row", first && "first", reference && "ref", over && "over"].filter(Boolean).join(" ")} style={{ "--g": at } as CSSProperties}>
+    <span className="n">{place}</span>
+    <span className="way">
+      <i>{over && behind && <em>{behind}<span> behind</span></em>}</i>
+      <span className="who">
+        <span className="nm"><b><Link href={href} prefetch={false}>{model.name}</Link></b>{model.setting && <span className="set">{model.setting}</span>}</span>
+        <span className="co" title={model.company}>{model.company}</span>
+        {far && <span className="far">{far}</span>}
+      </span>
+    </span>
+    <span className="v"><span className="s">{score}</span><span className="c">{cost === "–" ? <><span aria-hidden="true">–</span><span className="sr">No cost</span></> : cost}</span></span>
+    {children}
+  </li>;
+}
+
+/** A sentence between two rows. `plain`: without the strip's ground beside it. */
+export function RowNote({ plain, children }: { plain?: boolean; children: ReactNode }) {
+  return <li className={plain ? "note plain" : "note"}><span><em>{children}</em></span></li>;
+}

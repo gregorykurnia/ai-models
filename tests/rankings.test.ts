@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ranking } from "../src/lib/rankings";
+import { leadSentence, ranking } from "../src/lib/rankings";
 
 const rows = (scores: number[]) => scores.map((score, i) => ({
   score, rank: i + 1, key: String(i), full: "Model " + i, name: "Model " + i,
@@ -40,4 +40,18 @@ test("cheapest first uses raw prices, free first and missing last by rank", () =
   assert.equal(result.missingCosts, 2);
   assert.equal(result.reference, null);
   assert.ok(result.shown.every(m => !m.distance));
+});
+
+test("the sentence names the leader and the lead, or who shares first place", () => {
+  const say = (scores: number[], kind: string) => leadSentence(rows(scores), kind);
+  const dots = " Dots further right are further behind.";
+  assert.equal(say([], "elo"), "");
+  assert.equal(say([5], "elo"), "Model 0 is the only model ranked here.");
+  assert.equal(say([1510, 1500], "elo"), "Model 0 leads by 10 points." + dots);
+  assert.equal(say([1501, 1500], "elo"), "Model 0 leads by 1 point." + dots);
+  assert.equal(say([1500.2, 1500.1], "elo"), "Model 0 leads by less than 1 point." + dots);
+  assert.equal(say([.62, .6], "percentage"), "Model 0 leads by 2.0 percentage points." + dots);
+  assert.equal(say([5.01, 5], "integer_score"), "Model 0 leads by less than 0.1 points." + dots);
+  assert.equal(say([5, 5, 4], "integer_score"), "Model 0 and Model 1 share first place." + dots);
+  assert.equal(say([5, 5, 5], "integer_score"), "3 models share first place.");
 });

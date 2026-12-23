@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, use, type CSSProperties, type ReactNode } from "react";
+import { day } from "@/lib/day";
 import type { SiteFacts } from "@/lib/site-facts";
 import { SECTIONS, sectionOf, type SectionKey } from "@/lib/site-nav";
 import { CurrentSection, Dock } from "./dock";
@@ -15,8 +16,6 @@ const MORE = [
   ["/compare", "Compare models"], ["/saved", "Saved comparisons"], ["/workflows", "Models for each step of a job"],
   ["/personality", "Personality and writing style"], ["/table", "Full table and export"], ["/about/data", "How the data was collected"],
 ] as const;
-
-const day = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /**
  * What every page sits in: header, content on the red line, footer and phone bar, in that order for the Tab key. Every

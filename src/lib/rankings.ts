@@ -39,3 +39,21 @@ export function ranking(rows: readonly RankingRow[], kind: string, filters: Filt
     leader, lead: all.length > 1 ? format.gap(leader.score, all[1].score) : null,
   };
 }
+
+/** The sentence under a ranking's title: who leads and by how much, or who shares first place. Empty for an empty ranking. */
+export function leadSentence(rows: readonly RankingRow[], kind: string) {
+  const { leader, lead, total } = ranking(rows, kind);
+  if (!leader) return "";
+  const label = (m: RankingRow) => (m.name + " " + m.setting).trim();
+  if (lead === null) return `${label(leader)} is the only model ranked here.`;
+  const dots = " Dots further right are further behind.";
+  const level = rows.filter(m => m.score === leader.score);
+  if (level.length > 1) {
+    const second = level.find(m => m !== leader)!;
+    return (level.length === 2 ? `${label(leader)} and ${label(second)} share first place.` : `${level.length} models share first place.`)
+      + (level.length < total ? dots : "");
+  }
+  const { percentage } = scoreFormat(kind, []);
+  const gap = lead === "0" ? "less than 1" : lead; // an Elo lead under half a point
+  return `${label(leader)} leads by ${gap} ${percentage ? "percentage point" : "point"}${/(^| )1$/.test(gap) ? "" : "s"}.${dots}`;
+}

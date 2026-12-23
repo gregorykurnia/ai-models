@@ -100,7 +100,8 @@ function lookForFaults() {
     if (parseFloat(style.fontSize) < SMALLEST - 0.01) add("small", call(el), style.fontSize);
     if (el.tagName === "TEXTAREA") continue; // it wraps and scrolls
     pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const over = pen.measureText(text).width - (el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    // Not clientWidth: a search field leaves its padding out of that.
+    const over = pen.measureText(text).width - (el.offsetWidth - ["borderLeftWidth", "paddingLeft", "paddingRight", "borderRightWidth"].reduce((sum, side) => sum + parseFloat(style[side]), 0));
     if (over > SLACK) add("cut", `${name(el)} “${short(text)}”`, `${Math.round(over)} px wider than its field`);
   }
   const sideways = document.documentElement.scrollWidth - windowWidth;

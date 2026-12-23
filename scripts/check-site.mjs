@@ -4,6 +4,9 @@
 //   add --webkit for Safari's engine
 // Each row that builds a page adds its flows to CHECKS. Looks are for shoot.mjs.
 import assert from "node:assert/strict";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { openBrowser } from "./browser.mjs";
 import localHost from "./local-host.cjs";
@@ -17,6 +20,20 @@ const focused = page => page.evaluate(() => {
 const box = locator => locator.evaluate(el => { const { left, top, right, bottom, width } = el.getBoundingClientRect(); return { left, top, right, bottom, width }; });
 /** Follows a link to another page and waits for its title to have the focus. */
 const landed = (page, title) => page.waitForFunction(title => document.activeElement?.tagName === "H1" && document.activeElement.textContent === title, title);
+
+/** Runs in the page from its first moment: notes every row that is on screen in any frame, in `rowsSeen`. */
+function watchRows() {
+  const seen = /** @type {any} */ (window).rowsSeen = [], known = new Set();
+  (function look() {
+    for (const row of document.querySelectorAll(".rows .row")) {
+      if (!row.checkVisibility()) continue;
+      const one = { name: row.querySelector(".who a").textContent, company: row.querySelector(".co").textContent, pinned: row.classList.contains("ref"), flat: row.parentElement.classList.contains("flat"), path: location.pathname };
+      const key = JSON.stringify(one);
+      if (!known.has(key)) { known.add(key); seen.push(one); }
+    }
+    requestAnimationFrame(look);
+  })();
+}
 
 /** Each check gets `open(address, window)`, which gives a fresh page. */
 const CHECKS = {
@@ -172,6 +189,320 @@ const CHECKS = {
       }
     },
   },
+  ranking: {
+    "25 rows with rank, name, score and cost are there with scripts off": async open => {
+      for (const address of ["/", "/leaderboards/critpt"]) {
+        const page = await open(address, PHONE, 200, { javaScriptEnabled: false });
+        const rows = await page.locator(".rows .row:visible").evaluateAll(all => all.map(row => [".n", ".who a", ".s", ".c"].map(part => row.querySelector(part).textContent.trim())));
+        assert.equal(rows.length, 25);
+        for (const [rank, name, score, cost] of rows) assert.ok(/^\d+$/.test(rank) && name && /^−?[\d,.]+%?$/.test(score) && /^(<?\$[\d.]+|Free|–No cost)$/.test(cost), `${rank} | ${name} | ${score} | ${cost}`);
+        assert.equal(await page.locator(".ghost:visible").count(), 0);
+      }
+    },
+    "names share one edge, the leader is on the line, and later dots only move right": async open => {
+      for (const window of [{ width: 320, height: 640 }, PHONE, { width: 760, height: 900 }, LAPTOP]) for (const slug of ["intelligence-index", "aa-briefcase-presentation-elo", "swe-atlas-qna-aa", "aa-omniscience-accuracy", "critpt"]) {
+        const page = await open(`/leaderboards/${slug}?show=75`, window);
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 25);
+        const { line, rows } = await page.evaluate(() => ({
+          line: parseFloat(getComputedStyle(document.querySelector(".atlas"), "::before").left) + 1,
+          rows: [...document.querySelectorAll(".rows .row")].map(row => {
+            const strip = row.querySelector(".way > i"), dot = getComputedStyle(strip, "::after");
+            return { name: row.querySelector("b").getBoundingClientRect().left, dot: strip.getBoundingClientRect().left + parseFloat(dot.left) + parseFloat(dot.width) / 2,
+              open: row.classList.contains("over"), behind: row.querySelector("em")?.textContent ?? "", score: row.querySelector(".s").textContent };
+          }),
+        }));
+        const at = `${slug} at ${window.width}`;
+        assert.equal(new Set(rows.map(row => row.name.toFixed(1))).size, 1, `${at}: names start at different places`);
+        assert.ok(Math.abs(rows[0].dot - line) <= 1, `${at}: the leader's dot is at ${rows[0].dot}, the line at ${line}`);
+        rows.forEach((row, i) => {
+          assert.ok(!i || row.dot >= rows[i - 1].dot - .01, `${at}: dot ${i + 1} is left of the one before`);
+          assert.equal(!!row.behind, row.open, `${at}: row ${i + 1}`);
+          if (i < 25 || row.score === rows[24].score && !row.open) assert.equal(row.open, false, `${at}: row ${i + 1} is no further than the 25th`);
+        });
+        assert.ok(rows.at(-1).open, `${at}: the last dot is open`);
+      }
+    },
+    "companies have a column from 1360 px and sit under the name below it": async open => {
+      const page = await open("/", { width: 1360, height: 900 });
+      const lefts = () => page.locator(".rows .row").evaluateAll(rows => rows.map(row => [row.querySelector(".co").getBoundingClientRect().left, row.querySelector("b").getBoundingClientRect().left, row.querySelector(".co").getBoundingClientRect().top - row.querySelector("b").getBoundingClientRect().bottom]));
+      assert.equal(new Set((await lefts()).map(([company]) => company.toFixed(1))).size, 1);
+      assert.ok((await lefts()).every(([company, name]) => company > name + 100));
+      await page.setViewportSize({ width: 1359, height: 900 });
+      assert.ok((await lefts()).every(([company, name, gap]) => Math.abs(company - name) < 1 && gap > -8));
+    },
+    "no name touches a score, and no evaluation's name touches its number": async open => {
+      for (const width of [320, 390, 720, 960, 1120, 1360, 1440]) {
+        const page = await open("/leaderboards/critpt?show=all", { width, height: 900 });
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 25);
+        const touching = await page.evaluate(() => [...document.querySelectorAll(".rows .row")].filter(row => {
+          const text = [...row.querySelectorAll(".who b, .who .set, .who .co")].map(el => { const range = document.createRange(); range.selectNodeContents(el); return Math.max(...[...range.getClientRects()].map(rect => Math.min(rect.right, el.closest(".who").getBoundingClientRect().right))); });
+          const score = Math.min(...[...row.querySelectorAll(".s, .c")].map(el => el.getBoundingClientRect().left));
+          return Math.max(...text) > score - 4 || row.scrollWidth > row.clientWidth + 1;
+        }).map(row => row.querySelector(".who").textContent));
+        assert.deepEqual(touching, [], `at ${width}`);
+        const list = width < 1120 ? "dialog[open]" : ".side";
+        if (width < 1120) await page.locator(".dock .pick").click();
+        assert.deepEqual(await page.locator(`${list} li a`).evaluateAll(links => links.filter(link => {
+          const range = document.createRange(); range.selectNodeContents(link.firstChild);
+          return range.getBoundingClientRect().right > link.querySelector("span").getBoundingClientRect().left - 4 || link.scrollWidth > link.clientWidth;
+        }).map(link => link.textContent)), [], `the list at ${width}`);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `sideways at ${width}`);
+      }
+    },
+    "the evaluation sheet, search and filters work from the phone bar": async open => {
+      for (const width of [390, 960, 1024, 1119]) {
+        const page = await open("/", { width, height: 800 }), tap = name => page.locator(".dock button", { hasText: name });
+        await tap("Search").click();
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute("type")), "search");
+        await page.keyboard.type("opus, sonnet", { delay: 20 });
+        await page.waitForFunction(() => new URLSearchParams(location.search).get("q") === "opus, sonnet");
+        assert.ok((await page.locator(".rows .row:not(.ref) .who a").allTextContents()).every(name => /opus|sonnet/i.test(name)));
+        assert.match(await tap("Search").getAttribute("class"), /live/);
+        await tap("Filter").click();
+        await page.locator("dialog[open] label", { hasText: "Anthropic" }).click();
+        await page.locator("dialog[open] button", { hasText: "Cheapest first" }).click();
+        await page.locator("dialog[open] button", { hasText: "Done" }).click();
+        assert.equal(new URL(page.url()).search, "?q=opus%2C+sonnet&provider=Anthropic&sort=cost_usd");
+        assert.match(await tap("Filter").getAttribute("class"), /live/);
+        await page.locator(".dock .pick").click();
+        assert.deepEqual(await page.locator("dialog[open] [aria-current]").allTextContents(), [`Intelligence Index${await page.locator(".side [aria-current] span").textContent()}`]);
+        await page.locator("dialog[open] a", { hasText: "GDP.pdf" }).click();
+        await page.waitForURL("**/leaderboards/gdp-pdf?q=opus%2C+sonnet&provider=Anthropic&sort=cost_usd");
+        await page.locator(".cap .clear").click();
+        await page.waitForFunction(() => !location.search && document.querySelectorAll(".rows .row").length === 25);
+        assert.equal(await page.locator("dialog[open], .tools.finding").count(), 0);
+      }
+    },
+    "cheapest first: free first, no published cost last under one note, no slope, and the rank stays": async open => {
+      const page = await open("/leaderboards/critpt", LAPTOP);
+      await page.locator(".tools select").selectOption({ label: "Cheapest first" });
+      await page.locator(".rest button", { hasText: "Show all" }).click();
+      await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 600);
+      const lines = await page.locator(".rows > li").evaluateAll(all => all.map(li => li.classList.contains("note") ? { note: li.textContent } : { rank: Number(li.querySelector(".n").textContent), cost: li.querySelector(".c").textContent, strip: li.querySelector(".way > i").getBoundingClientRect().width }));
+      const at = lines.findIndex(line => line.note), priced = lines.slice(0, at), rest = lines.slice(at + 1);
+      const value = cost => cost === "Free" ? 0 : parseFloat(cost.replace(/[<$]/g, ""));
+      assert.equal(lines.filter(line => line.note).length, 1);
+      assert.equal(lines[at].note, `These ${rest.length} models have no published cost. They’re in rank order.`);
+      assert.ok(priced.every((line, i) => !i || value(line.cost) >= value(priced[i - 1].cost)) && rest.every((line, i) => line.cost === "–No cost" && (!i || line.rank >= rest[i - 1].rank)));
+      assert.ok(lines.every(line => line.note || line.strip === 0));
+      assert.ok(priced.some((line, i) => i && line.rank < priced[i - 1].rank), "the number on the left is the rank, not the place");
+      assert.match(await page.locator(".say").textContent(), /^Cheapest first\. The number on the left is still each model’s rank\./);
+    },
+    "a filtered list keeps its distances and pins the leader; no match offers a way back": async open => {
+      const page = await open("/?show=all", LAPTOP);
+      const slopes = () => page.locator(".rows .row:not(.ref)").evaluateAll(rows => Object.fromEntries(rows.map(row => [row.querySelector(".who").textContent, `${row.querySelector(".n").textContent} ${row.style.cssText}`])));
+      await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 25);
+      const all = await slopes(), leader = await page.locator(".rows .row").first().locator("a").textContent();
+      await page.locator(".find input").fill("haiku");
+      await page.locator(".rows .ref").waitFor();
+      const some = await slopes();
+      assert.ok(Object.keys(some).length > 0);
+      for (const [name, slope] of Object.entries(some)) assert.equal(slope, all[name], name);
+      assert.equal(await page.locator(".rows .ref a").textContent(), leader);
+      assert.equal(await page.locator(".rows .ref .far").textContent(), "The leader, for reference");
+      assert.match(await page.locator(".cap [aria-live]").textContent(), new RegExp(`^${Object.keys(some).length} of \\d+$`));
+      await page.locator(".find input").fill("no such model");
+      await page.locator(".none-found").waitFor();
+      assert.equal(await page.locator(".rows > li").count(), 0);
+      await page.locator(".none-found button").click();
+      await page.waitForFunction(() => document.querySelectorAll(".rows .row").length === 25);
+      assert.equal(await page.locator(".find input").inputValue(), "");
+      assert.equal(new URL(page.url()).search, "");
+      await page.locator(".tools button", { hasText: "Starred" }).click();
+      assert.match(await page.locator(".none-found p").textContent(), /^Nothing starred yet\./);
+    },
+    "everything chosen is in the address and survives a reload": async open => {
+      const page = await open("/leaderboards/aa-omniscience-index", LAPTOP);
+      await page.locator(".rows .st").nth(2).click();
+      await page.locator(".tools > button").first().click();
+      await page.locator("dialog[open] label").nth(0).click();
+      await page.locator("dialog[open] label").nth(1).click();
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator(".tools > button").first().textContent(), "2 companies");
+      await page.locator(".tools select").selectOption({ label: "Cheapest first" });
+      await page.locator(".rest button").first().click();
+      const seen = () => page.locator(".rows").innerText(), before = await seen(), address = page.url();
+      assert.match(new URL(address).search, /^\?provider=[^&]+&provider=[^&]+&sort=cost_usd&show=50$/);
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(page.url(), address);
+      assert.equal(await seen(), before);
+      await page.goto(new URL("/leaderboards/aa-omniscience-index?starred=1&q=e", address).href, { waitUntil: "networkidle" });
+      assert.equal(await page.locator(".rows .row:not(.ref)").count(), 1);
+      assert.equal(await page.locator(".find input").inputValue(), "e");
+    },
+    "quick changes build on each other, and Clear beats a search still being typed": async open => {
+      const page = await open("/", LAPTOP), calm = () => page.waitForTimeout(400);
+      await page.evaluate(() => { const [, starred] = document.querySelectorAll(".tools > button"); /** @type {any} */ (starred).click(); /** @type {any} */ (starred).click(); /** @type {any} */ (starred).click(); });
+      const field = page.locator(".find input");
+      await field.pressSequentially("opus max", { delay: 45 });
+      await calm();
+      assert.equal(await field.inputValue(), "opus max");
+      assert.equal(new URL(page.url()).search, "?q=opus+max&starred=1");
+      await field.pressSequentially("x");
+      await page.locator(".cap .clear").click();
+      await calm();
+      assert.equal(await field.inputValue(), "");
+      assert.equal(new URL(page.url()).search, "");
+      // The menu's link to the plain page also clears what this page chose.
+      await field.fill("haiku");
+      await page.waitForURL("**/?q=haiku");
+      await page.locator(".site a", { hasText: "Rankings" }).click();
+      await page.waitForFunction(() => !location.search && document.querySelectorAll(".rows .row").length === 25 && /** @type {any} */ (document.querySelector(".find input")).value === "");
+    },
+    "a filtered address never shows an unfiltered row, opened fresh, by a link or reloaded": async open => {
+      const page = await open("/", LAPTOP), slow = await page.context().newCDPSession(page);
+      await page.context().addInitScript(watchRows);
+      await slow.send("Emulation.setCPUThrottlingRate", { rate: 8 });
+      const shots = join(fileURLToPath(new URL("..", import.meta.url)), "redesign/shots/1.4/arriving");
+      await rm(shots, { recursive: true, force: true });
+      for (const [name, search, right] of /** @type {const} */ ([
+        ["search", "?q=haiku", row => /haiku/i.test(row.name)],
+        ["company", "?provider=Google", row => row.company === "Google"],
+        ["cheapest", "?sort=cost_usd", row => row.flat],
+      ])) {
+        const address = new URL(`/leaderboards/critpt${search}`, page.url()).href;
+        const wrong = async how => {
+          await page.locator(".stage:not(.built) .rows .row").first().waitFor({ timeout: 30_000 });
+          const seen = await page.evaluate(() => /** @type {any} */ (window).rowsSeen);
+          assert.ok(seen.length > 0, `${name} ${how}: nothing was watched`);
+          assert.deepEqual(seen.filter(row => !row.pinned && !right(row)).slice(0, 3), [], `${name} ${how}`);
+        };
+        // Every frame the browser paints, which on this slowed processor is more often than every 50 ms.
+        const filmed = async go => {
+          const frames = [], keep = ({ data, sessionId }) => { frames.push(data); slow.send("Page.screencastFrameAck", { sessionId }).catch(() => {}); };
+          slow.on("Page.screencastFrame", keep);
+          await slow.send("Page.startScreencast", { format: "jpeg", quality: 60, everyNthFrame: 1 });
+          await go();
+          await page.locator(".stage:not(.built) .rows .row").first().waitFor({ timeout: 30_000 });
+          await page.waitForTimeout(1500); // the pictures come late from a slowed processor
+          await slow.send("Page.stopScreencast");
+          slow.off("Page.screencastFrame", keep);
+          await mkdir(shots, { recursive: true });
+          await Promise.all(frames.map((data, at) => writeFile(join(shots, `${name}-${String(at).padStart(3, "0")}.jpg`), Buffer.from(data, "base64"))));
+          assert.ok(frames.length > 1, `${name}: only ${frames.length} pictures`);
+        };
+        await filmed(() => page.goto(address, { waitUntil: "networkidle" }));
+        await wrong("opened fresh");
+        await page.reload({ waitUntil: "networkidle" });
+        await wrong("reloaded");
+        // By a link: the side list of a ranking with the same filter carries it along.
+        await page.goto(new URL(`/leaderboards/gdp-pdf${search}`, page.url()).href, { waitUntil: "networkidle" });
+        await page.locator(".side a", { hasText: "CritPt" }).first().waitFor();
+        await page.locator(".side a", { hasText: /^CritPt\d/ }).click();
+        await page.waitForURL(address, { timeout: 30_000 });
+        await wrong("by a link");
+      }
+    },
+    "Back from the 60th row's model returns to it without a jump": async open => {
+      // The model's page is another document until row 2.1 builds it. The footer's link changes page within this one.
+      for (const by of ["the model", "a page of this visit"]) for (const window of [PHONE, LAPTOP]) for (const search of ["", "?sort=cost_usd"]) {
+        const page = await open(`/leaderboards/critpt${search}`, window), at = `${by}, ${window.width}${search}`;
+        for (let more = 0; more < 2; more += 1) await page.locator(".rest button").first().click();
+        const row = page.locator(".rows .row").nth(59), name = await row.locator(".who").textContent();
+        await row.scrollIntoViewIfNeeded();
+        await page.evaluate(() => scrollBy(0, 200));
+        await page.waitForTimeout(200);
+        const before = await box(row), depth = await page.evaluate(() => scrollY);
+        // From here on every frame of the ranking notes how far down it is.
+        const watch = () => { const seen = /** @type {any} */ (window).depths = []; (function look() { if (location.pathname.startsWith("/leaderboards") && document.querySelector(".foot")) seen.push(scrollY); requestAnimationFrame(look); })(); };
+        await page.addInitScript(watch);
+        if (by === "the model") { await row.locator("a").click(); await page.waitForURL("**/models/*", { waitUntil: "networkidle" }); }
+        else {
+          await page.evaluate(() => /** @type {any} */ (document.querySelector(".foot a[href='/about/data']")).click());
+          await page.waitForURL("**/about/data");
+          await page.locator("h1", { hasText: "About the data" }).or(page.locator("main h1:not(:has(.wide))")).first().waitFor();
+          await page.evaluate(watch);
+        }
+        await page.goBack();
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length === 75);
+        await page.waitForTimeout(500);
+        assert.equal(await row.locator(".who").textContent(), name);
+        assert.ok(Math.abs((await box(row)).top - before.top) <= 1, `${at}: row 60 was at ${before.top}, now ${(await box(row)).top}`);
+        const depths = await page.evaluate(() => /** @type {any} */ (globalThis).depths);
+        assert.ok(depths.length > 5, at);
+        assert.deepEqual(depths.filter(y => Math.abs(y - depth) > 1), [], `${at}: frames that were not at ${depth}`);
+      }
+    },
+    "a long list reloaded far down stays where it was": async open => {
+      for (const search of ["?show=100", "?q=a&show=100"]) {
+        const page = await open(`/leaderboards/critpt${search}`, PHONE);
+        await page.waitForFunction(() => document.querySelectorAll(".rows .row").length > 90);
+        await page.evaluate(() => scrollTo(0, 5000));
+        await page.waitForTimeout(300);
+        await page.reload({ waitUntil: "networkidle" });
+        await page.waitForTimeout(300);
+        assert.ok(Math.abs(await page.evaluate(() => scrollY) - 5000) <= 1, `${search}: at ${await page.evaluate(() => scrollY)}`);
+      }
+    },
+    "stars: the old site's show, a new one is everywhere, and a failed one says so": async open => {
+      const old = JSON.parse(await readFile(new URL("../tests/fixtures/old-site/local-storage.json", import.meta.url), "utf8"));
+      const page = await open("/leaderboards/critpt", PHONE);
+      await page.evaluate(entries => { for (const [key, value] of Object.entries(entries)) localStorage.setItem(key, value); }, old);
+      await page.goto(new URL("/leaderboards/critpt?starred=1", page.url()).href, { waitUntil: "networkidle" });
+      assert.deepEqual(await page.locator(".rows .row:not(.ref) .who a").allTextContents(), ["Agnes 2.5 Pro Beta", "A.X-K2"].filter(name => name), "the old site's two stars");
+      await page.locator(".cap .clear").click();
+      const first = page.locator(".rows .st").first(), label = await first.getAttribute("aria-label");
+      await first.click();
+      assert.equal(await first.getAttribute("aria-pressed"), "true");
+      await page.locator(".dock .pick").click();
+      await page.locator("dialog[open] a", { hasText: "Presentation Elo" }).click();
+      await page.waitForURL("**/aa-briefcase-presentation-elo");
+      const same = page.getByRole("button", { name: label, exact: true });
+      assert.equal(await same.getAttribute("aria-pressed"), "true");
+      // Another tab adds one: this tab's next change keeps it.
+      const other = await page.context().newPage();
+      await other.goto(page.url(), { waitUntil: "networkidle" });
+      await other.locator(".rows .st[aria-pressed=false]").first().click();
+      await page.waitForFunction(() => document.querySelectorAll(".rows .st[aria-pressed=true]").length === 2);
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(await same.getAttribute("aria-pressed"), "true");
+      await same.click();
+      assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem("model-benchmarks:model-favorites:v1"))).identities.length, 3);
+      await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("full"); }; });
+      await same.click();
+      assert.match(await page.locator(".toast").textContent(), /^That star couldn’t be saved\./);
+      assert.equal(await same.getAttribute("aria-pressed"), "false");
+    },
+    "a borrowed cost says whose it is": async open => {
+      for (const [slug, words] of [["aa-omniscience-business", /Costs are for one task in the full Omniscience set\.$/], ["swe-atlas-qna-aa", /This evaluation has no cost of its own, so costs are for one Intelligence Index task\.$/],
+        ["aa-briefcase-presentation-elo", /further behind\.$/], ["aa-briefcase-rubric-score", /further behind\.$/], ["aa-briefcase-analytical-quality-elo", /further behind\.$/]]) {
+        assert.match(await (await open(`/leaderboards/${slug}`, PHONE)).locator(".say").textContent(), words);
+      }
+    },
+    "all 602 rows ask for no model page": async open => {
+      const page = await open("/leaderboards/critpt", LAPTOP), asked = [];
+      page.on("request", request => asked.push(new URL(request.url()).pathname));
+      await page.locator(".rest button", { hasText: "Show all" }).click();
+      const total = Number((await page.locator(".cap [aria-live]").textContent()).split(" ")[0]);
+      await page.waitForFunction(total => document.querySelectorAll(".rows .row").length === total, total);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(1000);
+      await page.locator(".rows .row a").last().hover();
+      await page.waitForTimeout(500);
+      assert.deepEqual(asked.filter(path => !path.startsWith("/_next/static")), []);
+    },
+    "the old Terminal-Bench address keeps its search, and the home page is the Intelligence Index's own address": async open => {
+      const page = await open("/leaderboards/terminal-bench-4-0?q=opus", PHONE);
+      assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, "/leaderboards/terminal-bench-4-1?q=opus");
+      await page.locator(".cap .clear").waitFor();
+      const canonical = async address => new URL(await (await open(address, PHONE)).locator("link[rel=canonical]").getAttribute("href")).pathname;
+      assert.equal(await canonical("/leaderboards/intelligence-index"), "/");
+      assert.equal(await canonical("/leaderboards/critpt"), "/leaderboards/critpt");
+    },
+    "at the end of a ranking the bar covers nothing, and the open side list and page don't overlap": async open => {
+      for (const window of [PHONE, { width: 1024, height: 768 }, { width: 844, height: 390 }]) {
+        const page = await open("/", window);
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        assert.ok((await box(page.locator(".foot p"))).bottom <= (await box(page.locator(".dock"))).top);
+      }
+      const page = await open("/", { width: 1120, height: 700 });
+      await page.evaluate(() => scrollTo(0, 900));
+      const side = await box(page.locator(".side")), rows = await box(page.locator(".rows"));
+      assert.ok(rows.right <= side.left && side.top >= 0 && side.bottom <= 700, JSON.stringify({ side, rows }));
+      await page.locator(".side a").last().focus();
+      assert.ok((await box(page.locator(".side a").last())).bottom <= 700, "the last evaluation can be reached");
+    },
+  },
 };
 
 async function main() {
@@ -186,8 +517,8 @@ async function main() {
   try {
     for (const group of names) for (const [name, check] of Object.entries(CHECKS[group])) {
       const contexts = [], errors = [];
-      const open = async (address, viewport, status = 200) => {
-        const context = await browser.newContext({ viewport });
+      const open = async (address, viewport, status = 200, more = {}) => {
+        const context = await browser.newContext({ viewport, ...more });
         contexts.push(context);
         const page = await context.newPage();
         page.setDefaultTimeout(10_000);

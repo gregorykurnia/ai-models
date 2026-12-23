@@ -3,6 +3,7 @@ import { Hanken_Grotesk } from "next/font/google";
 import { FrameFacts } from "@/atlas/frame";
 import { IconSprite } from "@/atlas/icons";
 import { Toast } from "@/atlas/toast";
+import { HEAD_SCRIPT } from "@/lib/filters";
 import { getSiteFacts } from "@/lib/site-facts";
 import "./atlas.css";
 
@@ -28,7 +29,8 @@ export const viewport: Viewport = {
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={hanken.variable}><body>
+  // The script marks <html>, which React would otherwise report as a difference.
+  return <html lang="en" className={hanken.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} /></head><body>
     <IconSprite />
     <FrameFacts value={await getSiteFacts()}>{children}</FrameFacts>
     <Toast />

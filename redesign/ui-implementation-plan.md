@@ -136,7 +136,7 @@ The defaults, shown to the owner again at O1:
 | 1.2 | **Names, costs, scores and ranking maths** [no look] | GPT-6.3 Astra Medium | Pure code with tests | 23 Dec 2026 |
 | 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | 23 Dec 2026 |
 | 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | 23 Dec 2026 |
-| 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | |
+| 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
 | 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
 | R1 | **Phase 1 review** | GPT-6.3 Astra High | Mostly Claude-built | |
 | O0 | *owner*, optional: `npm run preview`, and open the rankings on your phone. The run doesn't wait. What you say becomes rows | — | — | |
@@ -819,7 +819,7 @@ Ticked by the phase reviews.
 - **Page weight** is limited only where today has a page to compare with: `/`, CritPt, `/table`, `/personality` and `/compare`. A cold load counts the page, its scripts and the data it fetches.
 - **A check run** merges `main` first, runs each thing it names once, and writes every failure with its page, steps, width, mode and picture to its file in `redesign/reviews/`, or "none", and the commit it ran on. It fixes only the check scripts and leaves nothing running.
 - **Look check:** `~/.claude/playbooks/catching-bugs.md` §1. Judge 390 and 1440 at full size.
-- **Forcing states:** delay or fail requests in the browser. The error page comes from 2.1's unpublished snapshot; before that, use an uncommitted page that throws.
+- **Forcing states:** delay or fail requests in the browser. Made-up data goes in a `page.fixture.tsx`, built only with `SITE_FIXTURES=1 npm run site -- …`; `ranking/twelve` in `shoot.mjs` needs it. The error page comes from 2.1's unpublished snapshot; before that, use an uncommitted page that throws.
 
 ## Risks
 

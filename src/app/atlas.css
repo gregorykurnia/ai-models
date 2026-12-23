@@ -313,6 +313,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 
 /* waiting: the line is there first, then the rows */
 .ghost li{height:72px;margin-left:var(--axis);border-bottom:1px solid var(--rule);background:linear-gradient(var(--slope),var(--slope)) 0 0/calc(var(--g)*var(--max)) 100% no-repeat,linear-gradient(var(--slope),var(--slope)) calc(var(--max) + var(--gap)) 50%/var(--l,38%) 14px no-repeat;animation:wait 1.4s ease-in-out infinite alternate}
+/* the page as it was built holds the plain list. At an address with a filter these rows stand in until the filter is applied */
+.built{min-height:var(--height,0)}
+.built .ghost{display:none}
+[data-filtered] .built .ghost{display:block}
+[data-filtered] .built :is(.rows,.after){display:none}
+[data-filtered] .built :is(.say,.cap){visibility:hidden}
 .ghost li:first-child{position:relative}.ghost li:first-child::before{content:"";position:absolute;left:-8.5px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--bg)}
 .ghost li:nth-child(3n+2){--l:30%}.ghost li:nth-child(3n){--l:34%}.ghost li:nth-child(4n){--l:26%}
 @keyframes wait{from{opacity:1}to{opacity:.45}}

@@ -1,0 +1,51 @@
+/** What a visitor chose over a list. It lives in the address, so a link, a reload and Back all bring it back. */
+export type Filters = { query: string; companies: ReadonlySet<string>; starred: boolean; sort: string; show: number };
+
+export const FIRST_ROWS = 25;
+const LONGEST_QUERY = 200;
+
+/** `sorts`: the orders the page offers. The first is the usual one and stays out of the address. */
+export function readFilters(params: URLSearchParams, sorts: readonly string[]): Filters {
+  const sort = params.get("sort") ?? "", show = params.get("show") ?? "";
+  return {
+    query: (params.get("q") ?? "").slice(0, LONGEST_QUERY),
+    companies: new Set(params.getAll("provider").filter(Boolean)),
+    starred: params.get("starred") === "1",
+    sort: sorts.includes(sort) ? sort : sorts[0],
+    show: show === "all" ? Infinity : /^\d{1,6}$/.test(show) ? Math.max(FIRST_ROWS, Number(show)) : FIRST_ROWS,
+  };
+}
+
+/** The address after a change. Any change but to `show` goes back to the first rows. What the page doesn't know stays as it is. */
+export function writeFilters(params: URLSearchParams, change: Partial<Filters>, sorts: readonly string[]) {
+  const next = new URLSearchParams(params), { query, companies, starred, sort, show } = { ...readFilters(params, sorts), show: FIRST_ROWS, ...change };
+  for (const name of ["q", "provider", "starred", "sort", "show"]) next.delete(name);
+  if (query.trim()) next.set("q", query.slice(0, LONGEST_QUERY));
+  for (const company of companies) next.append("provider", company);
+  if (starred) next.set("starred", "1");
+  if (sort !== sorts[0]) next.set("sort", sort);
+  if (show > FIRST_ROWS) next.set("show", show === Infinity ? "all" : String(show));
+  return next;
+}
+
+/** Whether some rows can be left out. The order alone leaves out none. */
+export const isFiltering = ({ query, companies, starred }: Filters) => query.split(",").some(part => part.trim()) || companies.size > 0 || starred;
+
+/** The same choices for another list: `?q=opus`, or nothing. It starts there with the first rows. */
+export function carryFilters(filters: Filters, sorts: readonly string[]) {
+  const text = writeFilters(new URLSearchParams(), { ...filters, show: FIRST_ROWS }, sorts).toString();
+  return text && `?${text}`;
+}
+
+/**
+ * Runs in the page's head, before anything is drawn. The built page holds the plain list, so an address with a filter is
+ * marked, and atlas.css shows waiting rows in place of that list until the filter is applied. The page also gets the height
+ * it had when it was left (`keepHeight`), or after a reload the browser couldn't scroll back down to where the reader was.
+ */
+export const HEAD_SCRIPT = `(function(e){if(/[?&](q|provider|starred|sort)=[^&]/.test(location.search))e.dataset.filtered="";`
+  + `try{var h=JSON.parse(sessionStorage.getItem("atlas:height"));if(h&&h[0]===location.pathname+location.search)e.style.setProperty("--height",+h[1]+"px")}catch(x){}})(document.documentElement)`;
+
+/** Call when a list's page is left. Only the last one is kept. */
+export function keepHeight(height: number) {
+  try { sessionStorage.setItem("atlas:height", JSON.stringify([location.pathname + location.search, height])); } catch { /* it opens at the top */ }
+}

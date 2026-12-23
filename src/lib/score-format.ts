@@ -14,3 +14,10 @@ export function scoreFormat(kind: string, scores: readonly number[]) {
   }
   return { score, gap, multiplier, percentage, elo };
 }
+
+export function formatCost(value: number | null | undefined, decimals = 2) {
+  if (value == null) return "–";
+  if (value === 0) return "Free";
+  const minimum = 10 ** -decimals;
+  return value < minimum ? "<$" + minimum.toFixed(decimals) : "$" + value.toFixed(decimals);
+}
