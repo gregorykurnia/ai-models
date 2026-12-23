@@ -160,6 +160,42 @@ const noSideways = async page => assert.ok(await page.evaluate(() => document.do
 
 const CHECKS = {
   compare: {
+    "a menu opened while a comparison loads is still there when it has loaded": async page => {
+      let answer;
+      const asked = new Promise(resolve => { answer = resolve; });
+      await page.route(url => url.pathname === "/api/suitability/tasks" && url.searchParams.has("taskId"), async route => { await asked; await route.continue(); });
+      await page.goto(new URL("/saved/sample-0", site).href);
+      await page.getByText("Loading…").waitFor();
+      const menu = page.locator(".dock").getByRole("button", { name: "Menu", exact: true });
+      await menu.click();
+      await sheet(page).getByRole("link", { name: "Rankings" }).waitFor();
+      answer();
+      await page.locator("h1", { hasText: "Business Idea" }).waitFor();
+      await sheet(page).getByRole("link", { name: "Rankings" }).waitFor();
+      assert.ok(await page.evaluate(() => document.activeElement.closest("dialog[open]")), "the focus is in the menu");
+      await shot(page, "menu-after-loading-390");
+      await page.keyboard.press("Escape");
+      await sheet(page).waitFor({ state: "detached" });
+      assert.ok(await menu.evaluate(el => el === document.activeElement), "the focus is back on Menu");
+      // Going somewhere from the menu, and back, leaves it closed.
+      await menu.click();
+      await sheet(page).getByRole("link", { name: "Personality" }).click();
+      await page.waitForURL("**/personality");
+      await page.goBack();
+      await page.locator("h1", { hasText: "Business Idea" }).waitFor();
+      assert.equal(await sheet(page).count(), 0);
+      // Back with the menu open closes it too.
+      await page.goto(new URL("/personality", site).href);
+      await page.locator(".dock").getByRole("button", { name: "Menu", exact: true }).click();
+      await sheet(page).getByRole("link", { name: "Saved" }).click();
+      await page.waitForURL("**/saved");
+      await page.locator(".dock").getByRole("button", { name: "Menu", exact: true }).click();
+      await sheet(page).waitFor();
+      await page.goBack();
+      await page.waitForURL("**/personality");
+      await page.locator("h1", { hasText: "Expressiveness" }).waitFor();
+      assert.equal(await sheet(page).count(), 0);
+    },
     "3.F6 sheet buttons stay centred on rankings, a saved match and its edit": async page => {
       for (const [name, path, opener] of [
         ["filters", "/", () => page.locator(".dock button", { hasText: "Filter" })],

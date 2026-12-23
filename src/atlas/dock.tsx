@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { createContext, use, type MouseEventHandler, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { createContext, use, useLayoutEffect, useRef, type MouseEventHandler, type ReactNode } from "react";
 import { SECTIONS, type SectionKey } from "@/lib/site-nav";
 import { Icon, type IconName } from "./icons";
 import { Sheet, useSheet } from "./sheet";
@@ -13,6 +14,9 @@ export function Tap({ icon, live, onClick, children }: { icon: IconName; live?: 
   return <button className={live ? "tap live" : "tap"} type="button" onClick={onClick}><Icon name={icon} />{children}</button>;
 }
 
+/** The page whose menu was open when its bar went. A waiting page has a bar of its own, so the real page's bar opens the menu again. */
+let leftOpen: string | null = null;
+
 /**
  * The bar at the bottom until the side list appears at 1120 px. The dark button is the page's main choice: `onPick` opens
  * it, `back` makes it a link back instead, and with neither it opens the menu. `children` are the page's own `Tap`s.
@@ -20,7 +24,14 @@ export function Tap({ icon, live, onClick, children }: { icon: IconName; live?: 
 export function Dock({ small = "Go to", name = "Menu", onPick, back, children }: {
   small?: string; name?: string; onPick?: MouseEventHandler<HTMLButtonElement>; back?: string; children?: ReactNode;
 }) {
-  const menu = useSheet(), current = use(CurrentSection);
+  const menu = useSheet(), current = use(CurrentSection), button = useRef<HTMLButtonElement>(null), pathname = usePathname();
+  useLayoutEffect(() => {
+    const dialog = menu.ref.current;
+    // Before the browser paints, but not inside the effect: opening renders the content at once.
+    if (leftOpen === pathname) queueMicrotask(() => menu.open({ currentTarget: button.current }));
+    leftOpen = null;
+    return () => { leftOpen = dialog?.open ? pathname : null; };
+  }, [pathname]);
   const words = <><small>{small}</small><b>{name}</b></>;
   return <>
     <nav className="dock" aria-label="Controls">
@@ -28,7 +39,7 @@ export function Dock({ small = "Go to", name = "Menu", onPick, back, children }:
         ? <Link className="pick bk" href={back} prefetch={false}>{words}<Icon name="back" /></Link>
         : <button className="pick" type="button" aria-haspopup="dialog" onClick={onPick ?? menu.open}>{words}<Icon name="up" /></button>}
       {children}
-      <button className="tap" type="button" aria-haspopup="dialog" onClick={menu.open}><Icon name="menu" />Menu</button>
+      <button ref={button} className="tap" type="button" aria-haspopup="dialog" onClick={menu.open}><Icon name="menu" />Menu</button>
     </nav>
     {/* Outside the bar: from 1120 px that is hidden, and an open sheet inside it would lock the page unseen. */}
     <Sheet sheet={menu} title="Model Atlas">

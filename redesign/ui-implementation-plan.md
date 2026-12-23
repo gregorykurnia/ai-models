@@ -701,7 +701,7 @@ As R1, on Phase 3's diff, with `phase-3-check.md` and 3.4c's findings first. Mos
 | 4.2 | **Text copies, leftovers, docs** [no look] | GPT-6.3 Astra Medium | Routine | 23 Dec 2026 |
 | 4.3a | **Full check run: tests and flows** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | 4.3b | **Full check run: every page and state in pictures** [no look] | GPT-6.3 Astra Medium | Split from 4.3a: the slow half | 23 Dec 2026 |
-| R4 | **Phase 4 review and last look at every page** [look] | Opus 5.6 High | Mostly GPT-built | |
+| R4 | **Phase 4 review and last look at every page** [look] | Opus 5.6 High | Mostly GPT-built | 23 Dec 2026 |
 | O1 | *owner*: look at it on your phone and laptop. Steps in "Merge" | — | — | |
 | O2 | *owner*: merge to `main`. Steps in "Merge" | — | — | |
 
@@ -810,7 +810,7 @@ Ticked by the phase reviews.
 - [x] **1.3b, 3.5:** waiting (`&state=loading`)
 - [x] **1.3b, 2.1, 3.3, 3.4a, 3.5:** didn't load (`&state=down`)
 - [x] **1.3b, 1.4, 2.2, 2.4, 3.3, 3.5:** phone bar and sheets from 960 to 1119 px
-- [ ] **Every screen row:** light and dark
+- [x] **Every screen row:** light and dark
 
 ## Reverse coverage: code → new home
 
@@ -880,7 +880,7 @@ Fable 5.2 High's are in `implementation-redteam.md`, GPT-6.3 Astra Max's in `imp
 ## Merge
 
 **O1.** Run `npm run preview` here and open this server's Tailscale address on port 3180, on phone (Tailscale on) and laptop. It shows sample comparisons, not yours. On the phone, make a
-comparison, save it and reopen it. Read the defaults R4 lists. What you want changed becomes rows before O2.
+comparison, save it and reopen it. Read [the defaults R4 lists](reviews/phase-4-review.md#for-your-look-o1), each with its picture. What you want changed becomes rows before O2.
 
 **O2.** Say "merge the redesign" in a Claude session here. It:
 1. Fetches and merges `origin/main` into `redesign`. If anything came in, it reruns the unit tests, the build, both check scripts, `check-suitability-emulator.ts`, and the pictures and axe for the pages it touched. Then it pushes.

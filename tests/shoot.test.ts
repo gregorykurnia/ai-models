@@ -102,6 +102,23 @@ test("in a picture of the whole page a pinned bar is at the end, not across the 
   } finally { site.close(); }
 });
 
+test("a sheet that is open in the prototype only is a fault, also without a picture", async () => {
+  const site = await fixtureSite();
+  const opens = (where: string) => async (tab: import("playwright").Page, side: string) => {
+    if (side === where || where === "both") await tab.addInitScript(() => addEventListener("load", () => {
+      const sheet = document.createElement("dialog");
+      sheet.innerHTML = "<h2>Filter and order</h2><button>Done</button>";
+      document.body.append(sheet);
+      sheet.showModal();
+    }));
+  };
+  try {
+    const kinds = async (where: string) => (await shoot({ site: site.url, pages: [page("clean.html", { before: opens(where) })] }))[0].faults.filter(fault => fault.kind === "sheet").map(fault => fault.what);
+    assert.deepEqual(await Promise.all(["prototype", "site", "both"].map(kinds)),
+      [["the sheet of this state isn't open"], ["a sheet is open that the prototype doesn't have"], []]);
+  } finally { site.close(); }
+});
+
 test("a fault the prototype has too is marked as such", async () => {
   // The site here is the prototype itself, whose phone bar shortens this name.
   const [result] = await shoot({ site: prototype.url, pages: [{ group: "test", name: "own", row: "t", site: "/#e=aa-omniscience-accuracy", proto: "e=aa-omniscience-accuracy" }] });

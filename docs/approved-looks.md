@@ -13,8 +13,7 @@
 - Below 1120 px the footer has an empty band under its last line. A short message appears there for a moment, so it covers no text at the end of a page.
 - Below 1120 px a thin strip of the page's own colour shows between the footer and the bar at the bottom.
 - While a page loads, the grey rows and the red dot slowly fade in and out, so a picture can catch the dot half faded with the red line showing through it.
-- Until row 3.5 is done, pages that aren't rebuilt yet show unstyled content inside the new header, footer and bar.
-- On a page with no main choice of its own (not found, waiting, didn't load, and pages not rebuilt yet), the dark button in the bar reads "Go to Menu" beside the usual "Menu". Both open the same menu.
+- On a page with no main choice of its own (not found, waiting and didn't load), the dark button in the bar reads "Go to Menu" beside the usual "Menu". Both open the same menu.
 - In a ranking, two models can show the same score and still have different ranks (59.1 at 6 and at 7). The rank is the source's, from the score with all its decimals. Only an exact tie shares a number.
 - In a strip of pictures taken while a page opens, one can be blank white: the browser's own moment between two pages, before the new one has arrived. Such strips are scaled down, so their text is small.
 - A picture named "tools" or "crops" is cut out of a bigger one, so its edges can cut through text.
@@ -51,3 +50,5 @@
 - Saved descriptions use Hanken Grotesk. The small space after the f in “for”, “full” and “from” matches the prototype.
 - On a phone, a row partway through scrolling can pass behind the Saved bar. The last row and footer clear it at the end.
 - In Saved, a category name that takes two or three lines has its count and arrow at the right edge. The bar at the bottom still cuts that name with "…".
+- In Safari a sheet opens with a red outline round Close or Done. It marks where the keyboard is, and the prototype has it too.
+- On a phone, the model names of a comparison with a pick start 10 px further left than in a ranking, so long names have room beside “Your pick”.

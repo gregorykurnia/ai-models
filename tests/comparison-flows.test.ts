@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { beforeEach, test } from "node:test";
+import { afterEach, beforeEach, test } from "node:test";
 import { api as pageApi, carry, flows as pageFlows, sessions, share } from "../src/atlas/saved-memory";
 import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "../src/lib/browser-suitability-tasks";
 import { draftOf, summarizeComparison, withPick } from "../src/lib/comparison-draft";
@@ -13,6 +13,9 @@ import { build, draft, fakeServer, installBrowser, never, recorded, recordedList
 
 let browser: ReturnType<typeof installBrowser>, server: ReturnType<typeof fakeServer>;
 beforeEach(() => { browser = installBrowser(); server = fakeServer(); });
+/** Saves of tabs that were "closed". Each still gives up after its limit and then uses the server and browser of that moment, so the next test waits for them. */
+const closedTabs: Promise<unknown>[] = [];
+afterEach(async () => { await Promise.allSettled(closedTabs.splice(0)); });
 
 const [first, second] = recorded.candidates.map(item => item.model_id);
 const version = (comparison?: SavedComparison) => comparison?.task.updated_at;
@@ -826,7 +829,7 @@ test("a tab closed after its save landed leaves each edit once, opened or shared
     const { flows, open, id } = await shared();
     hide(id);
     const landed = new Promise<void>(resolve => { server.after = method => { if (method === "POST") { server.after = undefined; resolve(); return never(); } }; });
-    void flows.save(open, edit(open, "Mine"));
+    closedTabs.push(flows.save(open, edit(open, "Mine")));
     await landed;
     assert.deepEqual([server.get(id)?.task.title, browser.get(id)?.task.title], ["Mine", "Mine"], "what was sent is under its own id");
     if (shareFirst) await shareAll();
@@ -901,7 +904,7 @@ test("two tabs saving different edits at once, either closing at any point, keep
       };
       const flows = createComparisonFlows({ api: createComparisonApi({ fetch, limitMs: 5000 }), now: () => Date.parse("2030-01-01T00:00:00.000Z") });
       const save = flows.save(open, edit(open, title));
-      if (!closed.includes(index)) saves.push(save);
+      (closed.includes(index) ? closedTabs : saves).push(save);
       await asked[index].wait;
     }
     for (const index of [winner, 1 - winner]) { gates[index].go(); await done[index].wait; if (!closed.includes(index)) await saves[closed.length ? 0 : index]; }
@@ -945,7 +948,7 @@ test("beside a copy that can't be read, a tab closed after its save landed leave
     browser.put(broken);
     const from = (shareFirst ? await tab(server).open(id) : { open }) as { open: OpenComparison };
     const landed = new Promise<void>(resolve => { server.after = method => { if (method === "POST") { server.after = undefined; resolve(); return never(); } }; });
-    void (shareFirst ? tab(server) : flows).save(from.open, edit(from.open, `Mine ${shareFirst}`));
+    closedTabs.push((shareFirst ? tab(server) : flows).save(from.open, edit(from.open, `Mine ${shareFirst}`)));
     await landed;
     assert.equal(browser.all().length, 2);
     if (shareFirst) await shareAll(); else await tab(server).open(id);

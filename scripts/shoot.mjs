@@ -254,6 +254,15 @@ async function sideBySide(left, right) {
 
 const first = (text, length = 300) => text.length > length ? `${text.slice(0, length)}…` : text;
 
+/**
+ * A press on the waiting page's bar, or before the scripts run, is lost, and a quiet network says neither is over.
+ * A page that never gets there is pictured as it is: what doesn't open then is a fault.
+ */
+const ready = page => page.waitForFunction(() => {
+  const button = document.querySelector(".dock button");
+  return !document.querySelector(".ghost") && (!button || Object.keys(button).some(key => key.startsWith("__reactProps")));
+}).catch(() => {});
+
 /** Opens a page in a fresh window, brings it into its state and hands it to `use`. Returns the browser's own complaints. */
 async function visit(browser, { url, status = 200, before, state, side, size, mode }, use) {
   const [width, height] = size.split("x").map(Number);
@@ -271,6 +280,7 @@ async function visit(browser, { url, status = 200, before, state, side, size, mo
     await state.before?.(page, side);
     const response = await page.goto(url, { waitUntil: "networkidle" });
     if (response.status() !== status) faults.push({ kind: "answer", what: `the page answered ${response.status()}, not ${status}` });
+    if (state.act && side === "site") await ready(page);
     await state.act?.(page, side);
     // Off whatever opened under the pointer: a hovered menu link is red, like the mark of the current page.
     if (state.act) await page.mouse.move(0, 0);
@@ -361,12 +371,13 @@ export async function shootPages({ browser, site, prototype, pages, sizes, state
       // The same for its pictures: a page that fails now must not show an old one.
       if (wanted) await Promise.all(["site", "prototype", "pair", "diff"].map(part => rm(file(part), { force: true })));
       const look = async about => {
-        let shot;
+        let shot, sheet = false;
         const audited = [], complaints = await visit(browser, { ...about, before: page.before, state, size, mode }, async opened => {
           if (wanted) shot = await picture(opened, state.whole);
           audited.push(...await audit(opened));
+          sheet = await opened.locator("dialog[open]").count() > 0;
         });
-        return { shot, faults: [...complaints, ...audited] };
+        return { shot, sheet, faults: [...complaints, ...audited] };
       };
       const address = { url: `${prototype}#${page.proto}${state.proto ?? ""}`, side: "prototype" };
       const left = await look(site ? { url: new URL(page.site, site).href, status: page.status, side: "site" } : address);
@@ -375,6 +386,7 @@ export async function shootPages({ browser, site, prototype, pages, sizes, state
       const broken = right.faults.find(fault => /^(font|console|answer)$/.test(fault.kind));
       if (broken) throw new Error(`the prototype itself is broken: ${broken.what}`);
       if (site) for (const fault of result.faults) fault.approved = right.faults.some(({ kind, what }) => kind === fault.kind && what === fault.what);
+      if (left.sheet !== right.sheet) result.faults.push({ kind: "sheet", what: left.sheet ? "a sheet is open that the prototype doesn't have" : "the sheet of this state isn't open" });
       if (!wanted) return result;
       result.cut = Math.max(left.shot.cut, right.shot.cut);
       const { image, ...difference } = await comparePictures(left.shot.file, right.shot.file);
