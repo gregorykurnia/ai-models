@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence Index – Model Atlas</title>
+<meta name="description" content="Browse how AI models rank across 21 evaluations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Lineup. Set like a concert bill: the size of a name is its place.
+   Five steps of type do all the ranking. Lower steps are also narrower and lighter. */
+:root{
+  --bg:#f6f6f2; --ink:#191a24; --ink-2:#50515c; --ink-3:#656671;
+  --rule:#d8d8d0; --green:#00714a;
+  --m:18px;                          /* page margin */
+  --s1:16.4vw;                       /* 1st */
+  --s2:clamp(22px,6.4vw,34px);       /* 2nd to 4th, page titles, big figures */
+  --s3:20px;                         /* 5th to 12th */
+  --s4:17px;                         /* the rest */
+  --s5:14px;                         /* notes */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font:400 16px/1.45 "Archivo",Arial,sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:var(--ink);background:var(--bg);
+  padding-bottom:70px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+b{font-weight:inherit}
+i,em{font-style:normal}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:9}
+.skip:focus{left:8px}
+.w{padding-left:var(--m);padding-right:var(--m)}
+
+/* header */
+.top{display:flex;align-items:center;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.015em;white-space:nowrap}
+.brand svg{width:34px;height:34px;display:block}
+.site,.top .find{display:none}
+.icons{display:flex;margin-left:auto;margin-right:-11px}
+.icons>*{display:grid;place-items:center;width:44px;height:44px}
+.icons .ic{width:22px;height:22px}
+
+/* page title: what this page is about, in the accent */
+.title{padding-top:12px;padding-bottom:18px}
+.title h1,.title h2{
+  color:var(--green);
+  font-size:var(--s2);line-height:1.1;font-weight:650;font-stretch:112%;letter-spacing:-.028em;
+}
+.title h2 span{font-weight:400}
+.title p{margin-top:7px;color:var(--ink-2);max-width:36em;text-wrap:pretty}
+.tools{display:none}
+
+/* the bill */
+.bill li{border-top:1px solid var(--rule)}
+.bill a{
+  display:grid;align-items:baseline;
+  grid-template-columns:34px minmax(0,1fr) auto;
+  grid-template-areas:"n b s" ". m m";
+  padding:15px 0 17px;
+}
+.bill .n{grid-area:n;color:var(--ink-2);font-size:var(--s4)}
+.bill .s{grid-area:s;font-size:var(--s4);font-weight:600;padding-left:10px}
+.bill b{grid-area:b;line-height:1.12}
+.bill .m{grid-area:m;color:var(--ink-3);margin-top:3px}
+.bill .m span{color:var(--ink);font-weight:600;margin-right:6px}
+.bill a:hover b{color:var(--green)}
+
+.bill .a a{grid-template-columns:1fr auto;grid-template-areas:"n s" "b b" "m m";padding:9px 0 20px}
+.bill .a,.bill .b{border-top:3px solid var(--ink)}
+.bill .b + .b{border-top-width:1px;border-color:var(--rule)}
+.bill .a b{
+  font-size:var(--s1);line-height:.92;font-weight:760;font-stretch:125%;letter-spacing:-.05em;
+  margin:3px 0 7px -.045em;
+}
+.bill .a .n,.bill .a .s{font-size:var(--s2);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.bill .a .n{color:var(--green)}
+.bill .b b{font-size:var(--s2);font-weight:700;font-stretch:118%;letter-spacing:-.032em}
+.bill .c b{font-size:var(--s3);font-weight:650;font-stretch:108%;letter-spacing:-.02em}
+.bill .d{display:none}
+.bill .d b{font-size:var(--s4);font-weight:600;letter-spacing:-.01em}
+.go{color:var(--green);font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-left:8px;white-space:nowrap}
+.go .ic{width:16px;height:16px;stroke-width:2}
+.rest{padding-top:22px;padding-bottom:72px;border-top:0}
+.line{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font-weight:650;font-size:var(--s4);border-bottom:3px solid var(--ink);
+}
+.line:hover{color:var(--green);border-color:var(--green)}
+.rest span{display:block;margin-top:14px;font-size:var(--s5);color:var(--ink-3)}
+
+/* one model: same rule, evaluations instead of models */
+.model{background:#fff;padding-top:44px;padding-bottom:64px}
+.sets{display:flex;flex-wrap:wrap;gap:0 16px}
+.sets a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink)}
+.sets a:hover{color:var(--green);border-color:var(--green)}
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-bottom:30px}
+.facts div{border-top:1px solid var(--rule);padding:12px 0 16px}
+.facts dt{color:var(--ink-3)}
+.facts dd{font-size:var(--s2);font-weight:700;letter-spacing:-.032em;line-height:1.2;white-space:nowrap}
+.facts small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.tier{border-top:1px solid var(--rule);padding:14px 0 20px}
+.tier.t1{border-top:3px solid var(--ink)}
+.tier h3{font-size:16px;font-weight:400;color:var(--ink-3)}
+.tier ul{display:flex;flex-wrap:wrap;column-gap:.95em;row-gap:.34em;margin-top:6px;line-height:1.16}
+.tier a{white-space:nowrap}
+.tier a i{font-weight:400;font-stretch:100%;color:var(--ink-3);margin-right:.34em}
+.tier a:hover{color:var(--green)}
+.t1 h3{color:var(--green);font-weight:650}
+.t1 ul{font-size:10vw;line-height:1;font-weight:760;font-stretch:125%;letter-spacing:-.05em;margin-left:-.03em}
+.t2 ul{font-size:var(--s2);font-weight:700;font-stretch:112%;letter-spacing:-.032em}
+.t3 ul{font-size:var(--s3);font-weight:650;font-stretch:106%;letter-spacing:-.02em;row-gap:.55em}
+.t4 ul{font-size:var(--s4);font-weight:600;row-gap:.7em}
+.t5 ul{font-size:var(--s4);color:var(--ink-3)}
+.tier [aria-current]{box-shadow:inset 0 -.09em 0 var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:26px;border-top:1px solid var(--rule)}
+.acts button{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.acts button:hover{color:var(--green)}
+
+/* contents page */
+.contents{padding-top:56px;padding-bottom:64px}
+.contents .title{padding-top:0}
+.contents h2{color:var(--ink)}
+.contents ol{border-top:3px solid var(--ink)}
+.contents li a{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:15px 0;border-bottom:1px solid var(--rule);
+  font-size:var(--s4);font-weight:600;letter-spacing:-.012em;
+}
+.contents li span{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink-3)}
+.contents li a:hover,.contents [aria-current]{color:var(--green)}
+
+/* quieter rooms */
+.foot{padding-top:26px;padding-bottom:44px}
+.foot ul{display:grid;border-top:3px solid var(--ink);padding-top:12px}
+.foot li a{display:block;padding:12px 0}
+.foot li a:hover{color:var(--green)}
+.foot p{margin-top:22px;font-size:var(--s5);color:var(--ink-3);max-width:44em}
+
+/* the page turner */
+.turn{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;
+  display:grid;grid-template-columns:66px minmax(0,1fr) 66px;
+  background:var(--ink);color:#fff;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.ticks{grid-column:1/-1;display:flex;gap:2px;background:var(--bg)}
+.ticks i{flex:1;height:4px;background:#c4c4bb}
+.ticks i:nth-child(13){background:var(--green)}
+.turn a{display:flex;align-items:center;justify-content:center;min-height:66px}
+.turn .ic{width:24px;height:24px}
+.turn .prev span,.turn .next span{display:none}
+.turn .next{background:var(--green)}
+.turn .next:hover{background:#005c3c}
+.turn .all{flex-direction:column;line-height:1.3;text-align:center}
+.turn .all b{font-size:var(--s4);font-weight:650;letter-spacing:-.012em}
+.turn .all span{display:inline-flex;align-items:center;gap:4px;font-size:var(--s5);color:#c8c9d1}
+.turn .all .ic{width:16px;height:16px}
+
+@media (min-width:640px){
+  .contents ol{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+  .foot ul{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+
+@media (min-width:1000px){
+  :root{
+    --m:36px;
+    --s1:min(9.3vw,150px);
+    --s2:clamp(27px,2.9vw,45px);
+    --s3:clamp(19px,1.65vw,25px);
+    --s5:15px;
+  }
+  body{font-size:17px;padding-bottom:78px}
+  .top{height:78px;gap:26px}
+  .brand svg{width:38px;height:38px}
+  .icons{display:none}
+  .site{display:flex;gap:24px;margin-left:auto}
+  .site a{padding:10px 0;color:var(--ink-2);white-space:nowrap}
+  .site a:hover{color:var(--ink)}
+  .site [aria-current]{color:var(--ink);font-weight:650}
+  .top .find{display:block;position:relative;flex:0 1 230px}
+  .find .ic{position:absolute;left:0;top:12px}
+  .find input{
+    width:100%;height:44px;padding:0 0 0 30px;background:transparent;
+    border:0;border-bottom:1px solid var(--ink);border-radius:0;
+  }
+  .find input::placeholder{color:var(--ink-3);opacity:1}
+
+  .title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 40px;padding-top:16px;padding-bottom:22px}
+  .title p{margin-top:5px}
+  .tools{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:2px}
+  .tools button,.tools a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;white-space:nowrap}
+  .tools a{color:var(--ink-2)}
+  .tools .ic{width:18px;height:18px;color:var(--ink-3)}
+  .tools button:hover,.tools a:hover{color:var(--green)}
+
+  .bill,.facts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .bill .a{grid-column:1/-1}
+  .bill .b{grid-column:span 4}
+  .bill .c,.bill .d,.facts div{grid-column:span 3}
+  .bill .d{display:block}
+  .bill .b,.bill .b + .b{border-top:3px solid var(--ink)}
+  .bill a{
+    height:100%;align-content:start;
+    grid-template-columns:1fr auto;grid-template-areas:"n s" "b b" "m m";
+    padding:11px 0 28px;
+  }
+  .bill .a a{padding:11px 0 30px}
+  .bill .a b{line-height:.96;margin:0 0 4px -.045em;white-space:nowrap}
+  .bill b{margin-top:3px}
+  .rest{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:128px}
+  .rest span{margin:0}
+
+  .model{padding-top:84px;padding-bottom:104px}
+  .facts{margin-bottom:0}
+  .facts div{padding:14px 0 34px}
+  .facts small{font-size:17px}
+  .tier{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:baseline;padding:22px 0 28px}
+  .tier h3{font-size:17px}
+  .tier ul{margin-top:0}
+  .t1{padding:12px 0 24px}
+  .t1 ul{font-size:min(8.5vw,138px)}
+  .t2 ul{row-gap:.3em}
+  .contents{padding-top:104px;padding-bottom:104px}
+  .contents ol{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column}
+  .contents li a{font-size:var(--s3);padding:17px 0}
+  .foot ul{grid-template-columns:repeat(3,1fr)}
+  .foot{padding-bottom:64px}
+
+  .turn{grid-template-columns:1fr auto 1fr}
+  .turn a{min-height:72px;gap:14px}
+  .turn .prev{justify-content:flex-start;padding-left:var(--m)}
+  .turn .prev span,.turn .next span{display:inline}
+  .turn .next{justify-self:end;padding:0 var(--m) 0 34px;font-weight:650}
+  .turn .all{flex-direction:row;gap:20px}
+  .turn .all span{font-size:17px}
+}
+
+@media (min-width:1200px){
+  :root{--m:max(48px,calc((100vw - 1560px)/2))}
+  .bill,.facts,.contents ol{column-gap:32px}
+  .top{gap:32px}
+  .site{gap:28px}
+  .top .find{flex-basis:270px}
+}
+body{word-spacing:.07em}
+</style>
+</head>
+<body>
+<a class="skip" href="#ranking">Skip to the ranking</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="m5.5 8 4.5 4.5L14.5 8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="m5.5 12 4.5-4.5 4.5 4.5"/></symbol>
+  <symbol id="i-find" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 3 2.1 4.5 4.9.6-3.6 3.4.9 4.9L10 14l-4.3 2.4.9-4.9L3 8.1l4.9-.6z"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 20 20"><path d="M3 6h7m6 0h1M3 14h1m6 0h7"/><path d="M10.5 3.8h4.4v4.4h-4.4zM5 11.8h4.4v4.4H5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 7h13M3.5 13h13"/></symbol>
+  <symbol id="i-goto" viewBox="0 0 20 20"><path d="M10 4v11.5M5.5 11l4.5 4.5 4.5-4.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 20 20"><path d="M16 10H4.5M9 5.5 4.5 10 9 14.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 20 20"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></symbol>
+</svg>
+
+<header class="top w">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#f4f3ef" stroke="#dddde5" stroke-width="2"/>
+      <path d="m14 47 18-31 18 31" fill="none" stroke="#191a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m23 47 9-15 9 15" fill="none" stroke="#3d4fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="16" r="4" fill="#3d4fd1"/>
+    </svg>
+    Model Atlas
+  </a>
+  <nav class="site" aria-label="Site">
+    <a href="#ranking" aria-current="page">Rankings</a>
+    <a href="#">Compare</a>
+    <a href="#">Workflows</a>
+    <a href="#">Personality</a>
+    <a href="#">Saved</a>
+    <a href="#">About the data</a>
+  </nav>
+  <label class="find"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><input type="search" aria-label="Find models by name, several at once" placeholder="Names, split by commas"></label>
+  <div class="icons">
+    <button type="button" aria-label="Search by name"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg></button>
+    <button type="button" aria-label="Filter and sort"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg></button>
+    <a href="#more" aria-label="More in the atlas"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section id="ranking" aria-labelledby="ranking-h">
+    <div class="title w">
+      <div>
+        <h1 id="ranking-h">Intelligence Index</h1>
+        <p>The bigger the name, the higher it ranks. A higher score is better.</p>
+      </div>
+      <div class="tools">
+        <button type="button" aria-haspopup="dialog">All 58 companies<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button type="button" aria-haspopup="listbox">Highest first<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Starred</button>
+        <a href="#">Full table</a>
+        <a href="#">Export</a>
+      </div>
+    </div>
+
+    <ol class="bill w">
+      <li class="a"><a href="#"><span class="n">1</span><b>Claude Opus 5.6</b><span class="m"><span>Max</span> Anthropic</span><span class="s">64.8</span></a></li>
+
+      <li class="b"><a href="#"><span class="n">2</span><b>Claude Opus 5.6</b><span class="m"><span>Xhigh</span> Anthropic</span><span class="s">62.0</span></a></li>
+      <li class="b"><a href="#"><span class="n">3</span><b>Claude Fable 5.2</b><span class="m"><span>Max</span> Anthropic</span><span class="s">61.6</span></a></li>
+      <li class="b"><a href="#model"><span class="n">4</span><b>GPT-6.3 Astra</b><span class="m"><span>Max</span> OpenAI<em class="go">See all 21<svg class="ic" aria-hidden="true"><use href="#i-goto"/></svg></em></span><span class="s">61.5</span></a></li>
+
+      <li class="c"><a href="#"><span class="n">5</span><b>Claude Opus 5.6</b><span class="m"><span>High</span> Anthropic</span><span class="s">61.2</span></a></li>
+      <li class="c"><a href="#"><span class="n">6</span><b>Claude Sonnet 5.6</b><span class="m"><span>Max</span> Anthropic</span><span class="s">59.1</span></a></li>
+      <li class="c"><a href="#"><span class="n">7</span><b>Gemini 4 Neon</b><span class="m"><span>Xhigh</span> Google</span><span class="s">59.1</span></a></li>
+      <li class="c"><a href="#"><span class="n">8</span><b>Claude Fable 5.2</b><span class="m"><span>Xhigh</span> Anthropic</span><span class="s">59.0</span></a></li>
+      <li class="c"><a href="#"><span class="n">9</span><b>GPT-6.3 Astra</b><span class="m"><span>Xhigh</span> OpenAI</span><span class="s">58.9</span></a></li>
+      <li class="c"><a href="#"><span class="n">10</span><b>Claude Opus 5.6</b><span class="m"><span>Medium</span> Anthropic</span><span class="s">58.9</span></a></li>
+      <li class="c"><a href="#"><span class="n">11</span><b>Claude Opus 5.6</b><span class="m"><span>Low</span> Anthropic</span><span class="s">58.7</span></a></li>
+      <li class="c"><a href="#"><span class="n">12</span><b>Claude Fable 5.2</b><span class="m"><span>High</span> Anthropic</span><span class="s">58.1</span></a></li>
+
+      <li class="d"><a href="#"><span class="n">13</span><b>GPT-6.3 Astra</b><span class="m"><span>High</span> OpenAI</span><span class="s">57.6</span></a></li>
+      <li class="d"><a href="#"><span class="n">14</span><b>Claude Sonnet 5.6</b><span class="m"><span>Xhigh</span> Anthropic</span><span class="s">57.4</span></a></li>
+      <li class="d"><a href="#"><span class="n">15</span><b>Gemini 4 Neon</b><span class="m"><span>High</span> Google</span><span class="s">56.8</span></a></li>
+      <li class="d"><a href="#"><span class="n">16</span><b>Claude Opus 5.5</b><span class="m"><span>Max</span> Anthropic</span><span class="s">55.1</span></a></li>
+      <li class="d"><a href="#"><span class="n">17</span><b>Gemini 4 Carbon</b><span class="m"><span>High</span> Google</span><span class="s">55.1</span></a></li>
+      <li class="d"><a href="#"><span class="n">18</span><b>Gemini Helium</b><span class="m"><span>Xhigh</span> Google</span><span class="s">54.8</span></a></li>
+      <li class="d"><a href="#"><span class="n">19</span><b>Claude Sonnet 5.6</b><span class="m"><span>High</span> Anthropic</span><span class="s">54.2</span></a></li>
+      <li class="d"><a href="#"><span class="n">20</span><b>GPT-6.2 Sol</b><span class="m"><span>Max</span> OpenAI</span><span class="s">53.8</span></a></li>
+      <li class="d"><a href="#"><span class="n">21</span><b>GPT-6.3 Astra</b><span class="m"><span>Medium</span> OpenAI</span><span class="s">53.7</span></a></li>
+      <li class="d"><a href="#"><span class="n">22</span><b>Claude Opus 5.5</b><span class="m"><span>Xhigh</span> Anthropic</span><span class="s">53.6</span></a></li>
+      <li class="d"><a href="#"><span class="n">23</span><b>Claude Fable 5.2</b><span class="m"><span>Medium</span> Anthropic</span><span class="s">53.5</span></a></li>
+      <li class="d"><a href="#"><span class="n">24</span><b>Gemini 4 Carbon</b><span class="m"><span>Medium</span> Google</span><span class="s">53.4</span></a></li>
+    </ol>
+    <p class="rest w"><a class="line" href="#">Show all 109 models</a> <span>Captured 22 Dec 2026</span></p>
+  </section>
+
+  <section class="model w" id="model" aria-labelledby="model-h">
+    <div class="title">
+      <div>
+        <h2 id="model-h">GPT-6.3 Astra <span>Max</span></h2>
+        <p>Same rule here: the bigger the evaluation, the higher this model ranks in it.</p>
+      </div>
+      <p class="sets">Other settings <a href="#">Xhigh</a> <a href="#">High</a> <a href="#">Medium</a></p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Cost per task</dt><dd><small>$</small>8.06</dd></div>
+      <div><dt>Time per task</dt><dd>16.3 <small>min</small></dd></div>
+      <div><dt>First answer after</dt><dd>150.2 <small>s</small></dd></div>
+      <div><dt>Average rank</dt><dd>15 <small>lower is better</small></dd></div>
+    </dl>
+
+    <div class="tier t1">
+      <h3>1st</h3>
+      <ul><li><a href="#">FrontierPhysics</a></li></ul>
+    </div>
+    <div class="tier t2">
+      <h3>3rd to 6th</h3>
+      <ul>
+        <li><a href="#"><i>3</i>Presentation Elo</a></li>
+        <li><a href="#"><i>3</i>MMMU-Pro</a></li>
+        <li><a href="#ranking" aria-current="true"><i>4</i>Intelligence Index</a></li>
+        <li><a href="#"><i>4</i>Rubric Score</a></li>
+        <li><a href="#"><i>4</i>CritPt v2 (Full Set)</a></li>
+        <li><a href="#"><i>5</i>GDP.pdf</a></li>
+        <li><a href="#"><i>6</i>Terminal-Bench 4.1</a></li>
+        <li><a href="#"><i>6</i>CritPt v2 (Hard Subset)</a></li>
+      </ul>
+    </div>
+    <div class="tier t3">
+      <h3>7th to 14th</h3>
+      <ul>
+        <li><a href="#"><i>7</i>Briefcase v1.1</a></li>
+        <li><a href="#"><i>9</i>Economics</a></li>
+        <li><a href="#"><i>10</i>AutomationBench-AA</a></li>
+        <li><a href="#"><i>12</i>FrontierCode 2.0</a></li>
+        <li><a href="#"><i>14</i>Strategy and Ops Index</a></li>
+        <li><a href="#"><i>14</i>Finance and Accounting</a></li>
+      </ul>
+    </div>
+    <div class="tier t4">
+      <h3>24th to 48th</h3>
+      <ul>
+        <li><a href="#"><i>24</i>AA-Omniscience Accuracy</a></li>
+        <li><a href="#"><i>37</i>SWE-Atlas QnA</a></li>
+        <li><a href="#"><i>39</i>Omniscience Index</a></li>
+        <li><a href="#"><i>42</i>Analytical Quality Elo</a></li>
+        <li><a href="#"><i>48</i>Omniscience Business</a></li>
+      </ul>
+    </div>
+    <div class="tier t5">
+      <h3>No rank</h3>
+      <ul><li><a href="#"><i>–</i>CritPt</a></li></ul>
+    </div>
+
+    <div class="acts">
+      <button type="button">Compare this model<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Star it</button>
+      <button type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg>Find another model</button>
+    </div>
+  </section>
+
+  <nav class="contents w" id="contents" aria-labelledby="contents-h">
+    <div class="title">
+      <div>
+        <h2 id="contents-h">All 21 evaluations</h2>
+        <p>From A to Z. The number is how many models each one ranks.</p>
+      </div>
+    </div>
+    <ol>
+      <li><a href="#">AA-Omniscience Accuracy<span>226</span></a></li>
+      <li><a href="#">Analytical Quality Elo<span>347</span></a></li>
+      <li><a href="#">AutomationBench-AA<span>153</span></a></li>
+      <li><a href="#">Briefcase v1.1<span>347</span></a></li>
+      <li><a href="#">CritPt<span>602</span></a></li>
+      <li><a href="#">CritPt v2 (Full Set)<span>214</span></a></li>
+      <li><a href="#">CritPt v2 (Hard Subset)<span>214</span></a></li>
+      <li><a href="#">Economics<span>115</span></a></li>
+      <li><a href="#">Finance and Accounting<span>115</span></a></li>
+      <li><a href="#">FrontierCode 2.0<span>212</span></a></li>
+      <li><a href="#">FrontierPhysics<span>118</span></a></li>
+      <li><a href="#">GDP.pdf<span>115</span></a></li>
+      <li><a href="#ranking" aria-current="page">Intelligence Index<span>109</span></a></li>
+      <li><a href="#">MMMU-Pro<span>327</span></a></li>
+      <li><a href="#">Omniscience Business<span>226</span></a></li>
+      <li><a href="#">Omniscience Index<span>226</span></a></li>
+      <li><a href="#">Presentation Elo<span>347</span></a></li>
+      <li><a href="#">Rubric Score<span>347</span></a></li>
+      <li><a href="#">Strategy and Ops Index<span>115</span></a></li>
+      <li><a href="#">SWE-Atlas QnA<span>72</span></a></li>
+      <li><a href="#">Terminal-Bench 4.1<span>338</span></a></li>
+    </ol>
+  </nav>
+</main>
+
+<footer class="foot w" id="more">
+  <ul>
+    <li><a href="#">Compare models for a task</a></li>
+    <li><a href="#">Saved comparisons</a></li>
+    <li><a href="#">Models for each work step</a></li>
+    <li><a href="#">Personality and writing style</a></li>
+    <li><a href="#">Full table and export</a></li>
+    <li><a href="#">How the data was collected</a></li>
+  </ul>
+  <p>703 models from 58 companies. Captured from Artificial Analysis, 11 Dec 2026 + 22 Dec 2026. The average rank covers nine of the evaluations.</p>
+</footer>
+
+<nav class="turn" aria-label="Turn to another evaluation">
+  <span class="ticks" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </span>
+  <a class="prev" href="#" rel="prev" aria-label="Previous evaluation: GDP.pdf"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg><span>GDP.pdf</span></a>
+  <a class="all" href="#contents"><b>Intelligence Index</b><span>All 21 evaluations<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></span></a>
+  <a class="next" href="#" rel="next" aria-label="Next evaluation: MMMU-Pro"><span>MMMU-Pro</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></a>
+</nav>
+</body>
+</html>
