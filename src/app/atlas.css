@@ -190,7 +190,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .sets caption{text-align:left;font-weight:600;padding-bottom:8px;text-wrap:balance}
 .sets th,.sets td{padding:0 0 0 12px;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;height:44px;white-space:nowrap}
 .sets th:first-child{text-align:left;padding-left:0;white-space:normal}
+/* a wrapped label keeps clear of the lines around it */
+.sets tbody th:not(:has(a)){padding-block:6px}
 .sets thead th{font-size:14px;color:var(--ink-3);height:32px}
+@media (max-width:359px){.sets th,.sets td{padding-left:8px}}
 .sets tfoot th,.sets tfoot td{font-weight:650;border:0}
 .sets tbody a{font-weight:500;display:flex;align-items:center;min-height:44px}
 .full{margin-top:28px;font-size:14px;color:var(--ink-3);overflow-wrap:anywhere}

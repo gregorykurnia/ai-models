@@ -14,6 +14,6 @@ export function LinkList({ title, links }: { title?: string; links: readonly Sid
   return <>{title && <h3>{title}</h3>}<ul>{links.map(link => <ListLink key={link.href} {...link} />)}</ul></>;
 }
 
-export function Side({ title, unit, children }: { title: string; unit?: string; children: ReactNode }) {
-  return <nav className="side" aria-label={title}><div className="list"><h2 className="sub">{title} {unit && <small>{unit}</small>}</h2>{children}</div></nav>;
+export function Side({ title, unit, id, children }: { title: string; unit?: string; id?: string; children: ReactNode }) {
+  return <nav className="side" id={id} aria-label={title}><div className="list"><h2 className="sub">{title} {unit && <small>{unit}</small>}</h2>{children}</div></nav>;
 }

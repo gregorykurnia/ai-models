@@ -39,6 +39,8 @@ Ranks are assigned by descending score. Exact score ties share a rank and keep s
 
 `scripts/capture-aa-evaluations.mjs` saves the chart and table data behind Artificial Analysis evaluation results to `data/aa-captures/`. `scripts/import-aa-evaluations.ts` rebuilds the evaluations from those captures. Missing creators, unknown chart titles, and duplicate models within an evaluation reject the import. The Sep 29 workbook remains in the published history only.
 
+On each refresh, rewrite `LAST_COPY` at the top of `src/app/about/data/page.tsx`: the one sentence on About the data that says what the newest copy added. Every other number on that page comes from the data. `tests/personality.test.ts` fails while the sentence names an older date.
+
 The 22 Dec 2026 refresh supplies 21 leaderboards, including FrontierPhysics, Terminal-Bench 4.1, AA-Omniscience Business, legacy CritPt, both CritPt v2 subsets, and SWE-Atlas-QnA. The CritPt boards have separate source links, scores, ranks, and costs. The Hard Subset uses its captured evaluation timing. The Full Set and legacy CritPt display Intelligence Index task time.
 
 Terminal-Bench 4.1 supplies one of the nine Aggregate Score dimensions. Its raw scores are fractions displayed as percentages to two decimals. Scores and per-task cost come from the 4.1 score and score-vs-cost charts. Time per task uses the `terminalbench-4-1` timing source.

@@ -2,7 +2,8 @@
 import { useSyncExternalStore } from "react";
 import type { RankingTarget } from "@/lib/model-data";
 
-type List = Pick<RankingTarget, "name" | "href">;
+/** `search: false`: the page has no search box of its own. */
+type List = Pick<RankingTarget, "name" | "href"> & { search?: boolean };
 
 // Lists write on arrival, model pages only read. A reload or another tab starts with the server's choice.
 let lastList: List | undefined, lastRanking: RankingTarget | undefined;
@@ -16,7 +17,7 @@ export function rememberRanking(target: RankingTarget) {
 }
 
 const subscribe = () => () => {};
-export function useLastList(fallback: List) {
+export function useLastList(fallback: List): List {
   return useSyncExternalStore(subscribe, () => lastList ?? fallback, () => fallback);
 }
 export function useLastRanking(fallback: RankingTarget) {

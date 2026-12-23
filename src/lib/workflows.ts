@@ -222,7 +222,7 @@ export type MasterRankRow = {
   cells: Partial<MasterTableRow["cells"]>;
 };
 
-function evaluationCohortSize(id: string, masterRows: readonly MasterRankRow[]): number {
+export function evaluationCohortSize(id: string, masterRows: readonly MasterRankRow[]): number {
   return masterRows.filter(row => row.cells[id]?.entry?.source_rank !== undefined).length;
 }
 

@@ -43,14 +43,20 @@ type ListPageProps = {
 
 /** The page of a ranked list of models: an evaluation's, a style's or a trait's. */
 export function ListPage({ built, controls: given, sorts, name, id, choose, small, others, say, score, cost, companies, count, total, stars, flat, children, link, source }: ListPageProps) {
-  const list = useSheet(), choices = useSheet(), field = useRef<HTMLInputElement>(null), [finding, setFinding] = useState(false);
+  const list = useSheet(), choices = useSheet(), field = useRef<HTMLInputElement>(null), sought = useRef(false), [finding, setFinding] = useState(false);
   useEffect(() => {
     if (built || location.hash !== "#find") return;
     history.replaceState(null, "", location.pathname + location.search);
+    sought.current = true;
     setFinding(true);
-    const frame = requestAnimationFrame(() => { scrollTo(0, 0); field.current?.focus(); });
-    return () => cancelAnimationFrame(frame);
   }, [built, id]);
+  // On a phone the field only shows once `finding` is on the page, which on a slow one can take longer than a frame.
+  useEffect(() => {
+    if (!finding || !sought.current) return;
+    sought.current = false;
+    scrollTo(0, 0);
+    field.current?.focus();
+  }, [finding]);
   const controls = { ...given, clear() { setFinding(false); given.clear(); } };
   const { filters } = controls;
 

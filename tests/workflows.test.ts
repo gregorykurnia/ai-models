@@ -11,10 +11,13 @@ import benchmarkBar from "./fixtures/workflows/benchmark-bar.json";
 import modelListExample from "./fixtures/workflows/model-list-example.json";
 import example from "./fixtures/workflows/scoring-example.json";
 import solEfforts from "./fixtures/workflows/sol-efforts.json";
-import WorkflowView, { WorkflowModelsCard } from "../src/components/workflow-view";
+import { WhyTables } from "../src/atlas/why-sheet";
+import { WorkflowPage, WorkflowsPage as WorkflowsView } from "../src/atlas/workflow";
 import { getMasterDataset } from "../src/lib/data";
-import { masterIdentityKey } from "../src/lib/master";
+import { buildCatalogue } from "../src/lib/catalogue";
+import { masterEvaluationLabel, masterIdentityKey, type MasterRow } from "../src/lib/master";
 import { getPersonalityDataset, type PersonalityModel } from "../src/lib/personality";
+import { workflowData, yourModels, type StepRow } from "../src/lib/workflow-data";
 import { workflowModelList, workflows } from "../src/lib/workflow-registry";
 import {
   barRank,
@@ -27,6 +30,8 @@ import {
   stepPicks,
   validateModelList,
   validateWorkflow,
+  type RankedWorkflowModel,
+  type WorkflowModelList,
   type WorkflowStep,
 } from "../src/lib/workflows";
 
@@ -375,8 +380,8 @@ test("the meeting workflow is linked from the catalog and prerendered by the det
   const path = `/workflows/${slug}`;
   const markup = renderToStaticMarkup(createElement(WorkflowsPage));
   assert.ok(markup.includes(`href="${path}"`));
-  assert.match(markup, /aria-label="Open Client meeting follow-up"/);
-  assert.match(markup, /<span class="ui-badge">Qwen4 Max<\/span>/);
+  assert.match(markup, /<h2>Client meeting follow-up<\/h2>/);
+  assert.match(markup, /<li>Qwen4 Max<\/li>/);
   assert.doesNotMatch(markup, /No personality scores yet for Qwen4 Max\./);
   assert.ok(generateStaticParams().some(params => params.slug === slug));
   assert.equal(dynamicParams, false);
@@ -568,110 +573,150 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   });
 });
 
-test("the workflow view links to its detail and preserves raw percentiles and missing ranks", () => {
-  const workflow = validateWorkflow(file, example);
-  workflow.steps[0].evaluations?.push("briefcase-v1-1");
-  workflow.steps.push({ ...workflow.steps[0], id: "3a-heading", evaluations: [] });
-  const dataset = { ...personality, models: [model("A long fixture model name", { sincere: 80 }, { warmth: 58 }, "OpenAI")] };
-  const markup = renderToStaticMarkup(createElement(WorkflowView, { workflow, dataset, masterRows: [] }));
+// The page: src/lib/workflow-data.ts and what src/atlas/workflow.tsx makes of it.
 
-  assert.match(markup, /href="#step-3a">Draft<\/a>/);
-  assert.match(markup, /<span class="workflow-pick-meta"><span>OpenAI<\/span><span>Fit 82<\/span><\/span>/);
+const text = (markup: string) => markup.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+
+/** The rankings' own rows, made up like the fixtures above: one per personality model with a rank. */
+const rankedRows = (rows: readonly { identity_key: string; cells: object }[], models: readonly PersonalityModel[]) => rows.map((row, i) => {
+  const { name = "", provider = "" } = models.find(model => model.identity_key === row.identity_key) ?? {};
+  return { ...row, model: name, provider, source_rank: i + 1 } as unknown as MasterRow;
+});
+
+function renderStep(step: WorkflowStep, { dataset = benchmarkDataset, rows = benchmarkRows, list = workflowModelList }: { dataset?: typeof personality; rows?: typeof benchmarkRows; list?: WorkflowModelList } = {}) {
+  const workflow = { ...validateWorkflow(file, example), steps: [step] };
+  const data = workflowData(workflow, { evaluations: [], rows: rankedRows(rows, dataset.models) }, dataset, list);
+  const markup = renderToStaticMarkup(createElement(WorkflowPage, { workflow: data, bar: 25 }));
+  const start = markup.indexOf(`<section class="step" id="step-${step.id}"`), end = markup.indexOf('<nav class="side"');
+  assert.ok(start > 0 && end > start);
+  return { data: data.steps[0], section: markup.slice(start, end), side: markup.slice(end), markup };
+}
+const rowNames = (markup: string) => Array.from(markup.matchAll(/<button type="button" aria-haspopup="dialog">([^<]+)<\/button>/g), match => match[1]).filter(name => name !== "Menu");
+
+test("every step shows the pick, runners-up, longer list, reasons and notes that stepPicks, rankStep and stepNotes give", async () => {
+  const source = await getMasterDataset(), { rows, evaluations } = source, { byKey } = buildCatalogue(rows, personality.models);
+  const nameOf = new Map(evaluations.map(evaluation => [evaluation.slug, masterEvaluationLabel(evaluation)]));
+  const wantName = new Map(personality.indexes.flatMap(index => [[index.key, index.label], ...index.traits.map(trait => [trait.key, trait.label])] as [string, string][]));
+  let longer = 0;
+  for (const workflow of workflows) {
+    const data = workflowData(workflow, source, personality, workflowModelList);
+    const markup = renderToStaticMarkup(createElement(WorkflowPage, { workflow: data, bar: 25 }));
+    assert.equal(data.steps.length, workflow.steps.length);
+    for (const [i, step] of workflow.steps.entries()) {
+      const shown = data.steps[i], at = `${workflow.slug} ${step.id}`, slugs = [...new Set(step.evaluations)];
+      const same = (own: StepRow, ranked: RankedWorkflowModel) => {
+        const model = byKey.get(ranked.model.identity_key)!;
+        assert.deepEqual([own.key, own.name, own.setting, own.slug, own.fit, own.percentiles], [model.key, model.name, model.setting, model.slug, ranked.fit, ranked.percentiles], at);
+        const ranks = evaluationRanks(ranked.model.identity_key, slugs, rows);
+        assert.deepEqual(own.ranks, slugs.map(slug => ranks[slug]), at);
+
+        const sheet = renderToStaticMarkup(createElement(WhyTables, { step: shown, row: own }));
+        const [style, ranking] = sheet.split("</table>").map(table => Array.from(table.matchAll(/<tr><th scope="row">(.*?)<\/th>(.*?)<\/tr>/g), ([, name, rest]) => [name, ...Array.from(rest.matchAll(/<td>(.*?)<\/td>/g), cell => cell[1])]));
+        const plain = (value: number | null) => value === null ? "–" : String(Math.round(value));
+        assert.deepEqual(style, step.targets.map((target, n) => {
+          const percentile = target.index !== undefined ? ranked.model.index_percentiles[target.index] ?? null : ranked.model.traits[target.trait].percentile;
+          return [wantName.get(target.index ?? target.trait!), plain(percentile), { high: "High", moderate: "Middle", low: "Low" }[target.aim], plain(percentile === null ? null : scoreTarget(percentile, target.aim))];
+        }), at);
+        if (!slugs.length) assert.equal(sheet.split("<table").length, 2, at);
+        else assert.deepEqual(ranking, slugs.map(slug => {
+          const cohort = rows.filter(row => row.cells[evaluations.find(evaluation => evaluation.slug === slug)!.id]).length, rank = ranks[slug];
+          return [nameOf.get(slug)!.replace("&", "&amp;"), rank ? `${rank.rank} of ${cohort}` : "–", `Top ${barRank(cohort)}`];
+        }), at);
+      };
+      const { pick, runnersUp } = stepPicks(step, personality, workflowModelList, rows), picks = pick ? [pick, ...runnersUp] : [];
+      const top = rankStep(step, personality, workflowModelList, rows), notes = stepNotes(step, personality, workflowModelList, rows);
+      assert.equal(shown.picks.length, picks.length, at);
+      assert.equal(shown.top.length, top.length, at);
+      picks.forEach((ranked, n) => same(shown.picks[n], ranked));
+      top.forEach((ranked, n) => same(shown.top[n], ranked));
+      if (shown.top.map(row => row.key).join() !== shown.picks.map(row => row.key).join()) longer += 1;
+      const label = ({ model }: RankedWorkflowModel) => { const { name, setting } = byKey.get(model.identity_key)!; return setting ? `${name} ${setting}` : name; };
+      assert.deepEqual(shown.below, notes.belowBar.map(row => ({ label: label(row), fit: row.fit })), at);
+      assert.deepEqual(shown.off, notes.notOnList.map(row => ({ label: label(row), fit: row.fit })), at);
+
+      // As built, so what a visitor without scripts gets.
+      const section = markup.slice(markup.indexOf(`<section class="step" id="step-${step.id}"`)).split("</section>")[0], words = text(section).replaceAll("&amp;", "&").replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+      assert.deepEqual(rowNames(section), shown.picks.map(row => row.name), at);
+      for (const own of [step.title, step.goal, step.note, step.other_checks]) if (own) assert.ok(words.includes(own.replace(/\s+/g, " ").trim()), `${at}: ${own}`);
+      for (const note of [...shown.below, ...shown.off]) assert.ok(words.includes(note.label), `${at}: ${note.label}`);
+    }
+  }
+  assert.ok(longer > 0, "no step has a longer list");
+});
+
+test("each step is a place on the page, with a link to it and ids of its own", () => {
+  const workflow = validateWorkflow(file, example);
+  workflow.steps.push({ ...workflow.steps[0], id: "3a-title" }, { ...workflow.steps[0], id: "title-3a" });
+  const markup = renderToStaticMarkup(createElement(WorkflowPage, { workflow: workflowData(workflow, { evaluations: [], rows: [] }, personality, workflowModelList), bar: 25 }));
+  for (const { id } of workflow.steps) assert.ok(markup.includes(`href="#step-${id}"`) && markup.includes(`<section class="step" id="step-${id}"`), id);
   const ids = Array.from(markup.matchAll(/\sid="([^"]+)"/g), match => match[1]);
   assert.equal(new Set(ids).size, ids.length);
-  const detail = markup.slice(markup.indexOf('id="step-3a"'));
-  assert.match(detail, /Warmth index<small>aim moderate<\/small>/);
-  assert.match(detail, />Briefcase <small>v1\.1<\/small>/);
-  assert.match(detail, />80<\/td><td class="numeric">58<\/td><td class="numeric"><span class="muted">—<\/span><\/td><td class="numeric">82<\/td>/);
-  assert.equal(detail.match(/>Not ranked<\/td>/g)?.length, 1);
-  assert.match(detail, /Also check \(not in Model Atlas\)/);
 });
 
-test("the workflow overview and detail use the benchmark ranks supplied to the view", async () => {
-  const workflow = validateWorkflow(file, example);
-  const masterRows = await bundledMasterRows();
-  const passing = masterRows.find(row => row.cells["briefcase-v1-1"]?.entry.source_rank === 1);
-  assert.ok(passing);
-  const dataset = { ...personality, models: [
-    model(passing.model, { sincere: 80 }, {}, passing.provider),
-    model("Higher Fit unranked", { sincere: 100 }, {}, "OpenAI"),
-  ] };
-  const markup = renderToStaticMarkup(createElement(WorkflowView, { workflow, dataset, masterRows }));
-  assert.ok(markup.includes(`<span class="workflow-pick-name">${passing.model}</span>`));
-  assert.ok(markup.includes(`<td class="workflow-pinned workflow-model">${passing.model}</td>`));
-  assert.doesNotMatch(markup, /class="workflow-(pick-name|pinned workflow-model)">Higher Fit unranked/);
+test("a workflow without steps, and no workflows at all, say so", () => {
+  const data = workflowData({ ...validateWorkflow(file, example), steps: [] }, { evaluations: [], rows: [] }, personality, workflowModelList);
+  assert.match(renderToStaticMarkup(createElement(WorkflowPage, { workflow: data, bar: 25 })), /This workflow has no steps yet\./);
+  assert.match(renderToStaticMarkup(createElement(WorkflowsView, { workflows: [], mine: { labels: [], unscored: [] } })), /No workflows yet\./);
 });
 
-test("the workflow view has an empty state for a workflow without steps", () => {
-  const workflow = { ...validateWorkflow(file, example), steps: [] };
-  const markup = renderToStaticMarkup(createElement(WorkflowView, { workflow, dataset: personality, masterRows: [] }));
-  assert.match(markup, /No workflow steps yet/);
-});
-
-function renderBenchmarkStep(step: WorkflowStep, dataset = benchmarkDataset, masterRows = benchmarkRows) {
-  const workflow = { ...validateWorkflow(file, example), steps: [step] };
-  const markup = renderToStaticMarkup(createElement(WorkflowView, { workflow, dataset, masterRows }));
-  const stepStart = markup.indexOf(`id="step-${step.id}"`);
-  assert.ok(stepStart > 0);
-  return { overview: markup.slice(0, stepStart), detail: markup.slice(stepStart) };
-}
-
-test("a step with no pick shows a dash and explains why in the overview and detail", () => {
+test("a step with no pick says why, and which models come closest", () => {
   const dataset = { ...benchmarkDataset, models: benchmarkDataset.models.filter(model => model.name !== "Pick") };
-  const { overview, detail } = renderBenchmarkStep(benchmarkStep, dataset);
-  const noPick = /<span class="muted">—<\/span> <span>No model on your list clears the bar<\/span>/;
-  assert.match(overview, noPick);
-  assert.match(detail, noPick);
-  assert.doesNotMatch(overview, /class="workflow-runners-up"/);
-  assert.doesNotMatch(detail, /<table/);
-  assert.match(detail, /No model on your list clears the bar.*Higher Fit, below the bar.*Atlas \(Max\), Fit\u00a099: Briefcase v1\.1 #6 of 15, bar #3 \/ Omniscience Index #7 of 16, bar #4/);
-  assert.match(detail, /Beacon, Fit\u00a097: Briefcase v1\.1 Not ranked, bar #3/);
-  assert.doesNotMatch(detail, /Higher Fit, not on your list/);
+  const { data, section, side } = renderStep(benchmarkStep, { dataset });
+  assert.deepEqual([data.picks, data.top, data.off], [[], [], []]);
+  assert.match(text(section), /None of your models ranks high enough for this step\. Fit best, but rank too low: Atlas Max \(99\)/);
+  assert.match(section, /Beacon \(97\)/);
+  assert.doesNotMatch(section, /<ol|as well or better|Show the top/);
+  assert.match(side, /<span>No pick<\/span>/);
+  assert.match(renderStep(sincereStep, { dataset: { ...personality, models: [] } }).section, /None of your models has a personality score yet\./);
 });
 
-test("the overview renders one runner-up and the detail ranks just the two eligible models", () => {
+test("one runner-up, and a model off the list, are shown behind the pick", () => {
   const runner = model("Runner-up", { sincere: 78 }, {}, "OpenAI");
   const dataset = { ...benchmarkDataset, models: [...benchmarkDataset.models, runner] };
-  const masterRows = [...benchmarkRows, {
-    identity_key: runner.identity_key,
-    cells: Object.fromEntries(benchmarkStep.evaluations.map(slug => [slug, rankCell(slug, 2)])),
-  }];
-  const { overview, detail } = renderBenchmarkStep(benchmarkStep, dataset, masterRows);
-  assert.match(overview, /The pick and runners-up are from different model families\. Step rankings can include several variants of a family\./);
-  assert.match(overview, /Scroll past Pick for the goal, aims, and runners-up\./);
-  assert.match(overview, /<table aria-describedby="workflow-overview-help"/);
-  const runners = overview.match(/<ul class="workflow-runners-up">(.*?)<\/ul>/)?.[1] ?? "";
-  assert.match(runners, /<li><span class="workflow-pick-name">Runner-up<\/span>/);
-  assert.equal(runners.match(/<li>/g)?.length, 1);
-  assert.deepEqual(Array.from(detail.matchAll(/<td class="workflow-pinned workflow-model">([^<]+)<\/td>/g), match => match[1]), ["Pick", "Runner-up"]);
-  assert.match(detail, /Only models on your list that clear the bar are ranked/);
-  assert.match(detail, /<\/table>.*Higher Fit, not on your list<\/strong> · Alternate \(Max\), Fit\u00a093/);
+  const rows = [...benchmarkRows, { identity_key: runner.identity_key, cells: Object.fromEntries(benchmarkStep.evaluations.map(slug => [slug, rankCell(slug, 2)])) }];
+  const { data, section } = renderStep(benchmarkStep, { dataset, rows });
+  assert.deepEqual(rowNames(section), ["Pick", "Runner-up"]);
+  assert.equal(section.match(/class="row first"/g)?.length, 1);
+  assert.deepEqual(data.top, data.picks);
+  assert.doesNotMatch(section, /Show the top/);
+  assert.match(text(section), /Fit as well or better, but not on your list: Alternate Max \(93\)/);
 });
 
-test("a skipped evaluation keeps its unranked column and names the benchmark once below the table", () => {
-  const { detail } = renderBenchmarkStep({ ...benchmarkStep, evaluations: [...benchmarkStep.evaluations, "gdp-pdf", "gdp-pdf"] });
-  assert.equal(detail.match(/>Not ranked<\/td>/g)?.length, 1);
-  assert.match(detail, /<\/table>.*Skipped by the bar<\/strong> · GDP\.pdf<\/p>/);
-  assert.doesNotMatch(detail, /No benchmarks for this step/);
-  const noBar = renderBenchmarkStep({ ...benchmarkStep, evaluations: [] }).detail;
-  assert.match(noBar, /No benchmarks for this step, so no bar\. Only models on your list are ranked\..*<table/);
-  assert.doesNotMatch(noBar, /Skipped by the bar/);
+test("an evaluation without ranks is named once and asks for nothing", () => {
+  const { data, section } = renderStep({ ...benchmarkStep, evaluations: [...benchmarkStep.evaluations, "gdp-pdf", "gdp-pdf"] });
+  assert.match(text(section), /Evaluations with no ranks yet: GDP\.pdf\./);
+  assert.deepEqual(data.evaluations.at(-1), { name: "GDP.pdf", needs: null });
+  assert.equal(data.evaluations.filter(({ name }) => name === "GDP.pdf").length, 1);
+  assert.match(renderToStaticMarkup(createElement(WhyTables, { step: data, row: data.picks[0] })), /GDP\.pdf<\/th><td>–<\/td><td>–<\/td>/);
+  const without = renderStep({ ...benchmarkStep, evaluations: [] });
+  assert.doesNotMatch(without.section, /Top 25% in|no ranks yet/);
+  assert.equal(renderToStaticMarkup(createElement(WhyTables, { step: without.data, row: without.data.picks[0] })).split("<table").length, 2);
 });
 
-test("the model list card omits the scores note when every family has a personality row", () => {
-  const dataset = { ...personality, models: [model("Available Model (Max)", {}, {}, "Other")] };
-  const markup = renderToStaticMarkup(createElement(WorkflowModelsCard, { list: fixtureList, dataset }));
-  assert.match(markup, /Your models/);
-  assert.match(markup, /Any Fixture model/);
-  assert.match(markup, /Available Model/);
-  assert.doesNotMatch(markup, /No personality scores yet/);
+test("missing scores are dashes, and a blank or repeated model name breaks nothing", () => {
+  const partial: WorkflowStep = { ...step, targets: [{ trait: "sincere", aim: "high" }, { index: "warmth", aim: "moderate" }], evaluations: [] }, half = model("Half", { sincere: 80 }, {}, "OpenAI"), none = model("None", {}, {}, "OpenAI");
+  const dataset = { ...personality, models: [half, model(" ", { sincere: 99 }, { warmth: 50 }, "OpenAI"), none] };
+  const { data, section } = renderStep(partial, { dataset, rows: [] });
+  assert.deepEqual(data.picks.map(({ name, fit }) => [name, fit]), [["Half", 80], ["None", null]]);
+  assert.deepEqual([data.picks[0].percentiles.includes(null), data.picks[0].points.includes(null)], [true, true]);
+  assert.match(section, /<span class="s">–<\/span>/);
+  assert.doesNotMatch(section, /NaN|null/);
+  const sheet = text(renderToStaticMarkup(createElement(WhyTables, { step: data, row: data.picks[1] })));
+  assert.match(sheet, /^No fit for “Draft” yet\./);
+  assert.match(text(renderToStaticMarkup(createElement(WhyTables, { step: data, row: data.picks[0] }))), /^Fit 80 for “Draft”\. That’s its points below\./);
 });
 
-test("the model list card shows a stale long label and reports exact duplicate entries once", () => {
-  const label = "LongUnscoredModelLabel".repeat(20);
-  const entry = { label, family: "other removed model" };
+test("your models leave out the note about scores when every family has them", () => {
+  const mine = yourModels(fixtureList, { models: [model("Available Model (Max)", {}, {}, "Other")] });
+  assert.ok(mine.labels.includes("Any Fixture model") && mine.labels.includes("Available Model"));
+  assert.deepEqual(mine.unscored, []);
+  assert.doesNotMatch(renderToStaticMarkup(createElement(WorkflowsView, { workflows: [], mine })), /No personality scores yet/);
+});
+
+test("your models show a stale long label, and a repeated one once", () => {
+  const label = "LongUnscoredModelLabel".repeat(20), entry = { label, family: "other removed model" };
   const list = validateModelList(listFile, { ...modelListExample, models: [entry, entry] });
-  const markup = renderToStaticMarkup(createElement(WorkflowModelsCard, { list, dataset: benchmarkDataset }));
-  assert.equal(markup.split(`>${label}</span>`).length, 2);
+  const markup = renderToStaticMarkup(createElement(WorkflowsView, { workflows: [], mine: yourModels(list, benchmarkDataset) }));
+  assert.equal(markup.split(`<li>${label}</li>`).length, 2);
   assert.ok(markup.includes(`No personality scores yet for ${label}.</p>`));
 });

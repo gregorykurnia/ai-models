@@ -1,24 +1,33 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import DataPage from "../src/app/about/data/page";
 import { getMasterDataset } from "../src/lib/data";
-import { masterIdentityKey } from "../src/lib/master";
+import { day } from "../src/lib/day";
+import { aggregateDimensionIds, masterEvaluationLabel, masterIdentityKey } from "../src/lib/master";
 import { modelData } from "../src/lib/model-data";
-import { formatElo, formatEloInterval, formatPercentile, getPersonalityDataset, personalityCaptureLabel, type PersonalityDataset, type PersonalityModel } from "../src/lib/personality";
+import { formatElo, formatEloInterval, formatPercentile, getPersonalityDataset, type PersonalityDataset, type PersonalityModel } from "../src/lib/personality";
 import { voiceData, voiceKeys, voiceLinks } from "../src/lib/personality-data";
 import { personalityHref, voiceRanking, voiceSentence, voiceSorts, type VoiceRow } from "../src/lib/personality-ranking";
 
 const dataset = getPersonalityDataset();
 
-test("About the data shows the bundled PersonalityBench capture date and model count", () => {
-  const markup = renderToStaticMarkup(createElement(DataPage));
-  const date = personalityCaptureLabel(dataset.captured_at);
-  assert.ok(markup.includes(`<time dateTime="${dataset.captured_at}">${date}</time> capture covers ${dataset.models.length} models.`));
-});
-
 const { evaluations, rows: ranked } = await getMasterDataset();
+
+test("About the data takes its numbers from the data, and its one hand-written sentence is about the newest copy", async () => {
+  const text = renderToStaticMarkup(await DataPage()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const newest = day(evaluations.map(evaluation => evaluation.captured_at).sort().at(-1)!);
+  const averaged = evaluations.filter(({ id }) => (aggregateDimensionIds as readonly string[]).includes(id)).map(masterEvaluationLabel);
+  assert.equal(averaged.length, 9);
+  assert.ok(text.includes(`The average covers nine of the ${evaluations.length} evaluations: `));
+  for (const name of averaged) assert.ok(text.includes(name), name);
+  assert.ok(text.includes("The four Briefcase rankings share one cost"));
+  assert.ok(text.includes("SWE-Atlas QnA has no cost of its own, so it shows the cost of one Intelligence Index task."));
+  assert.ok(text.includes(`compares a model with the ${dataset.models.length} tested`));
+  assert.ok(text.includes("gives models 900 prompts") && text.includes("each of 30 traits, grouped into 8 styles"));
+  assert.ok(text.includes(`This copy is from ${newest}.`));
+  assert.ok(text.includes(`The ${newest.replace(/ \d{4}$/, "")} copy added`), "update LAST_COPY in src/app/about/data/page.tsx");
+});
 
 test("percentiles and Elo read as whole numbers in the table, a missing one as a dash", () => {
   assert.equal(formatPercentile(80.4), "80");

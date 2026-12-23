@@ -1,10 +1,12 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 
 type RowProps = {
   model: { name: string; setting: string; company: string };
   /** Where the name leads. */
-  href: string;
+  href?: string;
+  /** Instead of leading somewhere, the name opens a sheet. */
+  onOpen?: MouseEventHandler<HTMLButtonElement>;
   /** The number on the left. */
   place: ReactNode;
   /** How far behind the leader: 0 on the line, 1 at the end of the strip. Past it the dot opens and `behind` says how far. */
@@ -24,7 +26,7 @@ type RowProps = {
 };
 
 /** One row of any ranking. */
-export function Row({ model, href, place, distance = 0, behind, rising, first, reference, far, score, cost, children }: RowProps) {
+export function Row({ model, href = "", onOpen, place, distance = 0, behind, rising, first, reference, far, score, cost, children }: RowProps) {
   const over = !first && distance > 1;
   const at = Math.min(first ? 0 : Math.max(distance, .03), 1).toFixed(4);
   return <li className={["row", first && "first", reference && "ref", over && "over"].filter(Boolean).join(" ")} style={{ "--g": at } as CSSProperties}>
@@ -32,7 +34,7 @@ export function Row({ model, href, place, distance = 0, behind, rising, first, r
     <span className="way">
       <i>{over && behind && <em className={rising ? "up" : undefined}>{behind}<span> {rising ? "more" : "behind"}</span></em>}</i>
       <span className="who">
-        <span className="nm"><b><Link href={href} prefetch={false}>{model.name}</Link></b>{model.setting && <span className="set">{model.setting}</span>}</span>
+        <span className="nm"><b>{onOpen ? <button type="button" aria-haspopup="dialog" onClick={onOpen}>{model.name}</button> : <Link href={href} prefetch={false}>{model.name}</Link>}</b>{model.setting && <span className="set">{model.setting}</span>}</span>
         <span className="co" title={model.company}>{model.company}</span>
         {far && <span className="far">{far}</span>}
       </span>

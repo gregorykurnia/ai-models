@@ -31,3 +31,6 @@
 - A Full table interval can differ from the prototype by a tenth. The site rounds the raw endpoints once, including +20.95 to +21.0 and −22.45 to −22.5.
 - Below 1120 px, the footer reserves 60 px more than the prototype for messages. That shifts the bar in full-page screenshots. On screen it stays pinned to the bottom.
 - Full table opens on whole rows, with a down arrow when more rows can scroll into view. After scrolling, earlier rows can slide under the pinned headings.
+- In a workflow's step two models can show the same Fit, one with the big red dot and one with a small dot just off the line. Fit is compared with all its decimals, and the pick is the first.
+- In a workflow's step only the pick has the word "Fit" beside its number, and no row has a rank on its left.
+- Under a step, "Fit as well or better, but…" names models with a higher number than the pick's. They can't be picked, and the line says why.
