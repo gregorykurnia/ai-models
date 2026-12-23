@@ -128,7 +128,7 @@ The defaults, shown to the owner again at O1:
 
 | Phase | Task | Pick | Why | Done |
 |---|---|---|---|---|
-| 1.1 | **Safe local runner, rules** [no look] | Opus 5.6 High | Risky rotation: guards production | |
+| 1.1 | **Safe local runner, rules** [no look] | Opus 5.6 High | Risky rotation: guards production | 23 Dec 2026 |
 | 1.1b | **Record the old site: fixtures and page weights** [no look] | GPT-6.3 Astra Medium | Runs and records; tries the runner in Codex | |
 | 1.2 | **Names, costs, scores and ranking maths** [no look] | GPT-6.3 Astra Medium | Pure code with tests | |
 | 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | |
@@ -490,6 +490,7 @@ Flows take the API and browser store as arguments, for testing. Each returns wha
 **Done when, each a test:**
 - *Order:* the browser copy is written and read back, then the shared save. It's removed only after that succeeds and only if it's still the version sent, and never rewritten in between.
 - *Server refuses:* the browser copy stays. The result is `browser-only`, never "saved".
+- *A server without its database* answers 503 only after about 4 minutes (measured in 1.1), so the browser needs its own time limit.
 - *No clear yes (no answer, a timeout, 409):* one read of the comparison. The same `updated_at` means it was saved: `shared`, with the server's revision, and the next save works.
 - *Changed elsewhere, same category:* two edits of one version on the emulator, one a pick change. The second gets 409, the stored one is untouched, and the edit follows the rule for clashes.
 - *Changed in another tab, browser copies only:* the same rule. Both are there after a reload.

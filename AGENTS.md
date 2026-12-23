@@ -16,19 +16,12 @@ Commit messages should describe the actual change in the files being committed. 
 
 ## UI/Visual Consistency Rule
 
-Before implementing any change that affects the UI:
+The design is `redesign/design-guide.md` and `redesign/prototype/`. Where they differ, the prototype wins. The old
+screens are being replaced: never take layout, class names, styles or wording from them.
 
-1. Inspect the current design of the affected screen/component first.
-   Review the existing layout, spacing, typography, colors, borders, radius, shadows, icons, alignment, states, and overall visual style.
+For any change that affects the UI:
 
-2. Make sure the change matches the current design.
-   Do not introduce new visual styles, patterns, components, or layouts unless explicitly requested or clearly necessary.
-
-3. Check for possible visual issues before implementing.
-   Look for anything that could cause misalignment, inconsistent spacing, broken layout, poor contrast, overflow, mismatched sizing, or a design that feels out of place.
-
-4. If the change may visually break or weaken the UI, stop and propose a better alternative.
-   Prefer the option that stays closest to the existing design and keeps the interface clean and consistent.
-
-5. After implementing, verify the result visually.
-   Make sure the UI still looks consistent, polished, and aligned with the rest of the app.
+1. Find the part in `redesign/prototype/atlas.js` and its rules in `redesign/prototype/atlas.css`, and build from those.
+2. Add no new styles, patterns or components. Where the prototype has no answer, use its closest existing piece and say so.
+3. Check for misalignment, uneven spacing, overflow, poor contrast and missing states, in light and dark, from 390 to 1440 px.
+4. Afterwards, compare the result with the prototype at the same width. Looks the design intends are in `docs/approved-looks.md`.

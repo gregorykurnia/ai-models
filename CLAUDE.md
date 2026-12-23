@@ -2,6 +2,18 @@
 
 Follow [AGENTS.md](AGENTS.md) for all work in this repository.
 
+## Redesign in progress (`redesign` branch)
+
+The plan is `redesign/ui-implementation-plan.md`. Two of its rules hold for all work on this branch:
+
+- **Branch.** `git branch --show-current` prints `redesign` before the first edit and before every commit. Commit and
+  push there, never to `main`.
+- **No live data.** Start the app only through the runner, `scripts/site.mjs`: `npm run site -- --run "<command>"` builds,
+  serves on port 3180, runs the command and stops everything. `npm run preview` keeps it open. Add `--firestore` to read the
+  pages from a seeded emulator. Open test browsers with `openBrowser()` from `scripts/browser.mjs`. Never run `npm run dev`,
+  `npm start`, `publish:data` or `refresh:saved-tasks`, and never open `.env.local`. "Publish data to production" below
+  doesn't apply on this branch: whoever refreshed the data on `main` has already published it.
+
 ## Auto commit and push
 
 - After every change you make here, commit and push it without asking first.
