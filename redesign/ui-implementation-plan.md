@@ -29,8 +29,8 @@ What goes beyond that, and the risk without it:
 
 ## Before the run
 
-- [ ] Claude, in chat: `git switch -c redesign`. The first commit adds `vercel.json` with `{"git":{"deploymentEnabled":{"redesign":false}}}`, so Vercel never builds the branch. The next holds the guide, prototype, plan and both reviews. `git push -u origin redesign`, and `git status` is clean.
-- [ ] Owner: look at the finished pages on the [design page](https://claude.ai/artifact/PzQMezZ8AoA5vLjzZbtVLj) and say what to change. You picked D3 from the ranking and model pages; the others and dark mode came later.
+- [x] Claude, in chat: `git switch -c redesign`. The first commit adds `vercel.json` with `{"git":{"deploymentEnabled":{"redesign":false}}}`, so Vercel never builds the branch. The next holds the guide, prototype, plan and both reviews. `git push -u origin redesign`, and `git status` is clean.
+- [x] Owner: look at the finished pages on the [design page](https://claude.ai/artifact/PzQMezZ8AoA5vLjzZbtVLj) and say what to change. You picked D3 from the ranking and model pages; the others and dark mode came later. "Go", 23 Dec 2026, no changes.
 
 ## Rules for every task
 

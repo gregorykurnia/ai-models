@@ -37,7 +37,8 @@
   (`implementation-redteam.md`) and GPT-6.3 Astra Max with the code open (`implementation-review.md`, 46 findings). 30 tasks in four
   phases. What was declined and why is in the plan. The review also led to prototype fixes: the phone bar stays until 1120 px, an
   empty library can import a backup, all-zero percentages say so, and the wording on what a data update does to saved comparisons.
-  **Waiting for the owner:** a look at the finished pages, then "go".
+- **2026-12-23, approved:** the owner said "Go" to the finished pages and the plan, with no changes. The `redesign` branch exists,
+  Vercel doesn't build it (`vercel.json`), and the owner starts `autorun all`. `main` stays production until O2.
 - **At build time:** `AGENTS.md`'s "UI/Visual Consistency Rule" must point at the new design, or it pulls work back to
   the old look. Short model names ("Claude Opus 5.6" + "Max") are unique across all 703
   models today (checked 2026-12-23); keep a check, since some names differ only by fallback.
