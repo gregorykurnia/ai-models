@@ -33,6 +33,11 @@
     18 widths; AA contrast. A blind look by GPT-6.3 Astra xHigh on 25 pictures led to about 20 wording and label fixes.
   - `prototype/saved.json` holds 40 comparisons the live site already shows everyone. Browser copies and the two about the
     owner's own portfolio are left out.
+- **2026-12-23, build plan:** `ui-implementation-plan.md`, written by Opus 5.6 xHigh in its own session, then reviewed by Fable 5.2 High
+  (`implementation-redteam.md`) and GPT-6.3 Astra Max with the code open (`implementation-review.md`, 46 findings). 30 tasks in four
+  phases. What was declined and why is in the plan. The review also led to prototype fixes: the phone bar stays until 1120 px, an
+  empty library can import a backup, all-zero percentages say so, and the wording on what a data update does to saved comparisons.
+  **Waiting for the owner:** a look at the finished pages, then "go".
 - **At build time:** `AGENTS.md`'s "UI/Visual Consistency Rule" must point at the new design, or it pulls work back to
   the old look. Short model names ("Claude Opus 5.6" + "Max") are unique across all 703
   models today (checked 2026-12-23); keep a check, since some names differ only by fallback.

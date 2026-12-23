@@ -15,7 +15,8 @@ const raw = readFileSync(here("data.js"), "utf8");
 const atlas = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
 const { rows, evaluations, entries } = await getMasterDataset();
 const people = getPersonalityDataset();
-const round = (value: number | null | undefined) => value == null ? null : Math.round(value * 10) / 10;
+// Three decimals keep the file small; the page rounds once, when it shows a number.
+const round = (value: number | null | undefined) => value == null ? null : Math.round(value * 1000) / 1000;
 
 const place = new Map<string, number>(atlas.models.map((model: string[], i: number) => [masterIdentityKey(model[3], model[2]), i]));
 // Three models have a personality score and no rank anywhere. They get a place after the ranked ones.
@@ -83,7 +84,7 @@ for (const evaluation of evaluations) {
     const m = at(masterIdentityKey(entry.provider, entry.model));
     if (entry.release_date_label) released[m] = entry.release_date_label;
     const time = evaluationTimePerTask(evaluation.id, speeds[entry.id]);
-    const fact = [entry.confidence_interval_display, time == null ? null : Math.round(time), entry.scoring_status ?? null];
+    const fact = [entry.confidence_interval_display, round(time), entry.scoring_status ?? null];
     if (fact.some(value => value != null)) detail[e][m] ??= fact;
   }
 }

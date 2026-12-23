@@ -400,10 +400,10 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
   .places .writes .v,.places .writes{display:block}
   .facts dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .foot ul{grid-template-columns:1fr 1fr}
-  .toast{bottom:32px}
   dialog{max-width:580px;margin:auto;border-radius:14px;padding:0 28px 28px}
   .cos.duo{grid-template-columns:1fr 1fr;column-gap:32px}
   .group>h2{margin-right:40px}
+  .dock{justify-content:center}.dock .pick{flex:0 1 440px}
   .group>h2 button{min-height:76px;font-size:24px;font-weight:500;letter-spacing:-.022em}
   .keep{padding-right:28px;min-height:88px}
   .heads{margin-right:0}.heads .cols{margin-right:calc(var(--starw) + 28px)}
@@ -427,16 +427,19 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 }
 @media (min-width:960px){
   :root{--axis:104px;--gap:24px}
-  body{padding-bottom:0}
-  .atlas{min-height:calc(100dvh - 200px)}
-  .dock{display:none}
+  .head{padding-top:20px}
+  h1{font-size:54px;font-weight:450}
+  h1 button .ic{width:38px;height:38px}
   .site{display:flex;gap:26px;margin-left:auto;padding-right:40px}
   .site a{padding:10px 0;color:var(--ink-2)}
   .site a:hover{color:var(--ink)}
   .site [aria-current]{color:var(--ink);font-weight:600}
-  .head{padding-top:20px}
-  h1{font-size:54px;font-weight:450}
-  h1 button .ic{width:38px;height:38px}
+}
+@media (min-width:1120px){
+  body{padding-bottom:0}
+  .atlas{min-height:calc(100dvh - 200px)}
+  .dock{display:none}
+  .toast{bottom:32px}
   .tools,.tools.finding{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:22px}
   .tools.finding>:not(.find){display:inline-flex}
   .find{flex:1 1 190px;max-width:270px}

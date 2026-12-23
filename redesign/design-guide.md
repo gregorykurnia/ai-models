@@ -17,9 +17,9 @@ score is behind. The same line carries every other page: a gutter on its left, t
 - **Type:** Hanken Grotesk only. Body 16px, nothing under 13px. Figures are tabular.
 - **Colour:** every colour is a `light-dark()` pair in `:root`, so there is one set of rules for both modes. The site
   follows the device. There is no switch.
-- **Widths:** phone up to 719, tablet from 720, laptop header from 960, side list from 1120, company column from 1360.
+- **Widths:** phone up to 719, tablet from 720, header links from 960, side list from 1120, company column from 1360.
 - **Phone:** the bar at the bottom holds the page's main choice (dark button), its one or two controls, and Menu.
-  From 960 it's gone and the same controls sit above the list.
+  It stays until the side list appears at 1120, where the same controls sit above the list.
 - **Side list (1120 and up) and bottom sheet (below) are the same content:** evaluations, styles, steps, weights,
   categories, page sections. The red dot marks where you are.
 - **Sheets:** from the bottom on a phone, in the middle on a laptop. Never one on top of another.
@@ -56,7 +56,7 @@ only reached this browser) use the same strip as `&state=local`, with one senten
 | Home: master table, aggregate score, CSV | Full table, opens on the average rank |
 | Home: feature cards and 21 evaluation cards | Side list and menu |
 | Evaluation page: interval, time, first answer, release date, scoring label | "Open as a full table" under each ranking |
-| Evaluation page: source link and notes | Line under the ranking |
+| Evaluation page: source link | Line under the ranking. The import notes are dropped, and About keeps the ones a reader needs |
 | Pages of 25, 50, 100 | Show 25 more, Show all |
 | "Link to this view" | The address keeps the filters by itself |
 | Personality: chips, trait definitions, all indexes, Elo interval | Styles list, sentence under the title, Full table |
@@ -75,5 +75,5 @@ A page per model; each evaluation's own cost in its ranking; "Your pick is 9.2 b
 $12.22"; "Ranked in 2 of 5" on saved comparisons; dark mode.
 
 ## Not changing
-How ranks, matches and workflow picks are calculated; what a saved comparison stores; who can see it; the data files;
+How ranks, matches and workflow picks are calculated; what a saved comparison stores, and that shared ones move to new data after each update; who can see it; the data files;
 `llms.txt`. The match in the prototype was checked against `calculateSuitability` on 1,676 rows (2026-12-23).
