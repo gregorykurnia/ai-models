@@ -28,11 +28,18 @@ const remoteEntries=unstable_cache(async(snapshotId:string)=>{
   if((await ref.get()).data()?.status!=="published")throw new Error("Snapshot is unavailable");
   return (await ref.collection("entries").get()).docs.map(d=>d.data() as Entry).sort((a,b)=>a.source_rank-b.source_rank||a.source_row-b.source_row);
 },["published-snapshot-entries"],{revalidate:false});
+// Every page needs this list, and hundreds of model pages are built on their first visit. So all of them share one read for
+// 300 seconds, and pages that ask while it is under way wait for that same read. A failed read is not kept.
+let listRead:Promise<Evaluation[]>|undefined;
+async function readList(){
+  console.log("Firestore: reading the evaluation list"); // scripts/check-reads.mjs counts these
+  return (await adminDb().collection("evaluations").get()).docs.map(d=>d.data() as Evaluation).filter(e=>!!e.published_snapshot_id);
+}
+const remoteEvaluations=unstable_cache(()=>listRead??=readList().finally(()=>{listRead=undefined;}),["published-evaluations"],{revalidate:300});
 export const getEvaluations=cache(async({ allowFallback = true } = {}):Promise<Evaluation[]>=>{
   if(process.env.DATA_SOURCE==="firestore"){
     let published:Evaluation[];
-    // Read current snapshot pointers on regeneration. Only immutable entries have a separate cache.
-    try{published=(await adminDb().collection("evaluations").get()).docs.map(d=>d.data() as Evaluation).filter(e=>!!e.published_snapshot_id);}
+    try{published=await remoteEvaluations();}
     catch(error){
       const code=(error as {code?:number}).code;
       if(!allowFallback||![4,8,14].includes(code??-1))throw error;

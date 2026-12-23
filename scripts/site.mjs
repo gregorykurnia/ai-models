@@ -20,6 +20,7 @@ export const URL_HERE = `http://127.0.0.1:${PORT}`;
 const PROJECT = "demo-ai-models";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const GUARD = fileURLToPath(new URL("./local-only.cjs", import.meta.url));
+const CLOCK = fileURLToPath(new URL("./clock.cjs", import.meta.url));
 const NEXT = join(ROOT, "node_modules/next/dist/bin/next");
 
 /** What the site and the command run with. Set in the process, these win over `.env.local`, also when empty. */
@@ -131,7 +132,7 @@ async function holdPort() {
 const EMULATOR = join(process.env.FIREBASE_EMULATORS_PATH || join(homedir(), ".cache/firebase/emulators"), "cloud-firestore-emulator-v1.22.0.jar");
 const EMULATOR_SETUP = ["npx", "--yes", "firebase-tools@15.40.0", "setup:emulators:firestore"];
 
-async function startEmulator(env, port, folder) {
+export async function startEmulator(env, port, folder) {
   if (!existsSync(EMULATOR)) {
     console.log("Downloading the Firestore emulator…");
     const setup = await start("The emulator download", EMULATOR_SETUP, { env, log: join(folder, "download.log") });
@@ -184,7 +185,7 @@ export async function runSite({ firestore = false, lan = false, build = true, en
   let port, clean = false;
   try {
     const emulatorPort = await freePort();
-    const env = { ...safeEnv({ firestore, emulatorPort, log }), ...overrides };
+    const env = { ...safeEnv({ firestore, emulatorPort, log }), SITE_CLOCK: join(folder, "clock"), ...overrides };
     localHost.assertLocalEmulator(env);
     port = await holdPort();
 
@@ -202,7 +203,7 @@ export async function runSite({ firestore = false, lan = false, build = true, en
 
     await close(port);
     port = undefined;
-    const guarded = [env.NODE_OPTIONS, `--require ${JSON.stringify(GUARD)}`].filter(Boolean).join(" ");
+    const guarded = [env.NODE_OPTIONS, ...[GUARD, CLOCK].map(file => `--require ${JSON.stringify(file)}`)].filter(Boolean).join(" ");
     const app = await start("The site", [process.execPath, NEXT, "start", "-H", lan ? "0.0.0.0" : "127.0.0.1", "-p", String(PORT)],
       { env: { ...env, NODE_OPTIONS: guarded, ...appEnv }, log: join(folder, "site.log") });
     await until(app, async () => (await connections("guarded")).some(line => line.startsWith(`guarded ${app.child.pid} `)) && (await fetch(`${URL_HERE}/robots.txt`)).ok, 60);

@@ -11,11 +11,15 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { openBrowser } from "./browser.mjs";
+import { advance } from "./clock.cjs";
 import localHost from "./local-host.cjs";
+
+const FIRESTORE = process.env.DATA_SOURCE === "firestore";
+process.env.DATA_SOURCE = "local"; // for this script's own look at the data: the emulator holds the same, and only Next can read it from there
 
 // For the check of a failing data refresh: a page built at its start, and one that no other model check opens.
 const BUILT = "command-a", UNOPENED = "a-x-k2";
-let builtAt = 0;
+let wasBuilt = false;
 
 const PHONE = { width: 390, height: 844 }, LAPTOP = { width: 1440, height: 900 };
 
@@ -78,6 +82,62 @@ function watchRows() {
 
 /** Each check gets `open(address, window)`, which gives a fresh page. */
 const CHECKS = {
+  old: {
+    "an old address answers once, straight with the new one": async open => {
+      const site = (await open("/about/data", LAPTOP)).url();
+      const ask = async address => {
+        const response = await fetch(new URL(address, site), { redirect: "manual" }), to = response.headers.get("location");
+        await response.arrayBuffer();
+        const { pathname, search } = new URL(to ?? "/", site);
+        return [response.status, to && pathname + search];
+      };
+      const moved = {
+        "/?mq=a&mp=X&mf=1&ms=critpt&md=desc": "/table?q=a&provider=X&starred=1&sort=critpt&direction=desc",
+        "/?mview=table": "/table?sort=intelligence-index&direction=asc",
+        "/?mq=Claude%20Opus%205.6%20(max%2C%20x)": "/table?q=Claude+Opus+5.6+%28max%2C+x%29&sort=intelligence-index&direction=asc",
+        ...Object.fromEntries(["mq=a", "mp=X", "mf=1", "ms=critpt", "md=desc", "mi=2", "mz=50"].map(key => ["/?" + key, null])),
+        "/leaderboards/critpt?sort=score_value&page=2": "/table/critpt?sort=score_value&direction=asc",
+        "/leaderboards/terminal-bench-4-0?sort=time_per_task": "/table/terminal-bench-4-1?sort=time_per_task&direction=asc",
+        "/leaderboards/terminal-bench-4-0?direction=desc": "/table/terminal-bench-4-1?direction=desc&sort=source_rank",
+        "/leaderboards/terminal-bench-4-0?page=1&q=opus": "/leaderboards/terminal-bench-4-1?q=opus",
+        "/personality?index=warmth&s=sincere&d=asc": "/personality/sincere?sort=least",
+        ...Object.fromEntries(["index=warmth", "trait=sincere", "s=warmth", "d=asc", "p=OpenAI", "f=1", "i=2", "z=50"].map(key => ["/personality?" + key, null])),
+        "/suitability": "/compare", "/suitability?category=abc&returnTo=x": "/compare?category=abc",
+        "/suitability/saved?q=a&category=b&category=c": "/saved?q=a&category=b&category=c",
+        "/suitability/task-1?returnTo=x": "/saved/task-1", "/suitability/task-1?edit=1": "/saved/task-1/edit",
+      };
+      for (const [old, now] of Object.entries(moved)) {
+        const [status, to] = await ask(old);
+        assert.equal(status, 307, old);
+        if (now) assert.equal(to, now, old);
+        assert.deepEqual(await ask(to), [200, null], `${old} → ${to}`);
+      }
+      for (const same of ["/", "/?q=opus&sort=cost_usd", "/leaderboards/critpt?q=a&sort=cost_usd&direction=asc", "/personality?q=opus&provider=OpenAI&sort=least", "/table?sort=average", "/workflows"])
+        assert.deepEqual(await ask(same), [200, null], same);
+      assert.deepEqual(await ask("/leaderboards/terminal-bench-4-0?q=opus"), [308, "/leaderboards/terminal-bench-4-1?q=opus"]);
+      assert.deepEqual(await ask("/leaderboards/terminal-bench-4-0"), [308, "/leaderboards/terminal-bench-4-1"]);
+      for (const gone of ["/workflows/%ZZ", "/suitability/%ZZ", "/leaderboards/%ZZ?sort=model", "/suitability/a/b", "/leaderboards/nope"]) assert.deepEqual(await ask(gone), [404, null], gone);
+      assert.deepEqual(await ask("/leaderboards/nope?sort=model"), [307, "/table/nope?sort=model&direction=asc"]);
+      assert.deepEqual(await ask("/table/nope?sort=model&direction=asc"), [404, null]);
+    },
+    "in a browser the old link keeps its place, order and category": async open => {
+      const page = await open("/suitability#methodology", LAPTOP);
+      assert.equal(new URL(page.url()).pathname + new URL(page.url()).hash, "/compare#methodology");
+      await page.locator("#methodology[open]").waitFor();
+
+      await page.goto(new URL("/personality?index=warmth&s=sincere&d=asc", page.url()).href, { waitUntil: "networkidle" });
+      await arrived(page, "Sincere").catch(() => {});
+      assert.match(await page.locator(".say").first().textContent(), /shows? the least/);
+
+      // Of several categories, the list opens the first that is still there.
+      const categories = new URL("/api/suitability/categories", page.url()).href;
+      const { id } = await (await page.request.post(categories, { data: { name: `Old link ${Date.now()}` } })).json();
+      try {
+        await page.goto(new URL(`/suitability/saved?q=a&category=gone&category=${id}&category=later`, page.url()).href);
+        await page.waitForURL(url => url.pathname === "/saved" && url.search === `?q=a&category=${id}`);
+      } finally { await page.request.delete(`${categories}/${id}`); }
+    },
+  },
   workflows: {
     "without scripts every step has its goal, pick, runners-up and notes, and the list leads to it": async open => {
       const { steps } = JSON.parse(await readFile("workflows/sales-proposal.json", "utf8"));
@@ -696,11 +756,11 @@ const CHECKS = {
       assert.equal(await page.locator("h1").textContent(), "There’s nothing here");
       assert.equal(await page.title(), "Page not found – Model Atlas");
     },
-    ...process.env.DATA_SOURCE === "firestore" ? {
+    ...FIRESTORE ? {
       "a page is built now, for the refresh check at the end": async open => {
         const page = await open(`/models/${BUILT}`, PHONE);
         assert.equal(await page.locator("h1").textContent(), "Command A");
-        builtAt = Date.now();
+        wasBuilt = true;
       },
     } : {},
     "facts, every source rank and all styles arrive without scripts": async open => {
@@ -835,7 +895,7 @@ const CHECKS = {
       const { rows } = await getMasterDataset();
       const all = [...buildCatalogue(rows, getPersonalityDataset().models).byKey.values()];
       // The refresh check below needs one model nobody has opened yet, and opens it itself.
-      const models = process.env.DATA_SOURCE === "firestore" ? all.filter(({ slug }) => slug !== UNOPENED) : all;
+      const models = FIRESTORE ? all.filter(({ slug }) => slug !== UNOPENED) : all;
       const page = await open("/", PHONE);
       assert.ok(all.length >= rows.length);
       const count = models.length;
@@ -857,14 +917,14 @@ const CHECKS = {
       assert.deepEqual(errors, []);
       console.log(`      ${count} model addresses checked`);
     },
-    ...process.env.DATA_SOURCE === "firestore" ? {
+    ...FIRESTORE ? {
       "a failed refresh keeps a built page, a first visit gets the error page, and both load once the data is back": async open => {
         localHost.assertLocalEmulator(process.env);
         const { require: load } = await import("tsx/cjs/api");
         const { adminDb } = load("../src/lib/admin.ts", import.meta.url);
         const ref = adminDb().collection("evaluations").doc("intelligence-index");
         const original = (await ref.get()).get("published_snapshot_id");
-        assert.ok(original && builtAt);
+        assert.ok(original && wasBuilt);
         const page = await open("/", PHONE);
         const at = path => new URL(path, page.url()).href, unopened = `/models/${UNOPENED}`;
         const read = async path => {
@@ -877,12 +937,11 @@ const CHECKS = {
           assert.equal(await page.locator(".none-found p").textContent(), "This page didn’t load. Check your connection, then try again.");
           assert.equal(await page.locator("nav.site [aria-current]").textContent(), "Rankings");
         };
-        // The page may be five minutes old before Next reads the data again.
-        await sleep(Math.max(0, builtAt + 303_000 - Date.now()));
         const draft = adminDb().collection("snapshots").doc();
         await draft.create({ status: "draft" });
         try {
           await ref.update({ published_snapshot_id: draft.id });
+          await advance(303); // the page and the shared list of evaluations are kept for five minutes
           const caches = [];
           for (let i = 0; i < 6; i += 1, await sleep(2000)) {
             const { cache, ...rest } = await read(`/models/${BUILT}`);
@@ -936,6 +995,7 @@ const CHECKS = {
           await ref.update({ published_snapshot_id: original });
           await draft.delete();
         }
+        await advance(303);
         await page.getByRole("button", { name: "Try again" }).click();
         await page.locator("h1", { hasText: "A.X-K2" }).waitFor();
         assert.ok(await page.locator(".places > ol li").count());

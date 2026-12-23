@@ -696,7 +696,7 @@ As R1, on Phase 3's diff, with `phase-3-check.md` and 3.4c's findings first. Mos
 
 | Phase | Task | Pick | Why | Done |
 |---|---|---|---|---|
-| 4.1 | **Old links and fewer database reads** [no look] | Opus 5.6 High | Risky rotation: routing, a production read | |
+| 4.1 | **Old links and fewer database reads** [no look] | Opus 5.6 High | Risky rotation: routing, a production read | 23 Dec 2026 |
 | 4.1b | **Crossed review of the redirects and the shared read** [no look] | GPT-6.3 Astra High | Opus built 4.1 and does R4 | |
 | 4.2 | **Text copies, leftovers, docs** [no look] | GPT-6.3 Astra Medium | Routine | |
 | 4.3a | **Full check run: tests and flows** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
@@ -744,7 +744,7 @@ retired evaluation. Quick fixes here; the rest become rows `4.F1`…
 
 **Done when:**
 - Each finding is fixed with a test that failed before, or has a row.
-- The read counts in 4.1's commit were measured again and agree.
+- The read counts in 4.1's commit were measured again (`node scripts/check-reads.mjs`) and agree.
 
 ### Brief 4.2: Text copies, leftovers, docs
 

@@ -139,8 +139,11 @@ export function SavedList() {
     filter(id);
   }
   useEffect(() => {
-    if (category && library?.categories && !chosen && !failed) address(query, "");
-  }, [category, library, chosen, failed, query]);
+    if (!category || !library?.categories || chosen || failed) return;
+    // A link from the site before the redesign can name several categories. This list shows one: the first that is still there.
+    const named = new URLSearchParams(location.search).getAll("category").find(id => choices.some(c => c.id === id));
+    address(query, named ?? "");
+  }, [category, library, choices, chosen, failed, query]);
 
   function run(work: () => Promise<void>, action = "change") {
     if (writing || loading) return;

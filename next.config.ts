@@ -6,19 +6,13 @@ const config: NextConfig = {
   // Pages that show made-up data for the picture checks: `SITE_FIXTURES=1 npm run site -- …`. Without it they aren't built.
   pageExtensions: [...process.env.SITE_FIXTURES ? ["fixture.tsx"] : [], "tsx", "ts"],
   async redirects() {
+    // These run before proxy.ts. With one of the keys below the address changes further, and proxy.ts does it all in one step.
     return [{
       source: `/leaderboards/${terminalBenchRedirect.from}`,
       destination: `/leaderboards/${terminalBenchRedirect.to}`,
+      missing: ["sort", "direction", "page", "size"].map(key => ({ type: "query" as const, key })),
       permanent: true,
     }];
-  },
-  async rewrites() {
-    return {
-      fallback: [
-        // The planner loads the requested task in the browser using the original URL.
-        { source: "/suitability/:taskId", destination: "/suitability" },
-      ],
-    };
   },
 };
 

@@ -11,6 +11,7 @@ test("the real list counts current matches without changing Firestore or backups
 }, async () => {
   const { default: localHost } = await import("../scripts/local-host.cjs");
   localHost.assertLocalEmulator(process.env);
+  process.env.DATA_SOURCE = "local"; // the emulator holds the same rankings, and only Next can read its shared list
   const { getPublishedDataset } = await import("../src/lib/data");
   const { evaluations, entries } = await getPublishedDataset();
   const data = buildPlannerData(evaluations, entries);
