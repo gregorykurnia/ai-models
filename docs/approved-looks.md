@@ -19,3 +19,5 @@
 - In a strip of pictures taken while a page opens, one can be blank white: the browser's own moment between two pages, before the new one has arrived. Such strips are scaled down, so their text is small.
 - A picture named "tools" or "crops" is cut out of a bigger one, so its edges can cut through text.
 - In a sheet in the middle of the window, the last visible row fades out over a small grey arrow: there is more to scroll to. The arrow is gone at the end.
+- A short message, such as "That star couldn’t be saved…", lies over whatever is at the bottom of the window for about 3 seconds, then goes. It can cover part of a ranking row, and from 1120 px the middle of the footer's small print.
+- On the narrowest phones (320 px) the small line in the dark button of the bottom bar is cut with "…" ("One of 21 …"). The name under it is what matters, and the button opens the full list.
