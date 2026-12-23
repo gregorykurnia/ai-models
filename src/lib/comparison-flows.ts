@@ -1,6 +1,6 @@
 import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "./browser-suitability-tasks";
 import { ComparisonConflictError, ComparisonNotFoundError, createComparisonApi, NoAnswerError, type ComparisonApi } from "./comparison-api";
-import { asOwnCopy, comparisonContent, needsCostOrIdentity, withCostsAndIdentity } from "./comparison-draft";
+import { asOwnCopy, comparisonContent, movedId, needsCostOrIdentity, withCostsAndIdentity } from "./comparison-draft";
 import type { PlannerData, SavedComparison } from "./suitability-storage";
 import { markDeletedCopy, SharedServiceUnavailableError, SharedTaskDeletedError } from "./suitability-task-deletion";
 
@@ -9,6 +9,8 @@ import { markDeletedCopy, SharedServiceUnavailableError, SharedTaskDeletedError 
  * A version is `updated_at`. One rule for clashes: a save never replaces a version this editor didn't load.
  * The edit is then kept in this browser as a comparison of its own. After a reload nothing tells which version a
  * browser copy started from, and a later date doesn't either: unless it says the same as the shared one, both stay.
+ * What is sent to the server waits under its own id in this browser, so a tab closed halfway leaves a leftover that opening
+ * clears. If another tab's edit is there, that one gets its own id first (`movedId`).
  */
 export type OpenComparison = {
   comparison: SavedComparison;
@@ -38,7 +40,7 @@ export type OpenResult = { oldListDamaged: boolean } & (
 export type DeleteResult = { status: "deleted" } | { status: "changed" | "not-deleted"; open: OpenComparison; reason: string };
 
 export type BrowserCopies = { read: typeof readBrowserCopy; replace: typeof replaceBrowserCopy; remove: typeof removeBrowserCopy };
-type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "changed" | "deleted" | "refused"; reason: string };
+type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "deleted" | "refused"; reason: string } | { kind: "changed"; reason: string; stored?: SavedComparison };
 
 const versionOf = (comparison: SavedComparison) => comparison.task.updated_at;
 const revisionOf = (comparison: SavedComparison) => comparison.category_revision ?? 0;
@@ -87,6 +89,27 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     turns.set(id, done);
     return turn;
   }
+  /**
+   * Puts an edit under an id of its own, in place of `instead`. Null: `instead` changed first (with `mustHold`), or another tab took the id.
+   * Another tab may have done the same already. That one counts.
+   */
+  async function moveAway(edit: SavedComparison, instead?: SavedComparison, mustHold = false): Promise<SavedComparison | null> {
+    const place = asOwnCopy(edit, movedId(edit)), there = await browser.read(place.task.id).then(result => result.copy, () => undefined);
+    if (there && versionOf(there) === versionOf(place) && sameContent(there, place)) {
+      if (instead) await browser.remove(instead.task.id, [versionOf(instead)]);
+      return there;
+    }
+    const own = there === null ? place : asOwnCopy(edit);
+    return await browser.replace(own, null, instead, mustHold) === "saved" ? own : null;
+  }
+  /** This very version is saved, replaced or deleted, so the copy another tab moved away isn't needed. An edit of that copy stays. */
+  async function dropMoved(comparison: SavedComparison) {
+    const place = asOwnCopy(comparison, movedId(comparison));
+    try {
+      const { copy } = await browser.read(place.task.id);
+      if (copy && versionOf(copy) === versionOf(place) && sameContent(copy, place)) await browser.remove(place.task.id, [versionOf(place)]);
+    } catch { /* Opening the comparison tries again. */ }
+  }
   /** Later than every version it follows, also when this device's clock runs behind. */
   function dated(comparison: SavedComparison, open: OpenComparison | null): SavedComparison {
     const seen = [...(open ? [versionOf(open.comparison), open.shared, open.inBrowser] : []), ...(unanswered.get(comparison.task.id)?.keys() ?? [])];
@@ -104,7 +127,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     if (expected === undefined) {
       try {
         const stored = await api.read(id);
-        if (!isKnown(stored)) return { kind: "changed", reason: CHANGED };
+        if (!isKnown(stored)) return { kind: "changed", reason: CHANGED, stored };
         expected = versionOf(stored);
         next = { ...next, category_revision: revisionOf(stored) };
       } catch (cause) {
@@ -135,7 +158,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         if (found === version) {
           unanswered.delete(id);
           // Two editors can stamp different changes in the same millisecond.
-          if (!sameContent(stored, next)) return { kind: "changed", reason: CHANGED };
+          if (!sameContent(stored, next)) return { kind: "changed", reason: CHANGED, stored };
           return { kind: "shared", comparison: { ...next, category_revision: revision, category_name: stored.category_name ?? null } };
         }
         if (conflict && !again && found !== expected && isKnown(stored)) {
@@ -151,7 +174,9 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         }
         if (!conflict && isKnown(stored)) return { kind: "refused", reason };
         own.delete(version);
-        return { kind: "changed", reason: conflict ? reason : CHANGED };
+        // Another tab or device saved the very same thing.
+        if (sameContent(stored, next)) return { kind: "shared", comparison: stored };
+        return { kind: "changed", reason: conflict ? reason : CHANGED, stored };
       }
     }
   }
@@ -173,23 +198,43 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
 
   /** `mode` "field" is one change to a shared comparison, which isn't kept in this browser if the server refuses it. */
   async function store(next: SavedComparison, open: OpenComparison | null, mode: "everyone" | "browser" | "field", deliver: () => Promise<Sent> = () => send(next, open)): Promise<SaveResult> {
-    const { id, updated_at: version } = next.task;
+    const { id } = next.task;
+    let version = versionOf(next);
     const inBrowser = open?.inBrowser ?? null;
     const asCopy = (copy: SavedComparison, reason: string): SaveResult =>
       ({ status: "kept-as-copy", reason, open: onlyHere(copy) });
-    let kept: SavedComparison | null = null, browserReason = "";
-    /** Under its own id, unless another tab saved a copy there that this editor didn't load. */
-    const keep = async (comparison: SavedComparison, expected: string | null) => {
+    const sends = mode === "everyone" && !next.shared_deleted_at;
+    /** The browser copy this editor loaded, which this save replaces. */
+    const before = open && inBrowser === versionOf(open.comparison) ? open.comparison : null;
+    let kept: SavedComparison | null = null, browserReason = "", movedOut: string | null = null;
+    /** Under its own id. If another tab saved a copy there that this editor didn't load, one of them gets another id: that one when `makeRoom`. */
+    const keep = async (comparison: SavedComparison, expected: string | null, makeRoom = false) => {
       try {
-        if (await browser.replace(comparison, expected) === "saved") return comparison;
-        const copy = asOwnCopy(comparison);
-        if (await browser.replace(copy, null) === "saved") return copy;
+        for (let tries = 0; ; tries += 1) {
+          if (await browser.replace(comparison, expected) === "saved") return comparison;
+          if (!makeRoom || tries === 3) break;
+          const held = await browser.read(id).then(result => result.copy, () => undefined);
+          if (held === undefined) break; // It can't be read, so it can't be moved.
+          if (!held) continue;
+          if (sameContent(held, comparison) || (open && sameContent(held, open.comparison))) { expected = versionOf(held); continue; }
+          if (versionOf(held) === version) {
+            // Two tabs saved in the same millisecond. Nobody may take one for the other.
+            version = new Date(Date.parse(version) + 1).toISOString();
+            comparison = next = { ...next, task: { ...next.task, updated_at: version, last_calculated_at: version } };
+          }
+          const moved = await moveAway(held, held, true);
+          if (!moved) continue;
+          movedOut = moved.task.id;
+          follow(id, onlyHere(held), comparisonContent(held), { status: "kept-as-copy", open: onlyHere(moved), reason: CHANGED });
+        }
+        return await moveAway(comparison);
       } catch (cause) { browserReason = reasonOf(cause); }
       return null;
     };
     const notSaved = (reason: string): SaveResult => ({ status: "not-saved", open, reason: [reason, browserReason].filter(Boolean).join(" ") });
 
-    if (mode !== "field") kept = await keep(next, inBrowser);
+    if (mode !== "field") kept = await keep(next, inBrowser, sends);
+    if (kept && before) await dropMoved(before);
     // A comparison deleted for everyone isn't brought back, so it's only kept here.
     if (mode === "browser" || next.shared_deleted_at) {
       if (!kept) return notSaved("");
@@ -199,7 +244,11 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     }
 
     const sent = await deliver();
+    // Another tab's save, moved away while it was on its way, got there.
+    if (sent.kind === "changed" && sent.stored) await dropMoved(sent.stored);
     if (sent.kind === "shared") {
+      if (movedOut) untold.set(id, movedOut);
+      if (sends) for (const done of new Set([next, sent.comparison, ...(before && !kept ? [before] : [])])) await dropMoved(done);
       let left: string | null = null;
       try {
         if (kept && kept !== next) await browser.remove(kept.task.id, [version]);
@@ -218,8 +267,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     }
     if (sent.kind === "changed") {
       if (kept && kept !== next) return asCopy(kept, sent.reason);
-      const copy = asOwnCopy(next);
-      try { if (await browser.replace(copy, null, kept ?? undefined) === "saved") return asCopy(copy, sent.reason); }
+      try { const copy = await moveAway(next, kept ?? undefined); if (copy) return asCopy(copy, sent.reason); }
       catch (cause) { browserReason = reasonOf(cause); }
     }
     if (!kept || mode === "field") return notSaved(sent.reason);
@@ -342,6 +390,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           return answer({ status: "not-loaded" as const, reason: unreadable && missing ? unreadable : reasonOf(cause) });
         }
         const version = versionOf(shared);
+        await dropMoved(shared);
         let inBrowser: string | null = null, problem = CHANGED;
         for (let again = false; copy; again = true) {
           const mine: SavedComparison = copy;
@@ -353,8 +402,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           }
           if (startedFrom(mine, shared)) return openCopy({ ...mine, category_revision: revisionOf(shared) }, version, null);
           try {
-            const own = asOwnCopy(mine);
-            if (await browser.replace(own, null, mine, true) === "saved") {
+            const own = await moveAway(mine, mine, true);
+            if (own) {
               const open = onlyHere(own);
               // A form still open on it saves to where it is now.
               follow(id, onlyHere(mine), comparisonContent(mine), { status: "kept-as-copy", open, reason: CHANGED });
@@ -408,6 +457,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         catch (cause) {
           if (held || open.inBrowser || open.place === "browser") return { status: "not-deleted", open: { ...open, place: "browser" }, reason: reasonOf(cause) };
         }
+        await dropMoved(open.comparison);
         unanswered.delete(taskId);
         for (const key of followed.keys()) if (key.startsWith(`${taskId} `)) followed.delete(key);
         return { status: "deleted" };

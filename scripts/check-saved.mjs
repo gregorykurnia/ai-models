@@ -995,7 +995,7 @@ CHECKS.reload = {
     const second = await editKeptHere(page, "Second", "Second, mine");
     await changeElsewhere(page, second, "Second, theirs");
     await page.goto(new URL(`/saved/${second}/edit`, site).href);
-    await page.waitForURL(url => url.pathname.endsWith("/edit") && !url.pathname.includes(second));
+    await page.waitForURL(url => url.pathname.endsWith("/edit") && url.pathname !== `/saved/${second}/edit`);
     await button(page, "Save changes").click();
     assert.equal(await field(page, "title").inputValue(), "Second, mine (browser copy)");
     await shot(page, "edit-copy-390");

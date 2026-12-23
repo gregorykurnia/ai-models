@@ -1,6 +1,6 @@
 import { readBrowserCopies, readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "./browser-suitability-tasks";
 import { ComparisonNotFoundError, createComparisonApi, type ComparisonApi } from "./comparison-api";
-import { asOwnCopy, comparisonContent, summarizeComparison, withCostsAndIdentity } from "./comparison-draft";
+import { asOwnCopy, comparisonContent, movedId, summarizeComparison, withCostsAndIdentity } from "./comparison-draft";
 import { calculateSuitability } from "./suitability";
 import { normalizeCategoryName } from "./suitability-categories";
 import { savedComparisonSchema, type PlannerData, type SavedComparison, type SavedTaskSummary, type SuitabilityCategory } from "./suitability-storage";
@@ -125,6 +125,14 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
       const { id, title, updated_at } = copy.task;
       const item = { id, title, comparison: copy, categoryDropped: false };
       try {
+        // Moved away by another tab while its save was on its way, which then got there: nothing is left to share.
+        const origin = listed.has(id) ? undefined : shared.find(row => row.task.updated_at === updated_at && movedId(row) === id);
+        const landed = origin && await readShared(origin.task.id);
+        if (landed && landed.task.updated_at === updated_at && sameContent(asOwnCopy(landed, id), copy)) {
+          await browser.remove(id, [updated_at]);
+          results.push({ ...item, comparison: landed, status: "shared" });
+          continue;
+        }
         const remote = listed.has(id) ? await readShared(id) : null;
         if (!remote || !sameContent(copy, remote)) {
           if (copy.category_id || copy.category_name) categories ??= await api.categories();

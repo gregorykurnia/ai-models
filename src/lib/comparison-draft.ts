@@ -124,6 +124,15 @@ export function asOwnCopy(comparison: SavedComparison, id = newComparisonId()): 
   return { ...rest, category_revision: 0, task: { ...rest.task, id, title: shorten(name, NAME_LIMIT - COPY_SUFFIX.length) + COPY_SUFFIX } };
 }
 
+/**
+ * The id a browser copy gets when it leaves its own to another edit. One version always gets the same id, so whoever finds
+ * that version saved after all, also after a reload, can tell that the moved copy is a leftover of it.
+ */
+export function movedId({ task: { id, updated_at } }: { task: Pick<SavedComparison["task"], "id" | "updated_at"> }): string {
+  const moved = `${id}-${Date.parse(updated_at).toString(36)}`;
+  return moved.length <= 128 && !moved.endsWith("NaN") ? moved : newComparisonId();
+}
+
 /** The list's line for a comparison that is only in this browser. */
 export function summarizeComparison(comparison: SavedComparison): SavedTaskSummary {
   const { task } = comparison;

@@ -17,7 +17,7 @@ before(async () => {
   localHost.assertLocalEmulator(process.env);
   ({ browser, blocked } = await (await import("../scripts/browser.mjs")).openBrowser() as { browser: Browser; blocked: string[] });
   const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";
-    export { createSavedSharing } from "./src/lib/saved-sharing"; export { readBrowserCopies, replaceBrowserCopy } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
+    export { createSavedSharing } from "./src/lib/saved-sharing"; export { readBrowserCopies, readBrowserCopy, replaceBrowserCopy } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
     bundle: true, write: false, format: "iife", globalName: "atlas", platform: "browser", target: "es2022" });
   script = `${built.outputFiles[0].text}; window.atlas = atlas; window.flows = atlas.createComparisonFlows();`;
 });
@@ -137,6 +137,57 @@ test("a lost reply and closing before a reply leave one shared comparison on rel
     assert.equal(await run(again, "return (await atlas.readBrowserCopies()).copies.length"), 0);
     assert.equal((await rename(again, "Next edit")).status, "shared");
     assert.equal((await (await read(id)).json()).task.title, "Next edit");
+  } finally { await context.close(); }
+});
+
+test("closing right after a save landed, a lost reply or a failed clean-up beside another tab's edit leaves each edit once", { skip }, async () => {
+  const context = await browser.newContext();
+  try {
+    for (const how of ["closed", "closed, then shared first", "reply lost", "clean-up failed"]) {
+      const [page, other] = [await open(context), await open(context)], comparison = build(draft(`Start, ${how}`)), { id } = comparison.task;
+      assert.equal((await create(page, comparison)).status, "shared");
+      assert.equal((await load(other, id)).place, "shared");
+      assert.equal((await rename(other, `Hidden, ${how}`, true)).status, "browser-only");
+      if (how.startsWith("closed")) await run(page, `
+        const send = window.fetch;
+        await new Promise((resolve, reject) => {
+          window.fetch = async (...args) => {
+            const response = await send(...args);
+            if (args[1]?.method !== "POST") return response;
+            if (response.ok) resolve(); else reject(new Error("Save failed"));
+            return new Promise(() => {});
+          };
+          const next = structuredClone(window.current.comparison);
+          next.task.title = argument;
+          flows.save(window.current, next).then(reject, reject);
+        });`, `Mine, ${how}`);
+      else {
+        // The server gets it, but the reply and the look that follows are both lost, or the browser copy can't be removed.
+        await run(page, how === "reply lost" ? `
+          const send = window.fetch;
+          window.fetch = async (...args) => {
+            const response = await send(...args);
+            if (args[1]?.method === "POST" && response.ok) { window.fetch = () => Promise.reject(new Error("Offline")); throw new Error("Reply lost"); }
+            return response;
+          };` : `
+          window.flows = atlas.createComparisonFlows({ browser: { read: atlas.readBrowserCopy, replace: atlas.replaceBrowserCopy, remove: () => Promise.reject(new Error("Blocked")) } });`);
+        assert.equal((await rename(page, `Mine, ${how}`)).status, how === "reply lost" ? "browser-only" : "shared");
+      }
+      assert.equal((await (await read(id)).json()).task.title, `Mine, ${how}`);
+      await page.close();
+      await other.close();
+      const again = await open(context), shareAll = () => run<{ results: { status: string }[] }>(again, "return atlas.createSavedSharing().share()");
+      if (how.endsWith("first")) assert.deepEqual((await shareAll()).results.map(item => item.status), ["shared", "shared"], how);
+      const restored = await load(again, id);
+      assert.deepEqual([restored.status, restored.title, restored.place], ["opened", `Mine, ${how}`, "shared"]);
+      assert.equal((await rename(again, `Mine, ${how}`)).status, "shared", "the retry");
+      await shareAll();
+      await shareAll();
+      assert.equal(await run(again, "return (await atlas.readBrowserCopies()).copies.length"), 0, how);
+      const names = (await (await fetch(`${site}/api/suitability/tasks`)).json()).map((item: SavedComparison) => item.task.title).filter((title: string) => title.includes(`, ${how}`) && !title.includes(`${how},`));
+      assert.deepEqual(names.sort(), [`Hidden, ${how} (browser copy)`, `Mine, ${how}`], how);
+      await again.close();
+    }
   } finally { await context.close(); }
 });
 
