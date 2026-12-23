@@ -462,7 +462,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 |---|---|---|---|---|
 | 3.1 | **Logic for saving, opening and deleting one comparison** [no look] | Opus 5.6 High | Hardest risky code: saved data, two stores | 23 Dec 2026 |
 | 3.2a | **Logic for sharing browser copies and importing backups** [no look] | GPT-6.3 Astra Medium | Risky rotation | 23 Dec 2026 |
-| 3.2b | **Logic for order, collapse and categories** [no look] | GPT-6.3 Astra Medium | Split from 3.2a, same pick | |
+| 3.2b | **Logic for order, collapse and categories** [no look] | GPT-6.3 Astra Medium | Split from 3.2a, same pick | 23 Dec 2026 |
 | 3.3 | **Compare page** [look] | GPT-6.3 Astra High | Screen rotation | |
 | 3.4a | **Save sheet, one saved comparison and its edit page** [look] | Opus 5.6 High | Screen rotation; writes saved data | |
 | 3.4b | **Its options, delete question and every message** [look] | Opus 5.6 High | Split from 3.4a, same pick | |

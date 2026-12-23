@@ -187,6 +187,7 @@ export async function replaceBrowserCopy(comparison: SavedComparison, expected: 
     const request = store.get(id);
     request.onsuccess = () => {
       const held = newestOf<unknown>(request.result, oldCopyOf(id));
+      if (requireSource && !instead && held === undefined) return done("changed");
       if (held !== undefined && versionOf(held) !== expected) return done("changed");
       if (!instead) {
         store.put(copy);
