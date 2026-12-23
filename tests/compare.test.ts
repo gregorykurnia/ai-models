@@ -7,6 +7,8 @@ import { findModels, liveMatches, orderedMatches, scaleWeights, type ModelChoice
 import { parseWeight, weightTotal, weightsCanBeSaved, withModels, withPick } from "../src/lib/comparison-draft";
 import { calculateSuitability } from "../src/lib/suitability";
 import { draft, recorded } from "./comparison-helpers";
+import { matchSummary } from "../src/atlas/match-rows";
+import type { SuitabilityResult } from "../src/lib/suitability";
 
 test("200 mixes give the calculator's order, match, coverage, ranks and every point", () => {
   const source: Dataset = JSON.parse(readFileSync(new URL("../data/leaderboards.json", import.meta.url), "utf8"));
@@ -65,4 +67,12 @@ test("repeated search terms and starred selections cannot duplicate models, remo
   const d = withPick(withModels(draft(), ["m", "m"]), "m");
   assert.deepEqual(d.models, ["m"]);
   assert.equal(withModels(d, []).pick, null);
+});
+
+test("a pick level with the best match isn't called behind, and an equal price isn't called cheaper", () => {
+  const row = (model_id: string, score: number, cost_usd: number) => ({ model_id, score, complete_coverage: true, intelligence_index_cost: { cost_usd } }) as SuitabilityResult;
+  const models = new Map(["A", "B"].map(id => [id, { id, name: id, setting: "" } as ModelChoice]));
+  const say = (cost: number, score: number) => matchSummary({ all: [row("A", 90.01, 1.004), row("B", score, cost)], models, pick: "B" });
+  assert.equal(say(1.001, 90), "A fits best. Your pick, B, is level with it. A match is out of 100.");
+  assert.equal(say(0.5, 80), "A fits best. Your pick, B, is 10.0 behind and costs $0.50 a task instead of $1.00. A match is out of 100.");
 });

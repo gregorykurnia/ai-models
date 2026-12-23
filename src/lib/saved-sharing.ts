@@ -35,13 +35,13 @@ export async function addRankedCounts(rows: { summary: SavedTaskSummary; candida
 const lineContent = ({ task, candidate_count }: SavedTaskSummary) => JSON.stringify([task.title, task.request, task.category_id ?? null, task.implementor_model_id ?? null,
   candidate_count, task.evaluation_weights.map(item => [item.evaluation_id, item.snapshot_id, item.weight])]);
 
-/** One line per comparison. This browser's copy goes first, unless the shared one is as new and says the same. */
+/** One line per comparison. This browser's copy goes first, unless it's the same version and says the same. */
 export function mergeSaved(shared: SavedTaskSummary[], copies: SavedComparison[]) {
   type Item = { summary: SavedTaskSummary; shared: boolean; hasShared: boolean; localComparison: SavedComparison | null };
   const byId = new Map<string, Item>(shared.map(summary => [summary.task.id, { summary, shared: true, hasShared: true, localComparison: null }]));
   for (const copy of copies) {
     const found = byId.get(copy.task.id), summary = summarizeComparison(copy);
-    if (!found || copy.task.updated_at > found.summary.task.updated_at || lineContent(summary) !== lineContent(found.summary))
+    if (!found || copy.task.updated_at !== found.summary.task.updated_at || lineContent(summary) !== lineContent(found.summary))
       byId.set(copy.task.id, { summary, shared: false, hasShared: !!found?.hasShared, localComparison: copy });
   }
   return [...byId.values()].sort((a, b) => b.summary.task.updated_at.localeCompare(a.summary.task.updated_at) || a.summary.task.id.localeCompare(b.summary.task.id));
@@ -126,6 +126,10 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
       const item = { id, title, comparison: copy, categoryDropped: false };
       const matches = (value: SavedComparison, source: SavedComparison) =>
         !value.shared_deleted_at && value.task.updated_at === updated_at && sameContent(value, source);
+      /** The server has it, so a copy that can't be removed doesn't make it a failure. Opening or sharing it again clears it. */
+      async function clear(held: string, source: SavedComparison) {
+        try { await browser.remove(held, value => matches(value, source)); } catch { /* It stays as a leftover. */ }
+      }
       async function checkSource() {
         const held = (await browser.read(id)).copy;
         if (!held || !matches(held, copy)) throw new Error(changed);
@@ -138,7 +142,7 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
           const origin = listed.has(id) ? undefined : shared.find(row => row.task.updated_at === updated_at && movedId(row) === id);
           const landed = origin && await readShared(origin.task.id);
           if (landed && landed.task.updated_at === updated_at && sameContent(asOwnCopy(landed, id), copy)) {
-            await browser.remove(id, value => matches(value, copy));
+            await clear(id, copy);
             results.push({ ...item, comparison: landed, status: "shared" });
             return;
           }
@@ -163,7 +167,7 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
             const saved = await api.save(item.comparison, follows ? remote.task.updated_at : null);
             item.comparison = { ...item.comparison, ...saved };
           } else item.comparison = remote;
-          await browser.remove(item.comparison.task.id, value => matches(value, item.comparison));
+          await clear(item.comparison.task.id, item.comparison);
           results.push({ ...item, status: "shared" });
         });
       } catch (error) {

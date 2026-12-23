@@ -157,7 +157,7 @@ test("merged browser and shared counts agree including zero weight, without stor
   assert.equal(ranked_evaluations, 2);
   await addRankedCounts([{ summary, candidates: copy.candidates }], async () => recorded);
   assert.deepEqual(readSavedTaskSummaries(JSON.stringify([summary]))[0].ranked_evaluations, 2);
-  assert.equal(mergeSaved([summary], [version(copy, earlier)])[0].shared, true);
+  assert.equal(mergeSaved([summary], [copy])[0].shared, true);
   assert.equal(JSON.stringify(withoutDeletedMarker(copy)).includes("ranked_evaluations"), false);
 });
 
@@ -286,6 +286,8 @@ test("the list shows this browser's edit whatever its date, and a leftover as sh
     assert.deepEqual([shared, hasShared, summary.task.title], [false, true, "Mine"], date);
   }
   assert.equal(line("Mine", copy.task.updated_at).shared, true);
+  // The list doesn't say which models the shared one has, so another version is never taken for the same.
+  assert.equal(line("Mine", later).shared, false);
 });
 
 test("a delete pressed on a browser page waits for sharing from Saved, even with a lost reply", async () => {
@@ -320,4 +322,16 @@ test("a copy deleted while Share them now loads the shared list is never sent", 
   } } });
   await sharing.share(undefined, flows.shareTurn);
   assert.equal(server.requests.filter(r => r.method === "POST").length, 0);
+});
+
+test("a copy that can't be removed after its share landed is still reported as shared", async () => {
+  const { db, add, server, share } = setup();
+  const a = add("A");
+  server.after = method => { if (method === "POST") db.blocked = true; };
+  assert.equal((await share()).results[0].status, "shared");
+  db.blocked = false;
+  assert.deepEqual(db.all(), [a]);
+  assert.equal((await share()).results[0].status, "shared");
+  assert.equal(server.count("POST"), 1);
+  assert.equal(db.all().length, 0);
 });

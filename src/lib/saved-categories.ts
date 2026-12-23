@@ -71,7 +71,7 @@ export function createSavedLibrary(shared: SavedTaskSummary[], copies: SavedComp
 
   function deleteCategory(id: string) {
     return edit(async current => {
-      if (!current.some(c => c.id === id)) return false;
+      if (!current.some(c => c.id === id)) return true; // an earlier try got there without an answer
       await api.deleteCategory(id);
       categories = current.filter(c => c.id !== id);
       return true;

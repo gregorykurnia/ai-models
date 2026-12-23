@@ -48,7 +48,11 @@ async function readComparison(snapshot: DocumentSnapshot): Promise<SavedComparis
     if (!candidate.identity_key) migrated = true;
     return { ...candidate, identity_key, intelligence_index_cost };
   });
-  if (migrated) await snapshot.ref.update({ candidates: comparison.candidates });
+  if (migrated) {
+    // Only on the version just read: a save that landed since has models of its own.
+    try { await snapshot.ref.update({ candidates: comparison.candidates }, { lastUpdateTime: snapshot.updateTime! }); }
+    catch { /* The next read fills them in. */ }
+  }
   return comparison as SavedComparison;
 }
 

@@ -20,7 +20,11 @@ export function createSavedOrder(source: () => Source, { api = createComparisonA
   function readLocal() {
     raw = undefined;
     const value = store().getItem(key);
-    local = value === null ? emptySavedTaskLayout() : savedTaskLayoutSchema.parse(JSON.parse(value));
+    // As the old site did: a bare list of groups counts, and one that can't be read starts over, or nothing could be moved again.
+    let stored: unknown = null;
+    try { stored = JSON.parse(value ?? "null"); } catch { /* It starts over. */ }
+    const read = savedTaskLayoutSchema.safeParse({ revision: 0, categories: (stored as { categories?: unknown } | null)?.categories ?? stored });
+    local = read.success ? read.data : emptySavedTaskLayout();
     raw = value;
   }
 

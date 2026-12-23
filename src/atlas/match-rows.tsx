@@ -16,8 +16,8 @@ export function matchSummary({ all, models, pick }: Matches) {
   const mine = all.find(r => r.model_id === pick);
   if (mine && mine !== best) {
     const a = costOf(best), b = costOf(mine);
-    const cheaper = a !== null && b !== null && b < a ? ` and costs ${formatCost(b)} a task instead of ${formatCost(a)}` : "";
-    const detail = mine.complete_coverage ? `${gap(best, mine)} behind${cheaper}` :
+    const cheaper = a !== null && b !== null && b < a && formatCost(a) !== formatCost(b) ? ` and costs ${formatCost(b)} a task instead of ${formatCost(a)}` : "";
+    const detail = mine.complete_coverage ? `${gap(best, mine) === "0.0" ? "level with it" : `${gap(best, mine)} behind`}${cheaper}` :
       `ranked in only ${mine.ranked_evaluations} of the ${plural(mine.selected_evaluations, "evaluation")}`;
     return `${name(best)} fits best. Your pick, ${name(mine)}, is ${detail}. A match is out of 100.`;
   }

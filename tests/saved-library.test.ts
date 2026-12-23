@@ -308,3 +308,29 @@ test("Saved groups and the category picker put Shelf 2 before Shelf 10 even afte
   assert.deepEqual(names(), ["Shelf 10", "Shelf 11"]);
   assert.deepEqual(library.categories?.map(c => c.name), names());
 });
+
+test("a damaged browser order starts over and can be changed, and the old bare form still counts", async () => {
+  const { db, open, order } = setup([], [copy("a", false), copy("b", false)]);
+  const none = "__uncategorized__";
+  for (const damaged of ["{oops", "null", '{"revision":0,"categories":{"real":{"task_ids":"a"}}}']) {
+    db.old.set(key, damaged);
+    await order.load();
+    assert.equal(order.error, "");
+    assert.deepEqual(ids(order), ["a", "b"]);
+    assert.equal(await order.change(null, move), true, damaged);
+    assert.deepEqual(JSON.parse(db.old.get(key)!).categories[none].task_ids, ["b", "a"]);
+  }
+  db.old.set(key, JSON.stringify({ [none]: { task_ids: ["b", "a"], collapsed: true } }));
+  const { order: bare } = open();
+  await bare.load();
+  assert.deepEqual([ids(bare), bare.groups().groups[0].collapsed], [["b", "a"], true]);
+});
+
+test("deleting a category again after a lost answer succeeds", async () => {
+  const { api, library } = setup();
+  await library.loadCategories();
+  api.deleteCategory = async () => { api.categories = async () => []; return fail(); };
+  assert.equal(await library.deleteCategory("real"), undefined);
+  assert.equal(await library.deleteCategory("real"), true);
+  assert.equal(library.error, "");
+});
