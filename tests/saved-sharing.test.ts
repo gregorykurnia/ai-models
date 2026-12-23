@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createComparisonFlows } from "../src/lib/comparison-flows";
 import { createComparisonApi } from "../src/lib/comparison-api";
 import { summarizeComparison } from "../src/lib/comparison-draft";
 import { addRankedCounts, createSavedSharing, mergeSaved } from "../src/lib/saved-sharing";
@@ -85,12 +86,13 @@ test("deleted copies stay marked and are never retried or marked in backups", as
   assert.equal(server.count("POST"), 1);
 });
 
-test("a late success leaves the other tab's newer copy intact", async () => {
+for (const sameTime of [false, true]) test("a late success leaves the other tab’s edit intact " + (sameTime ? "at the same time" : "at a later time"), async () => {
   const { db, server, share, add } = setup();
   const a = add("A");
-  server.after = () => db.put(version(a, later));
+  const edit = sameTime ? titled(a, "New work") : version(a, later);
+  server.after = () => db.put(edit);
   await share();
-  assert.deepEqual(db.all(), [version(a, later)]);
+  assert.deepEqual(db.all(), [edit]);
 });
 
 test("two tabs can claim a clash only once, a failed transaction sends nothing", async () => {
@@ -203,7 +205,7 @@ test("a copy deleted or edited while the categories are looked up isn't shared a
   for (const copy of [gone, edited]) db.put({ ...copy, category_id: "a", category_name: "A" });
   const { share } = createSavedSharing({ api: { ...api, categories: async () => {
     await removeBrowserCopy(gone.task.id, () => true);
-    db.put(titled(edited, "Edited again", later));
+    db.put(titled(edited, "Edited again"));
     return [{ id: "a", name: "A", normalized_name: "a", created_at: earlier, updated_at: earlier }];
   } } });
   assert.deepEqual((await share()).results.map(r => r.status), ["failed", "failed"]);
@@ -284,4 +286,38 @@ test("the list shows this browser's edit whatever its date, and a leftover as sh
     assert.deepEqual([shared, hasShared, summary.task.title], [false, true, "Mine"], date);
   }
   assert.equal(line("Mine", copy.task.updated_at).shared, true);
+});
+
+test("a delete pressed on a browser page waits for sharing from Saved, even with a lost reply", async () => {
+  for (const lost of [true, false]) {
+    const { api, server, add, db } = setup(), copy = add("Send then delete"), id = copy.task.id;
+    const flows = createComparisonFlows({ api }), { share } = createSavedSharing({ api, startedFrom: flows.startedFrom });
+    const page = await flows.open(id);
+    assert.equal(page.status, "opened");
+    const sending = Promise.withResolvers<void>(), finish = Promise.withResolvers<void>();
+    server.before = async method => {
+      if (method === "POST") { sending.resolve(); await finish.promise; }
+      return undefined;
+    };
+    server.after = method => { if (lost && method === "POST") throw new Error("lost"); };
+    const first = share(undefined, flows.shareTurn);
+    await sending.promise;
+    const deletion = flows.remove(page.open);
+    finish.resolve();
+    await first;
+    assert.equal((await deletion).status, "deleted");
+    assert.deepEqual([server.get(id), db.get(id)], [undefined, undefined]);
+  }
+});
+
+test("a copy deleted while Share them now loads the shared list is never sent", async () => {
+  const { api, server, add } = setup(), copy = add("Delete first"), id = copy.task.id;
+  const flows = createComparisonFlows({ api }), page = await flows.open(id);
+  assert.equal(page.status, "opened");
+  const sharing = createSavedSharing({ api: { ...api, list: async () => {
+    assert.equal((await flows.remove(page.open)).status, "deleted");
+    return [];
+  } } });
+  await sharing.share(undefined, flows.shareTurn);
+  assert.equal(server.requests.filter(r => r.method === "POST").length, 0);
 });

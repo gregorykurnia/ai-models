@@ -123,5 +123,5 @@ export function createSavedOrder(source: () => Source, { api = createComparisonA
     finally { busy = false; }
   }
 
-  return { load, groups, change, get busy() { return busy; }, get error() { return error; } };
+  return { load, groups, change, get available() { return !!shared; }, get busy() { return busy; }, get error() { return error; } };
 }

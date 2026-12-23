@@ -110,7 +110,7 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
     }
   }
 
-  async function share(id?: string) {
+  async function share(id?: string, inTurn: (id: string, send: () => Promise<void>) => Promise<void> = (_, send) => send()) {
     const invalid: { id: string; title: string; reason: string }[] = [];
     const { copies, oldListDamaged } = await browser.list((key, title) => {
       if (id === undefined || id === key) invalid.push({ id: key, title, reason: "The browser copy is damaged." });
@@ -124,42 +124,53 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
     for (const copy of pending) {
       const { id, title, updated_at } = copy.task;
       const item = { id, title, comparison: copy, categoryDropped: false };
+      const matches = (value: SavedComparison, source: SavedComparison) =>
+        !value.shared_deleted_at && value.task.updated_at === updated_at && sameContent(value, source);
+      async function checkSource() {
+        const held = (await browser.read(id)).copy;
+        if (!held || !matches(held, copy)) throw new Error(changed);
+      }
       try {
-        // Moved away by another tab while its save was on its way, which then got there: nothing is left to share.
-        const origin = listed.has(id) ? undefined : shared.find(row => row.task.updated_at === updated_at && movedId(row) === id);
-        const landed = origin && await readShared(origin.task.id);
-        if (landed && landed.task.updated_at === updated_at && sameContent(asOwnCopy(landed, id), copy)) {
-          await browser.remove(id, [updated_at]);
-          results.push({ ...item, comparison: landed, status: "shared" });
-          continue;
-        }
-        const remote = listed.has(id) ? await readShared(id) : null;
-        if (!remote || !sameContent(copy, remote)) {
-          if (copy.category_id || copy.category_name) categories ??= await api.categories();
-          Object.assign(item, matchCategory(copy, categories ?? []));
-        }
-        if (!remote || !sameContent(item.comparison, remote)) {
-          validate(copy);
-          const follows = !!remote && startedFrom(copy, remote);
-          if (follows) item.comparison = { ...item.comparison, category_revision: remote.category_revision ?? 0 };
-          if (remote && !follows) {
-            const separate = asOwnCopy(item.comparison);
-            if (await browser.replace(separate, null, copy, true) !== "saved") throw new Error(changed);
-            item.comparison = separate;
-          } else if (!sameContent(item.comparison, copy)) {
-            // What is kept has to say what is sent, or a lost answer would leave two.
-            if (await browser.replace(item.comparison, updated_at, undefined, true) !== "saved") throw new Error(changed);
-          } else if ((await browser.read(id)).copy?.task.updated_at !== updated_at) throw new Error(changed); // deleted or edited while the server was busy
-          const saved = await api.save(item.comparison, follows ? remote.task.updated_at : null);
-          item.comparison = { ...item.comparison, ...saved };
-        } else item.comparison = remote;
-        await browser.remove(item.comparison.task.id, [updated_at]);
-        results.push({ ...item, status: "shared" });
+        await inTurn(id, async () => {
+          // A delete or another save may have finished while this copy was waiting.
+          await checkSource();
+          // Moved away by another tab while its save was on its way, which then got there: nothing is left to share.
+          const origin = listed.has(id) ? undefined : shared.find(row => row.task.updated_at === updated_at && movedId(row) === id);
+          const landed = origin && await readShared(origin.task.id);
+          if (landed && landed.task.updated_at === updated_at && sameContent(asOwnCopy(landed, id), copy)) {
+            await browser.remove(id, value => matches(value, copy));
+            results.push({ ...item, comparison: landed, status: "shared" });
+            return;
+          }
+          const remote = listed.has(id) ? await readShared(id) : null;
+          if (!remote || !sameContent(copy, remote)) {
+            if (copy.category_id || copy.category_name) categories ??= await api.categories();
+            Object.assign(item, matchCategory(copy, categories ?? []));
+          }
+          if (!remote || !sameContent(item.comparison, remote)) {
+            await checkSource();
+            validate(copy);
+            const follows = !!remote && startedFrom(copy, remote);
+            if (follows) item.comparison = { ...item.comparison, category_revision: remote.category_revision ?? 0 };
+            if (remote && !follows) {
+              const separate = asOwnCopy(item.comparison);
+              if (await browser.replace(separate, null, copy, true) !== "saved") throw new Error(changed);
+              item.comparison = separate;
+            } else if (!sameContent(item.comparison, copy)) {
+              // What is kept has to say what is sent, or a lost answer would leave two.
+              if (await browser.replace(item.comparison, updated_at, undefined, true) !== "saved") throw new Error(changed);
+            }
+            const saved = await api.save(item.comparison, follows ? remote.task.updated_at : null);
+            item.comparison = { ...item.comparison, ...saved };
+          } else item.comparison = remote;
+          await browser.remove(item.comparison.task.id, value => matches(value, item.comparison));
+          results.push({ ...item, status: "shared" });
+        });
       } catch (error) {
         if (error instanceof SharedTaskDeletedError) {
           const marked = markDeletedCopy(item.comparison, new Date().toISOString());
           try {
-            if (await browser.replace(marked, updated_at) !== "saved") throw new Error(changed);
+            if (await browser.replace(marked, updated_at, undefined, true) !== "saved") throw new Error(changed);
             results.push({ ...item, comparison: marked, status: "deleted", reason: reason(error) });
             continue;
           } catch (failure) { error = failure; }

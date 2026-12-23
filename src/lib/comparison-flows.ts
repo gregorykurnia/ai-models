@@ -57,6 +57,8 @@ const CHANGED = "This comparison was changed somewhere else.", EDITED_HERE = "Th
 export function createComparisonFlows({ api = createComparisonApi(), browser = { read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy }, now = Date.now }: {
   api?: Pick<ComparisonApi, "save" | "read" | "remove" | "assignCategory">; browser?: BrowserCopies; now?: () => number;
 } = {}) {
+  // A browser-only page can still be on screen when the list sends its copy, even if the reply is lost.
+  const sentFromList = new Set<string>();
   /** The last action on each comparison: they run one after the other. */
   const turns = new Map<string, Promise<unknown>>();
   /** The save under way, so pressing Save twice is one save. */
@@ -313,6 +315,12 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     },
     /** For sharing several at once: whether this tab knows that the browser copy was made from this shared version. */
     startedFrom,
+    shareTurn(id: string, send: () => Promise<void>) {
+      return inTurn(id, () => {
+        sentFromList.add(id);
+        return send();
+      });
+    },
 
     /**
      * Saves what `buildComparison` made. `given` is the comparison the form was opened with, or null for a new one.
@@ -481,7 +489,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         if (!gone) {
           let expected = open.shared;
           const own = unanswered.get(taskId);
-          if (expected === undefined || own?.size) {
+          if (expected === undefined || own?.size || (open.place === "browser" && sentFromList.has(taskId))) {
             try {
               const stored = await api.read(taskId), found = versionOf(stored);
               if (found !== expected && !isOwn(stored) && !sameContent(stored, comparison)) return { status: "changed", open, reason: CHANGED };
@@ -514,6 +522,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         if (left && !gone && !here.removed) return { status: "edited-here", open, reason: EDITED_HERE };
         await dropMoved(comparison);
         unanswered.delete(taskId);
+        sentFromList.delete(taskId);
         for (const key of followed.keys()) if (key.startsWith(`${taskId} `)) followed.delete(key);
         return { status: "deleted", left: !left || left === "unread" ? left : gone ? await markLeft(left) : onlyHere(left) };
       });

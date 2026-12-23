@@ -1,4 +1,4 @@
-// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options,reload,delete" (add --webkit for Safari)
+// npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/check-saved.mjs --only compare,save,options,reload,delete,list" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -9,7 +9,7 @@ import localHost from "./local-host.cjs";
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
 const folders = new WeakMap(); // where each page's pictures go
-const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1", delete: "redesign/shots/3.F3" };
+const FOLDERS = { list: "redesign/shots/3.5", compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1", delete: "redesign/shots/3.F3" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
@@ -68,7 +68,7 @@ async function finishBrowser(page, title) {
 const strip = (page, text) => page.locator(".strip", { hasText: text });
 const openOptions = page => page.locator("button:visible", { hasText: "Options" }).click();
 const askDelete = async page => { await openOptions(page); await button(sheet(page), "Delete").click(); };
-/** Confirms the open question. Until 3.5 there is no list, so going there loads a whole page and takes the message away at once. */
+/** Confirms the open question and checks the message during navigation. */
 async function deleteShown(page, title) {
   await page.evaluate(() => new MutationObserver(() => { sessionStorage.said = document.querySelector(".toast")?.textContent || sessionStorage.said; })
     .observe(document.body, { subtree: true, childList: true, characterData: true }));
@@ -1206,6 +1206,316 @@ CHECKS.delete = {
     await deleteShown(page, "Weekly report, my edit");
     await page.goto(new URL(`/saved/${id}`, site).href);
     await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
+  },
+};
+
+// Run after seed-saved.ts in the same site runner.
+const tasks = new URL("/api/suitability/tasks", site).href, saved = new URL("/saved", site).href;
+const rowOf = (page, id) => page.locator(`.keep:has(a[href="/saved/${id}"])`);
+const firstGroup = page => page.locator(".group").first();
+const visitList = async (page, query = "") => {
+  await page.goto(saved + query);
+  await page.locator(".keep, .none-found, .group [aria-expanded=false]").first().waitFor();
+};
+const seedLocal = async (page, copies) => {
+  await page.goto(saved);
+  await page.evaluate(data => localStorage.setItem("model-benchmarks:suitability:v1", JSON.stringify(data)), copies);
+};
+const example = async (page, name) => {
+  const copy = await stored(page, "sample-40");
+  copy.task.id = `list-${name}-${Date.now()}`;
+  copy.task.title = name;
+  return copy;
+};
+const publish = async (page, data) => {
+  const result = await page.request.post(tasks, { data: { ...data, expected_updated_at: null } });
+  assert.ok(result.ok(), await result.text());
+};
+
+CHECKS.list = {
+  "first and last options, category editor and footer clear the pinned controls": async page => {
+    const data = await (await page.request.get(new URL("/api/suitability/categories", site).href)).json();
+    await page.route("**/api/suitability/categories", route => route.fulfill({ json: [...data, ...Array.from({ length: 22 }, (_, i) =>
+      ({ ...data[0], id: "extra-" + i, name: "More " + i, normalized_name: "more " + i }))] }));
+    await visitList(page, "?q=ranked+in+2+of+5");
+    await page.reload();
+    await rowOf(page, "sample-40").waitFor();
+    await shot(page, "partial-reload-390");
+    await page.locator(".find input").fill("");
+    await rowOf(page, "sample-0").waitFor();
+    for (const viewport of [phone, desktop]) {
+      await page.setViewportSize(viewport);
+      const { width } = viewport;
+      const group = page.locator(".group", { hasText: "Business Related" }).first();
+      await page.evaluate(() => scrollTo(0, 0));
+      await shot(page, "all-" + width);
+      for (const [where, i, off] of [["first", 0, "up"], ["last", -1, "down"]]) {
+        const row = group.locator(".keep").nth(i);
+        await row.locator(".st").evaluate(el => el.scrollIntoView({ block: "center" }));
+        await row.locator(".st").click();
+        assert.ok(await button(sheet(page), "Move " + off).isDisabled());
+        await shot(page, where + "-options-" + width);
+        await close(page);
+      }
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      const foot = await box(page.locator(".foot p"));
+      if (width === 390) {
+        assert.ok(foot.bottom <= (await box(page.locator(".dock"))).top);
+        await page.locator(".dock .pick").click();
+      } else {
+        const side = page.locator(".side");
+        assert.ok((await box(side)).bottom <= (await box(page.locator(".foot"))).top + 1);
+        await side.evaluate(el => el.scrollTop = el.scrollHeight);
+      }
+      await button(page, "Edit categories").click();
+      const dialog = sheet(page);
+      await dialog.evaluate(el => el.scrollTop = el.scrollHeight);
+      const add = await box(button(dialog, "Add")), bar = await box(dialog.locator(".bar"));
+      assert.ok(add.top >= bar.bottom && add.bottom <= (await box(dialog)).bottom);
+      await shot(page, "editor-end-" + width);
+      await close(page);
+    }
+  },
+  "seeded picks and Back from a model keep the list, its position and both partial matches": async page => {
+    const requests = [];
+    page.on("request", request => { if (new URL(request.url()).pathname.startsWith("/models/")) requests.push(request.url()); });
+    await visitList(page);
+    for (const id of ["sample-40", "sample-41"]) {
+      const item = rowOf(page, id);
+      await item.getByText(/Your pick, ranked in 2 of 5/).waitFor();
+      const match = await item.locator(".s").innerText();
+      await page.evaluate(() => document.fonts.ready);
+      await item.evaluate(el => el.scrollIntoView({ block: "center" }));
+      const y = await page.evaluate(() => scrollY);
+      if (id === "sample-40") assert.deepEqual(requests, []);
+      await item.locator("a").click();
+      const pick = page.locator(".row", { hasText: "Your pick" });
+      await pick.getByText("Ranked in 2 of 5").waitFor();
+      assert.equal(await pick.locator(".s").innerText(), match);
+      if (id === "sample-40") {
+        await pick.locator("b button").click();
+        await sheet(page).getByText("See all its ranks").click();
+        await page.waitForURL("**/models/*");
+        await page.goBack();
+        await pick.waitFor();
+      }
+      await page.goBack();
+      await item.waitFor();
+      await page.waitForFunction(scroll => Math.abs(scrollY - scroll) < 3, y).catch(async cause => {
+        throw Error(`${id}: Back went to ${await page.evaluate(() => scrollY)} instead of ${y}`, { cause });
+      });
+    }
+  },
+  "empty Saved on phone and laptop imports the same match, rejects damage and survives reload": async page => {
+    const copy = await example(page, "Restore"), id = copy.task.id;
+    await visitList(page);
+    const match = await rowOf(page, "sample-40").locator(".s").innerText();
+    await page.route(tasks, route => route.fulfill({ json: [] }));
+    for (const viewport of [phone, desktop]) {
+      await page.setViewportSize(viewport);
+      await visitList(page);
+      const importText = async text => {
+        const chooser = page.waitForEvent("filechooser");
+        await button(page, "Import a backup").click();
+        await (await chooser).setFiles({ name: "backup.json", mimeType: "application/json", buffer: Buffer.from(text) });
+      };
+      await importText("{broken");
+      await strip(page, "couldn’t be imported").waitFor();
+      await importText(JSON.stringify(copy));
+      const item = rowOf(page, id);
+      await item.getByText(/ranked in 2 of 5/).waitFor();
+      await page.reload();
+      assert.equal(await item.locator(".s").innerText(), match);
+      await item.locator(".st").click();
+      const downloading = page.waitForEvent("download");
+      await button(sheet(page), "Download a backup").click();
+      assert.equal((await downloading).suggestedFilename(), `task-comparison-${id}.json`);
+      await button(sheet(page), "Delete").click();
+      await button(sheet(page), "Delete").click();
+      await page.getByText(/^Nothing saved yet/).waitFor();
+    }
+  },
+  "missing preview, long words, the last line and the 1024 bar fit": async page => {
+    const title = "W".repeat(65) + " (browser copy)", name = "W".repeat(60);
+    const data = await (await page.request.get(tasks)).json(), categories = await (await page.request.get(new URL("/api/suitability/categories", site).href)).json();
+    const item = data.find(row => row.task.id === "sample-0");
+    item.task.title = title;
+    item.preview = null;
+    categories.find(c => c.id === item.task.category_id).name = name;
+    await page.route(tasks, route => route.fulfill({ json: data }));
+    await page.route("**/api/suitability/categories", route => route.fulfill({ json: categories }));
+    await visitList(page, "?category=" + item.task.category_id);
+    for (const width of [320, 390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: width === 320 ? 640 : 844 });
+      const row = rowOf(page, "sample-0");
+      assert.equal(await row.locator(".v").textContent(), "––");
+      assert.equal(await row.locator("a").innerText(), title);
+      await page.evaluate(() => scrollTo(0, 0));
+      if (width === 320) {
+        await page.reload();
+        await row.waitFor();
+        await shot(page, "long-reloaded-320");
+        const dock = await box(page.locator(".dock"));
+        assert.ok(await page.locator(".group h2 span").evaluate(el => {
+          const digits = document.createRange();
+          digits.selectNodeContents(el);
+          return digits.getClientRects().length === 1;
+        }), "the count occupies one line");
+        assert.ok((await box(page.locator(".group h2"))).bottom <= dock.top, "the category heading fits above the bar");
+        await row.locator("b").evaluate(el => el.scrollIntoView({ block: "start" }));
+        assert.ok((await box(row.locator("b"))).bottom <= dock.top);
+        await shot(page, "long-title-320");
+        await row.locator(".st").click();
+        assert.ok(await sheet(page).evaluate(el => el.scrollWidth <= el.clientWidth));
+        await close(page);
+      }
+      if (width < 1120) await page.locator(".dock .pick").click();
+      const choice = page.locator(".list button:visible", { hasText: name });
+      await choice.waitFor();
+      assert.ok(await choice.evaluate(el => el.scrollWidth <= el.clientWidth));
+      if (width < 1120) await close(page);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      const last = await box(page.locator(".keep").last());
+      if (width < 1120) assert.ok(last.bottom <= (await box(page.locator(".dock"))).top);
+      else assert.ok(last.right <= (await box(page.locator(".side"))).left);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+  },
+  "list, category and order failures stay separate, a failed move restores the row": async page => {
+    const bad = route => route.fulfill({ status: 503, json: { error: "Unavailable" } });
+    for (const path of ["categories", "layout", "tasks"]) await page.route("**/api/suitability/" + path, bad);
+    await visitList(page);
+    await strip(page, "shared comparisons didn’t load").waitFor();
+    await page.unroute("**/api/suitability/tasks");
+    await button(strip(page, "shared comparisons didn’t load"), "Try again").click();
+    await page.locator(".keep").first().waitFor();
+    await strip(page, "Categories couldn't").waitFor();
+    await strip(page, "Shared order couldn't").waitFor();
+    await page.unrouteAll();
+    await page.reload();
+    const group = firstGroup(page), first = group.locator(".keep").first();
+    const title = await first.locator("a").innerText();
+    await page.route("**/api/suitability/layout", route => route.request().method() === "PATCH" ? bad(route) : route.continue());
+    await first.locator(".st").click();
+    await button(sheet(page), "Move down").click();
+    await sheet(page).getByText(/change couldn't be confirmed/).waitFor();
+    await close(page);
+    assert.equal(await first.locator("a").innerText(), title);
+  },
+  "categories, address, moving and collapsing survive reload, No category never writes to the server": async page => {
+    await page.setViewportSize(desktop);
+    const title = `Shelf ${Date.now()}`, renamed = title + " renamed";
+    const a = await example(page, "Item-A"), b = await example(page, "Item-B");
+    await publish(page, a);
+    await publish(page, b);
+    await visitList(page);
+    const edit = () => button(page, "Edit categories").click();
+    await edit();
+    const name = sheet(page).getByLabel("New category");
+    await name.fill(" ");
+    await button(sheet(page), "Add").click();
+    await sheet(page).getByRole("alert").waitFor();
+    await name.fill(title);
+    await button(sheet(page), "Add").click();
+    await sheet(page).getByLabel("Rename " + title).waitFor();
+    await name.fill(title.toUpperCase());
+    await button(sheet(page), "Add").click();
+    await sheet(page).getByRole("alert").waitFor();
+    await close(page);
+    await page.reload();
+    const group = page.locator(".group", { hasText: "No category" }).last();
+    let writes = 0;
+    page.on("request", req => { if (req.method() !== "GET" && req.url().includes("/api/suitability/")) writes++; });
+    const move = async g => {
+      const first = g.locator(".keep").first(), last = g.locator(".keep").nth(1);
+      const title = await first.locator("a").innerText();
+      await first.locator(".st").click();
+      assert.ok(await button(sheet(page), "Move up").isDisabled());
+      await button(sheet(page), "Move down").click();
+      await last.getByText(title, { exact: true }).waitFor();
+      await close(page);
+      await g.locator("h2 button").click();
+      await g.locator("[aria-expanded=false]").waitFor();
+      await page.reload();
+      await g.locator("[aria-expanded=false]").click();
+      await last.getByText(title, { exact: true }).waitFor();
+    };
+    await move(group);
+    assert.equal(writes, 0);
+    for (const copy of [a, b]) {
+      await rowOf(page, copy.task.id).locator(".st").click();
+      await sheet(page).locator("select").selectOption({ label: title });
+      await sheet(page).waitFor({ state: "hidden" });
+    }
+    await page.locator(".side button", { hasText: title }).click();
+    await page.getByRole("searchbox").fill("Item-");
+    await page.reload();
+    assert.equal(new URL(page.url()).searchParams.get("q"), "Item-");
+    assert.ok(new URL(page.url()).searchParams.has("category"));
+    await page.getByRole("searchbox").fill("");
+    await move(firstGroup(page));
+    await edit();
+    const field = sheet(page).getByLabel("Rename " + title);
+    await field.fill(renamed);
+    await field.press("Enter");
+    await sheet(page).getByLabel("Rename " + renamed).waitFor();
+    await close(page);
+    await page.reload();
+    await page.locator(".group h2", { hasText: renamed }).waitFor();
+    const address = page.url();
+    await edit();
+    await sheet(page).locator(".cat", { has: page.getByLabel("Rename " + renamed) }).getByText("Delete").click();
+    await sheet(page).getByText(/2 comparisons move/).waitFor();
+    await button(sheet(page), "Delete category").click();
+    await button(sheet(page), "Done").waitFor();
+    await close(page);
+    await visitList(page, new URL(address).search);
+    await page.waitForURL(saved);
+    await group.getByText("Item-A").waitFor();
+    await group.getByText("Item-B").waitFor();
+  },
+  "Share them now reports a clash, a deleted copy and a success separately": async page => {
+    const a = await example(page, "Original"), b = await example(page, "Tombstone"), c = await example(page, "Unsent");
+    await publish(page, a);
+    await publish(page, b);
+    assert.ok((await page.request.delete(tasks + "/" + b.task.id, { data: { expected_updated_at: b.task.updated_at } })).ok());
+    a.task.title = "Other edit";
+    await seedLocal(page, [a, b, c]);
+    await visitList(page);
+    await button(page, "Share them now").click();
+    await strip(page, "was shared separately").waitFor();
+    await strip(page, "was deleted from the shared list").waitFor();
+    await strip(page, "“Unsent” was shared.").waitFor();
+    await page.reload();
+    await rowOf(page, b.task.id).getByText("Deleted from the shared list, kept in this browser").waitFor();
+    await rowOf(page, a.task.id).getByText("Original").waitFor();
+    await page.locator(".keep").getByText("Other edit (browser copy)", { exact: true }).waitFor();
+    await rowOf(page, c.task.id).getByText("Unsent").waitFor();
+    assert.equal(await button(page, "Share it now").count(), 0);
+  },
+  "opening and deleting a comparison while Share them now sends it leaves nothing published": async page => {
+    const copy = await example(page, "While-sending"), other = await example(page, "Also-sent");
+    await seedLocal(page, [copy, other]);
+    await visitList(page);
+    const hold = Promise.withResolvers();
+    await page.route(tasks, async route => {
+      if (route.request().method() === "POST" && route.request().postDataJSON().task.id === copy.task.id) {
+        await hold.promise;
+      }
+      await route.continue();
+    });
+    const sending = page.waitForRequest(req => req.method() === "POST" && req.url() === tasks && req.postDataJSON().task.id === copy.task.id);
+    await button(page, "Share them now").click();
+    await sending;
+    await rowOf(page, copy.task.id).locator("a").click();
+    await page.waitForURL("**/saved/" + copy.task.id);
+    hold.resolve();
+    await askDelete(page);
+    await deleteShown(page, copy.task.title);
+    await page.reload();
+    await rowOf(page, other.task.id).waitFor();
+    assert.equal(await rowOf(page, copy.task.id).count(), 0);
+    assert.equal((await page.request.get(tasks + "?taskId=" + copy.task.id)).status(), 404);
   },
 };
 

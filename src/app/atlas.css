@@ -250,7 +250,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .group{position:relative}
 .group>h2{margin-left:calc(var(--axis) + var(--gap));margin-right:16px}
 .group>h2 button{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding-top:20px;font-size:20px;font-weight:600;letter-spacing:-.015em}
-.group>h2 span{color:var(--ink-3);font-weight:400}
+.group>h2 span{color:var(--ink-3);font-weight:400;white-space:nowrap}
 .group>h2 .ic{margin-left:auto;transition:transform .15s;color:var(--ink-3)}
 .group>h2 [aria-expanded=false] .ic{transform:rotate(-90deg)}
 .keep{position:relative;display:grid;grid-template-columns:var(--axis) minmax(0,1fr) auto var(--starw);min-height:84px}
@@ -327,9 +327,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 @media (max-width:355px){
   .tw{max-height:calc(100dvh - 126px)}
   .big tr>:first-child{width:calc(100vw - var(--axis) - 150px);min-width:calc(100vw - var(--axis) - 150px)}
-  body:has(.big,.weigh) .dock .tap{width:48px}
-  body:has(.weigh) .dock .pick{height:auto;min-height:54px;padding-block:9px}
-  body:has(.weigh) .dock .pick b{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  body:has(.big,.weigh,.heads) .dock .tap{width:48px}
+  body:has(.weigh,.heads) .dock .pick{height:auto;min-height:54px;padding-block:9px}
+  body:has(.weigh,.heads) .dock .pick b{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+  body:has(.heads) .dock .pick b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 }
 
 /* reading pages */
@@ -376,7 +377,7 @@ dialog::backdrop{background:var(--veil)}
 dialog>.end,.side>.end{display:block}
 .bar{position:sticky;top:0;z-index:2;background:var(--up);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
 /* room above and below a title of several lines; one line keeps the 64 px */
-.bar h2{padding:14px 0}
+.bar h2{padding:14px 0;overflow-wrap:anywhere}
 .bar button{min-height:44px;font-weight:600;padding-left:16px;flex:none}
 /* scrolled: a row on its way under the title fades out, so no half of it is left standing there, and an arrow says there is more */
 dialog.down{scroll-padding-top:100px}
@@ -402,9 +403,13 @@ input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(-
 .opts button,.opts a{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;border-bottom:1px solid var(--rule);font-weight:500}
 .opts .ic{color:var(--ink-3)}
 dialog>.find{margin-top:6px}
-.lead-in{color:var(--ink-2);margin-bottom:16px;text-wrap:pretty}
+.lead-in{overflow-wrap:anywhere;color:var(--ink-2);margin-bottom:16px;text-wrap:pretty}
 .cat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:10px}
 .cat input{height:44px;padding:0 12px;background:var(--up);border:1px solid var(--field);border-radius:8px;min-width:0}
+@media (max-width:359px){
+  .cat:has(button + button){grid-template-columns:1fr 1fr}
+  .cat:has(button + button) input{grid-column:1/-1}
+}
 .cat button{min-height:44px;padding:0 10px;font-weight:600}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9;background:var(--solid);color:var(--on-solid);padding:12px 18px;border-radius:8px;max-width:calc(100vw - 32px);width:max-content}
 /* room under the footer's last line, so a two-line toast at the end of a page covers no text */

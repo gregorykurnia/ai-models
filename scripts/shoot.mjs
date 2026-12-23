@@ -18,6 +18,7 @@ import sharp from "sharp";
 import { audit } from "./audit-page.mjs";
 import { openBrowser } from "./browser.mjs";
 import { compareStates } from "./compare-states.mjs";
+import { savedStates } from "./saved-states.mjs";
 import localHost from "./local-host.cjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -93,7 +94,7 @@ export const PAGES = {
     edit: { site: "/saved/sample-0/edit", proto: "edit=0", states: ["save", "unnamed"] },
   } },
   options: { row: "3.4b", pages: { one: { site: "/saved/sample-0", proto: "s=0", states: ["options", "ask"] } } },
-  saved: { row: "3.5", pages: { list: { site: "/saved", proto: "saved" } } },
+  saved: { row: "3.5", pages: { list: { site: "/saved", proto: "saved", states: [...Object.keys(savedStates), "sheet", "end"] } } },
 };
 
 /**
@@ -104,6 +105,7 @@ export const PAGES = {
  */
 export const STATES = {
   ...compareStates,
+  ...savedStates,
   plain: { whole: true },
   menu: { below: 1120, act: page => page.locator(".dock button", { hasText: "Menu" }).last().click() },
   sheet: { below: 1120, act: page => page.locator(".dock .pick").click() },
