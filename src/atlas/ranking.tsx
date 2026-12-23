@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { Suspense, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { day } from "@/lib/day";
 import type { RankingData } from "@/lib/ranking-data";
@@ -14,6 +15,7 @@ import { Row, RowNote } from "./row";
 import { Sheet, useSheet } from "./sheet";
 import { LinkList, Side } from "./side-list";
 import { Star, useStars } from "./star";
+import { rememberRanking } from "./tab-memory";
 import { noFilters, useFilters, type FilterControls } from "./use-filters";
 
 const SORTS: readonly Sort[] = [["score", "Best first"], ["cost_usd", "Cheapest first"]];
@@ -25,6 +27,10 @@ export default function Ranking({ data }: { data: RankingData }) {
 }
 
 function Live({ data }: { data: RankingData }) {
+  const search = useSearchParams();
+  useEffect(() => {
+    rememberRanking({ slug: data.slug, name: data.name, href: location.pathname + location.search });
+  }, [data.slug, data.name, search]);
   return <View data={data} controls={useFilters(SORT_NAMES)} />;
 }
 
@@ -33,6 +39,13 @@ const NO_STARS: ReadonlySet<string> = new Set();
 /** `built`: the page as it was built, before the address is read. */
 function View({ data, controls: given, built }: { data: RankingData; controls: FilterControls; built?: boolean }) {
   const list = useSheet(), choices = useSheet(), field = useRef<HTMLInputElement>(null), [finding, setFinding] = useState(false);
+  useEffect(() => {
+    if (built || location.hash !== "#find") return;
+    history.replaceState(null, "", location.pathname + location.search);
+    setFinding(true);
+    const frame = requestAnimationFrame(() => { scrollTo(0, 0); field.current?.focus(); });
+    return () => cancelAnimationFrame(frame);
+  }, [built, data.slug]);
   const controls = { ...given, clear() { setFinding(false); given.clear(); } };
   const { filters, carry } = controls, kept = useStars(), stars = kept ?? NO_STARS;
   const cheapest = filters.sort === "cost_usd";

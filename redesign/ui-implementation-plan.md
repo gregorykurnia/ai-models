@@ -333,7 +333,7 @@ Review the diff from `2fb9671` before reading commit messages. Take `phase-1-che
 
 | Phase | Task | Pick | Why | Done |
 |---|---|---|---|---|
-| 2.1 | **Model pages** [look] | GPT-6.3 Astra High | Screen rotation | |
+| 2.1 | **Model pages** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 | 2.2 | **Personality: 8 styles, 30 traits** [look] | Opus 5.6 High | Screen rotation | |
 | 2.3 | **Full table and export** [look] | GPT-6.3 Astra High | Screen rotation | |
 | 2.4 | **Workflows and About the data** [look] | Opus 5.6 High | Screen rotation | |

@@ -59,7 +59,14 @@ export const PAGES = {
     // Made-up data, so only in a site built for it: SITE_FIXTURES=1 npm run site -- --run "…"
     ...process.env.SITE_FIXTURES ? { twelve: { site: "/fixture/ranking", proto: "e=fixture", before: twelveModels } } : {},
   } },
-  model: { row: "2.1", pages: { opus: { site: "/models/claude-opus-5-6-max", proto: "m=58" } } },
+  model: { row: "2.1", pages: {
+    opus: { site: "/models/claude-opus-5-6-max", proto: "m=58", states: ["end", "traits"] },
+    single: { site: "/models/command-a", proto: "m=81" },
+    unpriced: { site: "/models/a-x-k2", proto: "m=0" },
+    unranked: { site: "/models/gpt-3-5-turbo", proto: "m=703" },
+    longest: { site: "/models/gemini-2-5-flash-lite-preview-sep-25-non-reasoning", proto: "m=277" },
+    full: { site: "/models/claude-sonnet-5-5-medium", proto: "m=73" },
+  } },
   personality: { row: "2.2", pages: { expressiveness: { site: "/personality", proto: "p=expressiveness", old: "/personality" } } },
   table: { row: "2.3", pages: { ranks: { site: "/table", proto: "table", old: "/" } } },
   workflows: { row: "2.4", pages: {
@@ -87,6 +94,7 @@ export const STATES = {
   nothing: { whole: true, act: page => search(page, "no such model") },
   starred: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Starred only" }).click(); await page.locator("dialog[open] .bar button").click(); } },
   end: { act: page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)) },
+  traits: { whole: true, act: page => page.locator(".writes .rest button").click() },
 };
 
 /** @param {import("playwright").Page} page */

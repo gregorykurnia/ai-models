@@ -190,6 +190,167 @@ const CHECKS = {
       }
     },
   },
+  model: {
+    "unknown model is a cold 404": async open => {
+      const page = await open("/models/nope", PHONE, 404);
+      assert.equal(await page.locator("h1").textContent(), "There’s nothing here");
+      assert.equal(await page.title(), "Page not found – Model Atlas");
+    },
+    ...process.env.DATA_SOURCE === "firestore" ? {
+      "an unpublished snapshot shows the error page and retry reads the restored pointer": async open => {
+        localHost.assertLocalEmulator(process.env);
+        const { require: load } = await import("tsx/cjs/api");
+        const { adminDb } = load("../src/lib/admin.ts", import.meta.url);
+        const ref = adminDb().collection("evaluations").doc("intelligence-index");
+        const original = (await ref.get()).get("published_snapshot_id");
+        assert.ok(original);
+        const page = await open("/", PHONE);
+        const url = new URL("/models/command-a", page.url()).href;
+        const draft = adminDb().collection("snapshots").doc();
+        await draft.create({ status: "draft" });
+        try {
+          await ref.update({ published_snapshot_id: draft.id });
+          const response = await page.goto(url, { waitUntil: "networkidle" });
+          assert.ok(await page.getByRole("button", { name: "Try again" }).isVisible(),
+            `HTTP ${response.status()}: ${(await page.locator("body").innerText()).slice(0, 200)}`);
+        } finally {
+          await ref.update({ published_snapshot_id: original });
+          await draft.delete();
+        }
+        await page.getByRole("button", { name: "Try again" }).click();
+        await page.locator("h1", { hasText: "Command A" }).waitFor();
+        await page.reload({ waitUntil: "networkidle" });
+        assert.equal(await page.locator(".places > ol li").count(), 1);
+      },
+    } : {},
+    "facts, every source rank and all styles arrive without scripts": async open => {
+      const page = await open("/models/claude-opus-5-6-max", LAPTOP, 200, { javaScriptEnabled: false });
+      assert.deepEqual(await page.locator(".facts dt").allTextContents(), ["Cost per task", "Time per task", "First answer after", "Average rank"]);
+      const { require: load } = await import("tsx/cjs/api");
+      const { getMasterDataset } = load("../src/lib/data.ts", import.meta.url);
+      const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
+      const { rows, evaluations } = await getMasterDataset();
+      const model = buildCatalogue(rows, []).bySlug.get("claude-opus-5-6-max");
+      const { cells, speed, intelligence_index_cost } = rows.find(r => r.identity_key === model.key);
+      const { averageMasterRank } = load("../src/lib/master.ts", import.meta.url);
+      const { formatCost } = load("../src/lib/score-format.ts", import.meta.url);
+      assert.deepEqual(await page.locator(".facts dd").allTextContents(), [
+        formatCost(intelligence_index_cost.cost_usd),
+        speed?.time_per_task_s == null ? "–" : (speed.time_per_task_s / 60).toFixed(1) + " min",
+        speed?.first_answer_s == null ? "–" : speed.first_answer_s.toFixed(1) + " s",
+        averageMasterRank({ cells }).score.toFixed(1),
+      ]);
+      const ranks = await page.locator(".places > ol li").evaluateAll(items => items.map(li => [li.querySelector("a").pathname, Number(li.querySelector(".n").textContent)]));
+      assert.deepEqual(ranks.sort(), evaluations.filter(e => cells[e.id]).map(e =>
+        [e.slug === "intelligence-index" ? "/" : "/leaderboards/" + e.slug, cells[e.id].entry.source_rank]).sort());
+      assert.equal(await page.locator(".writes li").count(), 8);
+    },
+    "Back and settings follow the ranking across models, Search opens it, reload forgets it": async open => {
+      const page = await open("/leaderboards/terminal-bench-4-1?q=opus", PHONE);
+      const requested = [];
+      page.on("request", r => { if (new URL(r.url()).pathname.startsWith("/models/")) requested.push(r.url()); });
+      await page.locator('a[href="/models/claude-opus-5-6-max"]').first().click();
+      await page.locator(".sets caption", { hasText: "Terminal-Bench" }).waitFor();
+      assert.equal(await page.locator(".back").getAttribute("href"), "/leaderboards/terminal-bench-4-1?q=opus");
+      assert.equal(await page.locator(".dock b").textContent(), "Terminal-Bench 4.1");
+      assert.ok(requested.every(url => new URL(url).pathname === "/models/claude-opus-5-6-max"));
+      await page.locator(".sets a").first().click();
+      await page.waitForURL(url => !url.pathname.endsWith("-max"));
+      assert.equal(await page.locator(".back").textContent(), "Terminal-Bench 4.1");
+      await page.locator(".dock button", { hasText: "Search" }).click();
+      await page.waitForFunction(() => document.activeElement?.matches(".find input"));
+      assert.equal(await page.locator(".find input").inputValue(), "opus");
+      await page.locator('a[href="/models/claude-opus-5-6-max"]').first().click();
+      await page.locator(".sets caption", { hasText: "Terminal-Bench" }).waitFor();
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(await page.locator(".back").textContent(), "Intelligence Index");
+      assert.equal(await page.locator(".sets caption").textContent(), "Other settings in Intelligence Index");
+    },
+    "toggle traits without scrolling, facts at 1120, dock and open menu clear the last line": async open => {
+      for (const viewport of [PHONE, { width: 844, height: 390 }, { width: 1119, height: 800 }, { width: 1120, height: 800 }]) {
+        const page = await open("/models/claude-opus-5-6-max", PHONE);
+        if (viewport !== PHONE) await page.setViewportSize(viewport);
+        const places = await box(page.locator(".places")), facts = await box(page.locator(".fa"));
+        if (viewport.width >= 1120) assert.ok(facts.left >= places.right);
+        else assert.ok(facts.bottom <= places.top && places.bottom <= (await box(page.locator(".fb"))).top);
+        const button = page.locator(".writes button");
+        await button.evaluate(el => el.scrollIntoView({ block: "center" }));
+        const y = await page.evaluate(() => scrollY);
+        await button.click();
+        await page.waitForTimeout(100);
+        assert.equal(await page.evaluate(() => scrollY), y);
+        assert.equal(await page.locator(".writes .deep").count(), 29); // Slop is its own style
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(100);
+        assert.equal(await page.locator(".writes li").count(), 8);
+        assert.equal(await page.evaluate(() => scrollY), y);
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        if (viewport.width >= 1120) continue;
+        const bar = await box(page.locator(".dock"));
+        assert.ok((await box(page.locator(".foot p"))).bottom <= bar.top);
+        await page.locator(".dock button", { hasText: "Menu" }).click();
+        const sheet = page.locator("dialog[open]");
+        await sheet.evaluate(el => { el.scrollTop = el.scrollHeight; });
+        if (viewport.width < 720) assert.equal(await page.locator(".dock").isVisible(), false);
+        else assert.ok((await box(sheet)).bottom <= bar.top);
+        assert.ok((await box(sheet.locator("a").last())).bottom <= (await box(sheet)).bottom);
+        if (viewport === PHONE) {
+          await mkdir("redesign/shots/2.1", { recursive: true });
+          await page.screenshot({ path: "redesign/shots/2.1/model-opus-menu-390-light-site.png" });
+        }
+        await page.keyboard.press("Escape");
+        await page.locator(".dock button", { hasText: "Menu" }).waitFor();
+      }
+    },
+    "star updates another tab and survives return to the ranking, including a failed write then retry": async open => {
+      const page = await open("/", PHONE), tab = await page.context().newPage();
+      await tab.goto(page.url(), { waitUntil: "networkidle" });
+      const link = 'a[href="/models/claude-opus-5-6-max"]';
+      const star = p => p.locator(".row", { has: p.locator(link) }).locator(".st").first();
+      await page.locator(link).first().click();
+      const button = page.locator(".fa button");
+      await page.evaluate(() => { window.write = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error("full"); }; });
+      await button.click();
+      assert.equal(await button.getAttribute("aria-pressed"), "false");
+      await page.getByText(/couldn’t be saved/).waitFor();
+      await page.evaluate(() => { Storage.prototype.setItem = window.write; });
+      await button.click();
+      await tab.waitForFunction(() => document.querySelector(".row .st[aria-pressed=true]"));
+      assert.equal(await star(tab).getAttribute("aria-pressed"), "true");
+      await page.locator(".back").click();
+      await star(page).waitFor();
+      assert.equal(await star(page).getAttribute("aria-pressed"), "true");
+      await star(tab).click();
+      await page.waitForFunction(() => !document.querySelector(".row .st[aria-pressed=true]"));
+    },
+    "every catalogue address answers 200 with the right name, setting and company": async open => {
+      const { require: load } = await import("tsx/cjs/api");
+      const { getMasterDataset } = load("../src/lib/data.ts", import.meta.url);
+      const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
+      const { getPersonalityDataset } = load("../src/lib/personality.ts", import.meta.url);
+      const { rows } = await getMasterDataset();
+      const models = [...buildCatalogue(rows, getPersonalityDataset().models).byKey.values()];
+      const page = await open("/", PHONE);
+      assert.ok(models.length >= rows.length);
+      const errors = await page.evaluate(async models => {
+        const failed = [];
+        const read = async () => {
+          while (models.length) {
+            const { slug, name, setting, company } = models.pop();
+            const response = await fetch("/models/" + slug);
+            const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+            const title = doc.querySelector("h1")?.textContent;
+            if (response.status !== 200 || title !== [name, setting].filter(Boolean).join(" ") ||
+                !doc.querySelector(".say")?.textContent.startsWith(company + ". ")) failed.push({ slug, status: response.status, title });
+          }
+        };
+        await Promise.all(Array.from({ length: 4 }, read));
+        return failed;
+      }, models);
+      assert.deepEqual(errors, []);
+      console.log(`      ${models.length} model addresses checked`);
+    },
+  },
   ranking: {
     "every ranking matches its first 25 source rows with scripts off": async open => {
       const { require: load } = await import("tsx/cjs/api");
@@ -426,7 +587,6 @@ const CHECKS = {
       }
     },
     "Back from the 60th row's model returns to it without a jump": async open => {
-      // The model's page is another document until row 2.1 builds it. The footer's link changes page within this one.
       for (const by of ["the model", "a page of this visit"]) for (const window of [PHONE, LAPTOP]) for (const search of ["", "?sort=cost_usd"]) {
         const page = await open(`/leaderboards/critpt${search}`, window), at = `${by}, ${window.width}${search}`;
         for (let more = 0; more < 2; more += 1) await page.locator(".rest button").first().click();

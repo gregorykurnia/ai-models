@@ -30,3 +30,10 @@ export function setStar(key: string, on: boolean) {
 export function Star({ model, on }: { model: { key: string; name: string; setting: string }; on: boolean }) {
   return <button className="st" type="button" aria-pressed={on} aria-label={`Star ${`${model.name} ${model.setting}`.trim()}`} onClick={() => setStar(model.key, !on)}><Icon name="star" /></button>;
 }
+
+export function ModelStar({ identity }: { identity: string }) {
+  const on = useStars()?.has(identity) ?? false;
+  return <button className={on ? "act on" : "act"} type="button" aria-pressed={on} onClick={() => setStar(identity, !on)}>
+    <Icon name="star" /><span>{on ? "Starred" : "Star this model"}</span>
+  </button>;
+}
