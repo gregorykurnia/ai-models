@@ -12,3 +12,4 @@
 - Below 1120 px a thin strip of the page's own colour shows between the footer and the bar at the bottom.
 - While a page loads, the grey rows and the red dot slowly fade in and out, so a picture can catch the dot half faded with the red line showing through it.
 - Until row 3.5 is done, pages that aren't rebuilt yet show unstyled content inside the new header, footer and bar.
+- On a page with no main choice of its own (not found, waiting, didn't load, and pages not rebuilt yet), the dark button in the bar reads "Go to Menu" beside the usual "Menu". Both open the same menu.

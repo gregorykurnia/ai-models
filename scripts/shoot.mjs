@@ -195,6 +195,8 @@ async function visit(browser, { url, status = 200, state, side, size, mode }, us
     const response = await page.goto(url, { waitUntil: "networkidle" });
     if (response.status() !== status) faults.push({ kind: "answer", what: `the page answered ${response.status()}, not ${status}` });
     await state.act?.(page, side);
+    // Off whatever opened under the pointer: a hovered menu link is red, like the mark of the current page.
+    if (state.act) await page.mouse.move(0, 0);
     const fonts = await page.evaluate(async () => {
       await document.fonts.ready;
       return [...document.fonts].filter(font => font.status === "loaded").map(font => font.family);
