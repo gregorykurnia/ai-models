@@ -250,7 +250,10 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .group{position:relative}
 .group>h2{margin-left:calc(var(--axis) + var(--gap));margin-right:16px}
 .group>h2 button{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding-top:20px;font-size:20px;font-weight:600;letter-spacing:-.015em}
-.group>h2 span{color:var(--ink-3);font-weight:400;white-space:nowrap}
+.group>h2 span:last-of-type{color:var(--ink-3);font-weight:400;white-space:nowrap}
+@media (max-width:719px){
+  .group>h2 span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 .group>h2 .ic{margin-left:auto;transition:transform .15s;color:var(--ink-3)}
 .group>h2 [aria-expanded=false] .ic{transform:rotate(-90deg)}
 .keep{position:relative;display:grid;grid-template-columns:var(--axis) minmax(0,1fr) auto var(--starw);min-height:84px}
@@ -524,6 +527,8 @@ dialog>.find{margin-top:6px}
   .cap .cols{margin-right:var(--starw)}
   .site{padding-right:44px}
   .side{display:block;position:sticky;top:0;max-height:100vh;overflow:auto;padding:28px 5px 0 20px;margin:0 -5px 0 -20px;scroll-padding-bottom:48px;scrollbar-width:thin}
+  /* Keep the bottom fade in view on Saved, including before the 80px masthead scrolls away. */
+  #saved-categories{max-height:calc(100dvh - 80px)}
   .side::after{margin:0 -5px 0 -20px}
   .side li>a,.side li>button{min-height:32px;border:0}
   .side .deep li>a{min-height:30px;padding-left:16px;font-size:15px}

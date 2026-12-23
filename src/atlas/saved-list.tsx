@@ -66,6 +66,7 @@ export function SavedList() {
   const list = useSheet(), categories = useSheet(), options = useSheet(), question = useSheet();
   const [selected, select] = useState(""), [deleting, confirm] = useState<OpenComparison>();
   const currentOptions = useRef(0);
+  const heading = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null), file = useRef<HTMLInputElement>(null);
   const [finding, find] = useState(false), [query, search] = useState(""), [category, filter] = useState("");
   const [data, set] = useState<Awaited<ReturnType<typeof load>>>();
@@ -87,13 +88,6 @@ export function SavedList() {
     return () => { here = false; };
   }, [attempt]);
 
-  // Restore only after the rows have given the document its full height.
-  useLayoutEffect(() => {
-    if (!data || !position) return;
-    if (position.href === location.href) scrollTo(0, position.y);
-    position = undefined;
-  }, [data]);
-
   const library = data?.library;
   const all = useMemo(() => data?.library.order.groups().groups ?? [], [data]);
   const rows = all.flatMap(group => group.tasks);
@@ -108,6 +102,24 @@ export function SavedList() {
   const task = row?.task;
   const hasList = !!rows.length;
   const failed = data && (data.down || data.unread || data.old || data.damaged.length > 0);
+
+  // Back restores the exact place. On a short phone, a category link can start at the
+  // page title so that even a long first comparison clears the bar.
+  useLayoutEffect(() => {
+    if (!hasList) return;
+    const previous = position;
+    position = undefined;
+    if (previous?.href === location.href) {
+      scrollTo(0, previous.y);
+      return;
+    }
+    if (!category || scrollY || !heading.current) return;
+    const first = heading.current.parentElement?.querySelector(".keep");
+    const bar = document.querySelector(".dock");
+    if (first && bar?.getClientRects().length && first.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) {
+      heading.current.scrollIntoView({ block: "start" });
+    }
+  }, [hasList, category]);
 
   function address(q: string, id: string) {
     const url = new URL(location.href);
@@ -227,7 +239,7 @@ export function SavedList() {
   return <Page dock={dock}>
     <div className="stage" style={{ overflowWrap: "anywhere" }}>
       <section aria-labelledby="h">
-        <div className="head in">
+        <div ref={heading} className="head in">
           <h1 id="h" tabIndex={-1}>Saved comparisons</h1>
           <p className="say">They normally move to the newest ranks after each data update. Ones kept only in this browser don’t. A match is out of 100. Anyone who opens this site can see this list.</p>
           {hasList && <div className={finding || query ? "tools finding" : "tools"} role="search">
@@ -258,7 +270,7 @@ export function SavedList() {
             <div>{shown.map(g => <section className="group" key={g.id ?? none}>
               <h2><button type="button" aria-disabled={orderOff(g.remote)} aria-expanded={!g.collapsed}
                 onClick={() => !orderOff(g.remote) && run(async () => { await library.order.change(g.id, { type: "collapse" }, query); })}>
-                {g.name} <span>{g.tasks.length}</span><Icon name="down" />
+                <span title={g.name}>{g.name}</span> <span>{g.tasks.length}</span><Icon name="down" />
               </button></h2>
               {!g.collapsed && <ul>{g.tasks.map(item => <Comparison key={item.task.id} item={item} options={() => {
                 currentOptions.current++; select(item.task.id); options.open();
@@ -270,7 +282,7 @@ export function SavedList() {
           </>}
         <div style={{ height: 56 }} />
       </section>
-      {hasList && <Side title="Categories">{links}</Side>}
+      {hasList && <Side id="saved-categories" title="Categories">{links}</Side>}
     </div>
     <Sheet sheet={list} title="Categories"><div className="list" style={{ overflowWrap: "anywhere" }}>{links}</div></Sheet>
     {library && <CategoriesSheet sheet={categories} library={library} busy={!!busy} run={run} />}

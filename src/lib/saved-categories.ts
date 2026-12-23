@@ -3,7 +3,7 @@ import { ComparisonConflictError, createComparisonApi, NoAnswerError, type Compa
 import type { OpenComparison } from "./comparison-flows";
 import { createSavedOrder, type OrderOptions, type SavedItem } from "./saved-order";
 import { mergeSaved } from "./saved-sharing";
-import { normalizeCategoryName } from "./suitability-categories";
+import { compareCategoryNames, normalizeCategoryName } from "./suitability-categories";
 import type { SavedComparison, SavedTaskSummary, SuitabilityCategory } from "./suitability-storage";
 
 type Api = Pick<ComparisonApi, "categories" | "createCategory" | "renameCategory" | "deleteCategory" | "assignCategory" | "list" | "readLayout" | "changeLayout">;
@@ -14,7 +14,7 @@ export function createSavedLibrary(shared: SavedTaskSummary[], copies: SavedComp
   api = createComparisonApi(), storage, replace = replaceBrowserCopy,
 }: Options = {}) {
   let categories: SuitabilityCategory[] | null = null, busy = false, error = "";
-  const byName = (a: SuitabilityCategory, b: SuitabilityCategory) => a.name.localeCompare(b.name, "en");
+  const byName = (a: SuitabilityCategory, b: SuitabilityCategory) => compareCategoryNames(a.name, b.name) || a.id.localeCompare(b.id);
   function items() {
     const rows = mergeSaved(shared, copies);
     if (!categories) return rows;

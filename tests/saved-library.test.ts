@@ -294,3 +294,17 @@ test("storage failure during rollback still restores the screen and reloads the 
   assert.match(order.error, /restore/);
   assert.equal(reads(), 2);
 });
+
+test("Saved groups and the category picker put Shelf 2 before Shelf 10 even after a rename", async () => {
+  const shelves = ["10", "2"].map(id => ({ ...cat, id, name: "Shelf " + id }));
+  const { api, library, order } = setup(shelves.map(({ id, name }) =>
+    ({ ...copy(id), category_id: id, category_name: name })), []);
+  api.categories = async () => shelves;
+  const names = () => order.groups().groups.map(group => group.name);
+  assert.deepEqual(names(), ["Shelf 2", "Shelf 10"]);
+  await library.loadCategories();
+  assert.deepEqual(library.categories?.map(c => c.name), names());
+  await library.saveCategory("Shelf 11", "2");
+  assert.deepEqual(names(), ["Shelf 10", "Shelf 11"]);
+  assert.deepEqual(library.categories?.map(c => c.name), names());
+});

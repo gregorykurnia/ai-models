@@ -1248,6 +1248,14 @@ CHECKS.list = {
       const { width } = viewport;
       const group = page.locator(".group", { hasText: "Business Related" }).first();
       await page.evaluate(() => scrollTo(0, 0));
+      if (width === 1440) {
+        const side = page.locator("#saved-categories.more");
+        await side.waitFor();
+        await visible(page, side);
+        assert.match(await side.evaluate(el => getComputedStyle(el, "::after").backgroundImage), /linear-gradient/);
+        const numbered = await side.locator("li button").evaluateAll(items => items.map(el => el.firstChild.textContent).filter(name => name.startsWith("More ")));
+        assert.deepEqual(numbered, Array.from({ length: 22 }, (_, i) => "More " + i));
+      }
       await shot(page, "all-" + width);
       for (const [where, i, off] of [["first", 0, "up"], ["last", -1, "down"]]) {
         const row = group.locator(".keep").nth(i);
@@ -1266,6 +1274,8 @@ CHECKS.list = {
         const side = page.locator(".side");
         assert.ok((await box(side)).bottom <= (await box(page.locator(".foot"))).top + 1);
         await side.evaluate(el => el.scrollTop = el.scrollHeight);
+        await page.locator("#saved-categories.more").waitFor({ state: "detached" });
+        await visible(page, button(side, "Edit categories"));
       }
       await button(page, "Edit categories").click();
       const dialog = sheet(page);
@@ -1289,17 +1299,22 @@ CHECKS.list = {
       const y = await page.evaluate(() => scrollY);
       if (id === "sample-40") assert.deepEqual(requests, []);
       await item.locator("a").click();
+      await page.waitForURL(saved + "/" + id);
       const pick = page.locator(".row", { hasText: "Your pick" });
-      await pick.getByText("Ranked in 2 of 5").waitFor();
+      await pick.getByText("Ranked in 2 of 5").waitFor().catch(async cause => {
+        throw Error(`${id} at ${page.url()}: ${(await page.locator("main").innerText()).slice(0, 300)}`, { cause });
+      });
       assert.equal(await pick.locator(".s").innerText(), match);
       if (id === "sample-40") {
         await pick.locator("b button").click();
         await sheet(page).getByText("See all its ranks").click();
         await page.waitForURL("**/models/*");
         await page.goBack();
+        await page.waitForURL(saved + "/" + id);
         await pick.waitFor();
       }
       await page.goBack();
+      await page.waitForURL(saved);
       await item.waitFor();
       await page.waitForFunction(scroll => Math.abs(scrollY - scroll) < 3, y).catch(async cause => {
         throw Error(`${id}: Back went to ${await page.evaluate(() => scrollY)} instead of ${y}`, { cause });
@@ -1354,14 +1369,19 @@ CHECKS.list = {
       if (width === 320) {
         await page.reload();
         await row.waitFor();
+        await page.evaluate(() => document.fonts.ready);
         await shot(page, "long-reloaded-320");
         const dock = await box(page.locator(".dock"));
-        assert.ok(await page.locator(".group h2 span").evaluate(el => {
+        assert.ok(await page.locator(".group h2 span:last-of-type").evaluate(el => {
           const digits = document.createRange();
           digits.selectNodeContents(el);
           return digits.getClientRects().length === 1;
         }), "the count occupies one line");
         assert.ok((await box(page.locator(".group h2"))).bottom <= dock.top, "the category heading fits above the bar");
+        const label = page.locator(".group h2 span:first-child"), count = page.locator(".group h2 span:last-of-type");
+        assert.equal(await label.textContent(), name);
+        assert.ok(Math.abs((await box(label)).top - (await box(count)).top) < 2, "the count stays on the category line");
+        assert.ok((await box(row)).bottom <= dock.top, "the first comparison clears the bar");
         await row.locator("b").evaluate(el => el.scrollIntoView({ block: "start" }));
         assert.ok((await box(row.locator("b"))).bottom <= dock.top);
         await shot(page, "long-title-320");

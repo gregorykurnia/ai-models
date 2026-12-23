@@ -1,5 +1,8 @@
 import { UNCATEGORIZED_LAYOUT_ID } from "./suitability-layout";
 
+/** Saved uses the same order for the category picker, its editor and the groups, including numbered names. */
+export const compareCategoryNames = new Intl.Collator("en", { numeric: true }).compare;
+
 export function normalizeCategoryName(value: string): string {
   return value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase("en");
 }
@@ -44,7 +47,7 @@ export function groupSavedTaskIds<T extends { task: { id: string; updated_at: st
     ordered.push(...group.filter(item => !seen.has(item.task.id)).sort(compareByUpdate));
     group.splice(0, group.length, ...ordered);
   }
-  const ids = [...grouped.keys()].sort((a, b) => a === UNCATEGORIZED_LAYOUT_ID ? 1 : b === UNCATEGORIZED_LAYOUT_ID ? -1 : (names.get(a) ?? "").localeCompare(names.get(b) ?? "", "en") || a.localeCompare(b));
+  const ids = [...grouped.keys()].sort((a, b) => a === UNCATEGORIZED_LAYOUT_ID ? 1 : b === UNCATEGORIZED_LAYOUT_ID ? -1 : compareCategoryNames(names.get(a) ?? "", names.get(b) ?? "") || a.localeCompare(b));
   const groups = ids.map(id => {
     const matches = (grouped.get(id) ?? []).filter(item => {
       const matchesCategory = !categoryFilter.size || categoryFilter.has(id);
