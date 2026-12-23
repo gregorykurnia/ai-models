@@ -22,7 +22,8 @@ score is behind. The same line carries every other page: a gutter on its left, t
   It stays until the side list appears at 1120, where the same controls sit above the list.
 - **Side list (1120 and up) and bottom sheet (below) are the same content:** evaluations, styles, steps, weights,
   categories, page sections. The red dot marks where you are.
-- **Sheets:** from the bottom on a phone, in the middle on a laptop. Never one on top of another.
+- **Sheets:** from the bottom on a phone, in the middle from 720 px, clear of the bar where there is one. There, a row
+  cut by the bottom edge fades out over a small arrow until the end is reached. Never one on top of another.
 - **Missing value:** a quiet dash, never a zero. A cost of zero reads "Free". Missing values sort last both ways.
 - **Words:** plain, short, a little warm. One sentence under the title says what the numbers mean, with the real names
   and figures in it.

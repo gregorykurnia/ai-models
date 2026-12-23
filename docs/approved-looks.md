@@ -15,3 +15,7 @@
 - While a page loads, the grey rows and the red dot slowly fade in and out, so a picture can catch the dot half faded with the red line showing through it.
 - Until row 3.5 is done, pages that aren't rebuilt yet show unstyled content inside the new header, footer and bar.
 - On a page with no main choice of its own (not found, waiting, didn't load, and pages not rebuilt yet), the dark button in the bar reads "Go to Menu" beside the usual "Menu". Both open the same menu.
+- In a ranking, two models can show the same score and still have different ranks (59.1 at 6 and at 7). The rank is the source's, from the score with all its decimals. Only an exact tie shares a number.
+- In a strip of pictures taken while a page opens, one can be blank white: the browser's own moment between two pages, before the new one has arrived. Such strips are scaled down, so their text is small.
+- A picture named "tools" or "crops" is cut out of a bigger one, so its edges can cut through text.
+- In a sheet in the middle of the window, the last visible row fades out over a small grey arrow: there is more to scroll to. The arrow is gone at the end.

@@ -8,6 +8,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import sharp from "sharp";
 import { openBrowser } from "./browser.mjs";
 import localHost from "./local-host.cjs";
 
@@ -488,6 +489,25 @@ const CHECKS = {
       const canonical = async address => new URL(await (await open(address, PHONE)).locator("link[rel=canonical]").getAttribute("href")).pathname;
       assert.equal(await canonical("/leaderboards/intelligence-index"), "/");
       assert.equal(await canonical("/leaderboards/critpt"), "/leaderboards/critpt");
+    },
+    "a sheet in the middle of the window stays clear of the bar, cuts no words at its edge, and scrolls to its last item": async open => {
+      for (const window of [{ width: 720, height: 900 }, { width: 844, height: 390 }, { width: 1024, height: 768 }, { width: 1119, height: 900 }]) {
+        const page = await open("/", window);
+        for (const opener of [page.locator(".dock .pick"), page.locator(".dock button", { hasText: "Filter" }), page.locator(".dock button", { hasText: "Menu" })]) {
+          await opener.click();
+          const sheet = await box(page.locator("dialog[open]")), bar = await box(page.locator(".dock")), at = JSON.stringify({ window, sheet, bar });
+          assert.ok(sheet.top >= 8 && sheet.bottom <= bar.top - 8, at);
+          const edge = await page.screenshot({ clip: { x: sheet.left + 20, y: Math.floor(sheet.bottom) - 7, width: sheet.width - 40, height: 6 } });
+          assert.ok((await sharp(edge).stats()).channels.every(({ min, max }) => max - min <= 2), `words at the sheet's edge: ${at}`);
+          const more = left => page.waitForFunction(left => { const el = document.querySelector("dialog[open]"); return el?.classList.contains("more") === (left ?? el.scrollHeight - el.clientHeight > 4); }, left);
+          await more(null); // the arrow is there exactly when there is more
+          await page.locator("dialog[open]").evaluate(el => { el.scrollTop = el.scrollHeight; });
+          await more(false);
+          const last = page.locator("dialog[open] :is(a, label)").last();
+          assert.ok((await box(last)).bottom <= sheet.bottom - 20, at);
+          await page.keyboard.press("Escape");
+        }
+      }
     },
     "at the end of a ranking the bar covers nothing, and the open side list and page don't overlap": async open => {
       for (const window of [PHONE, { width: 1024, height: 768 }, { width: 844, height: 390 }]) {
