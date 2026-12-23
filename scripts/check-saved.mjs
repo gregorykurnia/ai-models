@@ -941,6 +941,8 @@ CHECKS.reload = {
     // The last line of the page stays clear of the bar at the bottom.
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await apart(page, [page.locator("footer p"), page.locator(".dock")]);
+    // "Ranked in 0 of 2" is about the model, so it never stands behind the company's name.
+    assert.ok(await page.locator(".rows .far").evaluateAll(all => all.length > 0 && all.every(far => far.getBoundingClientRect().top >= far.parentElement.querySelector(".co").getBoundingClientRect().bottom - 1)));
     await shot(page, "reload-end-390");
     await page.getByRole("link", { name: "Open theirs" }).click();
     await page.getByRole("heading", { name: "Client brief summaries for the board", exact: true }).waitFor();
@@ -972,7 +974,7 @@ CHECKS.reload = {
     assert.equal(titles.filter(title => title.startsWith("Client brief summaries")).length, 2);
   },
   "opened while the server is down: sharing it later keeps theirs, and its edit page moves with the copy": async page => {
-    const long = "Quarterly-reporting summaries for clients, regulators and the investment ba";
+    const long = "Quarterly-reporting summaries for clients, regulators and the investment bankers";
     const id = await editKeptHere(page, "Offline", long);
     await changeElsewhere(page, id, "Theirs");
     await page.route(API, down);
@@ -985,6 +987,7 @@ CHECKS.reload = {
     assert.notEqual(comparisonId(page), id);
     await page.setViewportSize({ width: 320, height: 640 });
     await noSideways(page);
+    assert.equal(await page.locator("h1").innerText(), "Quarterly-reporting summaries for clients, regulators and the… (browser copy)");
     await shot(page, "long-name-320");
     await page.setViewportSize(phone);
     assert.equal((await stored(page, id)).task.title, "Theirs");

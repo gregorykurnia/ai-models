@@ -70,8 +70,14 @@ test("names are cut to 80 characters, also with the copy's ending, and never ins
   const long = build(draft(`${"a".repeat(79)}🎉 more`));
   assert.equal(long.task.title, "a".repeat(79));
   const copy = asOwnCopy({ ...long, category_revision: 4, shared_deleted_at: "x" });
-  assert.equal(copy.task.title, `${"a".repeat(65)} (browser copy)`);
+  assert.equal(copy.task.title, `${"a".repeat(64)}… (browser copy)`);
   assert.equal(copy.task.title.length, 80);
+  const named = (title: string) => asOwnCopy({ ...long, task: { ...long.task, title } }).task.title;
+  assert.equal(named("Quarterly-reporting summaries for clients, regulators and the investment bankers"), "Quarterly-reporting summaries for clients, regulators and the… (browser copy)");
+  assert.equal(named(`${"a".repeat(58)} five, and more`), `${"a".repeat(58)} five… (browser copy)`);
+  assert.equal(named(`${"a".repeat(63)}🎉 more`), `${"a".repeat(63)}… (browser copy)`);
+  assert.equal(named("b".repeat(65)), `${"b".repeat(65)} (browser copy)`);
+  assert.equal(asOwnCopy({ ...long, task: { ...long.task, title: named(`${"word ".repeat(15)}end`) } }).task.title, named(`${"word ".repeat(15)}end`));
   assert.notEqual(copy.task.id, long.task.id);
   assert.deepEqual([copy.category_revision, "shared_deleted_at" in copy], [0, false]);
   assert.equal(asOwnCopy(copy).task.title, copy.task.title);

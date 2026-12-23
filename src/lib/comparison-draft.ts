@@ -110,12 +110,18 @@ export const draftContent = ({ title, request, category, weights, models, pick }
 
 /** Cuts without leaving half of an emoji behind. */
 const cut = (text: string, length: number) => text.slice(0, length).replace(/[\uD800-\uDBFF]$/, "").trimEnd();
+/** Cut after a whole word, with "…". One very long word is cut inside. */
+const shorten = (text: string, length: number) => {
+  if (text.length <= length) return text;
+  const start = cut(text, length - 1), words = /\s/.test(text[start.length]) ? start : start.replace(/\s+\S*$/, "");
+  return `${(words.length >= length / 2 ? words : start).replace(/[\s,;:–—-]+$/, "")}…`;
+};
 
 /** An edit that may not replace the stored version becomes a comparison of its own. */
 export function asOwnCopy(comparison: SavedComparison, id = newComparisonId()): SavedComparison {
   const { shared_deleted_at: _marker, ...rest } = comparison;
   const name = rest.task.title.endsWith(COPY_SUFFIX) ? rest.task.title.slice(0, -COPY_SUFFIX.length) : rest.task.title;
-  return { ...rest, category_revision: 0, task: { ...rest.task, id, title: cut(name, NAME_LIMIT - COPY_SUFFIX.length) + COPY_SUFFIX } };
+  return { ...rest, category_revision: 0, task: { ...rest.task, id, title: shorten(name, NAME_LIMIT - COPY_SUFFIX.length) + COPY_SUFFIX } };
 }
 
 /** The list's line for a comparison that is only in this browser. */

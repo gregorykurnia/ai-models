@@ -102,7 +102,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .who b{flex:1 0 100%;font-weight:500;font-size:17px;letter-spacing:-.012em;text-wrap:balance}
 .who b button{font-weight:inherit;letter-spacing:inherit}
 .nm{display:contents}
-@media (max-width:719px){.rows .who{column-gap:5px}.rows .set::after{content:","}.rows .who .tag{order:3;flex:1 0 100%}}
+@media (max-width:719px){.rows .who{column-gap:5px}.rows .set::after{content:","}.rows .who .tag{order:3;flex:1 0 100%}.rows .far{flex:1 0 100%}}
 .who .set{color:var(--ink-2);font-size:15px}
 .who .co,.who .far{color:var(--ink-3);font-size:15px}
 .who .tag{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
