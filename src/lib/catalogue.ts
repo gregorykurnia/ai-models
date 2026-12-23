@@ -9,6 +9,9 @@ export type CatalogueModel = {
   bracket: string; plain: string; slug: string;
 };
 
+/** A source row can arrive with a blank model name. It has no page, so no ranking lists or counts it. */
+export const hasName = ({ model }: { model: string }) => !!model.trim();
+
 function duplicates(values: string[]) {
   const seen = new Set<string>();
   const repeated = new Set<string>();
@@ -22,7 +25,7 @@ function duplicates(values: string[]) {
 export function buildCatalogue(ranked: readonly Ranked[], personality: readonly Personality[]) {
   const byKey = new Map<string, CatalogueModel>();
   function add(full: string, company: string) {
-    if (!full.trim()) return;
+    if (!hasName({ model: full })) return;
     const key = masterIdentityKey(company, full);
     if (byKey.has(key)) return;
     const { name, setting, bracket } = modelName(full);

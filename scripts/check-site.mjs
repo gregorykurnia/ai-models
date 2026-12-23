@@ -202,7 +202,6 @@ const CHECKS = {
       assert.ok(evaluations.length);
       const { rows } = aggregateMaster(evaluations, entries, getIntelligenceIndexTaskCostMap());
       const { byKey } = buildCatalogue(rows, []);
-      const index = new Map(rows.map(row => [row.identity_key, row.intelligence_index_cost?.cost_usd ?? null]));
       const page = await open("/", PHONE, 200, { javaScriptEnabled: false });
       for (const { id, slug, score_kind, row_count } of evaluations) {
         const address = slug === "intelligence-index" ? "/" : "/leaderboards/" + slug;
@@ -213,9 +212,9 @@ const CHECKS = {
         }).sort((a, b) => a.source_rank - b.source_rank || a.label.localeCompare(b.label));
         assert.equal(source.length, row_count, address);
         const { score } = scoreFormat(score_kind, source.map(row => row.score_value));
-        const { costs, decimals } = evaluationCosts(id, entries, source.map(row => row.key), index);
-        const expected = source.slice(0, 25).map((row, i) => [
-          String(row.source_rank), row.name, row.setting, score(row.score_value), formatCost(costs[i], decimals)
+        const { costs, decimals } = evaluationCosts(id, rows);
+        const expected = source.slice(0, 25).map(row => [
+          String(row.source_rank), row.name, row.setting, score(row.score_value), formatCost(costs.get(row.key), decimals)
         ]);
         assert.equal(expected.length, 25, address);
         assert.equal((await page.goto(new URL(address, page.url()).href)).status(), 200, address);

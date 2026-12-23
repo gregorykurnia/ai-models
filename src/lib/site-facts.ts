@@ -1,14 +1,15 @@
 import { cache } from "react";
+import { hasName } from "./catalogue";
 import { getMasterDataset } from "./data";
 
 export type SiteFacts = { models: number; companies: number; evaluations: number; captured: string };
 
-type Source = { evaluations: readonly { captured_at: string }[]; rows: readonly { provider: string }[] };
+type Source = { evaluations: readonly { captured_at: string }[]; rows: readonly { model: string; provider: string }[] };
 
 /** Counts for the footer and the page description. Null when the data can't be read: that must not take the frame down too. */
 export async function readFacts(load: () => Promise<Source>): Promise<SiteFacts | null> {
   try {
-    const { evaluations, rows } = await load();
+    const { evaluations, rows: all } = await load(), rows = all.filter(hasName);
     if (!evaluations.length || !rows.length) return null;
     return {
       models: rows.length,
