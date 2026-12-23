@@ -25,3 +25,5 @@
 - In the dark button of the bottom bar a name longer than the button ends with "…" ("Emotionally Intelli…"). The page's title has it whole.
 - On a Personality page that starts with the least, the number at an open dot says how much more than the first a model has: "+59" on a phone, "59 more" on wider windows.
 - On Slop and Sycophantic the list starts with the lowest Elo, because less is better there.
+- On a trait's page two models can share a rank and an Elo and still have different percentiles (504 at 9 and at 10). The Elo shown is rounded, and the line under the list says so.
+- When a search or filter finds no model, the line over the list has only the count and "Clear", with no column names.

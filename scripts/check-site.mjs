@@ -562,6 +562,7 @@ const CHECKS = {
       assert.equal(new URL(page.url()).search, "");
       await page.locator(".tools button", { hasText: "Starred" }).click();
       assert.match(await page.locator(".none-found p").textContent(), /^Nothing starred yet\./);
+      assert.equal(await page.locator(".cap .cols").count(), 0, "column names over no rows");
     },
     "everything chosen is in the address and survives a reload": async open => {
       const page = await open("/leaderboards/aa-omniscience-index", LAPTOP);
@@ -1028,6 +1029,7 @@ const CHECKS = {
       await shot(page, "2.2", "personality-no-star");
       assert.equal(await page.locator(".rows > li").count(), 0);
       assert.match(await page.locator(".none-found p").textContent(), /^Nothing starred yet\./);
+      assert.equal(await page.locator(".cap .cols").count(), 0, "column names over no rows");
       await page.locator(".none-found button").click();
       assert.equal(await page.locator(".rows .row").count(), 25);
     },
@@ -1039,6 +1041,7 @@ const CHECKS = {
         const cut = await page.evaluate(() => [...document.querySelectorAll("h1 .narrow, .say, .cap, .rows .row, .source")].filter(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth || el.getBoundingClientRect().left < 0).map(el => `${el.className} ${el.textContent.slice(0, 60)}`));
         assert.deepEqual(cut, [], key);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, key);
+        if (await page.locator(".cap .c1").count()) assert.match(await page.locator(".source").textContent(), /models that tie can still have different percentiles/, key);
       }
       for (const window of [PHONE, { width: 1024, height: 768 }, { width: 844, height: 390 }]) {
         const page = await open("/personality/emotionallyIntelligent", window);

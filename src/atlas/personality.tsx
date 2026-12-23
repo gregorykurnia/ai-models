@@ -60,7 +60,7 @@ function View({ data, controls, built }: { data: VoiceData; controls: FilterCont
     link={trait ? <Link className="link soft" href={`/table/${data.key}`} prefetch={false}>Open as a full table</Link>
       : <Link className="link soft" href="/table/personality" prefetch={false}>All {title} in one table</Link>}
     source={<>
-      {trait ? "Elo comes from judging two answers at a time." : "A percentile says how a model compares with the others tested: 90 means it shows more of this than about 90% of them."}
+      {trait ? "Elo comes from judging two answers at a time. It’s rounded here, so models that tie can still have different percentiles." : "A percentile says how a model compares with the others tested: 90 means it shows more of this than about 90% of them."}
       {style && <> {data.label} is part of <Link href={personalityHref(style.key)} prefetch={false}>{style.label}</Link>.</>}
       {" "}Captured {day(data.captured)} from <a href={data.source} target="_blank" rel="noreferrer">Artificial Analysis</a>.
     </>}>
