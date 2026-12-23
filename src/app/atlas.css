@@ -366,9 +366,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 /* sheets: from the bottom on a phone, in the middle on a laptop */
 dialog{border:0;color:inherit;background:var(--up);width:100%;max-width:none;max-height:86dvh;margin:auto 0 0;padding:0 20px 24px;border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:var(--veil)}
-dialog>.end{display:block}
+dialog>.end,.side>.end{display:block}
 .bar{position:sticky;top:0;z-index:2;background:var(--up);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
 .bar button{min-height:44px;font-weight:600;padding-left:16px;flex:none}
+/* scrolled: a row on its way under the title fades out, so no half of it is left standing there, and an arrow says there is more */
+dialog.down{scroll-padding-top:100px}
+dialog.down>.bar::after{content:"";position:absolute;top:100%;left:0;right:0;height:48px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237d7d88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.2 5-5 5 5'/%3E%3C/svg%3E") center top 3px/20px no-repeat,linear-gradient(to top,transparent,var(--up) 50%)}
 .pickrow{display:flex;gap:10px;margin:4px 0 22px;flex-wrap:wrap}
 .pickrow button{min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:8px;font-weight:500}
 .pickrow button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:var(--on-solid)}
@@ -432,10 +435,12 @@ dialog>.find{margin-top:6px}
   .places .writes .v,.places .writes{display:block}
   .facts dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
   .foot ul{grid-template-columns:1fr 1fr}
-  /* a row cut by the sheet's edge would run into the words behind it: it fades out, and an arrow says there is more */
+  /* a row cut by the end of a sheet, or of a side list longer than the window, fades out, and an arrow says there is more */
   dialog{max-width:580px;margin:auto;border-radius:14px;padding:0 28px;scroll-padding:64px 0 48px}
-  dialog::after{content:"";display:block;position:sticky;bottom:0;z-index:1;height:28px;margin:0 -28px;pointer-events:none}
-  dialog.more::after{height:48px;margin-top:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237d7d88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.8 5 5 5-5'/%3E%3C/svg%3E") center bottom 3px/20px no-repeat,linear-gradient(to bottom,transparent,var(--up) 50%)}
+  dialog{--fade:var(--up)}
+  .side{--fade:var(--bg)}
+  :is(dialog,.side)::after{content:"";display:block;position:sticky;bottom:0;z-index:1;height:28px;margin:0 -28px;pointer-events:none}
+  :is(dialog,.side).more::after{height:48px;margin-top:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237d7d88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.8 5 5 5-5'/%3E%3C/svg%3E") center bottom 3px/20px no-repeat,linear-gradient(to bottom,transparent,var(--fade) 50%)}
   .cos.duo{grid-template-columns:1fr 1fr;column-gap:32px}
   .group>h2{margin-right:40px}
   .dock{justify-content:center}.dock .pick{flex:0 1 440px}
@@ -504,7 +509,8 @@ dialog>.find{margin-top:6px}
   .stage .keep,.stage .flow,.stage .step header>div{padding-right:0}
   .cap .cols{margin-right:var(--starw)}
   .site{padding-right:44px}
-  .side{display:block;position:sticky;top:0;max-height:100vh;overflow:auto;padding:28px 5px 24px 20px;margin:0 -5px 0 -20px;scrollbar-width:thin}
+  .side{display:block;position:sticky;top:0;max-height:100vh;overflow:auto;padding:28px 5px 0 20px;margin:0 -5px 0 -20px;scroll-padding-bottom:48px;scrollbar-width:thin}
+  .side::after{margin:0 -5px 0 -20px}
   .side li>a,.side li>button{min-height:32px;border:0}
   .side .deep li>a{min-height:30px;padding-left:16px;font-size:15px}
   .side h3{margin:14px 0 4px}

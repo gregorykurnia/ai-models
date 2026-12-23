@@ -34,3 +34,5 @@
 - In a workflow's step two models can show the same Fit, one with the big red dot and one with a small dot just off the line. Fit is compared with all its decimals, and the pick is the first.
 - In a workflow's step only the pick has the word "Fit" beside its number, and no row has a rank on its left.
 - Under a step, "Fit as well or better, but…" names models with a higher number than the pick's. They can't be picked, and the line says why.
+- A list beside the page that is longer than the window fades out over a small grey arrow at its end: it scrolls, and follows the page. A picture of the whole page shows it once, at the top, as long as one window ("14 steps" ends at step 7), with nothing beside the rest of the page.
+- A sheet that has been scrolled fades out over a small grey arrow under its title, so the first row can be half gone or a faint trace. The arrow is gone at the top.

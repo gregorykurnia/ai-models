@@ -100,7 +100,8 @@ const CHECKS = {
         const there = async when => {
           await page.waitForFunction(() => Math.abs(document.getElementById("step-3a")?.getBoundingClientRect().top ?? 99) <= 2, undefined, { timeout: 3000 }).catch(() => assert.fail(`${when} ${at}: step 3a isn't at the top`));
           assert.ok(await page.locator("#title-3a").evaluate(el => { const { left, top, height } = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(left + 2, top + height / 2)); }), `${when} ${at}: its title is covered`);
-          assert.equal(await page.locator('[aria-current="true"]').first().getAttribute("href"), "#step-3a", `${when} ${at}`);
+          // The mark comes with the scripts, which on a busy machine start after the browser has scrolled.
+          await page.waitForFunction(() => document.querySelector('[aria-current="true"]')?.getAttribute("href") === "#step-3a", undefined, { timeout: 3000 }).catch(() => assert.fail(`${when} ${at}: step 3a isn't marked`));
         };
         await there("opened");
         if (window !== PHONE) await shot(page, "2.4", "workflow-step-3a");
@@ -150,6 +151,40 @@ const CHECKS = {
         await page.waitForFunction(() => document.activeElement?.className === "pick");
         await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
         assert.ok((await box(page.locator(".foot p"))).bottom <= (await box(page.locator(".dock"))).top);
+      }
+    },
+    "a list scrolled inside its sheet or beside the page cuts no words at its edges, and an arrow says there is more": async open => {
+      /** The 6 px along an edge, `inset` px in from the sides, are one plain colour. */
+      const plain = async (page, { left, width }, top, inset, at) => {
+        const edge = await page.screenshot({ clip: { x: left + inset, y: Math.round(top), width: width - 2 * inset, height: 6 } });
+        assert.ok((await sharp(edge).stats()).channels.every(({ min, max }) => max - min <= 2), `words at the edge: ${at}`);
+      };
+      const has = (page, selector, name, wanted) => page.waitForFunction(([selector, name, wanted]) => document.querySelector(selector)?.classList.contains(name) === wanted, [selector, name, wanted], { timeout: 5000 });
+      for (const window of [{ width: 1024, height: 768 }, PHONE, { width: 844, height: 390 }]) {
+        const page = await open("/workflows/sales-proposal", window), sheet = page.locator("dialog[open]");
+        await page.locator(".dock .pick").click();
+        await has(page, "dialog[open]", "down", false);
+        for (const by of [40, 58, 66, 74, 82]) {
+          await sheet.evaluate((el, by) => { el.scrollTop = by; }, by);
+          await has(page, "dialog[open]", "down", true);
+          const bar = await box(sheet.locator(".bar"));
+          await plain(page, bar, bar.bottom + 1, 0, `under the sheet's title, ${JSON.stringify({ window, by })}`);
+        }
+        await page.keyboard.press("Escape");
+        await page.locator(".dock .pick").click();
+        await has(page, "dialog[open]", "down", false);
+      }
+      for (const [address, window] of [["/workflows/sales-proposal", { width: 1440, height: 900 }], ["/workflows/sales-proposal", { width: 1180, height: 820 }], ["/", { width: 1180, height: 600 }]]) {
+        const page = await open(address, window), side = page.locator(".side");
+        await has(page, ".side", "more", true);
+        await page.evaluate(() => scrollTo(0, 200));
+        for (const by of [0, 9, 18, 27]) {
+          await side.evaluate((el, by) => { el.scrollTop = by; }, by);
+          await plain(page, await box(side), window.height - 7, 24, `at the end of the side list, ${JSON.stringify({ address, by })}`);
+        }
+        await side.evaluate(el => { el.scrollTop = el.scrollHeight; });
+        await has(page, ".side", "more", false);
+        assert.ok((await box(side.locator("a").last())).bottom <= window.height - 20);
       }
     },
     "why a model fits, on to its page, and back to the same step": async open => {

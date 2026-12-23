@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useMore } from "./more";
 
 export type SideLink = { href: string; name: string; extra?: string | number; current?: boolean };
 
@@ -15,5 +16,7 @@ export function LinkList({ title, links }: { title?: string; links: readonly Sid
 }
 
 export function Side({ title, unit, id, children }: { title: string; unit?: string; id?: string; children: ReactNode }) {
-  return <nav className="side" id={id} aria-label={title}><div className="list"><h2 className="sub">{title} {unit && <small>{unit}</small>}</h2>{children}</div></nav>;
+  const box = useRef<HTMLElement>(null), end = useRef<HTMLSpanElement>(null);
+  useMore(box, end);
+  return <nav className="side" id={id} aria-label={title} ref={box}><div className="list"><h2 className="sub">{title} {unit && <small>{unit}</small>}</h2>{children}</div><span className="end" ref={end} aria-hidden="true" /></nav>;
 }

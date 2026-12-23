@@ -36,7 +36,7 @@ export function useScrollSpy(ids: readonly string[]) {
     const mark = document.querySelector(".side [aria-current]"), side = mark?.closest(".side");
     if (!mark || !side || side.scrollHeight <= side.clientHeight) return;
     const one = mark.getBoundingClientRect(), whole = side.getBoundingClientRect();
-    if (one.bottom > whole.bottom - 40 || one.top < whole.top + 40) side.scrollTop += one.top - whole.top - whole.height / 2;
+    if (one.bottom > whole.bottom - 56 || one.top < whole.top + 40) side.scrollTop += one.top - whole.top - whole.height / 2;
   }, [now]);
 
   return (id: string) => ({

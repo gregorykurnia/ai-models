@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
+import { useId, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
+import { useMore } from "./more";
 
 type From = { currentTarget: EventTarget | null };
 export type SheetState = { ref: RefObject<HTMLDialogElement | null>; isOpen: boolean; open: (event?: From) => void; close: () => void; sync: () => void };
@@ -24,6 +25,7 @@ export function useSheet(): SheetState {
       flushSync(() => setOpen(true)); // the content has to be there when the browser looks for something to focus
       dialog.showModal();
       dialog.scrollTop = 0;
+      dialog.classList.remove("down");
       if (opener instanceof HTMLElement) openers.set(dialog, opener);
     },
     close() { ref.current?.close(); },
@@ -45,20 +47,15 @@ export function useSheet(): SheetState {
 export function Sheet({ sheet, title, done = "Close", children }: { sheet: SheetState; title: ReactNode; done?: string; children: ReactNode }) {
   const id = useId(), pressedOutside = useRef(false), end = useRef<HTMLSpanElement>(null);
   const { ref, isOpen } = sheet;
-  // Until the end is in view, a small arrow at the bottom says there is more (`.more` in atlas.css).
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!isOpen || !dialog || !end.current) return;
-    const watch = new IntersectionObserver(entries => dialog.classList.toggle("more", !entries.at(-1)!.isIntersecting), { root: dialog, rootMargin: "0px 0px -24px 0px" });
-    watch.observe(end.current);
-    return () => { watch.disconnect(); dialog.classList.remove("more"); };
-  }, [ref, isOpen]);
+  useMore(ref, end, isOpen);
   const outside = (event: MouseEvent | PointerEvent) => {
     if (event.target !== sheet.ref.current) return false;
     const box = sheet.ref.current!.getBoundingClientRect();
     return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
   };
   return <dialog ref={sheet.ref} aria-labelledby={id} onClose={sheet.sync}
+    // Once scrolled, what goes under the title fades out there (`.down` in atlas.css).
+    onScroll={event => event.currentTarget.classList.toggle("down", event.currentTarget.scrollTop > 0)}
     // Both the press and the click: selecting text in a field and letting go outside must not close it.
     onPointerDown={event => { pressedOutside.current = outside(event); }}
     onClick={event => {
