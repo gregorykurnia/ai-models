@@ -337,7 +337,7 @@ Review the diff from `2fb9671` before reading commit messages. Take `phase-1-che
 | 2.2 | **Personality: 8 styles, 30 traits** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
 | 2.3 | **Full table and export** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 | 2.4 | **Workflows and About the data** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
-| 2.5 | **Phase 2 check run, everything so far** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
+| 2.5 | **Phase 2 check run, everything so far** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | R2 | **Phase 2 review** | Opus 5.6 High | Mostly GPT-built | |
 
 ### Brief 2.1: Model pages
