@@ -13,6 +13,13 @@ export function say(sentence: string) {
   timer = setTimeout(() => show(""), 3200);
 }
 
+/** Takes a sentence back once it's no longer true. A newer one stays. */
+export function unsay(sentence: string) {
+  if (text !== sentence) return;
+  clearTimeout(timer);
+  show("");
+}
+
 /** In the layout, so a message outlives the page change that caused it. The region is always there, or screen readers miss it. */
 export function Toast() {
   const sentence = useSyncExternalStore(subscribe, () => text, () => "");

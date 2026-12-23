@@ -2,7 +2,7 @@
 import Link from "next/link";
 import {useRouter,useSearchParams} from "next/navigation";
 import {useCallback,useEffect,useMemo,useRef,useState,type CSSProperties} from "react";
-import {readModelFavorites,subscribeToModelFavorites,writeModelFavorites} from "@/lib/model-favorites";
+import {readModelFavorites,setModelFavorite,subscribeToModelFavorites} from "@/lib/model-favorites";
 import {matchesModelSearch,parseModelSearchTerms} from "@/lib/model-search";
 import {
   firstSortDirection,formatElo,formatEloInterval,formatPercentile,personalityColumns,personalityLevelHref,personalityPage,personalityPageSize,
@@ -81,7 +81,7 @@ export default function PersonalityLeaderboard({dataset}:{dataset:PersonalityDat
   const params=useSearchParams(),router=useRouter();
   const [favorites,setFavorites]=useState<string[]>([]),[favoriteNotice,setFavoriteNotice]=useState("");
   const [filtersOpen,setFiltersOpen]=useState(false);
-  useEffect(()=>{const refresh=()=>setFavorites(readModelFavorites());refresh();return subscribeToModelFavorites(refresh);},[]);
+  useEffect(()=>{const refresh=()=>setFavorites(readModelFavorites()??[]);refresh();return subscribeToModelFavorites(refresh);},[]);
   const level=useMemo(()=>resolvePersonalityLevel(dataset,params.get("index"),params.get("trait")),[dataset,params]);
   const columns=useMemo(()=>personalityColumns(dataset,level),[dataset,level]);
   const {sort,direction}=resolvePersonalitySort(columns,params.get("s"),params.get("d"));
@@ -108,7 +108,7 @@ export default function PersonalityLeaderboard({dataset}:{dataset:PersonalityDat
     if(value)next.set("q",value);else next.delete("q");
     window.history.replaceState(null,"",`/personality?${next}`);
   },[]);
-  const toggleFavorite=(identity:string)=>{const next=favorites.includes(identity)?favorites.filter(id=>id!==identity):[...favorites,identity];if(writeModelFavorites(next)){setFavorites(next);setFavoriteNotice("");}else setFavoriteNotice("Favorites could not be saved in this browser.");};
+  const toggleFavorite=(identity:string)=>{if(setModelFavorite(identity,!favorites.includes(identity))==="saved")setFavoriteNotice("");else setFavoriteNotice("Favorites could not be saved in this browser.");};
   const clearFilters=()=>{setSearchTerm("");update({q:"",p:"",f:"",s:"",d:"",i:"",z:""});};
   const sortTo=(key:string)=>update({s:key,d:sort===key?(direction==="asc"?"desc":"asc"):firstSortDirection(columns,key)});
   const arrow=(key:string)=>sort===key?(direction==="asc"?"↑":"↓"):"↕";

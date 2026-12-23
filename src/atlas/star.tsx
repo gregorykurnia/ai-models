@@ -1,21 +1,30 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
-import { readModelFavorites, subscribeToModelFavorites, writeModelFavorites } from "@/lib/model-favorites";
+import { readModelFavorites, setModelFavorite, subscribeToModelFavorites } from "@/lib/model-favorites";
 import { Icon } from "./icons";
-import { say } from "./toast";
+import { say, unsay } from "./toast";
 
 const snapshot = () => JSON.stringify(readModelFavorites());
 
-/** The starred models' identity keys, kept in this browser. Call it once per list. */
-export function useStars(): ReadonlySet<string> {
+// Two lines at most at 320 px: the room under the footer's last line.
+const FAILED = {
+  unreadable: "That star couldn’t be saved. Your stars can’t be read.",
+  unsaved: "That star couldn’t be saved. This browser can’t keep it.",
+};
+
+/** The starred models' identity keys, kept in this browser, or null when they can't be read. Call it once per list. */
+export function useStars(): ReadonlySet<string> | null {
   const text = useSyncExternalStore(subscribeToModelFavorites, snapshot, () => "[]");
-  return useMemo(() => new Set<string>(JSON.parse(text)), [text]);
+  return useMemo(() => {
+    const keys: string[] | null = JSON.parse(text);
+    return keys && new Set(keys);
+  }, [text]);
 }
 
-/** Reads the stars again first: another tab may have changed them. */
 export function setStar(key: string, on: boolean) {
-  const others = readModelFavorites().filter(each => each !== key);
-  if (!writeModelFavorites(on ? [...others, key] : others)) say("That star couldn’t be saved. This browser doesn’t let the site keep anything.");
+  const result = setModelFavorite(key, on);
+  if (result === "saved") Object.values(FAILED).forEach(unsay);
+  else say(FAILED[result]);
 }
 
 export function Star({ model, on }: { model: { key: string; name: string; setting: string }; on: boolean }) {

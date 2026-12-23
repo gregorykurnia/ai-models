@@ -28,11 +28,13 @@ function Live({ data }: { data: RankingData }) {
   return <View data={data} controls={useFilters(SORT_NAMES)} />;
 }
 
+const NO_STARS: ReadonlySet<string> = new Set();
+
 /** `built`: the page as it was built, before the address is read. */
 function View({ data, controls: given, built }: { data: RankingData; controls: FilterControls; built?: boolean }) {
   const list = useSheet(), choices = useSheet(), field = useRef<HTMLInputElement>(null), [finding, setFinding] = useState(false);
   const controls = { ...given, clear() { setFinding(false); given.clear(); } };
-  const { filters, carry } = controls, stars = useStars();
+  const { filters, carry } = controls, kept = useStars(), stars = kept ?? NO_STARS;
   const cheapest = filters.sort === "cost_usd";
   const { shown, count, total, reference, missingCosts } = ranking(data.rows, data.kind, {
     query: filters.query, companies: filters.companies, stars: filters.starred ? stars : undefined, order: cheapest ? "cost" : "score", limit: filters.show,
@@ -77,7 +79,7 @@ function View({ data, controls: given, built }: { data: RankingData; controls: F
         </ol>
         <div className="in after">
           {count ? <div className="rest"><MoreRows controls={controls} count={count} /><Link className="link soft" href={`/table/${data.slug}`} prefetch={false}>Open as a full table</Link></div>
-            : <NoneFound controls={controls} stars={stars.size} total={total} />}
+            : <NoneFound controls={controls} stars={kept && kept.size} total={total} />}
           <p className="small source">Captured {day(data.captured)} from {data.source ? <a href={data.source} target="_blank" rel="noreferrer">Artificial Analysis</a> : "Artificial Analysis"}.</p>
         </div>
       </section>

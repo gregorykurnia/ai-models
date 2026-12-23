@@ -76,9 +76,10 @@ export function MoreRows({ controls: { filters, change }, count }: { controls: F
 }
 
 /** In place of the rows when a filter leaves none. */
-export function NoneFound({ controls: { filters, clear }, stars, total }: { controls: FilterControls; stars: number; total: number }) {
+/** `stars`: how many there are, or null when they can't be read. */
+export function NoneFound({ controls: { filters, clear }, stars, total }: { controls: FilterControls; stars: number | null; total: number }) {
   return <div className="none-found">
-    <p>{filters.starred && !stars ? "Nothing starred yet. Tap the star beside a model to keep it here." : "No models match. Try a shorter name or fewer filters."}</p>
+    <p>{filters.starred && stars === null ? "Your stars can’t be read. They haven’t been changed." : filters.starred && !stars ? "Nothing starred yet. Tap the star beside a model to keep it here." : "No models match. Try a shorter name or fewer filters."}</p>
     <button className="link" type="button" onClick={clear}>Show all {total} models</button>
   </div>;
 }

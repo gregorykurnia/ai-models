@@ -495,6 +495,72 @@ const CHECKS = {
       assert.match(await page.locator(".toast").textContent(), /^That star couldn’t be saved\./);
       assert.equal(await same.getAttribute("aria-pressed"), "false");
     },
+    "stars that can't be read are never written over, and a retry once they can be keeps them": async open => {
+      const KEY = "model-benchmarks:model-favorites:v1", shots = join(fileURLToPath(new URL("..", import.meta.url)), "redesign/shots/1.F2");
+      const old = JSON.parse(await readFile(new URL("../tests/fixtures/old-site/local-storage.json", import.meta.url), "utf8"))[KEY], before = JSON.parse(old).identities;
+      await rm(shots, { recursive: true, force: true });
+      await mkdir(shots, { recursive: true });
+      for (const [shape, window, colorScheme] of /** @type {const} */ ([["phone", PHONE, "light"], ["phone-dark", PHONE, "dark"], ["narrow", { width: 320, height: 640 }, "light"], ["laptop", LAPTOP, "light"], ["laptop-dark", LAPTOP, "dark"]])) {
+        const page = await open("/leaderboards/critpt", window, 200, { colorScheme });
+        // `localStorage[KEY]` still answers while getItem throws.
+        const stored = () => page.evaluate(key => localStorage[key], KEY), store = text => page.evaluate(([key, text]) => { localStorage[key] = text; }, [KEY, text]);
+        const star = page.locator(".rows .st").first(), toast = page.locator(".toast"), pressed = () => star.getAttribute("aria-pressed");
+        const refused = async (text, at) => {
+          await star.click();
+          assert.equal(await toast.textContent(), "That star couldn’t be saved. Your stars can’t be read.", at);
+          assert.equal(await stored(), text, `${at}: the record was touched`);
+          assert.equal(await pressed(), "false", at);
+        };
+        const keptAfterRetry = async at => {
+          await star.click();
+          assert.equal(await pressed(), "true", at);
+          assert.equal(await toast.count(), 0, `${at}: it still says the star couldn't be saved`);
+          const after = JSON.parse(await stored()).identities;
+          assert.deepEqual(after.slice(0, -1), before, at);
+          assert.ok(!before.includes(after.at(-1)), at);
+          await page.goto(new URL("/leaderboards/critpt?starred=1", page.url()).href, { waitUntil: "networkidle" });
+          await page.reload({ waitUntil: "networkidle" });
+          assert.equal(await page.locator(".rows .row:not(.ref)").count(), before.length + 1, at);
+          assert.deepEqual(JSON.parse(await stored()).identities, after, at);
+        };
+
+        /** The message is inside the window. Where there is a bar, at the end of the page it covers neither that nor the footer's text. */
+        const clear = async () => {
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          const message = await box(toast), last = await box(page.locator(".foot p"));
+          assert.ok(message.left >= 0 && message.right <= window.width && message.bottom <= window.height, `${shape}: the message is cut off`);
+          if (await page.locator(".dock").isVisible()) assert.ok(message.top >= last.bottom && message.bottom <= (await box(page.locator(".dock"))).top, `${shape}: the message covers the footer or the bar: ${JSON.stringify({ message, last })}`);
+        };
+
+        await store(old);
+        await page.reload({ waitUntil: "networkidle" });
+        await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("full"); }; });
+        await star.click();
+        assert.equal(await toast.textContent(), "That star couldn’t be saved. This browser can’t keep it.");
+        assert.equal(await stored(), old);
+        await clear();
+        await page.reload({ waitUntil: "networkidle" });
+        await page.evaluate(() => { const { getItem } = Storage.prototype; Storage.prototype.getItem = () => { throw new Error("blocked"); }; /** @type {any} */ (globalThis).recover = () => { Storage.prototype.getItem = getItem; }; });
+        await refused(old, `${shape}, a thrown read`);
+        await page.screenshot({ path: join(shots, `${shape}-thrown.png`) });
+        await clear();
+        await page.screenshot({ path: join(shots, `${shape}-thrown-end.png`) });
+        await refused(old, `${shape}, a second try while it still throws`);
+        await page.evaluate(() => /** @type {any} */ (globalThis).recover());
+        await keptAfterRetry(`${shape}, reads again`);
+
+        for (const [name, damaged] of [["cut short", old.slice(0, -9)], ["another version", old.replace('"version":1', '"version":2')], ["a broken entry", JSON.stringify({ version: 1, identities: [...before, null] })]]) {
+          await store(damaged);
+          await page.goto(new URL("/leaderboards/critpt?starred=1", page.url()).href, { waitUntil: "networkidle" });
+          assert.equal(await page.locator(".none-found p").textContent(), "Your stars can’t be read. They haven’t been changed.");
+          if (name === "cut short") await page.screenshot({ path: join(shots, `${shape}-damaged-starred.png`) });
+          await page.locator(".none-found button").click();
+          await refused(damaged, `${shape}, ${name}`);
+          await store(old);
+          await keptAfterRetry(`${shape}, ${name}, repaired`);
+        }
+      }
+    },
     "a borrowed cost says whose it is": async open => {
       for (const [slug, words] of [["aa-omniscience-business", /Costs are for one task in the full Omniscience set\.$/], ["swe-atlas-qna-aa", /This evaluation has no cost of its own, so costs are for one Intelligence Index task\.$/],
         ["aa-briefcase-presentation-elo", /further behind\.$/], ["aa-briefcase-rubric-score", /further behind\.$/], ["aa-briefcase-analytical-quality-elo", /further behind\.$/]]) {

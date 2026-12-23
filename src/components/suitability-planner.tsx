@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { masterIdentityKey } from "@/lib/master";
 import { evaluationMetricLabel } from "@/lib/evaluation-display";
-import { readModelFavorites, subscribeToModelFavorites, writeModelFavorites } from "@/lib/model-favorites";
+import { readModelFavorites, setModelFavorite, subscribeToModelFavorites } from "@/lib/model-favorites";
 import { calculateSuitability, suitabilityTaskSchema, type EvaluationWeight, type SuitabilityTask } from "@/lib/suitability";
 import { browserTaskNeedsSharedCopy, pinComparison, readSavedTaskSummaries, readSavedTasks, savedComparisonSchema, suitabilityCategorySchema, type PlannerData, type SavedComparison, type SavedTaskSummary, type SuitabilityCategory } from "@/lib/suitability-storage";
 import { groupSavedTaskIds, normalizeCategoryName } from "@/lib/suitability-categories";
@@ -613,7 +613,7 @@ export default function Planner({ data }: { data: PlannerData }) {
   }, [categoriesLoaded, categories, active?.category_id, active?.category_name]);
 
   useEffect(() => {
-    const refresh = () => setFavorites(readModelFavorites());
+    const refresh = () => setFavorites(readModelFavorites() ?? []);
     refresh();
     return subscribeToModelFavorites(refresh);
   }, []);
@@ -778,8 +778,7 @@ export default function Planner({ data }: { data: PlannerData }) {
   const implementorCandidates = working.candidates.filter(candidate => selected.includes(candidate.model_id));
   const implementorCandidate = implementorCandidates.find(candidate => candidate.model_id === implementorModelId) ?? null;
   const toggleFavorite = (identity: string) => {
-    const next = favorites.includes(identity) ? favorites.filter(value => value !== identity) : [...favorites, identity];
-    if (writeModelFavorites(next)) { setFavorites(next); setFavoriteNotice(""); }
+    if (setModelFavorite(identity, !favorites.includes(identity)) === "saved") setFavoriteNotice("");
     else setFavoriteNotice("Favorites could not be saved in this browser.");
   };
   const updateSelected = (next: string[]) => {
