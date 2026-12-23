@@ -191,13 +191,45 @@ const CHECKS = {
     },
   },
   ranking: {
-    "25 rows with rank, name, score and cost are there with scripts off": async open => {
-      for (const address of ["/", "/leaderboards/critpt"]) {
-        const page = await open(address, PHONE, 200, { javaScriptEnabled: false });
-        const rows = await page.locator(".rows .row:visible").evaluateAll(all => all.map(row => [".n", ".who a", ".s", ".c"].map(part => row.querySelector(part).textContent.trim())));
-        assert.equal(rows.length, 25);
-        for (const [rank, name, score, cost] of rows) assert.ok(/^\d+$/.test(rank) && name && /^−?[\d,.]+%?$/.test(score) && /^(<?\$[\d.]+|Free|–No cost)$/.test(cost), `${rank} | ${name} | ${score} | ${cost}`);
-        assert.equal(await page.locator(".ghost:visible").count(), 0);
+    "every ranking matches its first 25 source rows with scripts off": async open => {
+      const { require: load } = await import("tsx/cjs/api");
+      const { aggregateMaster, masterIdentityKey } = load("../src/lib/master.ts", import.meta.url);
+      const { getIntelligenceIndexTaskCostMap } = load("../src/lib/intelligence-index-costs.ts", import.meta.url);
+      const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
+      const { evaluationCosts } = load("../src/lib/evaluation-costs.ts", import.meta.url);
+      const { scoreFormat, formatCost } = load("../src/lib/score-format.ts", import.meta.url);
+      const { evaluations, entries } = JSON.parse(await readFile(new URL("../data/leaderboards.json", import.meta.url), "utf8"));
+      assert.ok(evaluations.length);
+      const { rows } = aggregateMaster(evaluations, entries, getIntelligenceIndexTaskCostMap());
+      const { byKey } = buildCatalogue(rows, []);
+      const index = new Map(rows.map(row => [row.identity_key, row.intelligence_index_cost?.cost_usd ?? null]));
+      const page = await open("/", PHONE, 200, { javaScriptEnabled: false });
+      for (const { id, slug, score_kind, row_count } of evaluations) {
+        const address = slug === "intelligence-index" ? "/" : "/leaderboards/" + slug;
+        const source = entries.filter(entry => entry.evaluation_id === id).map(entry => {
+          const key = masterIdentityKey(entry.provider, entry.model);
+          const { name, setting } = byKey.get(key);
+          return { ...entry, key, name, setting, label: name + " " + setting };
+        }).sort((a, b) => a.source_rank - b.source_rank || a.label.localeCompare(b.label));
+        assert.equal(source.length, row_count, address);
+        const { score } = scoreFormat(score_kind, source.map(row => row.score_value));
+        const { costs, decimals } = evaluationCosts(id, entries, source.map(row => row.key), index);
+        const expected = source.slice(0, 25).map((row, i) => [
+          String(row.source_rank), row.name, row.setting, score(row.score_value), formatCost(costs[i], decimals)
+        ]);
+        assert.equal(expected.length, 25, address);
+        assert.equal((await page.goto(new URL(address, page.url()).href)).status(), 200, address);
+        const actual = await page.locator(".rows .row:visible").evaluateAll(all => all.map(row =>
+          [".n", ".who a", ".who .set", ".s", ".c"].map(part => row.querySelector(part)?.textContent.trim() ?? "")));
+        assert.equal(actual.length, 25, address);
+        for (const [i, row] of actual.entries()) {
+          const [rank, name, , value, cost] = row;
+          assert.ok(/^\d+$/.test(rank) && name && /^−?[\d,.]+%?$/.test(value) && /^(<?\$[\d.]+|Free|–No cost)$/.test(cost), address);
+          if (cost === "–No cost") row[4] = "–";
+          assert.deepEqual(row, expected[i], address + " row " + (i + 1) + ": " + JSON.stringify({ actual: row, expected: expected[i] }));
+        }
+        assert.equal(await page.locator(".ghost:visible").count(), 0, address);
+        console.log("      matched 25 rows at " + address);
       }
     },
     "names share one edge, the leader is on the line, and later dots only move right": async open => {

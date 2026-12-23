@@ -137,7 +137,7 @@ The defaults, shown to the owner again at O1:
 | 1.3a | **Tool that pictures and audits a page beside its prototype** [no look] | Opus 5.6 High | Split from 1.3b, same pick | 23 Dec 2026 |
 | 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | 23 Dec 2026 |
 | 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
-| 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
+| 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | R1 | **Phase 1 review** | GPT-6.3 Astra High | Mostly Claude-built | |
 | O0 | *owner*, optional: `npm run preview`, and open the rankings on your phone. The run doesn't wait. What you say becomes rows | — | — | |
 
