@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligence Index rankings | Model Atlas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172821;
+      --muted: #53645e;
+      --green: #006449;
+      --divider: #dfe8e3;
+      --fog: #f4f8f5;
+      --side: clamp(354px, 27.5vw, 428px);
+      --edge: clamp(32px, 3vw, 56px);
+      --pad: clamp(24px, 2vw, 36px);
+      --dock: 104px;
+      --place: 56px;
+      --score: 98px;
+      --other: 126px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 450 16px/1.45 "DM Sans", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+    button, input { border: none; background: none; padding: 0; font: inherit; color: inherit; min-width: 0; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 580; }
+    .c-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75; }
+    .app { display: grid; grid-template-columns: var(--dock) minmax(0, 1fr); }
+    .rail { border-right: 1px solid var(--divider); }
+    .dock { display: grid; gap: 8px; position: sticky; top: 0; padding: 32px 8px; }
+    .brand { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 28px; font-weight: 760; letter-spacing: -.023em; white-space: nowrap; }
+    .brand > svg { width: 46px; height: 46px; }
+    .dock button { flex-direction: column; gap: 6px; min-height: 72px; font-size: 14px; color: var(--muted); }
+    .dock .c-icon { width: 23px; height: 23px; }
+    .dock [aria-current] { background: #e4f4ec; color: var(--green); font-weight: 700; border-radius: 14px; }
+    .dock .write { margin-top: 12px; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); }
+    .board { min-width: 0; padding: 48px var(--edge); }
+    .head, .tools, .actions, .guide, .paging, .item-head, .pair, .group-head { display: flex; align-items: center; }
+    .head, .guide, .paging, .item-head, .pair, .group-head { justify-content: space-between; gap: 16px; }
+    .head { align-items: start; }
+    h1 { font-size: clamp(36px, 3.15vw, 50px); line-height: 1.1; letter-spacing: -.026em; font-weight: 690; }
+    .head p { color: var(--muted); margin-top: 12px; }
+    .head p span { padding-inline: 6px; }
+    .pick { min-height: 48px; background: var(--green); color: white; padding: 0 18px; border-radius: 12px; gap: 12px; }
+    .pick .c-icon:last-child { width: 16px; }
+    .tools { flex-wrap: wrap; gap: 10px; margin: 36px 0 32px; }
+    .field, .tool { display: inline-flex; align-items: center; min-height: 48px; border-radius: 12px; }
+    .field { flex: 1; min-width: 0; gap: 12px; padding: 0 16px; background: #f1f5f3; color: var(--muted); }
+    input { width: 100%; height: 44px; color: var(--ink); }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    .tool { padding: 0 16px; border: 1px solid #d4dfd9; }
+    .tool .c-icon { width: 18px; }
+    .actions { gap: 16px; margin-left: 12px; }
+    .actions button { height: 44px; color: var(--muted); }
+    .actions button:last-child { width: 44px; margin-right: -8px; }
+    .guide { flex-wrap: wrap; color: var(--muted); }
+    .guide span { display: inline-flex; align-items: center; gap: 10px; }
+    .key { display: flex; gap: 2px; }
+    .key i { width: 11px; height: 16px; border-radius: 2px; }
+    .compact, .dock .more, .paging .actions, footer { display: none; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; margin-top: 16px; }
+    td, th { text-align: left; padding: 0; border-bottom: 1px solid var(--divider); }
+    thead th { font-size: 14px; font-weight: 550; color: var(--muted); height: 64px; border-bottom-color: #cddbd3; }
+    thead button { min-height: 44px; line-height: 1.3; }
+    thead .c-icon { width: 16px; height: 16px; vertical-align: -3px; stroke-width: 2; }
+    .number { width: var(--place); color: var(--muted); }
+    th.sort { width: var(--score); text-align: right; padding-right: 20px; }
+    .sort button { color: var(--green); gap: 3px; font-weight: 680; }
+    .other { text-align: center; width: var(--other); }
+    th.other button { display: block; margin-inline: auto; max-width: 100%; }
+    th.other .c-icon { margin-left: 3px; }
+    tbody tr { height: 88px; }
+    td.number { font-size: 18px; font-weight: 530; padding-left: 6px; }
+    tbody th { padding-right: 8px; }
+    .model { width: 100%; display: block; text-align: left; padding: 16px 0; font-size: 18px; font-weight: 650; letter-spacing: -.013em; line-height: 1.3; }
+    .setting { color: var(--muted); font-weight: 480; }
+    .by { font-weight: 450; font-size: 14px; letter-spacing: 0; color: var(--muted); display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+    .by span { color: var(--green); display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
+    .by .c-icon { width: 16px; height: 16px; }
+    .score { font-size: 20px; font-weight: 680; text-align: right; padding-right: 26px; letter-spacing: -.009em; }
+    .chosen > :is(.number, th, .score) { background: #edf8f2; }
+    .chosen .number { box-shadow: inset 3px 0 var(--green); padding-left: 12px; color: var(--green); font-weight: 700; }
+    .chosen .score { border-radius: 0 8px 8px 0; }
+    td.other { padding: 0 3px; border-color: transparent; }
+    .tone { min-height: 66px; display: flex; align-items: center; justify-content: center; gap: 2px; border-radius: 7px; font-size: 18px; font-weight: 620; color: #143e30; }
+    .tone span { font-size: 14px; font-weight: 480; }
+    .first { background: var(--green); color: white; }
+    .strong { background: #83d5ac; }
+    .deep { background: #aee6c9; }
+    .mint { background: #ceefdd; }
+    .soft { background: #e0f3e8; }
+    .light { background: #ecf5ef; }
+    .faint { background: #f3f6f4; }
+    .paging { padding: 28px 0 16px; color: var(--muted); flex-wrap: wrap; }
+    .paging > button { min-height: 44px; color: var(--green); }
+    .record { min-width: 0; background: var(--fog); padding: 40px var(--pad) 52px; border-left: 1px solid var(--divider); }
+    .item-head { color: var(--muted); font-weight: 550; }
+    .item-head button, .pair button { height: 44px; width: 44px; margin-right: -10px; color: var(--muted); }
+    .item-head .c-icon { width: 22px; height: 22px; }
+    .pair { margin: 16px 0 2px; gap: 8px; }
+    h2 { font-size: clamp(24px, 1.88vw, 30px); font-weight: 690; letter-spacing: -.020em; line-height: 1.2; }
+    .maker { color: var(--muted); }
+    dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 24px 0; margin: 28px 0 32px; border-block: 1px solid #d3e1d9; }
+    dl div { display: flex; flex-direction: column; gap: 6px; }
+    dt { font-size: 14px; font-weight: 500; color: var(--muted); }
+    dd { order: -1; white-space: nowrap; font-size: 22px; line-height: 1.15; letter-spacing: -.018em; font-weight: 680; }
+    dd span { font-weight: 450; font-size: 16px; color: var(--muted); letter-spacing: 0; }
+    h3 { font-size: 20px; letter-spacing: -.011em; font-weight: 660; }
+    .explain { color: var(--muted); margin-top: 8px; }
+    .group-head { padding: 28px 0 12px; color: var(--muted); font-size: 14px; font-weight: 530; border-bottom: 1px solid #d3e1d9; }
+    .results { list-style: none; }
+    .results button { min-height: 62px; width: 100%; padding: 14px 0; text-align: left; justify-content: space-between; font-weight: 500; letter-spacing: -.005em; border-bottom: 1px solid var(--divider); }
+    .results button[aria-current] { color: var(--green); font-weight: 700; }
+    .results b { font-size: 18px; font-weight: 640; }
+    .results .na { color: var(--muted); font-weight: 450; }
+    .return { margin-top: 24px; color: var(--green); min-height: 44px; }
+    @media (max-width: 1340px) {
+      :root { --edge: 28px; --pad: 24px; --dock: 96px; --place: 48px; --score: 86px; --other: 116px; }
+      .brand { font-size: 14px; }
+      .favorite { width: 48px; padding: 0; }
+      .favorite span { display: none; }
+      .guide { font-size: 14px; }
+    }
+    @media (min-width: 1111px) and (max-width: 1239px) {
+      .last { display: none; }
+      .actions { gap: 8px; }
+      .pick { padding-inline: 14px; gap: 8px; }
+      .model { font-size: 16px; }
+    }
+    @media (max-width: 1110px) {
+      main { display: block; }
+      .board { padding-top: 36px; }
+      .by .c-icon { transform: rotate(90deg); }
+      .record { padding: 32px var(--edge); border: 0; border-top: 1px solid var(--divider); }
+      .groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+      .pair { justify-content: flex-start; }
+      h2 { font-size: 28px; }
+      dd { font-size: 26px; }
+    }
+    @media (max-width: 940px) {
+      :root { --edge: 24px; }
+      .app { display: block; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .rail { border: none; }
+      .dock {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 4;
+        background: white;
+        border-top: 1px solid var(--divider);
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        padding: 0 4px env(safe-area-inset-bottom);
+      }
+      .dock button { min-height: 74px; font-size: 13px; gap: 5px; }
+      .dock [aria-current] { box-shadow: inset 0 3px var(--green); border-radius: 0; background: transparent; }
+      .dock .more { display: flex; }
+      .dock .write, .dock .data, .dock .brand, .head .pick { display: none; }
+      .compact { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--edge); border-bottom: 1px solid var(--divider); }
+      .compact .brand { flex-direction: row; gap: 8px; font-size: 20px; margin: 0; }
+      .compact .brand > svg { width: 36px; height: 36px; }
+      .pick { padding-inline: 14px; font-size: 16px; gap: 8px; min-height: 44px; }
+      .board { padding-top: 28px; padding-bottom: 24px; }
+      .model { font-size: 16px; }
+      .tools { margin: 24px 0; }
+      footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px; padding: 20px var(--edge); color: var(--muted); }
+      footer button { min-height: 44px; }
+    }
+    @media (max-width: 800px) {
+      .last, .tools .actions { display: none; }
+      .paging .actions { display: flex; }
+      .groups { gap: 28px; }
+    }
+    @media (max-width: 660px) {
+      :root { --edge: 20px; --place: 40px; --score: 80px; }
+      .third { display: none; }
+      .guide { gap: 6px 12px; }
+      .groups { display: block; }
+      .paging { gap: 12px 24px; }
+      .paging .actions { width: 100%; justify-content: space-between; margin: 0; }
+      .paging .actions button:last-child { width: auto; margin: 0; }
+      .paging .actions button:last-child::after { content: "Export"; }
+      .pick .c-icon:first-child { display: none; }
+    }
+    @media (max-width: 560px) {
+      :root { --edge: 16px; --place: 32px; --score: 64px; --other: 94px; }
+      h1 { font-size: clamp(32px, 9vw, 38px); }
+      .head p { margin-top: 8px; }
+      .tools { gap: 8px; margin: 22px 0 20px; }
+      .field { padding-inline: 12px; gap: 8px; }
+      .tool { padding-inline: 12px; }
+      .tool.favorite { width: 44px; padding: 0; }
+      .guide { display: grid; gap: 4px; font-size: 16px; }
+      .guide span { font-size: 14px; }
+      .key i { width: 9px; height: 13px; }
+      table { margin-top: 8px; }
+      thead th { height: 56px; }
+      th.sort, .score { padding-right: 8px; }
+      .sort button { gap: 0; }
+      .by { display: none; }
+      .setting { display: block; margin-top: 4px; font-size: 14px; letter-spacing: -.002em; }
+      .chosen .by { display: flex; gap: 8px; margin-top: 4px; }
+      tbody tr { height: 80px; }
+      td.number { font-size: 16px; padding-left: 0; }
+      .chosen .number { padding-left: 6px; }
+      tbody th { padding-right: 2px; }
+      .score { font-size: 18px; }
+      .tone { min-height: 56px; font-size: 16px; }
+      td.other { padding: 0 0 0 5px; }
+      .pair { justify-content: space-between; }
+      h2 { font-size: 26px; }
+      dd { font-size: 22px; }
+    }
+    @media (max-width: 390px) {
+      :root { --place: 28px; --score: 60px; --other: 88px; }
+      .compact .brand { font-size: 18px; }
+      .pick { padding-inline: 12px; gap: 6px; }
+      .field { padding: 0 10px; }
+      .tool { padding-inline: 10px; }
+      .dock { padding-inline: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="rail">
+      <nav class="dock" aria-label="Main">
+        <div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Model Atlas</title>
+  <desc>Dark ink Delta mark with an ultramarine inner form on warm paper.</desc>
+  <rect width="64" height="64" rx="16" fill="#f4f3ef" stroke="#dddde5" stroke-width="2"/>
+  <path d="m14 47 18-31 18 31" fill="none" stroke="#191a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m23 47 9-15 9 15" fill="none" stroke="#3d4fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="16" r="4" fill="#3d4fd1"/>
+</svg>
+          Model Atlas
+        </div>
+        <button aria-current="page"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-9h6v9m0 0V4h6v16m0 0v-6h6v6M2 20h20"/></svg> Rankings</button>
+        <button><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg> Compare</button>
+        <button aria-label="Saved comparisons"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.7L5 21V4.5a1 1 0 0 1 1-1Z"/></svg> Saved</button>
+        <button><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M10 6h5a3 3 0 0 1 3 3v2M14 18H9a3 3 0 0 1-3-3v-2"/></svg> Workflows</button>
+        <button class="write" aria-label="Personality and writing style"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6 4 4M3.5 20.5l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12-1 5Z"/></svg> Style</button>
+        <button class="data" aria-label="About the data"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2Zm0 0v15"/></svg> Data</button>
+        <button class="more" aria-label="More, including personality, writing style and data"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="3.6"/></svg> More</button>
+      </nav>
+      <div class="compact">
+        <div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Model Atlas</title>
+  <desc>Dark ink Delta mark with an ultramarine inner form on warm paper.</desc>
+  <rect width="64" height="64" rx="16" fill="#f4f3ef" stroke="#dddde5" stroke-width="2"/>
+  <path d="m14 47 18-31 18 31" fill="none" stroke="#191a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m23 47 9-15 9 15" fill="none" stroke="#3d4fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="16" r="4" fill="#3d4fd1"/>
+</svg>
+          Model Atlas
+        </div>
+        <button class="pick" aria-label="Choose from 21 evaluations"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>21 evaluations<svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="board" aria-labelledby="ranking">
+        <div class="head">
+          <div>
+            <h1 id="ranking">Intelligence Index</h1>
+            <p>109 models <span>·</span> 22 Dec 2026</p>
+          </div>
+          <button class="pick" aria-label="Choose from 21 evaluations"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>21 evaluations<svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="tools" role="search" aria-label="Find models">
+          <label class="field"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search models" aria-label="Search by one or more model names"></label>
+          <button class="tool" aria-label="Filter by company"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg> Filters</button>
+          <button class="tool favorite" aria-label="Show only starred models"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg><span>Starred</span></button>
+          <div class="actions"><button><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg> Full table</button><button aria-label="Export"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></button></div>
+        </div>
+        <div class="guide" id="guide">
+          Higher scores rank first.
+          <span><span class="key" aria-hidden="true"><i class="light"></i><i class="mint"></i><i class="deep"></i><i class="strong"></i><i class="first"></i></span>Darker cells show better ranks.</span>
+        </div>
+        <table aria-label="Intelligence Index scores and ranks in other evaluations" aria-describedby="guide">
+          <thead>
+            <tr>
+              <th class="number" scope="col" aria-label="Rank">#</th>
+              <th scope="col">Model</th>
+              <th class="sort" scope="col" aria-sort="descending"><button>Score <svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></button></th>
+              <th scope="col" class="other "><button aria-label="Change the Presentation Elo column"><span>Presentation Elo</span><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></th>
+              <th scope="col" class="other third"><button aria-label="Change the Economics column"><span>Economics</span><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></th>
+              <th scope="col" class="other last"><button aria-label="Change the Rubric Score column"><span>Rubric Score</span><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="number">1</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Opus 5.6 <span class="setting">Max</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">64.8</td>
+              <td class="other"><span class="tone deep"><span aria-hidden="true">#</span>5</span></td>
+              <td class="other third"><span class="tone strong"><span aria-hidden="true">#</span>2</span></td>
+              <td class="other last"><span class="tone light"><span aria-hidden="true">#</span>29</span></td>
+            </tr>
+            <tr>
+              <td class="number">2</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Opus 5.6 <span class="setting">Xhigh</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">62.0</td>
+              <td class="other"><span class="tone soft"><span aria-hidden="true">#</span>14</span></td>
+              <td class="other third"><span class="tone deep"><span aria-hidden="true">#</span>4</span></td>
+              <td class="other last"><span class="tone faint"><span aria-hidden="true">#</span>35</span></td>
+            </tr>
+            <tr>
+              <td class="number">3</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Fable 5.2 <span class="setting">Max</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">61.6</td>
+              <td class="other"><span class="tone soft"><span aria-hidden="true">#</span>12</span></td>
+              <td class="other third"><span class="tone first"><span aria-hidden="true">#</span>1</span></td>
+              <td class="other last"><span class="tone first"><span aria-hidden="true">#</span>1</span></td>
+            </tr>
+            <tr class="chosen">
+              <td class="number">4</td>
+              <th scope="row">
+                <button class="model" aria-controls="record">
+                  <span>GPT-6.3 Astra <span class="setting">Max</span></span>
+                  <span class="by">OpenAI <span>Profile <svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span>
+                </button>
+              </th>
+              <td class="score">61.5</td>
+              <td class="other"><span class="tone strong"><span aria-hidden="true">#</span>3</span></td>
+              <td class="other third"><span class="tone mint"><span aria-hidden="true">#</span>9</span></td>
+              <td class="other last"><span class="tone deep"><span aria-hidden="true">#</span>4</span></td>
+            </tr>
+            <tr>
+              <td class="number">5</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Opus 5.6 <span class="setting">High</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">61.2</td>
+              <td class="other"><span class="tone light"><span aria-hidden="true">#</span>20</span></td>
+              <td class="other third"><span class="tone deep"><span aria-hidden="true">#</span>5</span></td>
+              <td class="other last"><span class="tone faint"><span aria-hidden="true">#</span>35</span></td>
+            </tr>
+            <tr>
+              <td class="number">6</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Sonnet 5.6 <span class="setting">Max</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">59.1</td>
+              <td class="other"><span class="tone soft"><span aria-hidden="true">#</span>17</span></td>
+              <td class="other third"><span class="tone mint"><span aria-hidden="true">#</span>10</span></td>
+              <td class="other last"><span class="tone faint"><span aria-hidden="true">#</span>31</span></td>
+            </tr>
+            <tr>
+              <td class="number">7</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Gemini 4 Neon <span class="setting">Xhigh</span></span>
+                  <span class="by">Google</span>
+                </button>
+              </th>
+              <td class="score">59.1</td>
+              <td class="other"><span class="tone deep"><span aria-hidden="true">#</span>6</span></td>
+              <td class="other third"><span class="tone soft"><span aria-hidden="true">#</span>11</span></td>
+              <td class="other last"><span class="tone soft"><span aria-hidden="true">#</span>11</span></td>
+            </tr>
+            <tr>
+              <td class="number">8</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Fable 5.2 <span class="setting">Xhigh</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">59.0</td>
+              <td class="other"><span class="tone light"><span aria-hidden="true">#</span>22</span></td>
+              <td class="other third"><span class="tone strong"><span aria-hidden="true">#</span>3</span></td>
+              <td class="other last"><span class="tone strong"><span aria-hidden="true">#</span>2</span></td>
+            </tr>
+            <tr>
+              <td class="number">9</td>
+              <th scope="row">
+                <button class="model">
+                  <span>GPT-6.3 Astra <span class="setting">Xhigh</span></span>
+                  <span class="by">OpenAI</span>
+                </button>
+              </th>
+              <td class="score">58.9</td>
+              <td class="other"><span class="tone mint"><span aria-hidden="true">#</span>9</span></td>
+              <td class="other third"><span class="tone soft"><span aria-hidden="true">#</span>13</span></td>
+              <td class="other last"><span class="tone light"><span aria-hidden="true">#</span>24</span></td>
+            </tr>
+            <tr>
+              <td class="number">10</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Opus 5.6 <span class="setting">Medium</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">58.9</td>
+              <td class="other"><span class="tone light"><span aria-hidden="true">#</span>30</span></td>
+              <td class="other third"><span class="tone mint"><span aria-hidden="true">#</span>7</span></td>
+              <td class="other last"><span class="tone faint"><span aria-hidden="true">#</span>46</span></td>
+            </tr>
+            <tr>
+              <td class="number">11</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Opus 5.6 <span class="setting">Low</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">58.7</td>
+              <td class="other"><span class="tone faint"><span aria-hidden="true">#</span>37</span></td>
+              <td class="other third"><span class="tone soft"><span aria-hidden="true">#</span>12</span></td>
+              <td class="other last"><span class="tone faint"><span aria-hidden="true">#</span>68</span></td>
+            </tr>
+            <tr>
+              <td class="number">12</td>
+              <th scope="row">
+                <button class="model">
+                  <span>Claude Fable 5.2 <span class="setting">High</span></span>
+                  <span class="by">Anthropic</span>
+                </button>
+              </th>
+              <td class="score">58.1</td>
+              <td class="other"><span class="tone faint"><span aria-hidden="true">#</span>34</span></td>
+              <td class="other third"><span class="tone deep"><span aria-hidden="true">#</span>6</span></td>
+              <td class="other last"><span class="tone deep"><span aria-hidden="true">#</span>6</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="paging">
+          <span>12 of 109 models</span>
+          <button>Show more models <svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="actions"><button><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg> Full table</button><button aria-label="Export"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></button></div>
+        </div>
+      </section>
+
+      <aside class="record" id="record" aria-labelledby="selected">
+        <div class="item-head">
+          Model profile
+          <button aria-label="Close model profile"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="pair">
+          <h2 id="selected">GPT-6.3 Astra <span class="setting">Max</span></h2>
+          <button aria-label="Star GPT-6.3 Astra Max"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </div>
+        <p class="maker">OpenAI</p>
+        <dl>
+          <div><dt>Cost per task</dt><dd>$8.06</dd></div>
+          <div><dt>Time per task</dt><dd>16.3 <span>min</span></dd></div>
+          <div><dt>First answer</dt><dd>150.2 <span>s</span></dd></div>
+        </dl>
+        <h3>All 21 evaluations</h3>
+        <p class="explain">Its average rank is 15 across 9 evaluations.</p>
+        <div class="groups">
+          <div>
+            <div class="group-head"><span>In the average</span><span>Rank</span></div>
+            <ul class="results" aria-label="Ranks included in the average">
+          <li><button><span>Presentation Elo</span><b>3</b></button></li>
+          <li><button aria-current="true"><span>Intelligence Index</span><b>4</b></button></li>
+          <li><button><span>Rubric Score</span><b>4</b></button></li>
+          <li><button><span>Terminal-Bench 4.1</span><b>6</b></button></li>
+          <li><button><span>Economics</span><b>9</b></button></li>
+          <li><button><span>Finance and Accounting</span><b>14</b></button></li>
+          <li><button><span>Strategy and Ops Index</span><b>14</b></button></li>
+          <li><button><span>Omniscience Index</span><b>39</b></button></li>
+          <li><button><span>Analytical Quality Elo</span><b>42</b></button></li>
+            </ul>
+          </div>
+          <div>
+            <div class="group-head"><span>Other evaluations</span><span>Rank</span></div>
+            <ul class="results" aria-label="Ranks outside the average">
+          <li><button><span>FrontierPhysics</span><b>1</b></button></li>
+          <li><button><span>MMMU-Pro</span><b>3</b></button></li>
+          <li><button><span>CritPt v2 (Full Set)</span><b>4</b></button></li>
+          <li><button><span>GDP.pdf</span><b>5</b></button></li>
+          <li><button><span>CritPt v2 (Hard Subset)</span><b>6</b></button></li>
+          <li><button><span>Briefcase v1.1</span><b>7</b></button></li>
+          <li><button><span>AutomationBench-AA</span><b>10</b></button></li>
+          <li><button><span>FrontierCode 2.0</span><b>12</b></button></li>
+          <li><button><span>AA-Omniscience Accuracy</span><b>24</b></button></li>
+          <li><button><span>SWE-Atlas QnA</span><b>37</b></button></li>
+          <li><button><span>Omniscience Business</span><b>48</b></button></li>
+          <li><button><span>CritPt</span><b class="na">—</b></button></li>
+            </ul>
+          </div>
+        </div>
+        <p class="explain">Rank 1 is best. A dash means no rank is available.</p>
+        <button class="return"><svg class="c-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg> Compare this model</button>
+      </aside>
+    </main>
+    <footer><button>Personality &amp; style</button><button>About the data</button></footer>
+  </div>
+</body>
+</html>

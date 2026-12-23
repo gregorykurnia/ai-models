@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model Atlas: three directions</title>
+<meta name="claude:search" content="Three design directions for Model Atlas, a site for browsing AI model rankings. Each direction is drawn live at laptop and phone size, with its idea, strengths and weak points, so one can be picked. Also a design picker, mock-up comparison or look review.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#17181b;--dim:#5b5f68;--rule:#e2e4e8;--frame:#cfd2d8;--soft:#f5f6f7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--ink:#f1f2f4;--dim:#a6aab3;--rule:#2c2f34;--frame:#3a3e45;--soft:#1d1f22;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+header{padding:72px 0 40px}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.022em;font-weight:650;margin:0 0 16px;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:var(--dim)}
+.jump{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.jump .wrap{display:flex;gap:28px;overflow-x:auto}
+.jump a{padding:16px 0;text-decoration:none;font-weight:550;white-space:nowrap;color:var(--dim)}
+.jump a:hover{color:var(--ink)}
+.jump b{color:var(--ink);font-weight:700;margin-right:6px}
+section{padding:72px 0 80px;border-bottom:1px solid var(--rule);scroll-margin-top:56px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 64px;margin-bottom:40px}
+h2{font-size:34px;line-height:1.15;letter-spacing:-.018em;font-weight:650;margin:0}
+h2 span{color:var(--dim);font-weight:400;margin-right:10px}
+.intro>div>p{margin:10px 0 0;color:var(--dim)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px}
+dt{font-weight:600;white-space:nowrap}
+dd{margin:0;color:var(--dim)}
+.views{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+figure{margin:0;min-width:0}
+figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-weight:550}
+figcaption button{border:0;background:none;padding:10px 0;color:var(--dim);cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+figcaption button:hover{color:var(--ink)}
+.screen{position:relative;overflow:hidden;border:1px solid var(--frame);border-radius:10px;background:#fff}
+.phone .screen{border-radius:24px}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.last{padding:72px 0 96px;border:0}
+.last p{max-width:66ch;margin:16px 0 0;color:var(--dim)}
+.last strong{color:var(--ink);font-weight:600}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--soft);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.dbar{display:flex;justify-content:space-between;align-items:center;padding:0 20px;min-height:56px;font-weight:600;border-bottom:1px solid var(--rule);background:var(--bg)}
+.dbar button{border:1px solid var(--frame);background:none;border-radius:8px;min-height:44px;padding:0 18px;cursor:pointer;font-weight:600}
+.dbody{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
+.dbody iframe{display:block;width:100%;height:100%;border:0;background:#fff;margin:0 auto}
+@media (max-width:900px){
+ .wrap{padding:0 18px}header{padding:44px 0 28px}h1{font-size:33px}h2{font-size:28px}
+ section{padding:48px 0 56px}.intro{grid-template-columns:minmax(0,1fr);margin-bottom:24px}
+ dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}
+ .views{grid-template-columns:minmax(0,1fr);gap:28px}.phone{order:-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+<h1>Three directions for Model Atlas</h1>
+<p>Each one shows the same thing: the Intelligence Index ranking with your real data, then one model across all 21 evaluations. Scroll inside a screen to see the rest. The buttons don’t work yet.</p>
+</header></div>
+<nav class="jump" aria-label="Directions"><div class="wrap"><a href="#trace"><b>A</b>Trace</a><a href="#podium"><b>B</b>Podium</a><a href="#matrix"><b>C</b>Matrix</a><a href="#pick">Claude’s pick</a></div></nav>
+<main class="wrap" id="main"></main>
+<dialog id="full" aria-labelledby="fullname"><div class="dbar"><span id="fullname"></span><button type="button" id="close">Close</button></div><div class="dbody" id="dbody"></div></dialog>
+<script>
+const D=[
+ {id:"trace",dir:"a-trace",letter:"A",name:"Trace",idea:"Scores are drawn as a line, so you see how far apart the models are.",facts:[
+  ["Getting around","On a laptop, all 21 evaluations stay listed on the left. On a phone, they open from one button."],
+  ["Type and colour","Instrument Sans, white, and the blue from your logo."],
+  ["Best at","Switching evaluations, and seeing gaps between scores. Cost is in the list on a laptop."],
+  ["Weak spots","It’s the plainest of the three. The line can look like change over time, which it isn’t."]]},
+ {id:"podium",dir:"b-podium",letter:"B",name:"Podium",idea:"A printed chart. The top three get big engraved numbers, and the rest follow in one calm list.",facts:[
+  ["Getting around","Arrows turn to the next evaluation, like pages. “All 21 evaluations” jumps to the full list."],
+  ["Type and colour","Archivo in heavy sizes, warm paper, and one red."],
+  ["Best at","Character. It’s the most memorable, and the leaders are clear at once."],
+  ["Weak spots","Cost isn’t in the ranking. Reaching a far-off evaluation takes an extra step."]]},
+ {id:"matrix",dir:"c-matrix",letter:"C",name:"Matrix",idea:"The ranking sits beside other evaluations you choose. Darker green means a better rank.",facts:[
+  ["Getting around","A menu changes the main ranking, and each extra column has its own. On a laptop, a model’s profile opens beside the table."],
+  ["Type and colour","DM Sans, white, deep green and pale mint."],
+  ["Best at","Comparing. You see several evaluations and one model’s details together."],
+  ["Weak spots","It’s the busiest, and feels most like a work tool. A phone fits only one extra column."]]}
+];
+const main=document.getElementById("main"),el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+const dlg=document.getElementById("full");let live;
+function openFull(d,w){live?.remove();live=el("iframe",{src:d.dir+"/index.html",title:d.name+" full size"});if(w<600)live.style.maxWidth="430px";else live.style.minWidth="1200px";document.getElementById("fullname").textContent=d.letter+" · "+d.name;document.getElementById("dbody").replaceChildren(live);dlg.showModal()}
+document.getElementById("close").onclick=()=>dlg.close();dlg.addEventListener("close",()=>{live?.remove();live=null});
+const screens=[];
+for(const d of D){
+ const fig=(cls,label,w,h)=>{const s=el("div",{className:"screen"}),f=el("iframe",{src:d.dir+"/index.html",title:`${d.name}, ${label.toLowerCase()}`,loading:"lazy"});f.style.width=w+"px";f.style.height=h+"px";s.append(f);screens.push([s,f,w,h]);
+  return el("figure",{className:cls},el("figcaption",{},el("span",{textContent:label}),el("button",{type:"button",textContent:"Full size",ariaLabel:`${d.name}, ${label.toLowerCase()}, full size`,onclick:()=>openFull(d,w)})),s)};
+ const dl=el("dl");for(const[a,b]of d.facts)dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}));
+ main.append(el("section",{id:d.id},el("div",{className:"intro"},el("div",{},el("h2",{},el("span",{textContent:d.letter}),d.name),el("p",{textContent:d.idea})),dl),el("div",{className:"views"},fig("desk","Laptop",1440,900),fig("phone","Phone",390,844))));
+}
+const last=el("section",{id:"pick",className:"last"});last.innerHTML=`<h2>Claude’s pick: B, with A’s evaluation list</h2>
+<p>You mostly browse, and you want it to look nice. <strong>Podium</strong> is the one people would remember, and it reads like a chart instead of a dashboard. It needs two things from <strong>Trace</strong>: the full list of evaluations on the left on a laptop, and cost in each row.</p>
+<p>If you’d rather have the quietest one for daily use, take A as it is, with dots or bars in place of the line.</p>
+<p>Answer in the chat with a letter or a mix, such as “B with A’s list”. A mix gets one more round on this same page.</p>`;main.append(last);
+const fit=()=>{for(const[s,f,w,h]of screens){const k=s.clientWidth/w;f.style.transform=`scale(${k})`;s.style.height=Math.round(h*k)+2+"px"}};
+fit();new ResizeObserver(fit).observe(main);
+</script>
+</body>
+</html>

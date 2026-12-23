@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligence Index · Model Atlas</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #191e31;
+      --dim: #59647a;
+      --rule: #e3e7f0;
+      --blue: #344bc6;
+      --wash: #edf1ff;
+      --gutter: clamp(32px, 4vw, 68px);
+      --tracks: 60px minmax(278px, 1fr) minmax(0, 1.1fr) 108px 116px 58px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: white;
+      font: 450 16px/1.45 "Instrument Sans", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 550; }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+    ul, ol { list-style: none; padding: 0; }
+    .a-icon { flex: none; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .bar, .brand, .links, .account, .tools, .button-set, .end, .facts, .picker, .pair { display: flex; align-items: center; }
+    .bar {
+      height: 80px;
+      padding: 0 clamp(28px, 3vw, 52px);
+      gap: clamp(36px, 5vw, 92px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand { gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: -.020em; white-space: nowrap; }
+    .brand > svg { width: 42px; height: 42px; }
+    .links { align-self: stretch; gap: clamp(20px, 2.2vw, 44px); color: var(--dim); }
+    .links button { position: relative; font-size: 16px; height: 100%; }
+    .links [aria-current] { color: var(--blue); font-weight: 650; }
+    .links [aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue); }
+    .account { margin-left: auto; gap: 28px; }
+    .account button { color: var(--dim); min-height: 44px; }
+    .account .menu, .picker, .mobile, .end .button-set, .compact-links { display: none; }
+    .workspace { display: grid; grid-template-columns: clamp(268px, 20vw, 304px) minmax(0, 1fr); }
+    .rail { padding: 44px 20px; background: #f7f8fc; border-right: 1px solid var(--rule); }
+    .rail h2 { display: flex; align-items: baseline; justify-content: space-between; padding: 0 14px; font-size: 22px; letter-spacing: -.013em; font-weight: 650; }
+    .rail h2 span { font-size: 16px; font-weight: 500; color: var(--dim); }
+    .rail h3 { font-size: 14px; color: var(--dim); padding: 0 14px; margin: 32px 0 10px; font-weight: 550; }
+    .rail ul + h3 { padding-top: 24px; margin-top: 20px; border-top: 1px solid var(--rule); }
+    .rail li button { width: 100%; text-align: left; justify-content: space-between; padding: 12px 14px; min-height: 46px; font-weight: 500; line-height: 1.35; }
+    .rail [aria-current] { background: #e7ebff; color: var(--blue); border-radius: 8px; font-weight: 650; }
+    .rail .a-icon { width: 18px; stroke-width: 2.2; }
+    main { min-width: 0; padding: 0 var(--gutter); }
+    .intro { position: relative; padding: 48px 0 36px; }
+    .relief { position: absolute; top: 6px; right: -12px; width: 36%; height: calc(100% - 12px); }
+    h1 { font-size: clamp(44px, 3.9vw, 60px); letter-spacing: -.026em; font-weight: 620; line-height: 1.1; }
+    .facts { gap: 12px; margin-top: 14px; color: var(--dim); }
+    .facts span { display: flex; align-items: center; gap: 12px; }
+    .facts span::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #828ca1; }
+    .tools, .button-set { gap: 12px; }
+    .field, .tool { display: inline-flex; align-items: center; min-height: 48px; gap: 10px; padding: 0 16px; border: 1px solid #d4d9e6; border-radius: 10px; }
+    .field { min-width: 0; flex: 1; max-width: 368px; background: #f9fafd; border-color: #e1e5ee; color: var(--dim); gap: 12px; }
+    input { width: 100%; min-width: 0; height: 44px; color: var(--ink); }
+    input::placeholder { color: var(--dim); opacity: 1; }
+    .tool .a-icon { width: 18px; }
+    .tool.companies .a-icon { width: 16px; }
+    .button-set { margin-left: auto; gap: 24px; }
+    .button-set button { min-height: 44px; color: var(--dim); }
+    .button-set .a-icon { width: 18px; }
+    .track-head, .standings li { display: grid; grid-template-columns: var(--tracks); align-items: center; }
+    .track-head { color: var(--dim); font-size: 14px; font-weight: 550; margin-top: 16px; min-height: 56px; border-bottom: 1px solid #cdd3e2; }
+    .track-head .order { justify-self: end; height: 44px; gap: 4px; color: var(--blue); font-weight: 650; }
+    .order .a-icon { width: 16px; stroke-width: 2; }
+    .ruler { display: flex; justify-content: space-between; align-items: center; margin: 0 -14px; font-weight: 450; }
+    .ruler span { width: 28px; text-align: center; }
+    .standings { display: grid; grid-auto-rows: 1fr; }
+    .standings li { min-height: 84px; box-shadow: inset 0 -1px var(--rule); }
+    .rank { color: var(--dim); font-weight: 550; font-size: 18px; }
+    .identity { display: block; min-width: 0; text-align: left; padding: 16px 14px 16px 0; }
+    .name { font-size: 18px; font-weight: 620; letter-spacing: -.009em; }
+    .effort { color: var(--dim); font-weight: 500; }
+    .maker { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 14px; font-weight: 450; color: var(--dim); }
+    .detail { display: inline-flex; gap: 3px; align-items: center; color: var(--blue); font-weight: 600; }
+    .detail .a-icon { width: 14px; height: 14px; stroke-width: 2; }
+    .score, .cost { text-align: right; }
+    .score { font-size: 22px; font-weight: 620; letter-spacing: -.011em; }
+    .standings li:first-child :is(.rank, .score) { color: var(--blue); }
+    .star { width: 44px; height: 44px; justify-self: end; color: #707d96; margin-right: -10px; }
+    .plot { position: relative; align-self: stretch; border-inline: 1px dashed #d8deeb; }
+    .plot::before { content: ""; position: absolute; z-index: 1; left: 50.3036%; height: 100%; border-left: 1px dashed #d1d8eb; }
+    .plot svg { position: absolute; overflow: visible; width: 100%; height: 100%; left: 0; top: 50%; }
+    .plot polygon { fill: var(--wash); }
+    .plot line { stroke: #4259d5; stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .plot::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: var(--position);
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border: 2px solid white;
+      background: var(--blue);
+      border-radius: 50%;
+      z-index: 2;
+    }
+    .standings li:first-child .plot::after { box-shadow: 0 0 0 5px #3d4fd11f; width: 13px; height: 13px; }
+    .standings li:nth-child(1) { --position: 100%; }
+    .standings li:nth-child(2) { --position: 58.0894%; }
+    .standings li:nth-child(3) { --position: 52.7073%; }
+    .standings li:nth-child(4) { --position: 50.3036%; }
+    .standings li:nth-child(5) { --position: 46.5141%; }
+    .standings li:nth-child(6) { --position: 16.0533%; }
+    .standings li:nth-child(7) { --position: 15.5318%; }
+    .standings li:nth-child(8) { --position: 13.7634%; }
+    .standings li:nth-child(9) { --position: 12.9419%; }
+    .standings li:nth-child(10) { --position: 12.6908%; }
+    .standings li:nth-child(11) { --position: 9.6577%; }
+    .standings li:nth-child(12) { --position: 0%; }
+    .end { justify-content: space-between; gap: 16px; padding: 24px 0 48px; color: var(--dim); }
+    .end > button { color: var(--blue); min-height: 44px; }
+    .profile { padding: 44px var(--gutter) 72px; margin: 0 calc(-1 * var(--gutter)); border-top: 1px solid var(--rule); background: #f9faff; }
+    .pair { justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .pair h2 { letter-spacing: -.020em; font-size: 32px; line-height: 1.18; font-weight: 620; }
+    .pair p { color: var(--dim); margin-top: 8px; }
+    .pair button { background: white; }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 32px 0 48px; padding-block: 24px; border-block: 1px solid var(--rule); }
+    dt { font-size: 14px; color: var(--dim); }
+    dd { font-size: 22px; font-weight: 620; margin-top: 6px; }
+    dd span { font-size: 16px; font-weight: 450; color: var(--dim); }
+    .profile h3 { font-size: 22px; letter-spacing: -.011em; font-weight: 600; }
+    .profile > p { color: var(--dim); margin: 6px 0 20px; }
+    .results { columns: 2; column-gap: 48px; }
+    .results li { break-inside: avoid; border-bottom: 1px solid var(--rule); }
+    .results button { min-height: 64px; width: 100%; justify-content: space-between; text-align: left; padding: 16px 0; font-weight: 500; }
+    .results [aria-current] { color: var(--blue); font-weight: 650; }
+    .results b { white-space: nowrap; font-size: 18px; font-weight: 620; }
+    .results b span { display: inline-block; width: 48px; font-size: 14px; font-weight: 450; color: var(--dim); }
+    .missing { color: var(--dim); }
+    @media (max-width: 1280px) {
+      :root { --tracks: 54px minmax(260px, 1fr) minmax(0, 1.05fr) 94px 100px 48px; --gutter: 36px; }
+      .rail { padding-inline: 16px; }
+      .button-set { gap: 16px; }
+      .account { gap: 20px; }
+    }
+    @media (max-width: 1110px) {
+      .links, .account .about { display: none; }
+      .account .menu { display: inline-flex; }
+      .tools .button-set button:last-child span { display: none; }
+      .compact-links { display: flex; flex-wrap: wrap; gap: 0 24px; padding: 24px 0; color: var(--dim); }
+      .compact-links button { min-height: 44px; }
+    }
+    @media (max-width: 1000px) {
+      .workspace { display: block; }
+      .rail, .facts .when { display: none; }
+      .intro { padding: 24px 0 28px; }
+      .picker { display: flex; color: var(--dim); gap: 24px; margin-bottom: 12px; }
+      .picker button { color: var(--blue); min-height: 44px; }
+      .picker button .a-icon:last-child { width: 16px; }
+      .relief { top: 10%; height: 80%; }
+      .tools .button-set button:last-child span { display: inline; }
+    }
+    @media (max-width: 840px) {
+      :root { --tracks: 50px minmax(252px, 1fr) minmax(0, 1fr) 92px 50px; --gutter: 24px; }
+      .cost, .tools .button-set { display: none; }
+      .end .button-set { display: flex; }
+      .field { max-width: none; }
+      .relief { width: 32%; }
+    }
+    @media (max-width: 740px) {
+      :root { --gutter: 20px; --tracks: 34px minmax(158px, 1.4fr) minmax(0, 1fr) 64px; }
+      .bar { height: 68px; padding-inline: var(--gutter); gap: 12px; }
+      .brand { font-size: 20px; gap: 10px; }
+      .brand > svg { width: 36px; height: 36px; }
+      .account { gap: 12px; }
+      .account .save span, .relief, .companies, .star, .desktop, .ruler span:nth-child(2) { display: none; }
+      .account .save { width: 40px; }
+      .intro { padding: 14px 0 24px; }
+      .picker { justify-content: space-between; font-size: 14px; margin-bottom: 10px; gap: 8px; }
+      .picker button { font-size: 16px; gap: 6px; }
+      h1 { font-size: clamp(34px, 9.6vw, 42px); }
+      .facts { margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+      .facts span { gap: 8px; }
+      .tools { gap: 8px; }
+      .mobile { display: inline-flex; }
+      .tool { padding: 0 12px; gap: 6px; }
+      .tool.only { width: 46px; }
+      .field { padding: 0 12px; gap: 8px; }
+      .track-head { font-size: 14px; min-height: 48px; margin-top: 12px; }
+      .ruler { margin: 0 -4px; }
+      .ruler span:last-child { transform: translateX(-16px); }
+      .name, .rank { font-size: 16px; }
+      .effort { display: block; font-size: 14px; margin-top: 4px; }
+      .identity { position: relative; padding: 16px 2px 16px 0; }
+      .maker { display: none; }
+      .identity[aria-controls] .maker { display: flex; position: absolute; bottom: 16px; left: 44px; }
+      .maker > span:first-child { display: none; }
+      .standings li { min-height: 80px; }
+      .score { font-size: 20px; }
+      .plot::after { width: 8px; height: 8px; }
+      .plot line { stroke-width: 1.75; }
+      .end { flex-wrap: wrap; padding: 20px 0 32px; gap: 8px 20px; }
+      .end .button-set { width: 100%; justify-content: space-between; }
+      .profile { padding-block: 36px; }
+      .pair h2 { font-size: 28px; }
+      dl { grid-template-columns: 1fr 1fr; margin: 24px 0 32px; }
+      .results { columns: 1; }
+    }
+    @media (max-width: 410px) {
+      :root { --gutter: 16px; --tracks: 28px 154px minmax(0, 1fr) 58px; }
+      .field { padding: 0 10px; }
+      .tool { padding: 0 10px; }
+      .field .a-icon { width: 18px; }
+      .facts { letter-spacing: -.009em; }
+    }
+      body { word-spacing: .07em; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Model Atlas</title>
+  <desc>Dark ink Delta mark with an ultramarine inner form on warm paper.</desc>
+  <rect width="64" height="64" rx="16" fill="#f4f3ef" stroke="#dddde5" stroke-width="2"/>
+  <path d="m14 47 18-31 18 31" fill="none" stroke="#191a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m23 47 9-15 9 15" fill="none" stroke="#3d4fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="16" r="4" fill="#3d4fd1"/>
+</svg>
+      Model Atlas
+    </div>
+    <nav class="links" aria-label="Main">
+      <button aria-current="page">Rankings</button>
+      <button>Compare</button>
+      <button>Workflows</button>
+      <button>Personality &amp; style</button>
+    </nav>
+    <div class="account">
+      <button class="save" aria-label="Saved comparisons"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.7L5 21V4.5a1 1 0 0 1 1-1Z"/></svg><span>Saved comparisons</span></button>
+      <button class="about"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2M12 7.5h.01"/></svg> About the data</button>
+      <button class="menu"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg> Menu</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="rail" aria-label="Switch evaluation">
+      <h2>Evaluations <span>21</span></h2>
+      <h3>Capability indexes</h3>
+      <ul>
+          <li><button aria-current="true">Intelligence Index<svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li>
+          <li><button>Economics</button></li>
+          <li><button>Finance and Accounting</button></li>
+          <li><button>Omniscience Business</button></li>
+          <li><button>Omniscience Index</button></li>
+          <li><button>Strategy and Ops Index</button></li>
+      </ul>
+      <h3>Benchmarks</h3>
+      <ul>
+          <li><button>AA-Omniscience Accuracy</button></li>
+          <li><button>Analytical Quality Elo</button></li>
+          <li><button>AutomationBench-AA</button></li>
+          <li><button>Briefcase v1.1</button></li>
+          <li><button>CritPt</button></li>
+          <li><button>CritPt v2 (Full Set)</button></li>
+          <li><button>CritPt v2 (Hard Subset)</button></li>
+          <li><button>FrontierCode 2.0</button></li>
+          <li><button>FrontierPhysics</button></li>
+          <li><button>GDP.pdf</button></li>
+          <li><button>MMMU-Pro</button></li>
+          <li><button>Presentation Elo</button></li>
+          <li><button>Rubric Score</button></li>
+          <li><button>SWE-Atlas QnA</button></li>
+          <li><button>Terminal-Bench 4.1</button></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="intro">
+        <svg class="relief" aria-hidden="true" viewBox="0 0 400 178" fill="none">
+          <defs>
+            <path id="contour" vector-effect="non-scaling-stroke" d="M-191 5C-177-30-137-12-88-46S-22-83 31-70C78-58 100-99 150-72S188-9 136 2C100 10 90 56 47 53S-6 28-57 49C-124 77-210 56-191 5Z"/>
+          </defs>
+          <g transform="translate(225 90)" stroke="#5165d0" stroke-width="1.15">
+            <use href="#contour" transform="rotate(-32.00) translate(0.0 0.0) scale(0.092 0.115)" stroke-opacity="0.88"/>
+            <use href="#contour" transform="rotate(-30.35) translate(-0.0 0.5) scale(0.151 0.172)" stroke-opacity="0.83"/>
+            <use href="#contour" transform="rotate(-28.71) translate(-0.2 0.9) scale(0.211 0.230)" stroke-opacity="0.79"/>
+            <use href="#contour" transform="rotate(-27.06) translate(-0.4 1.4) scale(0.270 0.287)" stroke-opacity="0.74"/>
+            <use href="#contour" transform="rotate(-25.41) translate(-0.7 1.9) scale(0.330 0.344)" stroke-opacity="0.70"/>
+            <use href="#contour" transform="rotate(-23.76) translate(-1.1 2.4) scale(0.389 0.402)" stroke-opacity="0.65"/>
+            <use href="#contour" transform="rotate(-22.12) translate(-1.6 2.8) scale(0.448 0.459)" stroke-opacity="0.61"/>
+            <use href="#contour" transform="rotate(-20.47) translate(-2.2 3.3) scale(0.508 0.516)" stroke-opacity="0.56"/>
+            <use href="#contour" transform="rotate(-18.82) translate(-2.9 3.8) scale(0.567 0.574)" stroke-opacity="0.52"/>
+            <use href="#contour" transform="rotate(-17.18) translate(-3.6 4.2) scale(0.627 0.631)" stroke-opacity="0.47"/>
+            <use href="#contour" transform="rotate(-15.53) translate(-4.5 4.7) scale(0.686 0.689)" stroke-opacity="0.43"/>
+            <use href="#contour" transform="rotate(-13.88) translate(-5.4 5.2) scale(0.746 0.746)" stroke-opacity="0.38"/>
+            <use href="#contour" transform="rotate(-12.24) translate(-6.5 5.6) scale(0.805 0.803)" stroke-opacity="0.34"/>
+            <use href="#contour" transform="rotate(-10.59) translate(-7.6 6.1) scale(0.864 0.861)" stroke-opacity="0.29"/>
+            <use href="#contour" transform="rotate(-8.94) translate(-8.8 6.6) scale(0.924 0.918)" stroke-opacity="0.25"/>
+            <use href="#contour" transform="rotate(-7.29) translate(-10.1 7.1) scale(0.983 0.975)" stroke-opacity="0.20"/>
+            <use href="#contour" transform="rotate(-5.65) translate(-11.5 7.5) scale(1.043 1.033)" stroke-opacity="0.16"/>
+            <use href="#contour" transform="rotate(-4.00) translate(-13.0 8.0) scale(1.102 1.090)" stroke-opacity="0.11"/>
+            <circle r="5" fill="#344bc6" stroke="white" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="picker">
+          <button><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg> All 21 evaluations <svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <span>22 Dec 2026</span>
+        </div>
+        <h1>Intelligence Index</h1>
+        <p class="facts"><span>109 models</span><span class="when">22 Dec 2026</span>Higher scores rank first.</p>
+      </div>
+      <div class="tools" role="search" aria-label="Narrow rankings">
+        <label class="field"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.1"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search models" aria-label="Search for one or more model names"></label>
+        <button class="tool companies">Companies <svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="mobile tool" aria-label="Filters by company"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg> Filters</button>
+        <button class="tool only" aria-label="Show starred models"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg><span class="desktop">Starred</span></button>
+        <div class="button-set"><button><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg> Full table</button><button aria-label="Export"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Export</span></button></div>
+      </div>
+      <div class="track-head">
+        <span><span class="desktop">Rank</span><span class="mobile">#</span></span>
+        <span>Model</span>
+        <div class="ruler" aria-hidden="true"><span>58.1</span><span>61.5</span><span>64.8</span></div>
+        <button class="order" aria-label="Sort by score, highest first">Score<svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></button>
+        <span class="cost">Cost per task</span>
+      </div>
+      <ol class="standings" aria-label="Intelligence Index ranking">
+        <li>
+          <span class="rank">1</span>
+          <button class="identity">
+            <span class="name">Claude Opus 5.6 <span class="effort">Max</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 58.0894,100 0,100"/><line x1="100" y1="0" x2="58.0894" y2="100"/></svg></span>
+          <strong class="score">64.8</strong>
+          <span class="cost">$11.56</span>
+          <button class="star" aria-label="Star Claude Opus 5.6 Max"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">2</span>
+          <button class="identity">
+            <span class="name">Claude Opus 5.6 <span class="effort">Xhigh</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 58.0894,0 52.7073,100 0,100"/><line x1="58.0894" y1="0" x2="52.7073" y2="100"/></svg></span>
+          <strong class="score">62.0</strong>
+          <span class="cost">$3.48</span>
+          <button class="star" aria-label="Star Claude Opus 5.6 Xhigh"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">3</span>
+          <button class="identity">
+            <span class="name">Claude Fable 5.2 <span class="effort">Max</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 52.7073,0 50.3036,100 0,100"/><line x1="52.7073" y1="0" x2="50.3036" y2="100"/></svg></span>
+          <strong class="score">61.6</strong>
+          <span class="cost">$32.63</span>
+          <button class="star" aria-label="Star Claude Fable 5.2 Max"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">4</span>
+          <button class="identity" aria-controls="profile">
+            <span class="name">GPT-6.3 Astra <span class="effort">Max</span></span>
+            <span class="maker"><span>OpenAI</span><span class="detail">Profile <svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M7 19h12V7"/></svg></span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50.3036,0 46.5141,100 0,100"/><line x1="50.3036" y1="0" x2="46.5141" y2="100"/></svg></span>
+          <strong class="score">61.5</strong>
+          <span class="cost">$8.06</span>
+          <button class="star" aria-label="Star GPT-6.3 Astra Max"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">5</span>
+          <button class="identity">
+            <span class="name">Claude Opus 5.6 <span class="effort">High</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 46.5141,0 16.0533,100 0,100"/><line x1="46.5141" y1="0" x2="16.0533" y2="100"/></svg></span>
+          <strong class="score">61.2</strong>
+          <span class="cost">$2.20</span>
+          <button class="star" aria-label="Star Claude Opus 5.6 High"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">6</span>
+          <button class="identity">
+            <span class="name">Claude Sonnet 5.6 <span class="effort">Max</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 16.0533,0 15.5318,100 0,100"/><line x1="16.0533" y1="0" x2="15.5318" y2="100"/></svg></span>
+          <strong class="score">59.1</strong>
+          <span class="cost">$7.89</span>
+          <button class="star" aria-label="Star Claude Sonnet 5.6 Max"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">7</span>
+          <button class="identity">
+            <span class="name">Gemini 4 Neon <span class="effort">Xhigh</span></span>
+            <span class="maker"><span>Google</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 15.5318,0 13.7634,100 0,100"/><line x1="15.5318" y1="0" x2="13.7634" y2="100"/></svg></span>
+          <strong class="score">59.1</strong>
+          <span class="cost">$7.52</span>
+          <button class="star" aria-label="Star Gemini 4 Neon Xhigh"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">8</span>
+          <button class="identity">
+            <span class="name">Claude Fable 5.2 <span class="effort">Xhigh</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 13.7634,0 12.9419,100 0,100"/><line x1="13.7634" y1="0" x2="12.9419" y2="100"/></svg></span>
+          <strong class="score">59.0</strong>
+          <span class="cost">$18.26</span>
+          <button class="star" aria-label="Star Claude Fable 5.2 Xhigh"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">9</span>
+          <button class="identity">
+            <span class="name">GPT-6.3 Astra <span class="effort">Xhigh</span></span>
+            <span class="maker"><span>OpenAI</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 12.9419,0 12.6908,100 0,100"/><line x1="12.9419" y1="0" x2="12.6908" y2="100"/></svg></span>
+          <strong class="score">58.9</strong>
+          <span class="cost">$3.37</span>
+          <button class="star" aria-label="Star GPT-6.3 Astra Xhigh"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">10</span>
+          <button class="identity">
+            <span class="name">Claude Opus 5.6 <span class="effort">Medium</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 12.6908,0 9.6577,100 0,100"/><line x1="12.6908" y1="0" x2="9.6577" y2="100"/></svg></span>
+          <strong class="score">58.9</strong>
+          <span class="cost">$1.62</span>
+          <button class="star" aria-label="Star Claude Opus 5.6 Medium"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">11</span>
+          <button class="identity">
+            <span class="name">Claude Opus 5.6 <span class="effort">Low</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 9.6577,0 0,100 0,100"/><line x1="9.6577" y1="0" x2="0" y2="100"/></svg></span>
+          <strong class="score">58.7</strong>
+          <span class="cost">$1.44</span>
+          <button class="star" aria-label="Star Claude Opus 5.6 Low"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+        <li>
+          <span class="rank">12</span>
+          <button class="identity">
+            <span class="name">Claude Fable 5.2 <span class="effort">High</span></span>
+            <span class="maker"><span>Anthropic</span></span>
+          </button>
+          <span class="plot" aria-hidden="true"></span>
+          <strong class="score">58.1</strong>
+          <span class="cost">$11.00</span>
+          <button class="star" aria-label="Star Claude Fable 5.2 High"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.5 2.98 6.11 6.73.96-4.87 4.74 1.16 6.69L12 17.82 6 21l1.16-6.69-4.87-4.74 6.73-.96Z"/></svg></button>
+        </li>
+      </ol>
+      <div class="end">
+        <span>12 of 109 models</span>
+        <button>Show more models <svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="button-set"><button><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg> Full table</button><button aria-label="Export"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Export</span></button></div>
+      </div>
+
+      <section id="profile" class="profile" aria-labelledby="model-name">
+        <div class="pair">
+          <div>
+            <h2 id="model-name">GPT-6.3 Astra <span class="effort">Max</span></h2>
+            <p>OpenAI</p>
+          </div>
+          <button class="tool"><svg class="a-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg> Compare</button>
+        </div>
+        <dl>
+          <div><dt>Cost per task</dt><dd>$8.06</dd></div>
+          <div><dt>Time per task</dt><dd>16.3 <span>min</span></dd></div>
+          <div><dt>First answer</dt><dd>150.2 <span>s</span></dd></div>
+          <div><dt>Average rank</dt><dd>15 <span>across 9 evaluations</span></dd></div>
+        </dl>
+        <h3>All 21 evaluations</h3>
+        <p>Rank 1 is best. A dash means no rank is available.</p>
+        <ul class="results">
+          <li><button>FrontierPhysics <b>1 <span>of 118</span></b></button></li>
+          <li><button>MMMU-Pro <b>3 <span>of 327</span></b></button></li>
+          <li><button>Presentation Elo <b>3 <span>of 347</span></b></button></li>
+          <li><button>CritPt v2 (Full Set) <b>4 <span>of 214</span></b></button></li>
+          <li><button aria-current="true">Intelligence Index <b>4 <span>of 109</span></b></button></li>
+          <li><button>Rubric Score <b>4 <span>of 347</span></b></button></li>
+          <li><button>GDP.pdf <b>5 <span>of 115</span></b></button></li>
+          <li><button>CritPt v2 (Hard Subset) <b>6 <span>of 214</span></b></button></li>
+          <li><button>Terminal-Bench 4.1 <b>6 <span>of 338</span></b></button></li>
+          <li><button>Briefcase v1.1 <b>7 <span>of 347</span></b></button></li>
+          <li><button>Economics <b>9 <span>of 115</span></b></button></li>
+          <li><button>AutomationBench-AA <b>10 <span>of 153</span></b></button></li>
+          <li><button>FrontierCode 2.0 <b>12 <span>of 212</span></b></button></li>
+          <li><button>Finance and Accounting <b>14 <span>of 115</span></b></button></li>
+          <li><button>Strategy and Ops Index <b>14 <span>of 115</span></b></button></li>
+          <li><button>AA-Omniscience Accuracy <b>24 <span>of 226</span></b></button></li>
+          <li><button>SWE-Atlas QnA <b>37 <span>of 72</span></b></button></li>
+          <li><button>Omniscience Index <b>39 <span>of 226</span></b></button></li>
+          <li><button>Analytical Quality Elo <b>42 <span>of 347</span></b></button></li>
+          <li><button>Omniscience Business <b>48 <span>of 226</span></b></button></li>
+          <li><button>CritPt <b class="missing">—</b></button></li>
+        </ul>
+      </section>
+      <nav class="compact-links" aria-label="Explore Model Atlas">
+        <button>Compare</button><button>Saved comparisons</button><button>Workflows</button>
+        <button>Personality &amp; style</button><button>About the data</button>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
