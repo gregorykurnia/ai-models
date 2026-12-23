@@ -301,11 +301,22 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .big tr>:first-child{position:sticky;left:0;z-index:1;background:var(--bg);text-align:left;width:164px;min-width:164px;padding-left:var(--gap);white-space:normal;border-right:1px solid var(--rule)}
 .big thead tr>:first-child{z-index:3}
 .big thead tr>:first-child button{justify-content:flex-start;text-align:left}
+.big tbody th{overflow-wrap:anywhere}
 .big tbody th b{font-weight:500;display:block;letter-spacing:-.01em}
 .big tbody th small{color:var(--ink-3);font-size:14px}
 .big .top1{color:var(--red);font-weight:700}
 .big .no{color:var(--ink-3)}
 .big .lead{font-weight:650}
+@media (max-width:719px){
+  body:has(.big) .dock .pick{height:auto;min-height:54px;padding-block:6px}
+  body:has(.big) .dock .pick b{white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Leave room for a complete heading beside the pinned name, even on a 320 px phone. */
+@media (max-width:355px){
+  .big tr>:first-child{width:calc(100vw - var(--axis) - 150px);min-width:calc(100vw - var(--axis) - 150px)}
+  body:has(.big) .dock .tap{width:48px}
+}
 
 /* reading pages */
 .prose section{scroll-margin-top:24px;padding-top:34px}
@@ -320,7 +331,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .built{min-height:var(--height,0)}
 .built .ghost{display:none}
 [data-filtered] .built .ghost{display:block}
-[data-filtered] .built :is(.rows,.after){display:none}
+[data-filtered] .built :is(.rows,.after,.side-on){display:none}
 [data-filtered] .built :is(.say,.cap){visibility:hidden}
 .ghost li:first-child{position:relative}.ghost li:first-child::before{content:"";position:absolute;left:-8.5px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--bg)}
 .ghost li:nth-child(3n+2){--l:30%}.ghost li:nth-child(3n){--l:34%}.ghost li:nth-child(4n){--l:26%}

@@ -1,0 +1,157 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { carryFilters } from "@/lib/filters";
+import { display, modelColumn, tableOptions, tableRows, type Column } from "@/lib/table-columns";
+import { tableCsv } from "@/lib/table-csv";
+import type { TableData } from "@/lib/table-data";
+import { Dock, Tap } from "./dock";
+import { Ghost, Page } from "./frame";
+import { Icon } from "./icons";
+import { Caption, FilterSheet, MoreRows, NoneFound, Tools } from "./ranking-tools";
+import { Sheet, useSheet } from "./sheet";
+import { LinkList } from "./side-list";
+import { NO_STARS, useStars } from "./star";
+import { rememberList } from "./tab-memory";
+import { noFilters, useFilters, type FilterControls } from "./use-filters";
+
+const main = [{ view: "", name: "All ranks" }, { view: "personality", name: "Personality" }];
+const groups = (data: TableData) => [{ title: "", items: main }, { title: "One evaluation", items: data.evaluations }, { title: "One trait", items: data.traits }];
+const href = (view: string) => view ? "/table/" + view : "/table";
+
+export default function Table({ data }: { data: TableData }) {
+  const ids = data.columns.map(c => c.id);
+  // Provider is an older order for the company now shown below each model's name.
+  const sorts = [data.trait ? "elo" : ids[0], ...ids, "model", "provider"];
+  return <Suspense fallback={<View data={data} controls={noFilters(sorts, tableOptions)} built />}>
+    <Live data={data} sorts={sorts} />
+  </Suspense>;
+}
+
+function Live({ data, sorts }: { data: TableData; sorts: string[] }) {
+  return <View data={data} controls={useFilters(sorts, tableOptions)} />;
+}
+
+// A model's Back link and the browser's Back both restore the scroll inside the table.
+let position: { href: string; x: number; y: number } | undefined;
+
+function View({ data, controls: given, built }: { data: TableData; controls: FilterControls; built?: boolean }) {
+  const { view, columns, rows } = data;
+  const router = useRouter(), what = useSheet(), choices = useSheet();
+  const field = useRef<HTMLInputElement>(null), scroller = useRef<HTMLDivElement>(null);
+  const [finding, setFinding] = useState(false);
+  const controls = { ...given, clear() { setFinding(false); given.clear(); } };
+  const { filters, change } = controls;
+  const kept = useStars();
+  const { list, descending } = tableRows(rows, columns, filters, kept ?? NO_STARS);
+  const companies = useMemo(() => rows.map(r => r.company), [rows]);
+  const carry = carryFilters({ ...filters, sort: "", direction: undefined }, [""]);
+  const count = list.length, total = rows.length;
+
+  function find() {
+    flushSync(() => setFinding(true));
+    scrollTo(0, 0);
+    field.current?.focus();
+  }
+  useEffect(() => {
+    if (built) return;
+    rememberList({ name: "Full table", href: location.pathname + location.search });
+    if (location.hash === "#find") {
+      history.replaceState(null, "", location.pathname + location.search);
+      const frame = requestAnimationFrame(find);
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [built, controls.carry, filters.show]);
+
+  useLayoutEffect(() => {
+    const box = scroller.current;
+    if (!box || built) return;
+    if (position?.href === location.pathname + location.search) box.scrollTo(position.x, position.y);
+    position = undefined;
+    const edge = () => box.parentElement!.classList.toggle("more", box.scrollLeft + box.clientWidth < box.scrollWidth - 2);
+    const observer = new ResizeObserver(edge);
+    observer.observe(box);
+    observer.observe(box.querySelector("table")!);
+    box.addEventListener("scroll", edge);
+    edge();
+    return () => { observer.disconnect(); box.removeEventListener("scroll", edge); };
+  }, [built]);
+
+  function download() {
+    // A click can arrive during the short pause between typing and updating the address.
+    const query = field.current?.value ?? filters.query;
+    const selected = query === filters.query ? list : tableRows(rows, columns, { ...filters, query }, kept ?? NO_STARS).list;
+    const url = URL.createObjectURL(new Blob([tableCsv(data, selected)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = view ? view + ".csv" : "master-leaderboard.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function heading({ id, name, high }: Column) {
+    const current = filters.sort === id;
+    return <th key={id} scope="col" aria-sort={current ? descending ? "descending" : "ascending" : "none"}>
+      <button type="button" onClick={() => change({ sort: id, direction: (current ? !descending : high) ? "desc" : "asc", show: filters.show })}>
+        {name}{current && <Icon name={descending ? "down" : "up"} />}
+      </button>
+    </th>;
+  }
+
+  return <Page dock={<>
+    <Dock small="Showing" name={data.name} onPick={what.open}>
+      <Tap icon="find" live={!!filters.query.trim()} onClick={find}>Search</Tap>
+      <Tap icon="tune" live={filters.starred || filters.companies.size > 0} onClick={choices.open}>Filter</Tap>
+    </Dock>
+    <Sheet sheet={what} title="What the table shows"><div className="list">
+      {groups(data).map(({ title, items }) => <LinkList key={title} title={title} links={items.map(item => ({
+        ...item, href: href(item.view) + carry, current: view === item.view,
+      }))} />)}
+    </div></Sheet>
+    <FilterSheet sheet={choices} controls={controls} sorts={[]} companies={companies}>
+      <button type="button" onClick={download}>Export as CSV</button>
+    </FilterSheet>
+  </>}>
+    <div className={built ? "stage wide built" : "stage wide"}><section aria-labelledby="h">
+      <div className="head in">
+        <h1 id="h" tabIndex={-1}>Full table</h1>
+        <p className="say">{data.trait && <><b style={{ fontWeight: 600 }}>{data.name}</b>. </>}{data.say} Tap a heading to sort by it.</p>
+        <Tools controls={controls} sorts={[]} finding={finding} field={field} sheet={choices}>
+          <span className="sel"><select aria-label="What the table shows" value={view} onChange={event => router.push(href(event.target.value) + carry)}>
+            {groups(data).map(({ title, items }) => {
+              const options = items.map(item => <option key={item.view} value={item.view}>{item.name}</option>);
+              return title ? <optgroup key={title} label={title}>{options}</optgroup> : options;
+            })}
+          </select><Icon name="down" /></span>
+          <button type="button" onClick={download}><Icon name="get" />Export as CSV</button>
+        </Tools>
+        <Caption controls={controls} count={count} total={total} score="" />
+      </div>
+      {built && <Ghost />}
+      <div className="side-on"><div className="tw" ref={scroller} tabIndex={0} role="region" aria-label="Full table, scrolls sideways">
+        <table className="big">
+          <thead><tr>{heading(modelColumn)}{columns.map(heading)}</tr></thead>
+          <tbody>{list.slice(0, filters.show).map(row => <tr key={row.key}>
+            <th scope="row"><Link href={`/models/${row.slug}`} prefetch={false} onNavigate={() => {
+              const box = scroller.current!;
+              position = { href: location.pathname + location.search, x: box.scrollLeft, y: box.scrollTop };
+            }}><b>{row.name}</b><small>{[row.setting, row.company].filter(Boolean).join(", ")}</small></Link></th>
+            {columns.map((c, i) => {
+              const v = row.values[i];
+              return <td key={c.id} className={v == null ? "no" : c.format === "rank" && v === 1 ? "top1" : c.lead ? "lead" : undefined}>
+                {display(c, v)}{c.format === "average" && row.ranks && <small>{row.ranks} {row.ranks === 1 ? "rank" : "ranks"}</small>}
+              </td>;
+            })}
+          </tr>)}</tbody>
+        </table>
+      </div></div>
+      <div className="in after">{count ? <div className="rest" style={{ paddingBottom: 56 }}>
+        <MoreRows controls={controls} count={count} step={tableOptions.first} alwaysOfferAll />
+      </div> : <NoneFound controls={controls} stars={kept && kept.size} total={total} />}</div>
+    </section></div>
+  </Page>;
+}

@@ -72,6 +72,180 @@ function watchRows() {
 
 /** Each check gets `open(address, window)`, which gives a fresh page. */
 const CHECKS = {
+  table: {
+    "cold 404 and the first 50 average ranks without scripts": async open => {
+      await open("/table/nope", PHONE, 404);
+      const page = await open("/table", PHONE, 200, { javaScriptEnabled: false });
+      assert.equal(await page.locator("tbody tr").count(), 50);
+      assert.equal(await page.locator("th[aria-sort=ascending]").textContent(), "Average rank");
+      const ranks = await page.locator("tbody td:first-of-type").evaluateAll(cells => cells.map(c => Number(c.firstChild.textContent)));
+      assert.deepEqual(ranks, ranks.toSorted((a, b) => a - b));
+    },
+    "every evaluation orders all costs, task times and first answers by raw value both ways, gaps last": async open => {
+      const { require: load } = await import("tsx/cjs/api");
+      const { getMasterDataset } = load("../src/lib/data.ts", import.meta.url);
+      const { evaluationCosts } = load("../src/lib/evaluation-costs.ts", import.meta.url);
+      const { evaluationTimePerTask } = load("../src/lib/model-speed.ts", import.meta.url);
+      const { formatCost } = load("../src/lib/score-format.ts", import.meta.url);
+      const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
+      const { getPersonalityDataset } = load("../src/lib/personality.ts", import.meta.url);
+      const { evaluations, rows } = await getMasterDataset();
+      const { byKey } = buildCatalogue(rows, getPersonalityDataset().models);
+      const page = await open("/table", LAPTOP);
+      for (const { id, slug } of evaluations) {
+        const ranked = rows.filter(row => row.model.trim() && row.cells[id]);
+        const { costs, decimals } = evaluationCosts(id, rows);
+        const byHref = new Map(ranked.map(row => ["/models/" + byKey.get(row.identity_key).slug, row]));
+        const response = await page.goto(new URL("/table/" + slug + "?show=all", page.url()).href);
+        assert.equal(response.status(), 200);
+        await page.locator(".stage:not(.built) tbody tr").last().waitFor();
+        for (const [title, read, format] of [
+          ["Cost per task", row => costs.get(row.identity_key), v => formatCost(v, decimals)],
+          ["Time per task", row => evaluationTimePerTask(id, row.speed), v => (v / 60).toFixed(1) + " min"],
+          ["First answer", row => row.speed?.first_answer_s ?? null, v => v.toFixed(1) + " s"],
+        ]) {
+          const heading = page.getByRole("button", { name: title, exact: true });
+          for (const direction of ["ascending", "descending"]) {
+            await heading.click();
+            const result = await heading.evaluate(button => {
+              const th = button.closest("th");
+              return { order: th.ariaSort, values: Array.from(th.closest("table").tBodies[0].rows, r =>
+                [r.querySelector("a").getAttribute("href"), r.cells[th.cellIndex].textContent]) };
+            });
+            const where = [slug, title, direction].join(" ");
+            assert.equal(result.order, direction, where);
+            assert.equal(result.values.length, ranked.length, where);
+            const actual = result.values.map(([href, shown]) => {
+              const raw = read(byHref.get(href));
+              assert.equal(shown, raw == null ? "–" : format(raw), where + " " + href);
+              return raw;
+            });
+            const expected = ranked.map(read).sort((a, b) => a == null ? Number(b != null) : b == null ? -1 : direction === "ascending" ? a - b : b - a);
+            assert.deepEqual(actual, expected, where);
+          }
+        }
+      }
+    },
+    "the download includes filtered rows beyond the first 50, and the phone can change views and export": async open => {
+      const page = await open("/table?%71=gpt,claude,gemini", PHONE);
+      const count = Number((await page.locator(".cap [aria-live]").textContent()).split(" ")[0]);
+      assert.ok(count > 50);
+      assert.equal(await page.locator("tbody tr").count(), 50);
+      await page.getByRole("button", { name: "Filter", exact: true }).click();
+      const download = page.waitForEvent("download");
+      await page.locator("dialog[open]").getByText("Export as CSV", { exact: true }).click();
+      const file = await download;
+      assert.equal(file.suggestedFilename(), "master-leaderboard.csv");
+      const lines = (await readFile(await file.path(), "utf8")).trim().split("\r\n").slice(1);
+      assert.equal(lines.length, count);
+      assert.ok(lines.every(line => /gpt|claude|gemini/i.test(line)));
+      await page.locator("dialog[open] .bar button").click();
+      await page.locator(".dock .pick").click();
+      const last = page.locator("dialog[open] a").last();
+      await last.scrollIntoViewIfNeeded();
+      const bar = await box(page.locator("dialog[open] .bar")), bottom = await box(last);
+      assert.ok(bottom.top >= bar.bottom && bottom.bottom <= PHONE.height);
+      await shot(page, "2.3", "table-choices-end");
+      await page.locator("dialog[open] a[href^='/table/personality']").click();
+      await page.locator("th[aria-sort=descending]", { hasText: "Expressiveness" }).waitFor();
+      assert.equal(new URL(page.url()).searchParams.get("q"), "gpt,claude,gemini");
+    },
+    "an unreadable star list stays untouched, and a fast export already uses the typed filter": async open => {
+      const page = await open("/table", LAPTOP);
+      const { require: load } = await import("tsx/cjs/api");
+      const { FAVORITES_STORAGE_KEY } = load("../src/lib/model-favorites.ts", import.meta.url);
+      await page.evaluate(key => localStorage.setItem(key, "broken"), FAVORITES_STORAGE_KEY);
+      await page.goto(new URL("/table?starred=1", page.url()).href);
+      await page.getByText(/stars can’t be read/).waitFor();
+      assert.equal(await page.locator("tbody tr").count(), 0);
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), FAVORITES_STORAGE_KEY), "broken");
+      await page.locator(".clear").click();
+      const pending = page.waitForEvent("download");
+      await page.locator(".tools").evaluate(tools => {
+        const field = tools.querySelector("input");
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(field, "claude");
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+        tools.querySelector("button:last-child").click();
+      });
+      const lines = (await readFile(await (await pending).path(), "utf8")).trim().split("\r\n").slice(1);
+      assert.ok(lines.length && lines.every(line => /claude/i.test(line)));
+    },
+    "filtered deep links and reloads never flash other rows": async open => {
+      const page = await open("/table", PHONE);
+      await page.context().addInitScript(() => {
+        window.seen = new Set();
+        (function look() {
+          for (const name of document.querySelectorAll(".big tbody b")) if (name.checkVisibility()) window.seen.add(name.textContent);
+          requestAnimationFrame(look);
+        })();
+      });
+      for (const visit of [() => page.goto(new URL("/table?%71=claude", page.url()).href), () => page.reload()]) {
+        await visit();
+        await page.locator(".stage:not(.built) tbody b").first().waitFor();
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+        const seen = await page.evaluate(() => [...window.seen]);
+        assert.ok(seen.length && seen.every(name => /claude/i.test(name)), seen.join(", "));
+      }
+    },
+    "sticky names and headings meet at the corner, the last row clears the dock and sorting survives a model visit": async open => {
+      for (const viewport of [PHONE, LAPTOP]) {
+        const page = await open("/table?show=all", viewport);
+        const tw = page.locator(".tw");
+        assert.ok(await page.locator(".side-on.more").count());
+        await tw.evaluate(el => {
+          el.scrollIntoView({ block: "start" });
+          el.scrollTo(el.scrollWidth, el.scrollHeight);
+        });
+        await page.locator(".side-on:not(.more)").waitFor();
+        const area = await box(tw), head = await box(page.locator("thead th").last()), name = await box(page.locator("tbody th").last());
+        const last = await box(page.locator("tbody tr:last-child td:last-child")), dock = await box(page.locator(".dock"));
+        assert.ok(Math.abs(area.left - name.left) < 1 && Math.abs(area.top - head.top) < 1);
+        assert.ok(head.bottom <= last.top && last.left >= name.right && last.bottom <= (dock.height ? dock.top : viewport.height));
+        assert.ok(Math.abs(area.right - last.right) <= 1 && Math.abs(last.bottom - area.bottom) <= 2);
+        await shot(page, "2.3", "table-end");
+        const before = await tw.evaluate(el => el.scrollLeft);
+        const heading = page.locator("thead th").last();
+        for (const direction of ["ascending", "descending"]) {
+          await heading.locator("button").click();
+          assert.equal(await heading.getAttribute("aria-sort"), direction);
+          assert.equal(await tw.evaluate(el => el.scrollLeft), before);
+        }
+        const url = page.url();
+        await page.locator("tbody th a").last().click();
+        await page.waitForURL("**/models/*");
+        await page.goBack();
+        await page.locator(".stage:not(.built) th[aria-sort=descending]").waitFor();
+        assert.equal(page.url(), url);
+        assert.equal(await heading.getAttribute("aria-sort"), "descending");
+        assert.equal(await tw.evaluate(el => el.scrollLeft), before);
+      }
+    },
+    "long names, settings, companies and evaluation titles fit at both extremes": async open => {
+      for (const width of [320, 1440]) {
+        const page = await open("/table?show=all", { ...PHONE, width });
+        const long = await page.locator("optgroup[label='One evaluation'] option").evaluateAll(nodes => nodes.sort((a,b) => b.text.length - a.text.length)[0].value);
+        const check = async selector => {
+          assert.deepEqual(await page.locator(selector).evaluateAll(nodes => nodes.filter(n =>
+            n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1).map(n => n.textContent).slice(0, 4)), []);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        };
+        await check("tbody th, tbody b, thead button");
+        assert.ok(await page.locator(".tw").evaluate(el => {
+          const space = el.clientWidth - el.querySelector("th").offsetWidth;
+          return [...el.querySelectorAll("thead th:not(:first-child) button")].every(b => b.offsetWidth <= space);
+        }), "each heading fits beside the pinned model");
+        await page.goto(new URL("/table/" + long, page.url()).href);
+        await page.locator(".stage:not(.built) tbody b").first().waitFor();
+        await check(width === 320 ? ".dock b, .say" : ".sel select, .say");
+        if (width === 320) {
+          const button = await box(page.locator(".dock .pick"));
+          const top = await box(page.locator(".dock .pick small")), label = await box(page.locator(".dock b"));
+          assert.ok(top.top - button.top >= 5 && button.bottom - label.bottom >= 5, "space above and below a wrapped title");
+          await shot(page, "2.3", "table-long-title");
+        }
+      }
+    },
+  },
   frame: {
     "an unknown address says so, with status 404": async open => {
       for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ"]) {

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { FIRST_ROWS, isFiltering } from "@/lib/filters";
 import { Icon } from "./icons";
 import { Sheet, type SheetState } from "./sheet";
@@ -23,15 +23,16 @@ function Find({ controls: { filters, change }, field }: { controls: FilterContro
 }
 
 /** The controls over a list from 1120 px. Below that the phone bar has them, and only the search field shows, when `finding`. */
-export function Tools({ controls, sorts, finding, field, sheet }: {
-  controls: FilterControls; sorts: readonly Sort[]; finding: boolean; field: RefObject<HTMLInputElement | null>; sheet: SheetState;
+export function Tools({ controls, sorts, finding, field, sheet, children }: {
+  controls: FilterControls; sorts: readonly Sort[]; finding: boolean; field: RefObject<HTMLInputElement | null>; sheet: SheetState; children?: ReactNode;
 }) {
   const { filters: { companies, sort, starred }, change, cleared } = controls;
   return <div className={finding ? "tools finding" : "tools"} role="search">
     <Find key={cleared} controls={controls} field={field} />
     <button type="button" aria-haspopup="dialog" onClick={sheet.open}><span>{companies.size === 0 ? "All companies" : companies.size === 1 ? [...companies][0] : `${companies.size} companies`}</span><Icon name="down" /></button>
-    <span className="sel"><select aria-label="Order" value={sort} onChange={event => change({ sort: event.target.value })}>{sorts.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><Icon name="down" /></span>
+    {!!sorts.length && <span className="sel"><select aria-label="Order" value={sort} onChange={event => change({ sort: event.target.value })}>{sorts.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select><Icon name="down" /></span>}
     <button type="button" className={starred ? "on" : undefined} aria-pressed={starred} onClick={() => change({ starred: !starred })}><Icon name="star" />Starred</button>
+    {children}
   </div>;
 }
 
@@ -45,7 +46,7 @@ export function Caption({ controls: { filters, clear }, count, total, score, cos
 }
 
 /** Order, stars and companies, in one sheet. `companies` are those of the list's models. */
-export function FilterSheet({ sheet, controls: { filters, change }, sorts, companies }: { sheet: SheetState; controls: FilterControls; sorts: readonly Sort[]; companies: readonly string[] }) {
+export function FilterSheet({ sheet, controls: { filters, change }, sorts, companies, children }: { children?: ReactNode; sheet: SheetState; controls: FilterControls; sorts: readonly Sort[]; companies: readonly string[] }) {
   // A company chosen on another list may have nothing here. It stays in the sheet, or it couldn't be unticked.
   const models = new Map([...filters.companies].map(company => [company, 0]));
   for (const company of companies) models.set(company, (models.get(company) ?? 0) + 1);
@@ -54,10 +55,11 @@ export function FilterSheet({ sheet, controls: { filters, change }, sorts, compa
     if (on) next.add(company); else next.delete(company);
     change({ companies: next });
   }
-  return <Sheet sheet={sheet} title="Filter and order" done="Done">
+  return <Sheet sheet={sheet} title={sorts.length ? "Filter and order" : "Filter"} done="Done">
     <div className="pickrow">
       {sorts.map(([value, label]) => <button key={value} type="button" aria-pressed={filters.sort === value} onClick={() => change({ sort: value })}>{label}</button>)}
       <button type="button" aria-pressed={filters.starred} onClick={() => change({ starred: !filters.starred })}>Starred only</button>
+      {children}
     </div>
     <h2 className="sub">Companies</h2>
     <div className="cos duo">{[...models].sort(([a, m], [b, n]) => n - m || a.localeCompare(b)).map(([company, count]) =>
@@ -66,12 +68,12 @@ export function FilterSheet({ sheet, controls: { filters, change }, sorts, compa
 }
 
 /** "Show 25 more" and "Show all" under the rows. */
-export function MoreRows({ controls: { filters, change }, count }: { controls: FilterControls; count: number }) {
+export function MoreRows({ controls: { filters, change }, count, step = FIRST_ROWS, alwaysOfferAll }: { controls: FilterControls; count: number; step?: number; alwaysOfferAll?: boolean }) {
   const left = count - filters.show;
   if (left <= 0) return null;
   return <>
-    <button className="link" type="button" onClick={() => change({ show: filters.show + FIRST_ROWS })}>Show {Math.min(FIRST_ROWS, left)} more</button>
-    {left > FIRST_ROWS && <button className="link soft" type="button" onClick={() => change({ show: Infinity })}>Show all {count}</button>}
+    <button className="link" type="button" onClick={() => change({ show: filters.show + step })}>Show {Math.min(step, left)} more</button>
+    {(alwaysOfferAll || left > step) && <button className="link soft" type="button" onClick={() => change({ show: Infinity })}>Show all {count}</button>}
   </>;
 }
 

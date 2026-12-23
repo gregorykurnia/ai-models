@@ -73,7 +73,12 @@ export const PAGES = {
     slop: { site: "/personality/slop", proto: "p=slop", states: ["least"] },
     sycophantic: { site: "/personality/sycophantic", proto: "p=sycophantic" },
   } },
-  table: { row: "2.3", pages: { ranks: { site: "/table", proto: "table", old: "/" } } },
+  table: { row: "2.3", pages: {
+    ranks: { site: "/table", proto: "table", old: "/" },
+    styles: { site: "/table/personality", proto: "table=styles" },
+    evaluation: { site: "/table/aa-briefcase-analytical-quality-elo", proto: "table=aa-briefcase-analytical-quality-elo" },
+    trait: { site: "/table/eloquent", proto: "table=eloquent" },
+  } },
   workflows: { row: "2.4", pages: {
     list: { site: "/workflows", proto: "workflows" },
     "sales-proposal": { site: "/workflows/sales-proposal", proto: "w=sales-proposal" },

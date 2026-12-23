@@ -1,3 +1,4 @@
+import { ranksCsv } from "./table-csv";
 import { z } from "zod";
 import { entrySchema, type Entry, type Evaluation, type IntelligenceIndexTaskCost } from "./contract";
 import { evaluationScoreDisplay, omniscienceBusinessEvaluationId } from "./evaluation-display";
@@ -86,22 +87,21 @@ export const aggregateDimensionIds=[
   "terminal-bench-4-1",
 ] as const;
 
-export function averageMasterRank(row:Pick<MasterTableRow,"cells">){
+export function rawAverageRank(row:Pick<MasterTableRow,"cells">){
   const ranks=aggregateDimensionIds.flatMap(id=>{
     const rank=row.cells[id]?.entry.source_rank;
     return rank===undefined?[]:[rank];
   });
-  return ranks.length?{score:Math.round(ranks.reduce((sum,rank)=>sum+rank,0)/ranks.length*10)/10,count:ranks.length}:null;
+  return ranks.length?{score:ranks.reduce((sum,rank)=>sum+rank,0)/ranks.length,count:ranks.length}:null;
 }
 
-function csvCell(value:string|number|null|undefined){
-  const text=value===null||value===undefined?"":String(value);
-  return /[",\r\n]/.test(text)?`"${text.replaceAll('"','""')}"`:text;
+export function averageMasterRank(row:Pick<MasterTableRow,"cells">){
+  const average=rawAverageRank(row);
+  return average && {...average,score:Math.round(average.score*10)/10};
 }
 
 export function masterLeaderboardCsv(rows:ReadonlyArray<MasterTableRow>,evaluations:ReadonlyArray<Pick<Evaluation,"id"|"display_name">>){
   const orderedEvaluations=orderMasterEvaluations(evaluations);
-  const header=["Model","Provider","Cost Per Intelligence Index Task (USD)","Time per Task (minutes)","First Answer (seconds)","Aggregate Score (average rank)","Aggregate Score dimensions used (of 9)",...orderedEvaluations.map(masterEvaluationLabel)];
   const data=rows.map(row=>[
     row.model,
     row.provider,
@@ -112,7 +112,7 @@ export function masterLeaderboardCsv(rows:ReadonlyArray<MasterTableRow>,evaluati
     averageMasterRank(row)?.count,
     ...orderedEvaluations.map(e=>row.cells[e.id]?.entry.source_rank),
   ]);
-  return `\ufeff${[header,...data].map(row=>row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+  return ranksCsv(orderedEvaluations.map(masterEvaluationLabel), data, aggregateDimensionIds.length);
 }
 
 // Evaluation sheets use different labels for the same reasoning/fallback variant.

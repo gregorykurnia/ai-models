@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { carryFilters, FIRST_ROWS, keepHeight, readFilters, writeFilters, type Filters } from "@/lib/filters";
+import { carryFilters, FIRST_ROWS, keepHeight, readFilters, writeFilters, type Filters, type ListOptions } from "@/lib/filters";
 
 export type FilterControls = {
   filters: Filters;
@@ -14,14 +14,14 @@ export type FilterControls = {
 };
 
 /** What a page shows before the address can be read: while it is built, and with scripts off. */
-export const noFilters = (sorts: readonly string[]): FilterControls =>
-  ({ filters: readFilters(new URLSearchParams(), sorts), change() {}, clear() {}, cleared: 0, carry: "" });
+export const noFilters = (sorts: readonly string[], options: ListOptions = {}): FilterControls =>
+  ({ filters: readFilters(new URLSearchParams(), sorts, options), change() {}, clear() {}, cleared: 0, carry: "" });
 
 /**
  * The filters in the address. A change shows at once and replaces the address, so Back leaves the page. Only inside a
  * `Suspense`: everything up to there is missing from the built page.
  */
-export function useFilters(sorts: readonly string[]): FilterControls {
+export function useFilters(sorts: readonly string[], options: ListOptions = {}): FilterControls {
   const address = useSearchParams().toString();
   // Next.js reports a new address a moment after we set it. Until then `mine` holds what we set, so quick changes build
   // on each other. An address that is neither the one before nor one of ours came from elsewhere, and wins.
@@ -41,18 +41,18 @@ export function useFilters(sorts: readonly string[]): FilterControls {
   }, []);
 
   function change(values: Partial<Filters>) {
-    const before = latest.current, next = writeFilters(new URLSearchParams(before), values, sorts).toString();
+    const before = latest.current, next = writeFilters(new URLSearchParams(before), values, sorts, options).toString();
     if (next === before) return;
     latest.current = next;
     setMine(held => ({ before: held?.before ?? before, ours: [...held?.ours ?? [], next] }));
     window.history.replaceState(null, "", `${window.location.pathname}${next && `?${next}`}${window.location.hash}`);
   }
-  const filters = readFilters(new URLSearchParams(text), sorts);
+  const filters = readFilters(new URLSearchParams(text), sorts, options);
   return {
-    filters, change, cleared, carry: carryFilters(filters, sorts),
+    filters, change, cleared, carry: carryFilters(filters, sorts, options),
     clear() {
       setCleared(count => count + 1);
-      change({ query: "", companies: new Set(), starred: false, sort: sorts[0], show: FIRST_ROWS });
+      change({ query: "", companies: new Set(), starred: false, sort: sorts[0], direction: undefined, show: options.first ?? FIRST_ROWS });
     },
   };
 }
