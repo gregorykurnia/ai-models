@@ -42,7 +42,7 @@ export function carryFilters(filters: Filters, sorts: readonly string[]) {
  * marked, and atlas.css shows waiting rows in place of that list until the filter is applied. The page also gets the height
  * it had when it was left (`keepHeight`), or after a reload the browser couldn't scroll back down to where the reader was.
  */
-export const HEAD_SCRIPT = `(function(e){if(/[?&](q|provider|starred|sort)=[^&]/.test(location.search))e.dataset.filtered="";`
+export const HEAD_SCRIPT = `(function(e){new URLSearchParams(location.search).forEach(function(v,k){if(v&&/^(q|provider|starred|sort)$/.test(k))e.dataset.filtered=""});`
   + `try{var h=JSON.parse(sessionStorage.getItem("atlas:height"));if(h&&h[0]===location.pathname+location.search)e.style.setProperty("--height",+h[1]+"px")}catch(x){}})(document.documentElement)`;
 
 /** Call when a list's page is left. Only the last one is kept. */

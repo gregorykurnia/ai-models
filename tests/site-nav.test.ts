@@ -17,5 +17,6 @@ test("pages inside a section mark it", () => {
 });
 
 test("an unknown address marks nothing, also one named like part of every object", () => {
+  assert.equal(sectionOf(null), null);
   for (const path of ["/nowhere", "/constructor", "/__proto__", "/savedx", "/_not-found"]) assert.equal(sectionOf(path), null, path);
 });

@@ -18,7 +18,8 @@ const FIRST_PART: Record<string, SectionKey> = {
 };
 
 /** The section an address belongs to, or null for one the site doesn't have. */
-export function sectionOf(pathname: string): Section | null {
+export function sectionOf(pathname: string | null): Section | null {
+  if (pathname === null) return null;
   const part = pathname.split("/")[1] ?? "";
   const key = Object.hasOwn(FIRST_PART, part) ? FIRST_PART[part] : null;
   return SECTIONS.find(section => section.key === key) ?? null;

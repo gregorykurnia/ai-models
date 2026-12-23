@@ -138,7 +138,9 @@ The defaults, shown to the owner again at O1:
 | 1.3b | **Stylesheet, frame, sheets, waiting and error pages** [look] | Opus 5.6 High | Component library | 23 Dec 2026 |
 | 1.4 | **The 21 rankings and the home page** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
 | 1.5 | **Phase 1 check run** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
-| R1 | **Phase 1 review** | GPT-6.3 Astra High | Mostly Claude-built | |
+| R1 | **Phase 1 review** | GPT-6.3 Astra High | Mostly Claude-built | 23 Dec 2026 |
+| 1.F1 | **Keep ranking scores and costs on the same source row** [look] In `src/lib/ranking-data.ts` and `evaluation-costs.ts`, use the rows retained by `aggregateMaster` and exclude blank model names from rankings and counts. Done when tests in `tests/ranking-data.test.ts` and `tests/evaluation-costs.test.ts` cover R1's blank name and duplicate in both orders, including a missing retained cost and a shared cost, and `check-site.mjs --only ranking` still matches all 525 rows. | Opus 5.6 High | Ranking data and prices | |
+| 1.F2 | **Protect existing stars when a read fails** [look] In `src/atlas/star.tsx` and `src/lib/model-favorites.ts`, distinguish an unreadable list from an empty one before writing. Done when `scripts/check-site.mjs --only ranking` proves a thrown read or damaged record leaves storage untouched and shows the failure message, then a retry after recovery preserves the old stars and adds the new one once after reload. | Opus 5.6 High | Risk of losing saved stars | |
 | O0 | *owner*, optional: `npm run preview`, and open the rankings on your phone. The run doesn't wait. What you say becomes rows | — | — | |
 
 ### Brief 1.1: Safe local runner, rules
@@ -783,8 +785,8 @@ As R1, on Phase 4's diff, with `full-check.md` and 4.1b's findings first. Then l
 
 Ticked by the phase reviews.
 
-- [ ] **1.3b:** frame, menu, page not found, focus after a page change, reduced motion
-- [ ] **1.4:** ranking, home, side list, filter sheet, cheapest first, empty search, starred with none
+- [x] **1.3b:** frame, menu, page not found, focus after a page change, reduced motion
+- [ ] **1.4:** ranking, home, side list, filter sheet, cheapest first, empty search, starred with none (open until 1.F1 and 1.F2 pass)
 - [ ] **2.1:** model; one rank; no cost; personality only; traits open
 - [ ] **2.2:** style, trait, Slop, Sycophantic, least first
 - [ ] **2.3:** table of ranks, styles, evaluation, trait; export

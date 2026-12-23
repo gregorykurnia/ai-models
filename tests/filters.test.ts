@@ -53,6 +53,6 @@ test("the page gets back its height only at the address it was kept for, and dam
 
 test("the head's script marks every address whose built list would be wrong", () => {
   const marks = (search: string) => "filtered" in run(search, null).dataset;
-  for (const search of ["?q=opus", "?utm=1&provider=Z+AI", "?show=50&starred=1", "?sort=cost_usd"]) assert.equal(marks(search), true, search);
+  for (const search of ["?q=opus", "?%71=opus", "?provider=&%70rovider=Z+AI", "?utm=1&provider=Z+AI", "?show=50&starred=1", "?sort=cost_usd"]) assert.equal(marks(search), true, search);
   for (const search of ["", "?show=50", "?q=", "?faq=1", "?utm=1"]) assert.equal(marks(search), false, search);
 });
