@@ -534,7 +534,7 @@ const CHECKS = {
   },
   frame: {
     "an unknown address says so, with status 404": async open => {
-      for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ"]) {
+      for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ", "/table/%ZZ"]) {
         const page = await open(address, PHONE, 404);
         assert.equal(await page.locator("h1").textContent(), "There’s nothing here");
         assert.equal(await page.title(), "Page not found – Model Atlas");
@@ -730,7 +730,7 @@ const CHECKS = {
       const { aggregateDimensionIds, averageMasterRank } = load("../src/lib/master.ts", import.meta.url);
       const included = aggregateDimensionIds.filter(id => cells[id]);
       assert.deepEqual(await page.locator(".facts dt").allTextContents(), [
-        "Cost per task", "Time per task", "First answer after", `Average rank (${included.length} evaluations)`,
+        "Cost per task", "Time per task", "First answer after", `Average rank (${included.length} of ${aggregateDimensionIds.length})`,
       ]);
       const { formatCost } = load("../src/lib/score-format.ts", import.meta.url);
       assert.deepEqual(await page.locator(".facts dd").allTextContents(), [

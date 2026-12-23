@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import type { Entry, Evaluation } from "../src/lib/contract";
 import { aggregateMaster } from "../src/lib/master";
-import { modelData } from "../src/lib/model-data";
+import { beatenPercent, modelData } from "../src/lib/model-data";
 import { modelName, modelSlug } from "../src/lib/model-names";
 import { getPersonalityDataset } from "../src/lib/personality";
 
@@ -73,4 +73,9 @@ test("personality alone has no invented places or facts, missing scores are omit
   assert.equal(profile.cost, null);
   assert.equal(profile.voice?.lines.filter(line => line.key === "slop" && line.low).length, 1);
   assert.ok(!profile.voice?.lines.some(line => ["structured", "expressiveness"].includes(line.key)));
+});
+
+test("the share beaten rounds down, but never below a whole percent it reaches", () => {
+  for (let beaten = 0; beaten <= 100; beaten++) assert.equal(beatenPercent(beaten / 100), beaten);
+  assert.equal(beatenPercent(345 / 346), 99);
 });

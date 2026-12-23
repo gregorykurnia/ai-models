@@ -28,6 +28,9 @@ function writing(key: string, people: PersonalityDataset) {
   return { lines, models: people.models.length, traits: people.indexes.reduce((sum, style) => sum + style.traits.length, 0) };
 }
 
+/** Rounded down, so only a model that beats every other reads 100%. 29 of 100 is 28.999999999999996 in floating point. */
+export const beatenPercent = (share: number) => Math.floor(share * 100 + 1e-9);
+
 /** Build only one profile. Other settings can follow the last ranking in this tab without another read. */
 export function modelData(slug: string, source: Source, people: PersonalityDataset) {
   const rows = source.rows.filter(hasName);

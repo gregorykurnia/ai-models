@@ -338,7 +338,8 @@ Review the diff from `2fb9671` before reading commit messages. Take `phase-1-che
 | 2.3 | **Full table and export** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 | 2.4 | **Workflows and About the data** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
 | 2.5 | **Phase 2 check run, everything so far** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
-| R2 | **Phase 2 review** | Opus 5.6 High | Mostly GPT-built | |
+| R2 | **Phase 2 review** | Opus 5.6 High | Mostly GPT-built | 23 Dec 2026 |
+| 2.F1 | **Keep a good model page when a data refresh fails** [look] In `src/app/models/[slug]/page.tsx`, a failed read is returned as the "didn't load" page, so the 5-minute refresh saves it over the good page with status 200. Throw instead, as `/table` does, and give a first visit that fails the same words and "Try again" another way (Next prerenders `global-error.tsx` as its 500 page). Done when, with `--firestore`, a check in `check-site.mjs --only model` shows that a page already built keeps its content through a refresh with an unpublished snapshot (R2's probe waited out the 300 s; run it beside the other checks), a first visit then answers 500 with the styled page, and both load once the pointer is back. | Opus 5.6 Medium | Difficult isolated bug | |
 
 ### Brief 2.1: Model pages
 
@@ -786,11 +787,11 @@ As R1, on Phase 4's diff, with `full-check.md` and 4.1b's findings first. Then l
 Ticked by the phase reviews.
 
 - [x] **1.3b:** frame, menu, page not found, focus after a page change, reduced motion
-- [ ] **1.4:** ranking, home, side list, filter sheet, cheapest first, empty search, starred with none (open until 1.F1 and 1.F2 pass)
-- [ ] **2.1:** model; one rank; no cost; personality only; traits open
-- [ ] **2.2:** style, trait, Slop, Sycophantic, least first
-- [ ] **2.3:** table of ranks, styles, evaluation, trait; export
-- [ ] **2.4:** Workflows, one workflow, longer list, why sheet, no pick; About
+- [x] **1.4:** ranking, home, side list, filter sheet, cheapest first, empty search, starred with none
+- [ ] **2.1:** model; one rank; no cost; personality only; traits open (open until 2.F1 passes)
+- [x] **2.2:** style, trait, Slop, Sycophantic, least first
+- [x] **2.3:** table of ranks, styles, evaluation, trait; export
+- [x] **2.4:** Workflows, one workflow, longer list, why sheet, no pick; About
 - [ ] **3.3:** Compare start, live, weights off, all zero, no models, order, why; bulk add and remove
 - [ ] **3.4a:** save sheet, missing name, new category; comparison, its order; edit, leave without saving
 - [ ] **3.4b:** options, backup, delete question, every strip message (`&state=local`)

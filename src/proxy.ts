@@ -11,4 +11,4 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/workflows/:slug", "/personality/:key", "/leaderboards/:slug", "/models/:slug"] };
+export const config = { matcher: ["/workflows/:slug", "/personality/:key", "/leaderboards/:slug", "/models/:slug", "/table/:view"] };

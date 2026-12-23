@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { ModelData } from "@/lib/model-data";
+import { beatenPercent, type ModelData } from "@/lib/model-data";
 import { BackLink } from "./back-link";
 import { Page } from "./frame";
 import { OtherSettings } from "./other-settings";
@@ -21,8 +21,7 @@ export function ModelPage({ data }: { data: ModelData }) {
     : `Strongest in ${places[0].name}, weakest in ${places.at(-1)!.name}. The further right, the smaller the share of models it beats.`;
   const absent = places.length === 1 && missing.length > 1 ? `the other ${missing.length} evaluations`
     : new Intl.ListFormat("en-GB").format(missing);
-  const averageLabel = !average ? "Average rank" : average.count < dimensions
-    ? `Average rank (${average.count} of ${dimensions})` : `Average rank (${average.count} evaluations)`;
+  const averageLabel = average ? `Average rank (${average.count} of ${dimensions})` : "Average rank";
 
   return <Page dock={<BackLink fallback={fallback} dock />}>
     <div className="stage one">
@@ -59,7 +58,7 @@ export function ModelPage({ data }: { data: ModelData }) {
                 <Link href={href} prefetch={false} aria-describedby={inAverage ? "in-average" : undefined}>{name}</Link>
                 {inAverage && <span aria-hidden="true">*</span>}
               </b></span></span>
-              <span className="v"><span className="s">{rank === 1 ? "Leads" : `Beats ${Math.floor(beaten * 100)}%`}</span><span className="c">of {total}</span></span>
+              <span className="v"><span className="s">{rank === 1 ? "Leads" : `Beats ${beatenPercent(beaten)}%`}</span><span className="c">of {total}</span></span>
             </li>)}</ol>
         </>}
         <p className="unranked in">{!!places.length && absent && `No rank in ${absent}.`}</p>
