@@ -19,6 +19,17 @@ const focused = page => page.evaluate(() => {
   return { tag: el?.tagName, text: el?.textContent?.trim() ?? "", inDialog: !!el?.closest("dialog"), area: el?.closest("header, main, footer, .dock")?.className || el?.closest("main")?.tagName };
 });
 const box = locator => locator.evaluate(el => { const { left, top, right, bottom, width } = el.getBoundingClientRect(); return { left, top, right, bottom, width }; });
+
+// Real viewports complement shoot.mjs's full pages, where the dock is moved to the end.
+async function modelShot(page, state) {
+  const folder = "redesign/shots/2.1";
+  await mkdir(folder, { recursive: true });
+  // An open menu can otherwise light up the link that replaced the Menu button under the pointer.
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.screenshot({ path: join(folder, `model-${state}-${page.viewportSize().width}-light-site.png`) });
+}
+
 /** Follows a link to another page and waits for its title to have the focus. */
 const landed = (page, title) => page.waitForFunction(title => document.activeElement?.tagName === "H1" && document.activeElement.textContent === title, title);
 
@@ -213,6 +224,7 @@ const CHECKS = {
           const response = await page.goto(url, { waitUntil: "networkidle" });
           assert.ok(await page.getByRole("button", { name: "Try again" }).isVisible(),
             `HTTP ${response.status()}: ${(await page.locator("body").innerText()).slice(0, 200)}`);
+          await modelShot(page, "single-retry");
         } finally {
           await ref.update({ published_snapshot_id: original });
           await draft.delete();
@@ -253,6 +265,8 @@ const CHECKS = {
       await page.locator(".sets caption", { hasText: "Terminal-Bench" }).waitFor();
       assert.equal(await page.locator(".back").getAttribute("href"), "/leaderboards/terminal-bench-4-1?q=opus");
       assert.equal(await page.locator(".dock b").textContent(), "Terminal-Bench 4.1");
+      await page.locator(".sets").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await modelShot(page, "opus-terminal");
       assert.ok(requested.every(url => new URL(url).pathname === "/models/claude-opus-5-6-max"));
       await page.locator(".sets a").first().click();
       await page.waitForURL(url => !url.pathname.endsWith("-max"));
@@ -265,6 +279,8 @@ const CHECKS = {
       await page.reload({ waitUntil: "networkidle" });
       assert.equal(await page.locator(".back").textContent(), "Intelligence Index");
       assert.equal(await page.locator(".sets caption").textContent(), "Other settings in Intelligence Index");
+      await page.evaluate(() => scrollTo(0, 0));
+      await modelShot(page, "opus-reload");
     },
     "toggle traits without scrolling, facts at 1120, dock and open menu clear the last line": async open => {
       for (const viewport of [PHONE, { width: 844, height: 390 }, { width: 1119, height: 800 }, { width: 1120, height: 800 }]) {
@@ -280,6 +296,7 @@ const CHECKS = {
         await page.waitForTimeout(100);
         assert.equal(await page.evaluate(() => scrollY), y);
         assert.equal(await page.locator(".writes .deep").count(), 29); // Slop is its own style
+        if (viewport === PHONE) await modelShot(page, "opus-expanded");
         await page.keyboard.press("Enter");
         await page.waitForTimeout(100);
         assert.equal(await page.locator(".writes li").count(), 8);
@@ -294,10 +311,8 @@ const CHECKS = {
         if (viewport.width < 720) assert.equal(await page.locator(".dock").isVisible(), false);
         else assert.ok((await box(sheet)).bottom <= bar.top);
         assert.ok((await box(sheet.locator("a").last())).bottom <= (await box(sheet)).bottom);
-        if (viewport === PHONE) {
-          await mkdir("redesign/shots/2.1", { recursive: true });
-          await page.screenshot({ path: "redesign/shots/2.1/model-opus-menu-390-light-site.png" });
-        }
+        await modelShot(page, "opus-menu");
+        assert.equal(await sheet.locator("a:hover").count(), 0);
         await page.keyboard.press("Escape");
         await page.locator(".dock button", { hasText: "Menu" }).waitFor();
       }
@@ -317,6 +332,7 @@ const CHECKS = {
       await button.click();
       await tab.waitForFunction(() => document.querySelector(".row .st[aria-pressed=true]"));
       assert.equal(await star(tab).getAttribute("aria-pressed"), "true");
+      await modelShot(page, "opus-starred");
       await page.locator(".back").click();
       await star(page).waitFor();
       assert.equal(await star(page).getAttribute("aria-pressed"), "true");
