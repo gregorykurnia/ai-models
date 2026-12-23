@@ -47,9 +47,10 @@ export function carryChange(session: Session, open: OpenComparison): Session {
 }
 
 /** What this tab knows about a comparison that isn't stored with it: why it isn't shared, or whose copy it is. */
-export type Note = { unshared: string } | { copyOf: string };
-export function noteOf(from: string, { status, open, reason }: SaveResult, onlyBrowser: boolean): Note | null {
-  if (status === "browser-only" && !onlyBrowser) return { unshared: reason ?? "" };
+export type Note = { unshared: string; copyOf?: string } | { copyOf: string };
+export function noteOf(from: string, { status, open, reason }: SaveResult, onlyBrowser: boolean, before?: Note): Note | null {
+  // Without a reason nobody tried to share it, as with a pick on a comparison that is only here.
+  if (status === "browser-only" && !onlyBrowser && reason !== null) return { unshared: reason, ...before?.copyOf && { copyOf: before.copyOf } };
   return status === "kept-as-copy" && open && open.comparison.task.id !== from ? { copyOf: from } : null;
 }
 
@@ -59,7 +60,7 @@ export type StripMessage = { key: string; text: string; button: string; action: 
 export function stripsOf({ comparison, place, shared }: OpenComparison, note?: Note | null): StripMessage[] {
   const strips: StripMessage[] = [], add = (key: string, text: string, button: string, action: StripAction) => { strips.push({ key, text, button, action }); };
   if (place === "browser") {
-    if (note && "copyOf" in note) add("copy", "Someone else changed this comparison, so yours was kept as a copy.", "Open theirs", { href: `/saved/${note.copyOf}` });
+    if (note?.copyOf) add("copy", "Someone else changed this comparison, so yours was kept as a copy.", "Open theirs", { href: `/saved/${note.copyOf}` });
     if (comparison.shared_deleted_at) add("deleted", "This comparison was deleted for everyone. It’s kept in this browser.", "Download a backup", "backup");
     else if (note && "unshared" in note) add("unshared", `It couldn’t be shared, so for now it’s only in this browser.${note.unshared && ` ${note.unshared}`}`, "Share it now", "share");
     else if (shared === undefined) add("unread", "The shared version didn’t load. This is the copy in this browser.", "Try again", "retry");

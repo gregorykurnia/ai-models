@@ -7,7 +7,8 @@ import { markDeletedCopy, SharedServiceUnavailableError, SharedTaskDeletedError 
 /**
  * Saving, opening, picking and deleting one comparison, across the shared database and this browser.
  * A version is `updated_at`. One rule for clashes: a save never replaces a version this editor didn't load.
- * The edit is then kept in this browser as a comparison of its own.
+ * The edit is then kept in this browser as a comparison of its own. After a reload nothing tells which version a
+ * browser copy started from, and a later date doesn't either: unless it says the same as the shared one, both stay.
  */
 export type OpenComparison = {
   comparison: SavedComparison;
@@ -28,9 +29,11 @@ export type SaveResult = {
 export type OpenResult = { oldListDamaged: boolean } & (
   /** `sharedProblem` says why the shared one didn't load when the browser's copy opened instead. */
   | { status: "opened"; open: OpenComparison; sharedProblem: string | null }
+  /** This browser's copy and the shared one differ. The copy is now a comparison of its own, and the shared one opens under the id asked for. */
+  | { status: "kept-as-copy"; open: OpenComparison }
   | { status: "not-found" }
   | { status: "not-loaded"; reason: string }
-  /** The page was left first. Nothing was changed. */
+  /** The page was left first. */
   | { status: "left" });
 export type DeleteResult = { status: "deleted" } | { status: "changed" | "not-deleted"; open: OpenComparison; reason: string };
 
@@ -38,8 +41,12 @@ export type BrowserCopies = { read: typeof readBrowserCopy; replace: typeof repl
 type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "changed" | "deleted" | "refused"; reason: string };
 
 const versionOf = (comparison: SavedComparison) => comparison.task.updated_at;
+const revisionOf = (comparison: SavedComparison) => comparison.category_revision ?? 0;
+const sameContent = (left: SavedComparison, right: SavedComparison) => comparisonContent(left) === comparisonContent(right);
 const isNewer = (left: string, right: string) => Date.parse(left) > Date.parse(right);
 const reasonOf = (cause: unknown) => cause instanceof Error && cause.message ? cause.message : "Something went wrong.";
+/** A copy that is nowhere but in this browser. */
+const onlyHere = (copy: SavedComparison): OpenComparison => ({ comparison: copy, place: "browser", shared: null, inBrowser: versionOf(copy) });
 const CHANGED = "This comparison was changed somewhere else.";
 
 export function createComparisonFlows({ api = createComparisonApi(), browser = { read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy }, now = Date.now }: {
@@ -49,14 +56,22 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   const turns = new Map<string, Promise<unknown>>();
   /** The save under way, so pressing Save twice is one save. */
   const saving = new Map<string, { content: string; onlyBrowser: boolean; result: Promise<SaveResult> }>();
-  /** Versions this tab sent without a clear yes. They may still have landed, and are this editor's own. */
-  const unanswered = new Map<string, Set<string>>();
+  /** Versions this tab sent without a clear yes, and what was in them. They may still have landed, and are this editor's own. */
+  const unanswered = new Map<string, Map<string, string>>();
   /** What each version became in this tab, for an action that still holds the version before it. */
   const followed = new Map<string, { content: string; result: SaveResult & { open: OpenComparison }; oneField: boolean }>();
+  /** Copies given an id of their own just as the page was left, by the id they had: the next visit says so. */
+  const untold = new Map<string, string>();
   let saidDamaged = false;
 
-  // A category move advances its revision even if the server clock repeats the editor's timestamp.
-  const stepKey = (id: string, open: OpenComparison | null) => `${id} ${open ? versionOf(open.comparison) : ""} ${open?.comparison.category_revision ?? 0}`;
+  // A category move can repeat the editor's timestamp with a new revision, and two devices can stamp different edits in one millisecond.
+  const stepKey = (id: string, open: OpenComparison | null) => `${id} ${open ? `${versionOf(open.comparison)} ${revisionOf(open.comparison)} ${comparisonContent(open.comparison)}` : ""}`;
+  /** Whether the shared version is one this tab sent. */
+  const isOwn = (stored: SavedComparison) => unanswered.get(stored.task.id)?.get(versionOf(stored)) === comparisonContent(stored);
+  /** Whether this tab made the browser copy from this very shared version, so that it may take its place. */
+  const startedFrom = (copy: SavedComparison, stored: SavedComparison) => [...followed.values()].some(({ result: { open } }) =>
+    open.place === "browser" && open.comparison.task.id === copy.task.id && versionOf(open.comparison) === versionOf(copy) && sameContent(open.comparison, copy)
+    && (isOwn(stored) || (open.shared === versionOf(stored) && revisionOf(open.comparison) === revisionOf(stored))));
   function catchUp(id: string, open: OpenComparison | null) {
     let oneField = true, step = followed.get(stepKey(id, open));
     while (step) {
@@ -74,7 +89,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   }
   /** Later than every version it follows, also when this device's clock runs behind. */
   function dated(comparison: SavedComparison, open: OpenComparison | null): SavedComparison {
-    const seen = [...(open ? [versionOf(open.comparison), open.shared, open.inBrowser] : []), ...(unanswered.get(comparison.task.id) ?? [])];
+    const seen = [...(open ? [versionOf(open.comparison), open.shared, open.inBrowser] : []), ...(unanswered.get(comparison.task.id)?.keys() ?? [])];
     const updated_at = new Date(Math.max(now(), ...seen.flatMap(version => version ? [Date.parse(version) + 1] : []))).toISOString();
     return { ...comparison, task: { ...comparison.task, updated_at } };
   }
@@ -82,20 +97,22 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   /** Sends a version, and finds out what happened when there is no clear yes. */
   async function send(comparison: SavedComparison, open: OpenComparison | null): Promise<Sent> {
     const { id, updated_at: version } = comparison.task;
-    const own = unanswered.get(id) ?? new Set<string>();
-    const isOwn = (stored: string) => own.has(stored) || (!!open && stored === versionOf(open.comparison));
+    const own = unanswered.get(id) ?? new Map<string, string>();
+    /** Nothing in it is new to this editor. */
+    const isKnown = (stored: SavedComparison) => isOwn(stored) || (!!open && sameContent(stored, open.comparison));
     let next = comparison, expected = open ? open.shared : null;
     if (expected === undefined) {
       try {
         const stored = await api.read(id);
-        if (isNewer(versionOf(stored), versionOf(open!.comparison))) return { kind: "changed", reason: CHANGED };
+        if (!isKnown(stored)) return { kind: "changed", reason: CHANGED };
         expected = versionOf(stored);
+        next = { ...next, category_revision: revisionOf(stored) };
       } catch (cause) {
         if (!(cause instanceof ComparisonNotFoundError)) return { kind: "refused", reason: reasonOf(cause) };
         expected = null;
       }
     }
-    unanswered.set(id, own.add(version));
+    unanswered.set(id, own.set(version, comparisonContent(comparison)));
     for (let again = false; ; again = true) {
       try {
         const answer = await api.save(next, expected);
@@ -114,14 +131,14 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           if (unread instanceof ComparisonNotFoundError && expected !== null) { unanswered.delete(id); return { kind: "deleted", reason: reasonOf(unread) }; }
           return { kind: "refused", reason };
         }
-        const found = versionOf(stored), revision = stored.category_revision ?? 0;
+        const found = versionOf(stored), revision = revisionOf(stored);
         if (found === version) {
           unanswered.delete(id);
           // Two editors can stamp different changes in the same millisecond.
-          if (comparisonContent(stored) !== comparisonContent(next)) return { kind: "changed", reason: CHANGED };
+          if (!sameContent(stored, next)) return { kind: "changed", reason: CHANGED };
           return { kind: "shared", comparison: { ...next, category_revision: revision, category_name: stored.category_name ?? null } };
         }
-        if (conflict && !again && found !== expected && isOwn(found)) {
+        if (conflict && !again && found !== expected && isKnown(stored)) {
           // An earlier save of this editor landed after all, so this one follows it.
           expected = found;
           next = { ...next, category_revision: revision };
@@ -132,7 +149,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           if (conflict) own.delete(version);
           return { kind: "refused", reason };
         }
-        if (!conflict && isOwn(found)) return { kind: "refused", reason };
+        if (!conflict && isKnown(stored)) return { kind: "refused", reason };
         own.delete(version);
         return { kind: "changed", reason: conflict ? reason : CHANGED };
       }
@@ -159,7 +176,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     const { id, updated_at: version } = next.task;
     const inBrowser = open?.inBrowser ?? null;
     const asCopy = (copy: SavedComparison, reason: string): SaveResult =>
-      ({ status: "kept-as-copy", reason, open: { comparison: copy, place: "browser", shared: null, inBrowser: versionOf(copy) } });
+      ({ status: "kept-as-copy", reason, open: onlyHere(copy) });
     let kept: SavedComparison | null = null, browserReason = "";
     /** Under its own id, unless another tab saved a copy there that this editor didn't load. */
     const keep = async (comparison: SavedComparison, expected: string | null) => {
@@ -219,6 +236,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     follows(given: OpenComparison, next: OpenComparison) {
       return followed.get(stepKey(given.comparison.task.id, given))?.result.open === next;
     },
+    /** For sharing several at once: whether this tab knows that the browser copy was made from this shared version. */
+    startedFrom,
 
     /**
      * Saves what `buildComparison` made. `given` is the comparison the form was opened with, or null for a new one.
@@ -283,7 +302,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       });
     },
 
-    /** Aborting `left` when the page is left stops it: nothing is written and the answer is "left". */
+    /** Aborting `left` when the page is left stops it: the answer is "left", and a copy that just got its own id is told about next time. */
     open(id: string, { left, currentCandidates }: { left?: AbortSignal; currentCandidates?: () => Promise<PlannerData["candidates"]> } = {}): Promise<OpenResult> {
       return inTurn(id, async (): Promise<OpenResult> => {
         let copy: SavedComparison | null = null, unreadable: string | null = null, damaged = false;
@@ -296,6 +315,13 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         };
         if (gone()) return answer({ status: "left" as const });
         try { ({ copy, oldListDamaged: damaged } = await browser.read(id)); } catch (cause) { unreadable = reasonOf(cause); }
+        const before = untold.get(id);
+        if (before) {
+          const earlier = await browser.read(before).then(result => result.copy, () => null);
+          if (gone()) return answer({ status: "left" as const });
+          untold.delete(id);
+          if (earlier) return answer({ status: "kept-as-copy" as const, open: onlyHere(earlier) });
+        }
         const openCopy = async (found: SavedComparison, shared: string | null | undefined, sharedProblem: string | null) => {
           let comparison = found;
           if (needsCostOrIdentity(found) && currentCandidates && !gone()) {
@@ -316,10 +342,30 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           return answer({ status: "not-loaded" as const, reason: unreadable && missing ? unreadable : reasonOf(cause) });
         }
         const version = versionOf(shared);
-        if (copy && isNewer(versionOf(copy), version)) return openCopy(copy, version, null);
-        let inBrowser: string | null = null;
-        if (copy && versionOf(copy) === version && !gone()) {
-          try { await browser.remove(id, [version]); } catch { inBrowser = version; }
+        let inBrowser: string | null = null, problem = CHANGED;
+        for (let again = false; copy; again = true) {
+          const mine: SavedComparison = copy;
+          if (gone()) return answer({ status: "left" as const });
+          if (sameContent(mine, shared)) {
+            // Left over from a save that got there.
+            try { await browser.remove(id, [versionOf(mine)]); } catch { inBrowser = versionOf(mine); }
+            break;
+          }
+          if (startedFrom(mine, shared)) return openCopy({ ...mine, category_revision: revisionOf(shared) }, version, null);
+          try {
+            const own = asOwnCopy(mine);
+            if (await browser.replace(own, null, mine, true) === "saved") {
+              const open = onlyHere(own);
+              // A form still open on it saves to where it is now.
+              follow(id, onlyHere(mine), comparisonContent(mine), { status: "kept-as-copy", open, reason: CHANGED });
+              if (gone()) untold.set(id, own.task.id);
+              return answer({ status: "kept-as-copy" as const, open });
+            }
+            // Another tab was first, with an edit or with this same step.
+            if (!again) { ({ copy } = await browser.read(id)); continue; }
+          } catch (cause) { problem = reasonOf(cause); }
+          // It can't be moved, so it opens where it is. Saving it looks at the shared one again.
+          return openCopy(mine, undefined, problem);
         }
         return answer({ status: "opened" as const, sharedProblem: null, open: { comparison: shared, place: "shared" as const, shared: version, inBrowser } });
       });
@@ -339,8 +385,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
           const own = unanswered.get(taskId);
           if (expected === undefined || own?.size) {
             try {
-              const found = versionOf(await api.read(taskId));
-              if (found !== expected && found !== shown && !own?.has(found)) return { status: "changed", open, reason: CHANGED };
+              const stored = await api.read(taskId), found = versionOf(stored);
+              if (found !== expected && !isOwn(stored) && !sameContent(stored, open.comparison)) return { status: "changed", open, reason: CHANGED };
               expected = found;
             } catch (cause) {
               if (!(cause instanceof ComparisonNotFoundError)) return { status: "not-deleted", open, reason: reasonOf(cause) };

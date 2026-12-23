@@ -1,4 +1,4 @@
-// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options" (add --webkit for Safari)
+// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options,reload" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -9,7 +9,7 @@ import localHost from "./local-host.cjs";
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
 const folders = new WeakMap(); // where each page's pictures go
-const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b" };
+const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
@@ -91,6 +91,19 @@ async function changeElsewhere(page, id, title) {
   assert.ok((await page.request.post(new URL("/api/suitability/tasks", site).href, { data: { ...theirs, task: { ...theirs.task, title, updated_at: new Date(Date.now() + 1000).toISOString() } } })).ok());
 }
 const down = route => route.fulfill({ status: 503, json: { error: "The database is down." } });
+/** Saves a comparison for everyone, then an edit of it in this browser only. */
+async function editKeptHere(page, title, edited) {
+  await startSave(page);
+  await finishSave(page, title);
+  const id = comparisonId(page);
+  await button(page, "Edit").click();
+  await page.waitForURL("**/edit");
+  await button(page, "Save changes").click();
+  await field(page, "title").fill(edited);
+  await button(sheet(page), "Keep in this browser").click();
+  await strip(page, /^Your latest changes are only in this browser/).waitFor();
+  return id;
+}
 /** No two of these lie on each other. */
 async function apart(page, ...pairs) {
   for (const [a, b] of pairs) {
@@ -738,9 +751,12 @@ CHECKS.options = {
     await close(page); // Cancel
     assert.equal((await stored(page, id)).task.title, "Options one");
     await askDelete(page);
+    // Until 3.5 there is no list, so going there loads a whole page and takes the message away at once.
+    await page.evaluate(() => new MutationObserver(() => { sessionStorage.said = document.querySelector(".toast")?.textContent || sessionStorage.said; })
+      .observe(document.body, { subtree: true, childList: true, characterData: true }));
     await button(sheet(page), "Delete").click();
-    await toast(page).getByText("Deleted “Options one”.").waitFor();
     await page.waitForURL("**/saved");
+    assert.equal(await page.evaluate(() => sessionStorage.said), "Deleted “Options one”.");
     await page.goto(new URL(`/saved/${id}`, site).href);
     await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
   },
@@ -865,6 +881,7 @@ CHECKS.options = {
     // Someone who keeps an edit in this browser has a newer version than everyone else.
     await button(page, "Edit").click();
     await button(page, "Save changes").click();
+    await field(page, "request").fill("Only here");
     await button(sheet(page), "Keep in this browser").click();
     await page.waitForURL(url => !url.pathname.endsWith("/edit"));
     await strip(page, /^Your latest changes are only in this browser/).waitFor();
@@ -894,7 +911,9 @@ CHECKS.options = {
     await page.evaluate(() => localStorage.setItem("model-benchmarks:suitability:v1", "[{broken"));
     await page.reload();
     await strip(page, /older list of comparisons in this browser can’t be read/).waitFor();
-    assert.equal(await page.locator(".strip").count(), 2);
+    // After the reload nothing tells which version the edit started from, so it is a copy with its own two strips.
+    await page.getByRole("link", { name: "Open theirs" }).waitFor();
+    assert.equal(await page.locator(".strip").count(), 3);
     await shootStrips(page, "old-list");
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await apart(page, [page.locator("footer p"), page.locator(".dock")]);
@@ -906,6 +925,104 @@ CHECKS.options = {
     assert.equal((await file).suggestedFilename(), "old-comparisons.txt");
     await strip(page, /older list/).waitFor({ state: "detached" });
     assert.equal(await page.evaluate(() => localStorage.getItem("model-benchmarks:suitability:v1")), "[{broken");
+  },
+};
+CHECKS.reload = {
+  "an edit kept here and someone else's change are both there after a reload, and each opens the other": async page => {
+    const id = await editKeptHere(page, "Client brief summaries", "Client brief summaries, shorter");
+    await changeElsewhere(page, id, "Client brief summaries for the board");
+    await page.reload();
+    await page.getByRole("heading", { name: "Client brief summaries, shorter (browser copy)" }).waitFor();
+    await strip(page, /^Someone else changed this comparison, so yours was kept as a copy\./).waitFor();
+    const copy = page.url();
+    assert.notEqual(comparisonId(page), id);
+    assert.equal(await page.locator(".strip").count(), 2);
+    await shootStrips(page, "reload");
+    // The last line of the page stays clear of the bar at the bottom.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await apart(page, [page.locator("footer p"), page.locator(".dock")]);
+    await shot(page, "reload-end-390");
+    await page.getByRole("link", { name: "Open theirs" }).click();
+    await page.getByRole("heading", { name: "Client brief summaries for the board", exact: true }).waitFor();
+    assert.equal(comparisonId(page), id);
+    assert.equal(await page.locator(".strip").count(), 0);
+    await shot(page, "theirs-390");
+    await page.goBack();
+    await page.waitForURL(copy);
+    await strip(page, /kept as a copy/).waitFor();
+    // A pick is saved here, and nothing was refused.
+    await page.locator(".rows b button").nth(1).click();
+    await button(sheet(page), "Make it your pick").click();
+    await toast(page).getByText("is now your pick").waitFor();
+    await sheet(page).waitFor({ state: "detached" });
+    assert.equal(await strip(page, /couldn’t be shared/).count(), 0);
+    // The first answer is lost. Trying again after a reload makes no second one.
+    await page.route(API, async route => { if (route.request().method() !== "POST") return route.abort(); await route.fetch(); await route.abort(); });
+    await button(page, "Share it now").click();
+    await strip(page, /^It couldn’t be shared/).waitFor();
+    assert.equal(await page.getByRole("link", { name: "Open theirs" }).count(), 1);
+    await shot(page, "share-failed-390");
+    await page.unroute(API);
+    await page.reload();
+    await page.getByRole("heading", { name: "Client brief summaries, shorter (browser copy)" }).waitFor();
+    await page.locator(".strip").first().waitFor({ state: "detached" });
+    assert.equal((await stored(page, id)).task.title, "Client brief summaries for the board");
+    assert.equal(page.url(), copy);
+    const titles = (await (await page.request.get(new URL("/api/suitability/tasks", site).href)).json()).map(item => item.task.title);
+    assert.equal(titles.filter(title => title.startsWith("Client brief summaries")).length, 2);
+  },
+  "opened while the server is down: sharing it later keeps theirs, and its edit page moves with the copy": async page => {
+    const long = "Quarterly-reporting summaries for clients, regulators and the investment ba";
+    const id = await editKeptHere(page, "Offline", long);
+    await changeElsewhere(page, id, "Theirs");
+    await page.route(API, down);
+    await page.reload();
+    await strip(page, /^The shared version didn’t load/).waitFor();
+    await shot(page, "offline-390");
+    await page.unroute(API);
+    await button(page, "Try again").click();
+    await strip(page, /kept as a copy/).waitFor();
+    assert.notEqual(comparisonId(page), id);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await noSideways(page);
+    await shot(page, "long-name-320");
+    await page.setViewportSize(phone);
+    assert.equal((await stored(page, id)).task.title, "Theirs");
+    // The edit page, opened by its address.
+    const second = await editKeptHere(page, "Second", "Second, mine");
+    await changeElsewhere(page, second, "Second, theirs");
+    await page.goto(new URL(`/saved/${second}/edit`, site).href);
+    await page.waitForURL(url => url.pathname.endsWith("/edit") && !url.pathname.includes(second));
+    await button(page, "Save changes").click();
+    assert.equal(await field(page, "title").inputValue(), "Second, mine (browser copy)");
+    await shot(page, "edit-copy-390");
+    await button(sheet(page), "Save for everyone").click();
+    await toast(page).getByText("Saved.", { exact: true }).waitFor();
+    await page.waitForURL(url => !url.pathname.endsWith("/edit"));
+    assert.equal((await stored(page, second)).task.title, "Second, theirs");
+    assert.equal((await stored(page, comparisonId(page))).task.title, "Second, mine (browser copy)");
+  },
+  "a leftover of a save that got there clears without a word": async page => {
+    await startSave(page);
+    await finishSave(page, "Leftover");
+    const id = comparisonId(page);
+    await page.evaluate(copy => new Promise((resolve, reject) => {
+      const request = indexedDB.open("model-benchmarks:suitability");
+      request.onsuccess = () => {
+        const work = request.result.transaction("tasks", "readwrite");
+        work.objectStore("tasks").put(copy);
+        work.oncomplete = () => { request.result.close(); resolve(); };
+        work.onabort = () => reject(work.error);
+      };
+    }), await stored(page, id));
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    await page.waitForFunction(() => new Promise(resolve => {
+      const request = indexedDB.open("model-benchmarks:suitability");
+      request.onsuccess = () => { const count = request.result.transaction("tasks").objectStore("tasks").count(); count.onsuccess = () => { request.result.close(); resolve(count.result === 0); }; };
+    }));
+    assert.equal(comparisonId(page), id);
+    assert.equal(await page.locator(".strip").count(), 0);
   },
 };
 

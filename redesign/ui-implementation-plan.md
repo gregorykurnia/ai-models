@@ -467,7 +467,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 | 3.4a | **Save sheet, one saved comparison and its edit page** [look] | Opus 5.6 High | Screen rotation; writes saved data | 23 Dec 2026 |
 | 3.4b | **Its options, delete question and every message** [look] | Opus 5.6 High | Split from 3.4a, same pick | 23 Dec 2026 |
 | 3.4c | **Crossed review of the save code** [no look] | GPT-6.3 Astra High | Opus built 3.1, 3.4a and 3.4b, and does R3 | 23 Dec 2026 |
-| 3.F1 | **Protect unseen shared edits after reload and restore** [look] Follow the reload decision in `redesign/reviews/phase-3-save-review.md`. Cover `comparison-flows.ts`, `saved-sharing.ts` and the saved page. Done when tests of reload, offline open, restored backup and same-time different titles keep both edits through open, save, share one, share all and retry. Genuine leftovers still clear. On the emulator the existing clash strip opens the other version. | Opus 5.6 High | Two stores, risk of overwriting work | |
+| 3.F1 | **Protect unseen shared edits after reload and restore** [look] Follow the reload decision in `redesign/reviews/phase-3-save-review.md`. Cover `comparison-flows.ts`, `saved-sharing.ts` and the saved page. Done when tests of reload, offline open, restored backup and same-time different titles keep both edits through open, save, share one, share all and retry. Genuine leftovers still clear. On the emulator the existing clash strip opens the other version. | Opus 5.6 High | Two stores, risk of overwriting work | 23 Dec 2026 |
 | 3.F2 | **Avoid a duplicate when a tab closes after saving** [no look] In `comparison-flows.ts` and browser storage, handle a different local edit already under the original id. Done when an emulator test closes the saving tab after POST commits but before its reply, then reopens and retries. Each edit in 3.F2 of `redesign/reviews/phase-3-save-review.md` survives exactly once, also when the reply is lost or cleanup fails. | Opus 5.6 High | Crash recovery across two stores | |
 | 3.F3 | **Delete only the versions shown** [look] In `comparison-flows.ts`, `browser-suitability-tasks.ts` and the delete question, protect an unseen browser edit even if older and detect changes during deletion. Done when both 3.F3 cases in `redesign/reviews/phase-3-save-review.md` pass on the emulator. The other edit opens after reload, the message says what remains, and repeating a confirmed delete stays safe. | Opus 5.6 High | Risk of deleting unseen work | |
 | 3.F4 | **Keep late category replies with the action that asked** [no look] In `saved-memory.ts`, `save-sheet.tsx` and the comparison flows, cover category lookup and creation while saving. Done when tests delay those requests as in 3.F4 of `redesign/reviews/phase-3-save-review.md`. Share followed by Delete leaves nothing published after reload, a new draft keeps its own category, and retry never creates two categories. | Opus 5.6 High | Overlapping writes and deletion | |
@@ -512,7 +512,7 @@ Flows take the API and browser store as arguments, for testing. Each returns wha
 - *Deleted elsewhere while editing:* the edit is kept here and marked. The deleted one isn't brought back.
 - *Save pressed twice:* one request.
 - *Editing:* id, creation date and pinned snapshots stay. A newly added evaluation uses the current snapshot.
-- *Opening:* a newer browser copy wins. One of the same age was already shared: open the shared one and clear the leftover. If the shared one fails to load, a browser copy opens and says so; without one, "didn't load". If there is none, a browser copy opens as browser-only; without one, "not found".
+- *Opening:* a browser copy that says the same as the shared one is a leftover: clear it. One this tab made from that shared version opens in its place. Any other gets its own id and the clash message, whatever its date (3.F1). If the shared one fails to load, a browser copy opens and says so; without one, "didn't load". If there is none, a browser copy opens as browser-only; without one, "not found".
 - *Missing chunks* (emulator): 503, never fewer rows.
 - *A late reply* for a comparison the user has left changes nothing.
 - *Pick:* unsaved in a draft. On a saved comparison it saves at once, and a failure brings back the confirmed one. On a browser-only one it stays in the browser. Removing the picked model clears it.
@@ -535,8 +535,8 @@ Flows take the API and browser store as arguments, for testing. Each returns wha
 
 **Done when, each a test:**
 - *One of two:* sharing one comparison leaves the other unsent.
-- *Already there:* a shared one with the copy's `updated_at` counts as shared. Nothing is sent, and the leftover is cleared.
-- *Clash* (older than the shared one, or another category revision): it takes its new id and name in the browser **before** it's sent. Neither version is lost.
+- *Already there:* a shared one that says the same as the copy counts as shared. Nothing is sent, and the leftover is cleared.
+- *Clash* (it differs, and this tab doesn't know it was made from that shared version): it takes its new id and name in the browser **before** it's sent. Neither version is lost.
 - *Reply lost, page reloaded, shared again:* one new comparison, not two.
 - *One bad copy* doesn't stop the rest; its title and reason come back. A 503 stops the run and every unsent copy stays.
 - *Shared one was deleted:* the copy stays, marked, and isn't sent again.
@@ -652,7 +652,7 @@ lost replies, retries, a page closed right after saving. Fix what's quick; the r
 
 **Read:** guide "Pages" (Saved), "States"; prototype "saved comparisons", `B.cats`, `B.askcat`.
 
-- Only the logic from 3.1, 3.2a and 3.2b reads and writes.
+- Only the logic from 3.1, 3.2a and 3.2b reads and writes. Make the sharing with `createSavedSharing({ api, startedFrom: flows.startedFrom })`, so an edit made in this tab still replaces the version it started from.
 - A comparison with no stored preview shows dashes, not a zero.
 
 **Done when:**

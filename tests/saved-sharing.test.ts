@@ -5,10 +5,12 @@ import { summarizeComparison } from "../src/lib/comparison-draft";
 import { addRankedCounts, createSavedSharing, mergeSaved } from "../src/lib/saved-sharing";
 import { readSavedTaskSummaries, type SavedComparison } from "../src/lib/suitability-storage";
 import { withoutDeletedMarker } from "../src/lib/suitability-task-deletion";
+import { removeBrowserCopy } from "../src/lib/browser-suitability-tasks";
 import { build, draft, fakeServer, installBrowser, recorded, recording, refuse } from "./comparison-helpers";
 
 const earlier = "2020-01-01T00:00:00.000Z", later = "2035-01-01T00:00:00.000Z";
 const version = (c: SavedComparison, updated_at: string) => ({ ...c, task: { ...c.task, updated_at } });
+const titled = (c: SavedComparison, title: string, updated_at = c.task.updated_at) => ({ ...c, task: { ...c.task, title, updated_at } });
 function setup() {
   const db = installBrowser(), server = fakeServer();
   const api = {
@@ -22,35 +24,38 @@ function setup() {
 }
 
 test("one of two sends the observed version, all skips leftovers already shared", async () => {
-  const { add, server, db, share } = setup();
-  const a = add("A"), b = add("B");
-  server.put(version(a, earlier));
+  const { add, server, db, api } = setup();
+  const a = add("A"), b = add("B"), before = titled(a, "Before", earlier);
+  server.put(before);
+  const { share } = createSavedSharing({ api, startedFrom: (copy, stored) => copy.task.id === a.task.id && stored.task.updated_at === earlier });
   await share(a.task.id);
-  assert.deepEqual(server.requests.map(r => [r.id, r.body.expected_updated_at]), [[a.task.id, earlier]]);
+  assert.deepEqual(server.requests.filter(r => r.method === "POST").map(r => [r.id, r.body.expected_updated_at]), [[a.task.id, earlier]]);
+  assert.equal(server.get(a.task.id)?.task.title, "A");
   assert.deepEqual(db.all(), [b]);
   server.put(b);
   assert.equal((await share()).results[0].status, "shared");
-  assert.equal(server.requests.length, 1);
+  assert.equal(server.count("POST"), 1);
   assert.equal(db.all().length, 0);
 });
 
-for (const clash of ["newer", "category"]) test(clash + " clash persists before POST and survives a lost reply and reload", async () => {
+for (const clash of ["newer", "older", "same time", "category"]) test(clash + " clash persists before POST and survives a lost reply and reload", async () => {
   const { db, add, server, share, open } = setup();
   const a = add("a".repeat(80));
-  const original = clash === "newer" ? version(a, later) : { ...version(a, earlier), category_revision: 4 };
+  const original = clash === "category" ? { ...version(a, earlier), category_id: "work", category_revision: 4 }
+    : titled(a, "Theirs", { newer: later, older: earlier, "same time": a.task.updated_at }[clash]);
   server.put(original);
   let held: SavedComparison | undefined;
-  server.before = (_, id) => { held = db.get(id); return undefined; };
-  server.after = () => { throw new Error("lost"); };
+  server.before = (method, id) => { if (method === "POST") held = db.get(id); return undefined; };
+  server.after = method => { if (method === "POST") throw new Error("lost"); };
   assert.equal((await share()).results[0].status, "failed");
   assert.ok(held);
   assert.notEqual(held.task.id, a.task.id);
   assert.match(held.task.title, / \(browser copy\)$/);
   assert.equal(held.task.title.length, 80);
-  assert.equal(server.requests[0].body.expected_updated_at, null);
+  assert.equal(server.requests.find(r => r.method === "POST")!.body.expected_updated_at, null);
   assert.deepEqual(db.all(), [held]);
   assert.equal((await open().share()).results[0].status, "shared");
-  assert.equal(server.requests.length, 1);
+  assert.equal(server.count("POST"), 1);
   assert.equal(server.rows.size, 2);
   assert.deepEqual(server.get(a.task.id), original);
   assert.equal(db.all().length, 0);
@@ -91,10 +96,10 @@ test("a late success leaves the other tab's newer copy intact", async () => {
 test("two tabs can claim a clash only once, a failed transaction sends nothing", async () => {
   const { db, server, share, open, add } = setup();
   const a = add("A");
-  server.put(version(a, later));
+  server.put(titled(a, "Theirs", later));
   db.full = true;
   assert.equal((await share()).results[0].status, "failed");
-  assert.equal(server.requests.length, 0);
+  assert.equal(server.count("POST"), 0);
   assert.deepEqual(db.all(), [a]);
   db.full = false;
   await Promise.all([share(), open().share()]);
@@ -110,8 +115,10 @@ test("import matches category by id, normalized name or none and strips list-onl
     const file = { ...copy, category_id: id, category_name: " CODE   Review ", ranked_evaluations: 1 };
     const result = await importBackup(JSON.stringify(file), recorded.candidates, expected ? categories : []);
     assert.equal(result.categoryDropped, !expected);
+    assert.equal(db.all().length, 1);
     assert.equal(db.all()[0].category_id, expected);
     assert.ok(!("ranked_evaluations" in db.all()[0]));
+    await removeBrowserCopy(copy.task.id, [copy.task.updated_at]);
   }
 });
 
@@ -136,7 +143,7 @@ test("today's backup and an unranked chosen model both import", async () => {
   copy.candidates.push({ model_id: "none", model: "None", provider: "Test" });
   copy.task.candidate_model_ids.push("none");
   await importBackup(JSON.stringify(version(copy, later)), recorded.candidates);
-  assert.equal(db.all()[0].candidates.at(-1)?.model_id, "none");
+  assert.equal(db.all().at(-1)?.candidates.at(-1)?.model_id, "none");
 });
 
 test("merged browser and shared counts agree including zero weight, without storing the count", async () => {
@@ -192,14 +199,76 @@ test("sharing uses the matched category, reports a dropped one and sends no list
 });
 
 test("a remote edit between list and save survives, then retry separates the local edit", async () => {
-  const { db, server, add, share } = setup();
-  const copy = add("Race");
-  server.put(version(copy, earlier));
-  server.before = () => { server.put(version(copy, later)); return undefined; };
+  const { db, server, add, api } = setup();
+  const copy = add("Race"), { share } = createSavedSharing({ api, startedFrom: (_, stored) => stored.task.updated_at === earlier });
+  server.put(titled(copy, "Before", earlier));
+  server.before = method => { if (method === "POST") server.put(titled(copy, "Theirs", later)); return undefined; };
   assert.equal((await share()).results[0].status, "failed");
   assert.deepEqual(db.all(), [copy]);
   server.before = undefined;
   assert.equal((await share()).results[0].status, "shared");
   assert.equal(server.rows.size, 2);
-  assert.deepEqual(server.get(copy.task.id), version(copy, later));
+  assert.deepEqual(server.get(copy.task.id), titled(copy, "Theirs", later));
+});
+
+test("a restored backup dated after the shared one becomes a comparison of its own, once", async () => {
+  const { db, server, importBackup, share, open } = setup(), copy = recording("equal").backup;
+  const theirs = titled(copy, "Theirs");
+  for (const date of [later, copy.task.updated_at, earlier]) {
+    server.rows.clear();
+    server.put(theirs);
+    await importBackup(JSON.stringify(titled(copy, "Restored", date)), recorded.candidates);
+    assert.equal((await share()).results[0].status, "shared");
+    assert.deepEqual([...server.rows.keys()].map(id => server.get(id)!.task.title), ["Theirs", "Restored (browser copy)"]);
+    assert.deepEqual([server.get(copy.task.id), db.all().length], [theirs, 0]);
+    assert.deepEqual((await open().share()).results, []);
+  }
+});
+
+test("a backup never takes the place of another edit in this browser, and restoring it again adds nothing", async () => {
+  const { db, importBackup } = setup(), copy = recording("equal").backup;
+  for (const date of [copy.task.updated_at, later]) {
+    db.put(titled(copy, "Mine"));
+    const file = JSON.stringify(titled(copy, "Restored", date));
+    const one = await importBackup(file, recorded.candidates), two = await importBackup(file, recorded.candidates);
+    assert.deepEqual(two.comparison, one.comparison);
+    assert.deepEqual(db.all().map(item => item.task.title), ["Mine", "Restored (browser copy)"]);
+    assert.equal(db.get(copy.task.id)?.task.title, "Mine");
+  }
+});
+
+test("a leftover clears at any date, also when its category had to change to be shared", async () => {
+  const { db, server, api, add } = setup(), { share } = createSavedSharing({ api });
+  const copy = { ...add("Lost category"), category_id: "gone", category_name: "Gone" };
+  db.put(copy);
+  server.after = method => { if (method === "POST") throw new Error("lost"); };
+  assert.equal((await share()).results[0].status, "failed");
+  server.after = undefined;
+  assert.equal(db.get(copy.task.id)?.category_id, null, "what is kept says what was sent");
+  assert.equal((await share()).results[0].status, "shared");
+  for (const date of [earlier, later]) {
+    db.put(version(server.get(copy.task.id)!, date));
+    assert.equal((await share()).results[0].status, "shared");
+  }
+  assert.deepEqual([server.count("POST"), server.rows.size, db.all().length], [1, 1, 0]);
+});
+
+test("a shared one that can't be read keeps its copy and doesn't stop the others", async () => {
+  const { db, server, add, share } = setup();
+  const a = add("A"), b = add("B"), theirs = titled(a, "Theirs", earlier);
+  server.put(theirs);
+  server.before = method => method === "GET" ? refuse(503, "Part of it is missing.")() : undefined;
+  const run = await share();
+  assert.deepEqual([run.stopped, run.results.map(r => r.status)], [undefined, ["failed", "shared"]]);
+  assert.deepEqual([db.all(), server.get(a.task.id), server.get(b.task.id)?.task.title], [[a], theirs, "B"]);
+});
+
+test("the list shows this browser's edit whatever its date, and a leftover as shared", () => {
+  setup();
+  const copy = build(draft("Mine")), line = (title: string, date: string) => mergeSaved([summarizeComparison(titled(copy, title, date))], [copy])[0];
+  for (const date of [earlier, copy.task.updated_at, later]) {
+    const { shared, hasShared, summary } = line("Theirs", date);
+    assert.deepEqual([shared, hasShared, summary.task.title], [false, true, "Mine"], date);
+  }
+  assert.equal(line("Mine", copy.task.updated_at).shared, true);
 });

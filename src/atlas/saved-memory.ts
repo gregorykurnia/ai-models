@@ -26,7 +26,7 @@ export const oldList = { damaged: false };
 /** Remembers where a save, pick or move of comparison `from` went. */
 export function remember(from: string, result: SaveResult, onlyBrowser = false) {
   if (result.status === "not-saved" || !result.open) return;
-  const { open } = result, { id } = open.comparison.task, note = noteOf(from, result, onlyBrowser);
+  const { open } = result, { id } = open.comparison.task, note = noteOf(from, result, onlyBrowser, notes.get(id));
   opened.set(id, open);
   if (note) notes.set(id, note); else if (open.place === "shared" || onlyBrowser) notes.delete(id);
 }
@@ -48,7 +48,7 @@ export async function share(open: OpenComparison): Promise<{ result: SaveResult;
   return { result: await flows.save(open, comparison), categoryDropped };
 }
 
-export type Saved = { status: "loading" } | { status: "not-found" } | { status: "not-loaded" } | { status: "opened"; open: OpenComparison };
+export type Saved = { status: "loading" } | { status: "kept-as-copy"; id: string } | { status: "not-found" } | { status: "not-loaded" } | { status: "opened"; open: OpenComparison };
 
 const unsaved = (id: string) => { const session = sessions.get(id); return !!session && draftChanged(session.draft); };
 
@@ -63,12 +63,20 @@ export function useSaved(id: string, editing = false) {
   });
   const [attempt, again] = useState(0), [damaged, setDamaged] = useState(oldList.damaged), [trying, setTrying] = useState(false);
   useEffect(() => {
+    // Unsaved work stays where it is. Saving it finds out what changed.
+    if (editing && unsaved(id)) return;
     const left = new AbortController();
     void flows.open(id, { left: left.signal, currentCandidates }).then(result => {
       if (left.signal.aborted || result.status === "left") return;
       setTrying(false);
       if (result.oldListDamaged) { oldList.damaged = true; setDamaged(true); }
       if (result.status === "not-found") opened.delete(id);
+      if (result.status === "kept-as-copy") {
+        // This address is the shared one's from now on.
+        opened.delete(id);
+        remember(id, { ...result, reason: null });
+        if (!unsaved(id)) sessions.delete(id);
+      }
       if (result.status === "opened") {
         opened.set(id, result.open);
         if (result.open.place === "shared") notes.delete(id);
@@ -79,7 +87,8 @@ export function useSaved(id: string, editing = false) {
         const given = sessions.get(id)?.given;
         if (given && !unsaved(id) && given.comparison.task.updated_at !== result.open.comparison.task.updated_at) sessions.delete(id);
         set({ status: "opened", open: result.open });
-      } else set(now => result.status === "not-loaded" && now.status === "opened" ? now : { status: result.status });
+      } else if (result.status === "kept-as-copy") set({ status: result.status, id: result.open.comparison.task.id });
+      else set(now => result.status === "not-loaded" && now.status === "opened" ? now : { status: result.status });
     });
     return () => left.abort();
   }, [id, editing, attempt]);

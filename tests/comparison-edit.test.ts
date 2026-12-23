@@ -84,6 +84,12 @@ test("a tab remembers why a comparison isn't shared and whose copy it is, and no
   assert.equal(noteOf("mine", result("browser-only"), true), null);
   assert.deepEqual(noteOf("mine", result("kept-as-copy", "copy"), false), { copyOf: "mine" });
   for (const status of ["shared", "deleted-elsewhere"] as const) assert.equal(noteOf("mine", result(status), false), null);
+  // A pick on one that is only here was never refused.
+  assert.equal(noteOf("mine", { ...result("browser-only"), reason: null }, false), null);
+  // A copy that couldn't be shared still leads to theirs.
+  const both = noteOf("copy", result("browser-only", "copy"), false, { copyOf: "mine" });
+  assert.deepEqual(both, { unshared: "Down.", copyOf: "mine" });
+  assert.deepEqual(stripsOf({ ...open(null), place: "browser", shared: null }, both).map(item => item.key), ["copy", "unshared"]);
 });
 
 test("only a confirmed shared save says just “Saved.”", () => {

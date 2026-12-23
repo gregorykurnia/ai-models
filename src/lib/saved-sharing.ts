@@ -1,9 +1,9 @@
 import { readBrowserCopies, readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "./browser-suitability-tasks";
-import { createComparisonApi, type ComparisonApi } from "./comparison-api";
-import { asOwnCopy, summarizeComparison, withCostsAndIdentity } from "./comparison-draft";
+import { ComparisonNotFoundError, createComparisonApi, type ComparisonApi } from "./comparison-api";
+import { asOwnCopy, comparisonContent, summarizeComparison, withCostsAndIdentity } from "./comparison-draft";
 import { calculateSuitability } from "./suitability";
 import { normalizeCategoryName } from "./suitability-categories";
-import { browserTaskNeedsSharedCopy, savedComparisonSchema, type PlannerData, type SavedComparison, type SavedTaskSummary, type SuitabilityCategory } from "./suitability-storage";
+import { savedComparisonSchema, type PlannerData, type SavedComparison, type SavedTaskSummary, type SuitabilityCategory } from "./suitability-storage";
 import { markDeletedCopy, SharedServiceUnavailableError, SharedTaskDeletedError, withoutDeletedMarker } from "./suitability-task-deletion";
 
 /** Enrich only the response. Older exact-id comparisons cannot borrow today's aliases. */
@@ -31,13 +31,18 @@ export async function addRankedCounts(rows: { summary: SavedTaskSummary; candida
   }
 }
 
+/** As far as a list's line tells: which models were chosen isn't in it, only how many. */
+const lineContent = ({ task, candidate_count }: SavedTaskSummary) => JSON.stringify([task.title, task.request, task.category_id ?? null, task.implementor_model_id ?? null,
+  candidate_count, task.evaluation_weights.map(item => [item.evaluation_id, item.snapshot_id, item.weight])]);
+
+/** One line per comparison. This browser's copy goes first, unless the shared one is as new and says the same. */
 export function mergeSaved(shared: SavedTaskSummary[], copies: SavedComparison[]) {
   type Item = { summary: SavedTaskSummary; shared: boolean; hasShared: boolean; localComparison: SavedComparison | null };
   const byId = new Map<string, Item>(shared.map(summary => [summary.task.id, { summary, shared: true, hasShared: true, localComparison: null }]));
   for (const copy of copies) {
-    const found = byId.get(copy.task.id);
-    if (!found || copy.task.updated_at >= found.summary.task.updated_at)
-      byId.set(copy.task.id, { summary: summarizeComparison(copy), shared: false, hasShared: !!found?.hasShared, localComparison: copy });
+    const found = byId.get(copy.task.id), summary = summarizeComparison(copy);
+    if (!found || copy.task.updated_at > found.summary.task.updated_at || lineContent(summary) !== lineContent(found.summary))
+      byId.set(copy.task.id, { summary, shared: false, hasShared: !!found?.hasShared, localComparison: copy });
   }
   return [...byId.values()].sort((a, b) => b.summary.task.updated_at.localeCompare(a.summary.task.updated_at) || a.summary.task.id.localeCompare(b.summary.task.id));
 }
@@ -64,14 +69,19 @@ function validate(copy: SavedComparison) {
 }
 
 const browserStore = { list: readBrowserCopies, read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy };
-type ShareApi = Pick<ComparisonApi, "list" | "save" | "categories">;
+type ShareApi = Pick<ComparisonApi, "list" | "read" | "save" | "categories">;
 type Outcome = { id: string; title: string; comparison: SavedComparison; categoryDropped: boolean } &
   ({ status: "shared" } | { status: "failed" | "deleted"; reason: string });
 const reason = (error: unknown) => error instanceof Error ? error.message : "Sharing failed.";
+const sameContent = (left: SavedComparison, right: SavedComparison) => comparisonContent(left) === comparisonContent(right);
 const changed = "The browser copy changed in another tab.";
 
-export function createSavedSharing({ api = createComparisonApi(), browser = browserStore }: {
-  api?: ShareApi; browser?: typeof browserStore;
+/**
+ * `startedFrom` says whether a copy was made from this shared version, which only the tab that made it knows
+ * (`flows.startedFrom`). Any other copy that differs from the shared one is shared as a comparison of its own.
+ */
+export function createSavedSharing({ api = createComparisonApi(), browser = browserStore, startedFrom = () => false }: {
+  api?: ShareApi; browser?: typeof browserStore; startedFrom?: (copy: SavedComparison, shared: SavedComparison) => boolean;
 } = {}) {
   async function importBackup(text: string, current: PlannerData["candidates"], categories?: Category[]) {
     const copy = withCostsAndIdentity(withoutDeletedMarker(savedComparisonSchema.parse(JSON.parse(text))), current);
@@ -80,8 +90,24 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
     const { copy: existing } = await browser.read(copy.task.id);
     const expected = existing?.task.updated_at ?? null;
     if (expected && Date.parse(expected) > Date.parse(copy.task.updated_at)) throw new Error("A newer copy is already saved in this browser.");
+    if (existing && !sameContent(existing, result.comparison)) {
+      // An edit nobody else has may be in the way, so both stay. The same backup again adds nothing.
+      const separate = asOwnCopy(result.comparison), { copies } = await browser.list(() => {});
+      const already = copies.find(item => sameContent(item, separate));
+      if (!already && await browser.replace(separate, null) !== "saved") throw new Error(changed);
+      return { ...result, comparison: already ?? separate };
+    }
     if (await browser.replace(result.comparison, expected) !== "saved") throw new Error(changed);
     return result;
+  }
+
+  /** Null: it was deleted since the list. One that can't be read doesn't stop the others. */
+  async function readShared(id: string) {
+    try { return await api.read(id); }
+    catch (cause) {
+      if (cause instanceof ComparisonNotFoundError) return null;
+      throw new Error(reason(cause), { cause });
+    }
   }
 
   async function share(id?: string) {
@@ -93,26 +119,32 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
     const results: Outcome[] = [];
     if (!pending.length) return { results, invalid, oldListDamaged };
     const shared = await api.list();
-    const byId = new Map(shared.map(row => [row.task.id, row]));
-    const needsCategories = pending.some(c => (c.category_id || c.category_name) && byId.get(c.task.id)?.task.updated_at !== c.task.updated_at);
-    const categories = needsCategories ? await api.categories() : [];
+    const listed = new Set(shared.map(row => row.task.id));
+    let categories: Category[] | undefined;
     for (const copy of pending) {
       const { id, title, updated_at } = copy.task;
       const item = { id, title, comparison: copy, categoryDropped: false };
       try {
-        const remote = byId.get(id);
-        if (remote?.task.updated_at !== updated_at) {
+        const remote = listed.has(id) ? await readShared(id) : null;
+        if (!remote || !sameContent(copy, remote)) {
+          if (copy.category_id || copy.category_name) categories ??= await api.categories();
+          Object.assign(item, matchCategory(copy, categories ?? []));
+        }
+        if (!remote || !sameContent(item.comparison, remote)) {
           validate(copy);
-          Object.assign(item, matchCategory(copy, categories));
-          const clash = browserTaskNeedsSharedCopy(copy, remote);
-          if (clash) {
+          const follows = !!remote && startedFrom(copy, remote);
+          if (follows) item.comparison = { ...item.comparison, category_revision: remote.category_revision ?? 0 };
+          if (remote && !follows) {
             const separate = asOwnCopy(item.comparison);
             if (await browser.replace(separate, null, copy, true) !== "saved") throw new Error(changed);
             item.comparison = separate;
+          } else if (!sameContent(item.comparison, copy)) {
+            // What is kept has to say what is sent, or a lost answer would leave two.
+            if (await browser.replace(item.comparison, updated_at, undefined, true) !== "saved") throw new Error(changed);
           }
-          const saved = await api.save(item.comparison, clash ? null : remote?.task.updated_at ?? null);
+          const saved = await api.save(item.comparison, follows ? remote.task.updated_at : null);
           item.comparison = { ...item.comparison, ...saved };
-        }
+        } else item.comparison = remote;
         await browser.remove(item.comparison.task.id, [updated_at]);
         results.push({ ...item, status: "shared" });
       } catch (error) {

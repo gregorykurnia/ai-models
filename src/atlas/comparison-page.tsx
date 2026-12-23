@@ -39,7 +39,10 @@ type PageState = Pick<ReturnType<typeof useSaved>, "damaged" | "trying" | "refre
 
 /** Only the browser can tell whether there is a comparison at this address: it may be nowhere else. */
 function Opened({ id, editing, children }: { id: string; editing?: boolean; children: (open: OpenComparison, page: PageState) => ReactNode }) {
-  const { saved, set, retry, ...page } = useSaved(id, editing), pathname = usePathname();
+  const { saved, set, retry, ...page } = useSaved(id, editing), pathname = usePathname(), router = useRouter();
+  // This browser's copy and the shared one differ, so the copy has an address of its own now.
+  const copyId = saved.status === "kept-as-copy" ? saved.id : null;
+  useEffect(() => { if (copyId) router.replace(`/saved/${copyId}${editing ? "/edit" : ""}`); }, [copyId, editing, router]);
   const title = saved.status === "opened" ? saved.open.comparison.task.title : saved.status === "not-found" ? "Page not found" : null;
   useEffect(() => {
     if (!title) return;
@@ -50,7 +53,7 @@ function Opened({ id, editing, children }: { id: string; editing?: boolean; chil
     watch.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => watch.disconnect();
   }, [title]);
-  if (saved.status === "loading") return <Waiting />;
+  if (saved.status === "loading" || saved.status === "kept-as-copy") return <Waiting />;
   if (saved.status === "not-found") return <NothingHere>
     {page.damaged && <Strips strips={[OLD_LIST]} busy={null} act={() => { downloadOldList(); page.oldListHandled(); }} />}
   </NothingHere>;

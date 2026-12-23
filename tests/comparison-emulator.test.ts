@@ -17,7 +17,7 @@ before(async () => {
   localHost.assertLocalEmulator(process.env);
   ({ browser, blocked } = await (await import("../scripts/browser.mjs")).openBrowser() as { browser: Browser; blocked: string[] });
   const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";
-    export { readBrowserCopies } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
+    export { createSavedSharing } from "./src/lib/saved-sharing"; export { readBrowserCopies, replaceBrowserCopy } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
     bundle: true, write: false, format: "iife", globalName: "atlas", platform: "browser", target: "es2022" });
   script = `${built.outputFiles[0].text}; window.atlas = atlas; window.flows = atlas.createComparisonFlows();`;
 });
@@ -164,6 +164,47 @@ test("on two devices, a pick and an edit of one version: the second is kept as i
   assert.equal((await load(one, id)).title, "Late");
   assert(await run(one, "return window.current.comparison.shared_deleted_at"));
   await Promise.all([one, two].map(page => page.context().close()));
+});
+
+test("after a reload, an edit and someone else's version stay apart through open, share one, share all and retry", { skip }, async () => {
+  const context = await browser.newContext();
+  try {
+    let page = await open(context);
+    for (const date of ["same", "2020-01-01T00:00:00.000Z", "2035-01-01T00:00:00.000Z"]) for (const all of [false, true]) {
+      const theirs = build(draft("Theirs")), { id, updated_at } = theirs.task;
+      assert.equal((await post({ ...theirs, expected_updated_at: null })).status, 200);
+      const stored = await (await read(id)).json();
+      const mine = { ...stored, task: { ...stored.task, title: "Unseen edit", updated_at: date === "same" ? updated_at : date } };
+      assert.equal(await run(page, "return atlas.replaceBrowserCopy(argument, null)", mine), "saved");
+      await reload(page);
+      if (!all) {
+        const copy = await load(page, id);
+        assert.deepEqual([copy.status, copy.title, copy.place], ["kept-as-copy", "Unseen edit (browser copy)", "browser"]);
+        assert.equal(await run(page, "const copy = window.current; const r = await flows.open(argument); window.current = copy; return r.open.comparison.task.title", id), "Theirs");
+      }
+      // The answer to the first try is lost, and the page is closed.
+      await run(page, `
+        const send = window.fetch;
+        window.fetch = async (...args) => {
+          const response = await send(...args);
+          if (args[1]?.method === "POST" && response.ok) { window.fetch = () => Promise.reject(new Error("Offline")); throw new Error("Reply lost"); }
+          return response;
+        };
+        if (argument) await atlas.createSavedSharing().share(); else await flows.save(window.current, window.current.comparison);`, all);
+      await page.close();
+      page = await open(context);
+      const { results } = await run<{ results: { id: string; status: string; comparison: SavedComparison }[] }>(page, "return atlas.createSavedSharing().share()");
+      assert.deepEqual(results.map(item => item.status), ["shared"], date);
+      assert.deepEqual(await (await read(id)).json(), stored, "theirs is untouched");
+      assert.equal((await (await read(results[0].comparison.task.id)).json()).task.title, "Unseen edit (browser copy)");
+      assert.equal(await run(page, "return (await atlas.readBrowserCopies()).copies.length"), 0);
+      const names = (await (await fetch(`${site}/api/suitability/tasks`)).json()).filter((item: SavedComparison) => item.task.title === "Unseen edit (browser copy)");
+      assert(names.length >= 1);
+      assert.equal(new Set(names.map((item: SavedComparison) => item.task.id)).size, names.length);
+      for (const { task } of names) await fetch(`${site}/api/suitability/tasks/${task.id}`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expected_updated_at: task.updated_at }) });
+      assert.equal(names.length, 1, "one new comparison, not two");
+    }
+  } finally { await context.close(); }
 });
 
 test("in two tabs of one browser, both edits are there after a reload, beside a damaged old list", { skip }, async () => {
