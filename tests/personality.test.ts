@@ -6,7 +6,8 @@ import { getMasterDataset } from "../src/lib/data";
 import { day } from "../src/lib/day";
 import { aggregateDimensionIds, masterEvaluationLabel, masterIdentityKey } from "../src/lib/master";
 import { modelData } from "../src/lib/model-data";
-import { formatElo, formatEloInterval, formatPercentile, getPersonalityDataset, type PersonalityDataset, type PersonalityModel } from "../src/lib/personality";
+import { display } from "../src/lib/table-columns";
+import { formatPercentile, getPersonalityDataset, type PersonalityDataset, type PersonalityModel } from "../src/lib/personality";
 import { voiceData, voiceKeys, voiceLinks } from "../src/lib/personality-data";
 import { personalityHref, voiceRanking, voiceSentence, voiceSorts, type VoiceRow } from "../src/lib/personality-ranking";
 
@@ -33,10 +34,12 @@ test("percentiles and Elo read as whole numbers in the table, a missing one as a
   assert.equal(formatPercentile(80.4), "80");
   assert.equal(formatPercentile(80.6), "81");
   assert.equal(formatPercentile(null), "—");
-  assert.equal(formatElo(1268.34), "1,268.3");
-  assert.equal(formatElo(null), "—");
-  assert.equal(formatEloInterval({ lower: 1268.2, upper: 1316.9 }), "1,268–1,317");
-  assert.equal(formatEloInterval(null), "—");
+  const elo = { id: "elo", name: "Elo", format: "elo" } as const;
+  const interval = { id: "interval", name: "Interval", format: "interval" } as const;
+  assert.equal(display(elo, 1268.34), "1,268");
+  assert.equal(display(elo, null), "–");
+  assert.equal(display(interval, [1268.2, 1316.9]), "1,268 to 1,317");
+  assert.equal(display(interval, null), "–");
 });
 
 test("8 styles and 30 traits have 37 addresses: Slop's style and trait share one", () => {

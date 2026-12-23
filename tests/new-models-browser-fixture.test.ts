@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test, { after } from "node:test";
-import { newModelNames, newModelsExpectations, readNewModelsDataset } from "../scripts/check-new-models-browser.mjs";
+import { newModelNames, newModelsExpectations, readNewModelsDataset } from "../scripts/new-models-expectations.mjs";
 import { audit as runAudit, auditWorkspace, gptReport, hydrogenReport, neonReport } from "./fixtures/new-models-audit";
 
 const cwd = await auditWorkspace({ after });

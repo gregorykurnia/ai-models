@@ -22,7 +22,7 @@ export const suitabilityTaskSchema = z.object({
   if (new Set(task.candidate_model_ids).size !== task.candidate_model_ids.length)
     ctx.addIssue({ code: "custom", message: "Candidates must be unique" });
   if (task.implementor_model_id && !task.candidate_model_ids.includes(task.implementor_model_id))
-    ctx.addIssue({ code: "custom", path: ["implementor_model_id"], message: "The implementor must be one of the candidate models" });
+    ctx.addIssue({ code: "custom", path: ["implementor_model_id"], message: "Choose a model from this comparison" });
 });
 export type SuitabilityTask = z.infer<typeof suitabilityTaskSchema>;
 export type EvaluationWeight = z.infer<typeof evaluationWeightSchema>;

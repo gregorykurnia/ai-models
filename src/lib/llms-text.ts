@@ -35,7 +35,7 @@ export async function llmsIndex() {
     "",
     "## Pages",
     "",
-    `- [Master leaderboard](${base}/): every model across all evaluations, with an aggregate rank`,
+    `- [Full table](${base}/table): every model across all evaluations, with an aggregate rank`,
     `- [Personality](${base}/personality): AA PersonalityBench trait and index percentiles`,
     `- [Workflows](${base}/workflows): model picks for specific work tasks`,
     `- [About the data](${base}/about/data): sources and method`,

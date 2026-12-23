@@ -7,7 +7,7 @@ export const SAVED_TASK_LAYOUT_STORAGE_KEY = "model-benchmarks:suitability:layou
 const taskIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
 const categoryIdSchema = taskIdSchema;
 
-export const savedTaskLayoutEntrySchema = z.object({
+const savedTaskLayoutEntrySchema = z.object({
   task_ids: z.array(taskIdSchema).max(5000),
   collapsed: z.boolean(),
 });

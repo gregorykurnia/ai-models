@@ -67,6 +67,10 @@ test("a ranking keeps the orders it has, and the others open its table", () => g
   "/leaderboards/critpt?sort=score_value": "/table/critpt?sort=score_value&direction=asc",
   "/leaderboards/critpt?page=1&q=a&provider=X&provider=Y&sort=score_value&direction=desc&size=25": "/table/critpt?q=a&provider=X&provider=Y&sort=score_value&direction=desc",
   "/leaderboards/critpt?sort=provider&direction=desc&q=a": "/leaderboards/critpt?q=a",
+  "/leaderboards/critpt?sort=time_per_task": "/table/critpt?sort=time_per_task&direction=asc",
+  "/leaderboards/critpt?sort=time_per_task&direction=desc": "/table/critpt?sort=time_per_task&direction=desc",
+  "/leaderboards/critpt?sort=first_answer": "/table/critpt?sort=first_answer&direction=asc",
+  "/leaderboards/critpt?sort=first_answer&direction=desc": "/table/critpt?sort=first_answer&direction=desc",
   "/leaderboards/critpt?sort=cost_usd&sort=time_per_task": "/table/critpt?sort=time_per_task&direction=asc", // the last counted
   "/leaderboards/critpt?sort=time_per_task&sort=cost_usd": "/leaderboards/critpt?sort=cost_usd",
   "/leaderboards/intelligence-index?sort=model": "/table/intelligence-index?sort=model&direction=asc",

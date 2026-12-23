@@ -1,6 +1,6 @@
 import source from "../../data/aa-personalitybench.json";
 
-export type PersonalityTrait = {
+type PersonalityTrait = {
   key: string;
   label: string;
   definition: string;
@@ -16,7 +16,7 @@ export type PersonalityIndex = {
   traits: PersonalityTrait[];
 };
 
-export type PersonalityTraitScore = {
+type PersonalityTraitScore = {
   percentile: number | null;
   elo: number | null;
   elo_interval: { lower: number; upper: number } | null;
@@ -42,16 +42,3 @@ export function getPersonalityDataset(): PersonalityDataset {
 }
 
 export const formatPercentile = (value: number | null) => value === null ? "—" : String(Math.round(value));
-
-const eloFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const wholeFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-
-export const formatElo = (value: number | null) => value === null ? "—" : eloFormatter.format(value);
-
-export function formatEloInterval(interval: PersonalityTraitScore["elo_interval"]) {
-  return interval ? `${wholeFormatter.format(interval.lower)}–${wholeFormatter.format(interval.upper)}` : "—";
-}
-
-export function personalityCaptureLabel(capturedAt: string) {
-  return new Date(capturedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-}

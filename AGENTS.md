@@ -16,8 +16,8 @@ Commit messages should describe the actual change in the files being committed. 
 
 ## UI/Visual Consistency Rule
 
-The design is `redesign/design-guide.md` and `redesign/prototype/`. Where they differ, the prototype wins. The old
-screens are being replaced: never take layout, class names, styles or wording from them.
+The design is `redesign/design-guide.md` and `redesign/prototype/`. Where they differ, the prototype wins.
+Use the local runner and check commands in [CLAUDE.md](CLAUDE.md).
 
 For any change that affects the UI:
 

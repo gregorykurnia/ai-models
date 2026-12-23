@@ -2,6 +2,10 @@
 
 Give the coding chat the source workflow and ask it to add or update the workflow in Workflows. For each step, carry over its goal, the traits or indexes to aim for, and any evaluation or manual check. The shipped example has both trait and index targets. [Sales proposal workflow](../workflows/sales-proposal.json)
 
+Open `/workflows` and choose the workflow to reach `/workflows/<slug>`. Each step links to its own section.
+Picks use current rankings and Personality data. For a custom weighted comparison use `/compare`.
+[Shared comparisons](TASK_SUITABILITY_METHODOLOGY.md#shared-comparisons) refresh separately after publication.
+
 ## Format
 
 Create `workflows/<slug>.json`. Use a short, URL-friendly filename. Set `slug` to that filename without `.json`, and write `updated` as `YYYY-MM-DD`.
@@ -141,6 +145,7 @@ Compare each target and aim against the source. To inspect the pick and runners-
 ```sh
 node --import tsx --test tests/workflows.test.ts
 npx tsc --noEmit -p tsconfig.json
+npm run site -- --run "node scripts/check-site.mjs --only workflows"
 git diff --check
 ```
 

@@ -38,7 +38,7 @@ export function isSharedTaskVersion(data: SharedTaskData, expectedUpdatedAt: str
   return (data?.task as { updated_at?: unknown } | undefined)?.updated_at === expectedUpdatedAt;
 }
 
-export type SharedTaskDeletePlan = "delete" | "already-deleted" | "changed" | "not-found";
+type SharedTaskDeletePlan = "delete" | "already-deleted" | "changed" | "not-found";
 
 /**
  * Decides what a delete request should do. A task that is already a tombstone counts as deleted,
@@ -68,37 +68,4 @@ export class SharedServiceUnavailableError extends Error {
     super(message);
     this.name = "SharedServiceUnavailableError";
   }
-}
-
-export type BrowserSyncFailure<T> = { copy: T; message: string };
-
-/**
- * Syncs each browser copy on its own. A copy whose shared task was deleted goes to `onDeleted`.
- * Any other failed copy is recorded and the loop continues, so one bad copy cannot leave the rest unsynced.
- * A service-unavailable error stops the run, because each further copy would hit the same failure.
- */
-export async function syncEachBrowserCopy<T>(
-  copies: readonly T[],
-  upload: (copy: T) => Promise<void>,
-  onDeleted: (copy: T) => Promise<void>,
-): Promise<{ synced: number; deleted: number; failed: BrowserSyncFailure<T>[] }> {
-  let synced = 0;
-  let deleted = 0;
-  const failed: BrowserSyncFailure<T>[] = [];
-  for (const copy of copies) {
-    try {
-      await upload(copy);
-      synced++;
-    } catch (cause) {
-      if (cause instanceof SharedTaskDeletedError) {
-        await onDeleted(copy);
-        deleted++;
-      } else if (cause instanceof SharedServiceUnavailableError) {
-        throw cause;
-      } else {
-        failed.push({ copy, message: cause instanceof Error ? cause.message : "The browser copy could not be synced." });
-      }
-    }
-  }
-  return { synced, deleted, failed };
 }

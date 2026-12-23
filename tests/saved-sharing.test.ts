@@ -79,11 +79,14 @@ test("deleted copies stay marked and are never retried or marked in backups", as
   const a = add("Deleted");
   server.put(a);
   await api.remove(a.task.id, a.task.updated_at);
-  assert.equal((await share()).results[0].status, "deleted");
+  const next = add("Still share this");
+  const run = await share();
+  assert.equal(run.results.find(row => row.comparison.task.id === a.task.id)?.status, "deleted");
+  assert.equal(server.get(next.task.id)?.task.title, "Still share this");
   assert.ok(db.all()[0].shared_deleted_at);
   assert.deepEqual(withoutDeletedMarker(db.all()[0]), a);
   assert.deepEqual((await share()).results, []);
-  assert.equal(server.count("POST"), 1);
+  assert.equal(server.count("POST"), 2);
 });
 
 for (const sameTime of [false, true]) test("a late success leaves the other tab’s edit intact " + (sameTime ? "at the same time" : "at a later time"), async () => {

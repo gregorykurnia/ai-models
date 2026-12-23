@@ -2,17 +2,29 @@
 
 Follow [AGENTS.md](AGENTS.md) for all work in this repository.
 
-## Redesign in progress (`redesign` branch)
+## Design and local checks
 
-The plan is `redesign/ui-implementation-plan.md`. Two of its rules hold for all work on this branch:
+[AGENTS.md](AGENTS.md) covers the [design guide](redesign/design-guide.md) and [prototype](redesign/prototype/).
+While the [implementation plan](redesign/ui-implementation-plan.md) is running, verify `git branch --show-current`
+prints `redesign` before editing and committing. Push only there. Data refreshes and the production publish rule below
+apply on `main` in a separate clone. Never run `publish:data` or `refresh:saved-tasks` on `redesign`.
 
-- **Branch.** `git branch --show-current` prints `redesign` before the first edit and before every commit. Commit and
-  push there, never to `main`.
-- **No live data.** Start the app only through the runner, `scripts/site.mjs`: `npm run site -- --run "<command>"` builds,
-  serves on port 3180, runs the command and stops everything. `npm run preview` keeps it open. Add `--firestore` to read the
-  pages from a seeded emulator. Open test browsers with `openBrowser()` from `scripts/browser.mjs`. Never run `npm run dev`,
-  `npm start`, `publish:data` or `refresh:saved-tasks`, and never open `.env.local`. "Publish data to production" below
-  doesn't apply on this branch: whoever refreshed the data on `main` has already published it.
+Start the app only through `scripts/site.mjs`. Never open `.env.local` or use `npm run dev` or `npm start`.
+`npm run preview` keeps port 3180 open. The commands below build, serve, run the check and stop.
+Pages use bundled data by default. Add `--firestore` before `--run` for seeded emulator reads. Saves always
+use the emulator. Open test browsers with `openBrowser()` from `scripts/browser.mjs`.
+
+```sh
+npx tsc --noEmit -p tsconfig.json
+node --import tsx --test tests/*.test.ts src/lib/*.test.ts
+node --import tsx scripts/validate-master.ts
+npm run site -- --run "node scripts/check-site.mjs"
+npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/check-saved.mjs"
+SITE_FIXTURES=1 npm run site -- --run "node scripts/shoot.mjs --only ranking"
+```
+
+Use `--only` to select groups, for example `node scripts/check-site.mjs --only text`.
+See `scripts/shoot.mjs` for widths, modes and states. Compare the pictures in `redesign/shots/` with the prototype.
 
 ## Auto commit and push
 

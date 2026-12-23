@@ -8,13 +8,12 @@ export const suitabilityCategorySchema = z.object({
   created_at: z.string().datetime(), updated_at: z.string().datetime(),
 });
 export type SuitabilityCategory = z.infer<typeof suitabilityCategorySchema>;
-export type PlannerEvaluation = z.infer<typeof plannerEvaluationSchema>;
+type PlannerEvaluation = z.infer<typeof plannerEvaluationSchema>;
 export type PlannerData = { evaluations: PlannerEvaluation[]; entries: SuitabilityEntry[]; candidates: SuitabilityCandidate[]; availableSnapshotIds: string[] };
 const savedTaskPreviewSchema = z.object({
   model_id: z.string(), model: z.string(), provider: z.string(), score: z.number().nullable(),
   intelligence_index_cost: z.object({ slug: z.string(), cost_usd: z.number().nonnegative(), url: z.string().url(), captured_at: z.string().min(1) }).nullable(),
 });
-export type SavedTaskPreview = z.infer<typeof savedTaskPreviewSchema>;
 const savedTaskSummaryTaskSchema = z.object({
   id: z.string(), title: z.string(), request: z.string(),
   evaluation_weights: z.array(evaluationWeightSchema),
@@ -51,10 +50,6 @@ export type SavedComparison = PlannerData & {
   shared_deleted_at?: string;
 };
 
-export function browserTaskNeedsSharedCopy(comparison: SavedComparison, shared?: SavedTaskSummary): boolean {
-  return !!shared && (shared.task.updated_at > comparison.task.updated_at
-    || (shared.task.category_revision ?? 0) !== (comparison.category_revision ?? 0));
-}
 export const TASK_STORAGE_KEY = "model-benchmarks:suitability:v1";
 export function readSavedTasks(raw: string | null): SavedComparison[] {
   if (!raw) return [];

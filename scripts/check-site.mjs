@@ -82,6 +82,35 @@ function watchRows() {
 
 /** Each check gets `open(address, window)`, which gives a fresh page. */
 const CHECKS = {
+  text: {
+    "assistants and crawlers get direct links to public pages": async () => {
+      const site = process.env.BASE_URL;
+      const read = async path => {
+        const response = await fetch(new URL(path, site), { redirect: "manual" });
+        assert.equal(response.status, 200, `${path} answered ${response.status}`);
+        return response.text();
+      };
+      const robots = await read("/robots.txt");
+      for (const path of ["/saved", "/api/"]) assert.ok(robots.split("\n").includes(`Disallow: ${path}`));
+      const xml = await read("/sitemap.xml");
+      const links = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
+      for (const path of ["/table", "/compare"]) assert.ok(links.has(site + path), path);
+      for (const link of links) {
+        assert.equal(new URL(link).origin, site);
+        assert.doesNotMatch(new URL(link).pathname, /^\/(models|saved)(\/|$)/);
+      }
+      for (const path of ["/llms.txt", "/llms-full.txt"]) {
+        const copy = await read(path);
+        if (path === "/llms.txt") assert.ok(copy.includes(`[Full table](${site}/table)`));
+        for (const match of copy.matchAll(/https?:\/\/[^\s)]+/g)) {
+          const url = new URL(match[0].replace(/\.$/, ""));
+          if (url.origin === site) links.add(url.href);
+        }
+      }
+      for (const link of links) await read(link);
+      console.log(`Checked ${links.size} public links`);
+    },
+  },
   old: {
     "an old address answers once, straight with the new one": async open => {
       const site = (await open("/about/data", LAPTOP)).url();

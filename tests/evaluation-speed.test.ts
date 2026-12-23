@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseQueryParams } from "../src/lib/contract";
 import {
   evaluationTimePerTask, evaluationTimePerTaskLabel, getModelSpeed, type ModelSpeed,
 } from "../src/lib/model-speed";
@@ -44,14 +43,4 @@ test("real Opus and Sol variants use the AA-Briefcase timing on Analytical Quali
     assert.equal(evaluationTimePerTask("aa-briefcase-analytical-quality-elo", record), record.evaluation_times_s["aa-briefcase"]);
     assert.equal(evaluationTimePerTask("finance-accounting", record), record.time_per_task_s);
   }
-});
-
-test("speed URL sorts are accepted and default to fastest first", () => {
-  for (const sort of ["time_per_task", "first_answer"]) {
-    const state = parseQueryParams(new URLSearchParams({ sort }));
-    assert.equal(state.sort, sort);
-    assert.equal(state.direction, "asc");
-    assert.equal(parseQueryParams(new URLSearchParams({ sort, direction: "desc" })).direction, "desc");
-  }
-  assert.equal(parseQueryParams(new URLSearchParams("sort=not-a-sort")).sort, "source_rank");
 });

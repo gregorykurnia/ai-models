@@ -119,7 +119,7 @@ function planOne(stored: StoredTask, evaluations: Evaluation[], data: any, now: 
   };
 }
 
-/** Same preview the save route stores: the implementor if set, otherwise the first candidate. */
+/** Same preview the save route stores: your pick if set, otherwise the first candidate. */
 function previewOf(task: Record<string, any>, results: any[]) {
   const found = (task.implementor_model_id ? results.find(candidate => candidate.model_id === task.implementor_model_id) : null) ?? results[0];
   return found ? { model_id: found.model_id, model: found.model, provider: found.provider, score: found.score, intelligence_index_cost: found.intelligence_index_cost ?? null } : null;
