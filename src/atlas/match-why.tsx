@@ -26,8 +26,9 @@ export function MatchWhy({ sheet, row, model, choices, picked, choose }: {
         {row.score !== null && <tfoot><tr><th scope="row">Match</th><td /><td /><td>{row.score.toFixed(1)}</td></tr></tfoot>}
       </table>
       <div className="acts">
-        <button className={picked ? "act on" : "act"} type="button" disabled={picked} onClick={() => { choose(); sheet.close(); }}>
-          <Icon name="tick" />{picked ? "Your pick" : "Make it your pick"}</button>
+        {picked ? <span className="act"><Icon name="tick" />Your pick</span> :
+          <button className="act" type="button" onClick={() => { choose(); sheet.close(); }}>
+            <Icon name="tick" />Make it your pick</button>}
         <Link className="act" href={`/models/${model.slug}`} prefetch={false}>See all its ranks</Link>
       </div>
     </>}

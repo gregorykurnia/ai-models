@@ -22,7 +22,7 @@ export function matchSummary({ all, models, pick }: Matches) {
     return `${name(best)} fits best. Your pick, ${name(mine)}, is ${detail}. A match is out of 100.`;
   }
   const ahead = !next ? "" : gap(best, next) === "0.0" ? `, level with ${name(next)}` : `, ${gap(best, next)} ahead of ${name(next)}`;
-  return `${name(best)} fits best${ahead}. A match of 100 would be first place in everything.`;
+  return `${name(best)} fits best${ahead}. A match of 100 means first place in every evaluation that counts.`;
 }
 
 export function MatchRows({ all, models, pick, rows, flat, stars, why }: Matches & {
@@ -39,9 +39,7 @@ export function MatchRows({ all, models, pick, rows, flat, stars, why }: Matches
     const explainGap = !noted && r.complete_coverage && distance > 1;
     if (explainGap) noted = true;
     return <Fragment key={id}>
-      {!flat && r === partial[0] && <RowNote plain>{partial.length === 1
-        ? "This model isn’t ranked in every evaluation you chose, so its match covers only part of them."
-        : `These ${partial.length} models aren’t ranked in every evaluation you chose, so their match covers only part of them.`}</RowNote>}
+      {!flat && r === partial[0] && <RowNote plain>{partial.length === 1 ? "This model has" : `These ${partial.length} models have`} missing ranks (open ring) and no overall place (dash). Matches use only the available ranks.</RowNote>}
       {explainGap && <RowNote>From here on, the number shows how far behind the best match each model is.</RowNote>}
       {flat && r === bare[0] && <RowNote plain>{bare.length === 1 ? "This model has no published cost." : `These ${bare.length} models have no published cost.`}</RowNote>}
       <Row model={model} onOpen={event => why(event, id)} place={r.complete_coverage ? places.get(r) : "–"}

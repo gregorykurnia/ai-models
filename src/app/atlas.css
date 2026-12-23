@@ -216,6 +216,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .places .deep .n{font-weight:400;color:var(--ink-2)}
 
 /* compare: what matters, and the two choices a new comparison starts with */
+/* Reserve the same line under the figures that “Your pick” takes under the name. */
+@media (max-width:719px){
+  .weigh .rows:has(.tag){--max:54px;--gap:12px}
+  .weigh .rows .row:has(.tag) .v{padding-bottom:1lh;padding-left:12px}
+}
 .ws li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;position:relative;border-bottom:1px solid var(--rule);line-height:1.3}
 .ws li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--w)*1%);max-width:100%;background:var(--ink)}
 .list .ws li>span{font-size:16px;color:var(--ink);white-space:normal}

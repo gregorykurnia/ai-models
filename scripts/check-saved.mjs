@@ -228,6 +228,9 @@ const CHECKS = {
       await best.click();
       const before = await page.locator(".rows").innerText();
       await shot(page, "why-390");
+      const status = await dialog.getByText("Your pick", { exact: true }).evaluate(el => ({
+        button: el.matches("button"), opacity: getComputedStyle(el).opacity, fill: getComputedStyle(el.querySelector(".ic")).fill,
+      }));
       assert.deepEqual(requests, []);
       await dialog.getByText("See all its ranks").click();
       await page.waitForURL("**/models/*");
@@ -235,6 +238,24 @@ const CHECKS = {
       await best.waitFor();
       assert.equal(await page.locator(".rows").innerText(), before);
       await shot(page, "back-390");
+      // Measure the lettering, not the line boxes. The pick adds a third line under the name.
+      const alignment = await page.locator(".rows .first").evaluate(row => {
+        function textBox(selector) {
+          const range = document.createRange();
+          range.selectNodeContents(row.querySelector(selector));
+          return range.getBoundingClientRect();
+        }
+        const name = textBox("b button"), score = textBox(".s");
+        return { offset: Math.round(score.top - name.top), gap: Math.round(score.left - name.right) };
+      });
+      const note = await page.locator(".rows .note.plain").first().innerText();
+      assert.deepEqual({
+        ...status, aligned: Math.abs(alignment.offset) <= 2, space: alignment.gap >= 12,
+        explainsScore: /100 means/.test(await page.locator(".say").innerText()),
+        explainsSymbols: /ring/i.test(note) && /dash/i.test(note),
+      }, {
+        button: false, opacity: "1", fill: "none", aligned: true, space: true, explainsScore: true, explainsSymbols: true,
+      }, JSON.stringify(alignment));
       await best.click();
       const link = dialog.locator("tbody a").last(), href = await link.getAttribute("href");
       assert.match(href, /^\/leaderboards\//);
