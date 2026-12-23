@@ -36,3 +36,5 @@
 - Under a step, "Fit as well or better, but…" names models with a higher number than the pick's. They can't be picked, and the line says why.
 - A list beside the page that is longer than the window fades out over a small grey arrow at its end: it scrolls, and follows the page. A picture of the whole page shows it once, at the top, as long as one window ("14 steps" ends at step 7), with nothing beside the rest of the page.
 - A sheet that has been scrolled fades out over a small grey arrow under its title, so the first row can be half gone or a faint trace. The arrow is gone at the top.
+- A field you are typing in has a red outline, in every sheet. Only one with a red sentence under it has something wrong.
+- On a saved comparison a short message can lie over a row of the ranking for about 3 seconds, such as "It couldn’t be saved for everyone…".

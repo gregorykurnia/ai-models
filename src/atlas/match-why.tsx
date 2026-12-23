@@ -19,7 +19,7 @@ export function MatchWhy({ sheet, row, model, choices, picked, choose }: {
         <thead><tr><th scope="col">Evaluation</th><th scope="col">Rank</th><th scope="col">Weight</th><th scope="col">Points</th></tr></thead>
         <tbody>{row.breakdown.map(b => {
           const e = evaluation(b.evaluation_id);
-          return <tr key={e.id}><th scope="row"><Link href={e.href} prefetch={false}>{e.name}</Link></th>
+          return <tr key={e.id}><th scope="row">{e.href ? <Link href={e.href} prefetch={false}>{e.name}</Link> : e.name}</th>
             <td>{b.source_rank === null ? "–" : `${b.source_rank} of ${b.cohort_size}`}</td>
             <td>{nice(b.weight)}%</td><td>{b.contribution?.toFixed(1) ?? "–"}</td></tr>;
         })}</tbody>
@@ -29,7 +29,7 @@ export function MatchWhy({ sheet, row, model, choices, picked, choose }: {
         {picked ? <span className="act"><Icon name="tick" />Your pick</span> :
           <button className="act" type="button" onClick={() => { choose(); sheet.close(); }}>
             <Icon name="tick" />Make it your pick</button>}
-        <Link className="act" href={`/models/${model.slug}`} prefetch={false}>See all its ranks</Link>
+        {model.slug && <Link className="act" href={`/models/${model.slug}`} prefetch={false}>See all its ranks</Link>}
       </div>
     </>}
   </Sheet>;

@@ -1,5 +1,6 @@
 // The only way to run the site while the redesign is built. Everything it starts can reach this machine only.
-//   npm run preview                          build and serve, also for a phone on the same network (Ctrl-C stops it)
+//   npm run preview                          build and serve, also for a phone on the same network (Ctrl-C stops it),
+//                                            with the sample comparisons of scripts/seed-saved.ts
 //   npm run site -- --run "<command>"        build and serve, run the command, stop everything, exit with its code
 //   add --firestore to either                the pages read a seeded Firestore emulator instead of the bundled data
 // The command gets BASE_URL, FIRESTORE_EMULATOR_HOST and the other safe settings below. Port 3180, one run at a time.
@@ -245,6 +246,8 @@ async function main(args) {
     firestore, lan: !command,
     use: async ({ env, app }) => {
       if (command) return runCommand(command, env);
+      const samples = await start("The sample comparisons", [process.execPath, "--import", "tsx", "scripts/seed-saved.ts"], { env });
+      if ((await samples.exit).code !== 0) throw await failure(samples, "The sample comparisons could not be saved");
       const addresses = Object.values(networkInterfaces()).flat().filter(item => item.family === "IPv4" && !item.internal);
       console.log(["On your phone, same network:", ...addresses.map(item => `  http://${item.address}:${PORT}`), "Ctrl-C stops it."].join("\n"));
       return (await app.exit).code;

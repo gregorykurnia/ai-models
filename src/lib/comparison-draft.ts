@@ -102,10 +102,11 @@ export function comparisonContent({ task, category_id }: SavedComparison): strin
 
 /** Whether leaving the form would lose something. */
 export function draftChanged(draft: ComparisonDraft): boolean {
-  const empty = { ...newDraft(), id: draft.id };
-  const content = ({ title, request, category, weights, models, pick }: ComparisonDraft) => JSON.stringify([title, request, category?.id ?? null, weights, models, pick]);
-  return content(draft) !== content(draft.base ? draftOf(draft.base) : empty);
+  return draftContent(draft) !== draftContent(draft.base ? draftOf(draft.base) : newDraft());
 }
+/** What a person entered, for telling whether a draft changed while it was being saved. */
+export const draftContent = ({ title, request, category, weights, models, pick }: ComparisonDraft) =>
+  JSON.stringify([title, request, category?.id ?? null, weights, models, pick]);
 
 /** Cuts without leaving half of an emoji behind. */
 const cut = (text: string, length: number) => text.slice(0, length).replace(/[\uD800-\uDBFF]$/, "").trimEnd();

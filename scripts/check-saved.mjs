@@ -1,4 +1,4 @@
-// npm run site -- --run "node scripts/check-saved.mjs --only compare" (add --webkit for Safari)
+// npm run site -- --run "node scripts/check-saved.mjs --only compare,save" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -8,16 +8,18 @@ import localHost from "./local-host.cjs";
 
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
-const folder = "redesign/shots/3.3";
+const folders = new WeakMap(); // where each page's pictures go
+const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
 const close = page => sheet(page).locator(".bar button").click();
 const shot = async (page, name) => {
   await page.mouse.move(0, 0);
-  await page.screenshot({ path: `${folder}/${name}.png` });
+  await page.screenshot({ path: `${folders.get(page)}/${name}${values.webkit ? "-webkit" : ""}.png` });
 };
-const open = (page, suffix = "") => page.goto(new URL("/compare" + suffix, site).href, { waitUntil: "networkidle" });
+/** Ready once it asks for its models. Not when the network is quiet: from the second visit on, Chromium refreshes its own copy too, which takes 30 seconds to end. */
+const open = (page, suffix = "") => Promise.all([page.waitForRequest("**/compare/data"), page.goto(new URL("/compare" + suffix, site).href)]);
 const box = loc => loc.evaluate(el => {
   const { top, bottom, left, right } = el.getBoundingClientRect();
   return { top, bottom, left, right };
@@ -33,6 +35,36 @@ async function lastItem(page) {
   await visible(page, last, bar.bottom);
   assert.ok((await box(last)).bottom <= (await box(dialog)).bottom + 1);
 }
+
+const API = "**/api/suitability/**";
+const toast = page => page.locator(".toast");
+const field = (page, name) => sheet(page).locator(`[name=${name}]`);
+const names = page => page.locator(".rows .row .nm").evaluateAll(els => els.map(el => el.textContent));
+const comparisonId = page => /\/saved\/([^/]+)$/.exec(page.url())[1];
+const stored = async (page, id) => (await page.request.get(new URL(`/api/suitability/tasks?taskId=${id}`, site).href)).json();
+/** A comparison of two evaluations and a few models, ready to save, with the sheet open. */
+async function startSave(page, suffix = "") {
+  await open(page, suffix);
+  await prepareCompare(page, "live");
+  await button(page, "Save").click();
+}
+/** Fills the sheet, presses the button and waits for the comparison's own page. */
+async function finishSave(page, title, press = "Save", said = "Saved.") {
+  await field(page, "title").fill(title);
+  await field(page, "request").fill("Work out what the client needs");
+  await button(sheet(page), press).click();
+  await toast(page).getByText(said, { exact: true }).waitFor(); // first: it stays for 3 seconds only
+  await page.waitForURL("**/saved/*");
+  await page.locator(".rows .row").first().waitFor();
+}
+/** No two of these lie on each other. */
+async function apart(page, ...pairs) {
+  for (const [a, b] of pairs) {
+    const [one, two] = [await box(a), await box(b)];
+    assert.ok(one.bottom <= two.top + 1 || two.bottom <= one.top + 1 || one.right <= two.left + 1 || two.right <= one.left + 1, JSON.stringify([one, two]));
+  }
+}
+const noSideways = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "nothing sticks out sideways");
 
 const CHECKS = {
   compare: {
@@ -268,26 +300,378 @@ const CHECKS = {
   },
 };
 
-const { values } = parseArgs({ options: { only: { type: "string" }, webkit: { type: "boolean" } } });
+CHECKS.save = {
+  "create, edit, new pick and order are right after a reload, a link and Back": async page => {
+    const category = `Reports ${Date.now()}`;
+    await startSave(page);
+    assert.ok(await field(page, "title").evaluate(el => el === document.activeElement), "the sheet starts at the name");
+    await field(page, "category").selectOption("+");
+    await field(page, "newCategory").fill(category);
+    await finishSave(page, "Client reports");
+    const id = comparisonId(page), list = await names(page);
+    assert.equal(await page.title(), "Client reports – Model Atlas");
+    await shot(page, "created-390");
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    assert.deepEqual(await names(page), list);
+    let copy = await stored(page, id);
+    assert.deepEqual([copy.task.title, copy.category_name, copy.task.implementor_model_id], ["Client reports", category, null]);
+    const all = await (await page.request.get(new URL("/api/suitability/categories", site).href)).json();
+    assert.equal(all.filter(c => c.name === category).length, 1);
+
+    // The pick, straight from the list. It is only announced once it is stored.
+    const second = page.locator(".rows .row").nth(1), name = await second.locator("b button").innerText();
+    await second.locator("b button").click();
+    await button(sheet(page), "Make it your pick").click();
+    await toast(page).getByText("is now your pick").waitFor();
+    await page.reload();
+    await page.locator(".row", { hasText: "Your pick" }).getByText(name).waitFor();
+    assert.ok((await stored(page, id)).task.implementor_model_id);
+
+    // The order stays after another pick and a visit to a model.
+    await page.setViewportSize(desktop);
+    await page.locator(".tools select").selectOption("cost");
+    await page.locator(".tick input").check();
+    const ordered = await names(page);
+    await page.locator(".rows b button").first().click();
+    await button(sheet(page), "Make it your pick").click();
+    await toast(page).getByText("is now your pick").waitFor();
+    await page.locator(".rows b button").first().click();
+    await sheet(page).getByText("See all its ranks").click();
+    await page.waitForURL("**/models/*");
+    assert.match(await page.locator(".back").innerText(), /Client reports/);
+    await page.goBack();
+    await page.locator(".rows .row").first().waitFor();
+    assert.equal(await page.locator(".tools select").inputValue(), "cost");
+    assert.ok(await page.locator(".tick input").isChecked());
+    assert.deepEqual((await names(page)).map(n => n.replace("Your pick", "")), ordered.map(n => n.replace("Your pick", "")));
+
+    // Edit: a weight and the name. The category and pick are still chosen.
+    await page.getByRole("link", { name: "Edit", exact: true }).click();
+    await page.waitForURL("**/edit");
+    await page.locator(".side input").first().fill("80");
+    await page.locator(".side input").last().fill("20");
+    await button(page, "Save changes").click();
+    assert.equal(await field(page, "category").locator("option:checked").innerText(), category);
+    await field(page, "title").fill("Client reports, second try");
+    await button(sheet(page), "Save for everyone").click();
+    await page.waitForURL(`**/saved/${id}`);
+    await page.getByRole("heading", { name: "Client reports, second try" }).waitFor();
+    await page.reload();
+    await page.getByRole("heading", { name: "Client reports, second try" }).waitFor();
+    copy = await stored(page, id);
+    assert.deepEqual(copy.task.evaluation_weights.map(w => w.weight), [80, 20]);
+    assert.ok(copy.task.implementor_model_id);
+    assert.equal(copy.category_name, category);
+    assert.deepEqual(await page.locator(".side output").allInnerTexts(), ["80%", "20%"]);
+
+    // A link to a category has it chosen in the sheet.
+    await page.setViewportSize(phone);
+    await startSave(page, `?category=${copy.category_id}`);
+    await page.waitForFunction(name => document.querySelector("dialog[open] [name=category]")?.selectedOptions[0].text === name, category);
+  },
+  "every model against every evaluation, in this browser and shared": async page => {
+    await page.setViewportSize(desktop);
+    await open(page);
+    await page.locator(".begin button").first().click();
+    for (const input of await sheet(page).locator(".cos input").all()) await input.check();
+    await close(page);
+    await button(page, "Choose models").click();
+    await button(sheet(page), "Add all").click();
+    await close(page);
+    await button(page, "Scale all to 100%").click().catch(() => {});
+    const list = await names(page), asked = [];
+    await button(page, "Save").click();
+    await field(page, "category").locator("option").nth(1).waitFor({ state: "attached" });
+    await page.waitForLoadState("networkidle");
+    page.on("request", request => { if (request.method() !== "GET") asked.push(request.url()); });
+    await finishSave(page, "Everything, kept here", "Keep in this browser", "Saved in this browser.");
+    assert.deepEqual(asked, []);
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    assert.deepEqual(await names(page), list);
+    assert.match(await page.locator(".side .small").innerText(), /Saved in this browser/);
+    const id = comparisonId(page);
+    assert.equal((await stored(page, id)).error, "This shared task could not be found.");
+    // The same one, now for everyone.
+    await page.getByRole("link", { name: "Edit", exact: true }).click();
+    await button(page, "Save changes").click();
+    page.setDefaultTimeout(60_000);
+    await button(sheet(page), "Save for everyone").click();
+    await toast(page).getByText("Saved.", { exact: true }).waitFor();
+    await page.waitForURL(`**/saved/${id}`);
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    assert.deepEqual(await names(page), list);
+    assert.equal((await stored(page, id)).task.candidate_model_ids.length, list.length);
+    assert.doesNotMatch(await page.locator(".side .small").innerText(), /this browser/);
+  },
+  "with the server failing, it says only this browser has it, and a reload still shows it": async page => {
+    await startSave(page);
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route(API, async route => {
+      if (route.request().method() === "POST") await held;
+      await route.fulfill({ status: 503, json: { error: "Down." } });
+    });
+    await field(page, "title").fill("Offline notes");
+    await field(page, "request").fill("Summarise");
+    await button(sheet(page), "Save").click();
+    await button(sheet(page), "Saving…").waitFor();
+    assert.equal(await toast(page).count(), 0);
+    await shot(page, "saving-390");
+    release();
+    await toast(page).waitFor();
+    assert.match(await toast(page).innerText(), /only in this browser/);
+    await page.waitForURL("**/saved/*");
+    await shot(page, "browser-only-390");
+    await page.reload();
+    await page.getByRole("heading", { name: "Offline notes" }).waitFor();
+    // Then the server is back, and the same comparison is shared.
+    await page.unroute(API);
+    await page.reload();
+    await button(page, "Edit").click();
+    await button(page, "Save changes").click();
+    await sheet(page).getByText(/^Anyone who opens this site/).waitFor(); // there is no shared one yet
+    await button(sheet(page), "Save for everyone").click();
+    await page.waitForURL(url => !url.pathname.endsWith("/edit"));
+    await toast(page).getByText("Saved.", { exact: true }).waitFor();
+    assert.equal((await stored(page, comparisonId(page))).task.title, "Offline notes");
+  },
+  "a new category that can't be added, and nothing at all that can be saved, keep what was typed": async page => {
+    await page.addInitScript(() => { if (sessionStorage.full) Object.defineProperty(window, "indexedDB", { get() { throw new Error("Storage is off."); } }); });
+    await open(page);
+    await page.evaluate(() => { sessionStorage.full = "1"; });
+    await startSave(page);
+    await page.route(API, route => route.fulfill({ status: 503, json: { error: "The database is down." } }));
+    await field(page, "title").fill("Typed name");
+    await field(page, "request").fill("Typed job");
+    await field(page, "category").selectOption("+");
+    await field(page, "newCategory").fill("Typed category");
+    await button(sheet(page), "Save").click();
+    await sheet(page).getByText(/category couldn’t be added/).waitFor();
+    assert.equal(await field(page, "newCategory").inputValue(), "Typed category");
+    await field(page, "category").selectOption("");
+    for (const press of ["Save", "Keep in this browser"]) {
+      await button(sheet(page), press).click();
+      await sheet(page).getByText(/^It couldn’t be saved\./).waitFor();
+      await button(sheet(page), press).waitFor();
+    }
+    await visible(page, sheet(page).getByText(/^It couldn’t be saved\./));
+    await shot(page, "not-saved-390");
+    assert.equal(await toast(page).count(), 0);
+    await close(page);
+    await button(page, "Save").click();
+    assert.deepEqual([await field(page, "title").inputValue(), await field(page, "request").inputValue()], ["Typed name", "Typed job"]);
+    // Categories failing has its own line, and a way to try again.
+    await page.reload();
+    await startSave(page);
+    await sheet(page).getByText("Categories didn’t load.").waitFor();
+    await shot(page, "no-categories-390");
+    await page.unroute(API);
+    await button(sheet(page), "Try again").click();
+    await sheet(page).getByText("Categories didn’t load.").waitFor({ state: "detached" });
+  },
+  "what is missing is marked, explained and focused, and a browser copy can't make a category": async page => {
+    const sent = [];
+    await startSave(page);
+    page.on("request", request => { if (request.url().includes("/api/")) sent.push(request.url()); });
+    await page.waitForLoadState("networkidle");
+    sent.length = 0;
+    const focused = name => field(page, name).evaluate(el => el === document.activeElement && el.getAttribute("aria-invalid") === "true");
+    await button(sheet(page), "Save").click();
+    assert.ok(await focused("title"));
+    await sheet(page).getByText("Give it a name first.").waitFor();
+    await shot(page, "missing-390");
+    await field(page, "title").fill("  Named  ");
+    await field(page, "title").press("Enter");
+    assert.ok(await focused("request"));
+    assert.equal(await sheet(page).getByText("Give it a name first.").count(), 0);
+    await field(page, "request").fill("A job");
+    await field(page, "category").selectOption("+");
+    await button(sheet(page), "Save").click();
+    assert.ok(await focused("newCategory"));
+    await field(page, "newCategory").fill("Mine");
+    await button(sheet(page), "Keep in this browser").click();
+    assert.ok(await focused("category"));
+    await shot(page, "category-browser-390");
+    assert.deepEqual(sent, []);
+    await field(page, "category").selectOption("");
+    const download = page.waitForEvent("download");
+    await button(sheet(page), "Backup").click();
+    assert.match((await download).suggestedFilename(), /^task-comparison-.+\.json$/);
+    await button(sheet(page), "Keep in this browser").click();
+    await page.waitForURL("**/saved/*");
+    await page.getByRole("heading", { name: "Named", exact: true }).waitFor();
+    // Saved, so a new comparison starts empty.
+    await page.locator("footer a[href='/compare']").click();
+    await page.locator(".begin").waitFor();
+  },
+  "leaving, Back, unknown and failed addresses": async page => {
+    await startSave(page);
+    await finishSave(page, "Stays as it was");
+    const id = comparisonId(page), address = page.url();
+    const edit = async () => { await button(page, "Edit").click(); await page.waitForURL("**/edit"); await page.locator(".dock .pick").click(); };
+    await edit();
+    await sheet(page).locator("input").first().fill("70");
+    await close(page);
+    await shot(page, "edit-changed-390");
+    // Back from a model, the unsaved change is still there.
+    await page.locator(".rows b button").first().click();
+    await sheet(page).getByText("See all its ranks").click();
+    await page.waitForURL("**/models/*");
+    await page.goBack();
+    await page.waitForURL("**/edit");
+    await page.locator(".dock .pick").click();
+    assert.equal(await sheet(page).locator("input").first().inputValue(), "70");
+    await close(page);
+    await page.getByText("Leave without saving").click();
+    await page.waitForURL(address);
+    await page.locator(".dock .pick").click();
+    assert.equal(await sheet(page).locator("output").first().innerText(), "50%");
+    await close(page);
+    await edit();
+    assert.equal(await sheet(page).locator("input").first().inputValue(), "50");
+    await close(page);
+
+    const nothing = page.getByRole("heading", { name: "There’s nothing here" });
+    await page.goto(new URL("/saved/no-such-one", site).href);
+    await nothing.waitFor();
+    await page.goto(new URL("/saved/no-such-one/edit", site).href);
+    await nothing.waitFor();
+    for (const bad of ["/saved/%ZZ", "/saved/%FF/edit", "/saved/a%20b", "/saved/x/y"])
+      assert.equal((await page.request.get(new URL(bad, site).href)).status(), 404, bad);
+
+    await page.route(API, route => route.abort());
+    await page.goto(address);
+    await button(page, "Try again").waitFor();
+    await shot(page, "down-390");
+    await page.unroute(API);
+    await button(page, "Try again").click();
+    await page.getByRole("heading", { name: "Stays as it was" }).waitFor();
+    // A pick the server refuses goes back, and says so.
+    await page.route(API, route => route.fulfill({ status: 503, json: { error: "Down." } }));
+    await page.locator(".rows b button").first().click();
+    await button(sheet(page), "Make it your pick").click();
+    await toast(page).getByText("That pick couldn’t be saved. Try again.").waitFor();
+    assert.equal(await page.locator(".tag").count(), 0);
+    assert.equal((await stored(page, id)).task.implementor_model_id, null);
+  },
+  "someone else's change while editing: the edit becomes a copy, and theirs stays": async page => {
+    await startSave(page);
+    await finishSave(page, "Shared by two");
+    const id = comparisonId(page);
+    await button(page, "Edit").click();
+    await page.waitForURL("**/edit");
+    await button(page, "Save changes").click();
+    await field(page, "title").fill("Mine");
+    const theirs = await stored(page, id), body = { ...theirs, task: { ...theirs.task, title: "Theirs", updated_at: new Date(Date.now() + 1000).toISOString() } };
+    assert.ok((await page.request.post(new URL("/api/suitability/tasks", site).href, { data: body })).ok());
+    await button(sheet(page), "Save for everyone").click();
+    await toast(page).getByText(/kept in this browser as a copy/).waitFor();
+    await page.getByRole("heading", { name: "Mine (browser copy)" }).waitFor();
+    assert.notEqual(comparisonId(page), id);
+    await shot(page, "kept-as-copy-390");
+    assert.equal((await stored(page, id)).task.title, "Theirs");
+  },
+  "closing the sheet while it saves and changing more keeps the later change, unsaved": async page => {
+    const slow = `Slow one ${Date.now()}`;
+    await startSave(page);
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route(API, async route => { if (route.request().method() === "POST") await held; await route.continue(); });
+    await field(page, "title").fill(slow);
+    await field(page, "request").fill("A job");
+    await button(sheet(page), "Save").click();
+    await button(sheet(page), "Saving…").dispatchEvent("click"); // a second press does nothing
+    await close(page);
+    await page.locator(".dock .pick").click();
+    await sheet(page).locator("input").first().fill("60");
+    await sheet(page).locator("input").last().fill("40");
+    await close(page);
+    release();
+    await toast(page).getByText("Saved. What you changed since isn’t saved yet.").waitFor();
+    assert.match(page.url(), /\/compare$/);
+    await button(page, "Save").click();
+    assert.equal(await field(page, "title").inputValue(), slow);
+    await button(sheet(page), "Save").click();
+    await page.waitForURL("**/saved/*");
+    const list = await (await page.request.get(new URL("/api/suitability/tasks", site).href)).json(), mine = list.filter(row => row.task.title === slow);
+    assert.equal(mine.length, 1, "one comparison, not two");
+    assert.deepEqual(mine[0].task.evaluation_weights.map(w => w.weight), [60, 40]);
+  },
+  "the longest and shortest names fit at 320, on a turned phone and with the keyboard up": async page => {
+    const long = "Quarterly-reporting " + "for clients ".repeat(6), title = long.slice(0, 79) + "x", category = "Reports for clients ".repeat(4).slice(0, 59) + "y";
+    await startSave(page);
+    await field(page, "category").selectOption("+");
+    await field(page, "newCategory").fill(category);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await finishSave(page, title);
+    assert.equal(await page.locator("h1").innerText(), title);
+    await noSideways(page);
+    await page.waitForTimeout(3300);
+    await shot(page, "longest-320");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await apart(page, [page.locator("footer p"), page.locator(".dock")]);
+    await shot(page, "longest-end-320");
+    await button(page, "Edit").click();
+    await page.waitForURL("**/edit");
+    await button(page, "Save changes").waitFor();
+    await noSideways(page);
+    await shot(page, "longest-edit-320");
+    await button(page, "Save changes").click();
+    await sheet(page).evaluate(el => el.scrollTop = el.scrollHeight);
+    await visible(page, button(sheet(page), "Backup"));
+    assert.ok(await sheet(page).evaluate(el => el.scrollWidth <= el.clientWidth));
+    await shot(page, "longest-sheet-320");
+    for (const [name, size] of [["turned", { width: 844, height: 390 }], ["keyboard", { width: 390, height: 420 }]]) {
+      await close(page);
+      await page.setViewportSize(size);
+      await page.locator("button:visible", { hasText: "Save changes" }).first().click();
+      await visible(page, field(page, "title"), (await box(sheet(page).locator(".bar"))).bottom);
+      await shot(page, `sheet-${name}`);
+      await sheet(page).evaluate(el => el.scrollTop = el.scrollHeight);
+      await visible(page, button(sheet(page), "Backup"));
+      await visible(page, button(sheet(page), "Cancel"));
+      await shot(page, `sheet-${name}-end`);
+    }
+    await field(page, "title").fill("Pitch");
+    await button(sheet(page), "Save for everyone").click();
+    await page.getByRole("heading", { name: "Pitch", exact: true }).waitFor();
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.waitForTimeout(3300);
+    await shot(page, "shortest-320");
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await shot(page, "long-category-1180");
+  },
+};
+
+const { values } = parseArgs({ options: { only: { type: "string" }, match: { type: "string", default: "" }, // part of a check's name
+   webkit: { type: "boolean" } } });
 const { browser, blocked } = await openBrowser(values.webkit ? "webkit" : "chromium");
 try {
-  await mkdir(folder, { recursive: true });
-  for (const group of values.only?.split(",") ?? Object.keys(CHECKS)) {
-    for (const [name, check] of Object.entries(CHECKS[group])) {
+  const groups = values.only?.split(",") ?? Object.keys(CHECKS), queue = groups.flatMap(group => Object.entries(CHECKS[group]).filter(([name]) => name.includes(values.match)).map(([name, check]) => ({ group, name, check })));
+  await Promise.all(groups.map(group => mkdir(FOLDERS[group], { recursive: true })));
+  // Each check has a browser window and comparisons of its own, so a few run side by side.
+  await Promise.all([1, 2, 3].map(async () => {
+    for (let next; next = queue.shift();) {
+      const { group, name, check } = next, started = Date.now();
       const context = await browser.newContext({ viewport: phone, reducedMotion: "reduce" });
       try {
         const page = await context.newPage(), errors = [];
-        page.on("pageerror", error => errors.push(error.message));
-        page.setDefaultTimeout(7000);
-        page.setDefaultNavigationTimeout(30000);
+        folders.set(page, FOLDERS[group]);
+        // WebKit words a request to this same site that a reload or a new page cut short this way.
+        page.on("pageerror", error => { if (!(values.webkit && error.message.endsWith("due to access control checks."))) errors.push(error.message); });
+        page.setDefaultTimeout(10_000);
+        page.setDefaultNavigationTimeout(30_000);
         await check(page);
         assert.deepEqual(errors, []);
-        console.log("PASS", name);
+        console.log("PASS", name, `${Math.round((Date.now() - started) / 1000)} s`);
       } catch (error) {
         console.error("FAIL", name, error);
         process.exitCode = 1;
       } finally { await context.close(); }
     }
-  }
+  }));
   assert.deepEqual(blocked, []);
 } finally { await browser.close(); }

@@ -1,8 +1,9 @@
 import { replaceBrowserCopy } from "./browser-suitability-tasks";
-import { createComparisonApi, NoAnswerError, type ComparisonApi } from "./comparison-api";
+import { ComparisonConflictError, createComparisonApi, NoAnswerError, type ComparisonApi } from "./comparison-api";
 import type { OpenComparison } from "./comparison-flows";
 import { createSavedOrder, type OrderOptions, type SavedItem } from "./saved-order";
 import { mergeSaved } from "./saved-sharing";
+import { normalizeCategoryName } from "./suitability-categories";
 import type { SavedComparison, SavedTaskSummary, SuitabilityCategory } from "./suitability-storage";
 
 type Api = Pick<ComparisonApi, "categories" | "createCategory" | "renameCategory" | "deleteCategory" | "assignCategory" | "list" | "readLayout" | "changeLayout">;
@@ -112,6 +113,22 @@ export function createSavedLibrary(shared: SavedTaskSummary[], copies: SavedComp
     get categories() { return categories; }, get error() { return error; }, get busy() { return busy; },
     order,
   };
+}
+
+/**
+ * The category with this name, made for everyone if there is none. When the answer is lost, or another tab was first,
+ * the stored one is looked up, so trying again never makes a second.
+ */
+export async function findOrCreateCategory(name: string, known: SuitabilityCategory[], api: Pick<ComparisonApi, "categories" | "createCategory">) {
+  const wanted = normalizeCategoryName(name), same = (list: SuitabilityCategory[]) => list.find(c => c.normalized_name === wanted);
+  const already = same(known);
+  if (already) return already;
+  try { return await api.createCategory(name); }
+  catch (cause) {
+    const found = cause instanceof NoAnswerError || cause instanceof ComparisonConflictError ? same(await api.categories().catch(() => [])) : undefined;
+    if (found) return found;
+    throw cause;
+  }
 }
 
 /** Carry a confirmed assignment into an already open editor, including its conditional write tokens. */

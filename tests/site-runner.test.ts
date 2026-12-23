@@ -58,12 +58,12 @@ test("the runner refuses both before it starts anything", async () => {
   await assert.rejects(runSite({ env: { FIREBASE_PROJECT_ID: "ai-models-72d27" }, use }), /Refused: FIREBASE_PROJECT_ID/);
 });
 
-test("the seeder refuses both before any write", async () => {
+for (const seeder of ["seed-ranks", "seed-saved"]) test(`${seeder} refuses both before any write`, async () => {
   let requests = 0;
   const server = await serve((_request, response) => { requests += 1; response.end(); });
   try {
-    const seed = ["--import", "tsx", "scripts/seed-ranks.ts"];
-    const safe = { FIREBASE_SERVICE_ACCOUNT_JSON: "", GOOGLE_APPLICATION_CREDENTIALS: "" };
+    const seed = ["--import", "tsx", `scripts/${seeder}.ts`];
+    const safe = { BASE_URL: `http://${server.host}`, FIREBASE_SERVICE_ACCOUNT_JSON: "", GOOGLE_APPLICATION_CREDENTIALS: "" };
     const project = await run(seed, { ...safe, FIRESTORE_EMULATOR_HOST: server.host, FIREBASE_PROJECT_ID: "ai-models-72d27" });
     assert.notEqual(project.code, 0);
     assert.match(project.output, /Refused: FIREBASE_PROJECT_ID/);

@@ -86,6 +86,12 @@ export const PAGES = {
   } },
   about: { row: "2.4", pages: { data: { site: "/about/data", proto: "about", states: ["sheet", "end"] } } },
   compare: { row: "3.3", pages: { start: { site: "/compare", proto: "compare", old: "/suitability", states: Object.keys(compareStates) } } },
+  // These need the samples: npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/shoot.mjs --only comparison"
+  comparison: { row: "3.4a", pages: {
+    one: { site: "/saved/sample-0", proto: "s=0", states: ["sheet", "end"] },
+    long: { site: "/saved/sample-9", proto: "s=9" },
+    edit: { site: "/saved/sample-0/edit", proto: "edit=0", states: ["save", "unnamed"] },
+  } },
   saved: { row: "3.5", pages: { list: { site: "/saved", proto: "saved" } } },
 };
 
@@ -106,12 +112,21 @@ export const STATES = {
   search: { whole: true, act: page => search(page, "sonnet, astra") },
   nothing: { whole: true, act: page => search(page, "no such model") },
   starred: { whole: true, act: async page => { await openFilters(page); await page.locator("dialog[open] .pickrow button", { hasText: "Starred only" }).click(); await page.locator("dialog[open] .bar button").click(); } },
+  save: { act: openSave },
+  unnamed: { act: async page => {
+    await openSave(page);
+    for (const field of await page.locator("dialog[open] :is(input, textarea)").all()) if (await field.isVisible()) await field.fill("");
+    await page.locator("dialog[open] .go").click();
+  } },
   end: { act: page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)) },
   why: { act: page => page.locator(".step .row.first b button").nth(3).click() }, // step 3a, which asks for an evaluation too
   longer: { whole: true, act: async page => { for (const button of await page.locator(".tail .link").all()) await button.click(); await page.evaluate(() => scrollTo(0, 0)); } },
   traits: { whole: true, act: page => page.locator(".writes .rest button").click() },
 };
 
+async function openSave(page) {
+  for (const button of await page.locator(".head .go").all()) if (await button.isVisible()) return button.click();
+}
 /** @param {import("playwright").Page} page */
 const onPhone = page => page.locator(".dock").isVisible();
 async function openFilters(page) {

@@ -11,7 +11,8 @@ test("pages inside a section mark it", () => {
   assert.equal(at("/leaderboards/critpt"), "rankings");
   assert.equal(at("/models/claude-opus-5-6-max"), "rankings");
   assert.equal(at("/personality/warmth"), "personality");
-  assert.equal(at("/saved/abc/edit"), "saved");
+  assert.equal(at("/saved/abc"), "saved");
+  assert.equal(at("/saved/abc/edit"), "compare");
   assert.equal(at("/table/critpt"), "table");
   assert.equal(at("/workflows/sales-proposal"), "workflows");
 });

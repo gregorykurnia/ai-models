@@ -2,7 +2,9 @@ import { evenWeights, pinnedWeights, weightTotal, type ComparisonDraft } from ".
 import { calculateSuitability, type SuitabilityResult } from "./suitability";
 import type { PlannerData } from "./suitability-storage";
 
+/** `href` is empty for an evaluation the site no longer has. */
 export type Choice = { id: string; name: string; href: string; count: number };
+/** `slug` is empty for a model the site no longer has. */
 export type ModelChoice = { id: string; key: string; slug: string; name: string; setting: string; full: string; company: string; order: number };
 export type CompareData = { planner: PlannerData; models: ModelChoice[] };
 export type Order = { sort: "score" | "cost"; full: boolean };
