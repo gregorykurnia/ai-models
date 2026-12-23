@@ -1,0 +1,2887 @@
+{
+ "categories": [
+  "Business Related",
+  "Development",
+  "Personal",
+  "Stocks",
+  "Wedding"
+ ],
+ "comparisons": [
+  {
+   "title": "Business Idea",
+   "about": "Come up with business ideas and evaluate each for commercial viability",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     29
+    ],
+    [
+     "strategy-ops-index",
+     6
+    ],
+    [
+     "aa-omniscience-index",
+     24
+    ],
+    [
+     "finance-accounting",
+     18
+    ],
+    [
+     "economics-index",
+     23
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Xhigh)"
+  },
+  {
+   "title": "Business Plan and Roadmap",
+   "about": "Deep dive into business ideas and coming up with a full roadmap from scratch to commercial success",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "strategy-ops-index",
+     20
+    ],
+    [
+     "briefcase-v1-1",
+     33
+    ],
+    [
+     "aa-omniscience-index",
+     20
+    ],
+    [
+     "finance-accounting",
+     20
+    ],
+    [
+     "economics-index",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)"
+  },
+  {
+   "title": "Business Brainstorming",
+   "about": "Brainstorm concepts, strategies, partnerships etc",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-accuracy",
+     40
+    ],
+    [
+     "strategy-ops-index",
+     20
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     14
+    ],
+    [
+     "economics-index",
+     13
+    ],
+    [
+     "finance-accounting",
+     13
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Xhigh)"
+  },
+  {
+   "title": "Business Opinions",
+   "about": "Ask any random business related opinions",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-index",
+     29
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     24
+    ],
+    [
+     "economics-index",
+     23
+    ],
+    [
+     "finance-accounting",
+     12
+    ],
+    [
+     "strategy-ops-index",
+     12
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Xhigh)"
+  },
+  {
+   "title": "Competitive Analysis",
+   "about": "Assess a product or business idea's competitive landscape, competitive advantages, moat and durability",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     31
+    ],
+    [
+     "aa-omniscience-index",
+     25
+    ],
+    [
+     "economics-index",
+     25
+    ],
+    [
+     "finance-accounting",
+     13
+    ],
+    [
+     "strategy-ops-index",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "Business Related Steps",
+   "about": "Miscellaneous steps related to business things I wanna do. \"How do I\" questions",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-index",
+     38
+    ],
+    [
+     "strategy-ops-index",
+     19
+    ],
+    [
+     "automationbench-aa",
+     13
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     12
+    ],
+    [
+     "gdp-pdf",
+     12
+    ],
+    [
+     "finance-accounting",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)"
+  },
+  {
+   "title": "Notes Summarization",
+   "about": "Take rough notes or transcription and summarize it into something proper and easy to understand",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-presentation-elo",
+     29
+    ],
+    [
+     "gdp-pdf",
+     22
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     21
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     14
+    ],
+    [
+     "aa-omniscience-index",
+     14
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"
+  },
+  {
+   "title": "Sales Analyses",
+   "about": "- Analyze prospect pain points - See prospect objections, buying signals, likelihood to close - Seeing what should go into client proposal",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     38
+    ],
+    [
+     "strategy-ops-index",
+     25
+    ],
+    [
+     "aa-omniscience-index",
+     19
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     6
+    ],
+    [
+     "finance-accounting",
+     6
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)"
+  },
+  {
+   "title": "Content for Prospect/Client Proposal or Presentation",
+   "about": "Figuring out what's the best content to make for a prospect proposal/presentation",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     23
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     23
+    ],
+    [
+     "strategy-ops-index",
+     18
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     12
+    ],
+    [
+     "aa-omniscience-index",
+     12
+    ],
+    [
+     "finance-accounting",
+     6
+    ],
+    [
+     "gdp-pdf",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)"
+  },
+  {
+   "title": "Visually Stunning Presentation and Business Report Creation",
+   "about": "Taking a planned content and creating visually stunning presentations, business reports, proposals",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-presentation-elo",
+     46
+    ],
+    [
+     "terminal-bench-4-1",
+     27
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     20
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)"
+  },
+  {
+   "title": "Best Ideal Customer Profiles",
+   "about": "ICP for our products and services",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     23
+    ],
+    [
+     "strategy-ops-index",
+     23
+    ],
+    [
+     "aa-omniscience-index",
+     18
+    ],
+    [
+     "economics-index",
+     12
+    ],
+    [
+     "finance-accounting",
+     6
+    ],
+    [
+     "automationbench-aa",
+     6
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     6
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"
+  },
+  {
+   "title": "Analyze a Company's Key to Success",
+   "about": "Research and analyze how did the company become successful",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "strategy-ops-index",
+     30
+    ],
+    [
+     "aa-omniscience-index",
+     20
+    ],
+    [
+     "economics-index",
+     10
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Commercial Strategy Evaluation and Re-Strategize",
+   "about": "Assessing why a strategy say outreaching doesn't work and figuring out what's a better strategy",
+   "category": "Business Related",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     31
+    ],
+    [
+     "aa-omniscience-index",
+     19
+    ],
+    [
+     "strategy-ops-index",
+     19
+    ],
+    [
+     "economics-index",
+     13
+    ],
+    [
+     "finance-accounting",
+     12
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     6
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)"
+  },
+  {
+   "title": "Product Plan for New App",
+   "about": "Getting coding agent to create full product plan for new app from scratch",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     33
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     27
+    ],
+    [
+     "aa-omniscience-index",
+     20
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     13
+    ],
+    [
+     "strategy-ops-index",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Xhigh)"
+  },
+  {
+   "title": "Technical Implementation Plan",
+   "about": "Reading the product plan and then breaking it down to technical steps for implementation",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     50
+    ],
+    [
+     "aa-omniscience-index",
+     22
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     21
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"
+  },
+  {
+   "title": "UI Design Directions",
+   "about": "Giving UI design guide/design directions",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-presentation-elo",
+     40
+    ],
+    [
+     "terminal-bench-4-1",
+     33
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     20
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"
+  },
+  {
+   "title": "Coding Execution",
+   "about": "Reading through product plan, technical implementation plan and design guide and implementing the coding itself",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     65
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     14
+    ],
+    [
+     "aa-omniscience-index",
+     14
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)"
+  },
+  {
+   "title": "Change or Improvement Request",
+   "about": "Making a specification to change improve features from an existing app",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     37
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     32
+    ],
+    [
+     "intelligence-index",
+     21
+    ],
+    [
+     "terminal-bench-4-1",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "UI Audit",
+   "about": "Make an audit of UI",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "terminal-bench-4-1",
+     20
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     10
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     30
+    ],
+    [
+     "intelligence-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "Debug and Find Fix",
+   "about": "Figuring out bugs and knowing how to fix it",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     45
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     30
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     15
+    ],
+    [
+     "intelligence-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "App Audit",
+   "about": "Conducting an end to end app audit",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     42
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     27
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     26
+    ],
+    [
+     "intelligence-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "UI Migration",
+   "about": "Migrate from old design to new, with existing .md's",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     33
+    ],
+    [
+     "terminal-bench-4-1",
+     33
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     28
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     6
+    ]
+   ],
+   "models": [
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "Visual QA",
+   "about": "Do a QA check of UI design brief implementation",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     26
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     37
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     21
+    ],
+    [
+     "terminal-bench-4-1",
+     16
+    ]
+   ],
+   "models": [
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-5.6 Luna (Max)"
+  },
+  {
+   "title": "UI Surface",
+   "about": "Look through in detail all of the pages and recap all the elements",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     47
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     32
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     16
+    ],
+    [
+     "intelligence-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "UI Design",
+   "about": "Make stunning UI designs that works well",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-presentation-elo",
+     55
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     25
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     15
+    ],
+    [
+     "intelligence-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-5.6 Terra (Xhigh)"
+  },
+  {
+   "title": "User Experience Review",
+   "about": "Reviewing user experience across whole project and recommending improvement",
+   "category": "Development",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "terminal-bench-4-1",
+     29
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     29
+    ],
+    [
+     "aa-briefcase-presentation-elo",
+     21
+    ],
+    [
+     "aa-omniscience-index",
+     14
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     7
+    ]
+   ],
+   "models": [
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)"
+  },
+  {
+   "title": "Asking Opinions",
+   "about": "Asking the AI's take on facts",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     45
+    ],
+    [
+     "intelligence-index",
+     25
+    ],
+    [
+     "aa-omniscience-index",
+     20
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Random Answers",
+   "about": "Answers to random questions across different topics",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-index",
+     55
+    ],
+    [
+     "intelligence-index",
+     20
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     15
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  },
+  {
+   "title": "Day to Day",
+   "about": "Day to day AI chats",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-index",
+     40
+    ],
+    [
+     "intelligence-index",
+     30
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     20
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Coming Up with Curated List",
+   "about": "Generating a list best x for something say best movies",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "aa-omniscience-index",
+     35
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     20
+    ],
+    [
+     "intelligence-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Research and Extract List",
+   "about": "Research online and pull up long list",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-omniscience-index",
+     33
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     28
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     22
+    ],
+    [
+     "intelligence-index",
+     17
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Prompt Creation",
+   "about": "Create detailed prompt based on what I wanna do or accomplish",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     45
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     25
+    ],
+    [
+     "intelligence-index",
+     20
+    ],
+    [
+     "aa-omniscience-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Analyze Based on CSV Output",
+   "about": "Paste CSV and analyze and give verdicts based on it",
+   "category": "Personal",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     45
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     25
+    ],
+    [
+     "intelligence-index",
+     20
+    ],
+    [
+     "aa-omniscience-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Multibagger Predictions",
+   "about": "Discover what stocks might be future multibaggers",
+   "category": "Stocks",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     30
+    ],
+    [
+     "finance-accounting",
+     30
+    ],
+    [
+     "strategy-ops-index",
+     15
+    ],
+    [
+     "aa-omniscience-index",
+     15
+    ],
+    [
+     "economics-index",
+     5
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (High)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Research and Find Good Investments",
+   "about": "Finding good stocks for potential long term hold",
+   "category": "Stocks",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     30
+    ],
+    [
+     "finance-accounting",
+     30
+    ],
+    [
+     "aa-omniscience-index",
+     15
+    ],
+    [
+     "economics-index",
+     15
+    ],
+    [
+     "strategy-ops-index",
+     5
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Finding Vendors",
+   "about": "Search on the internet and find the best vendors for certain things",
+   "category": "Wedding",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "aa-omniscience-index",
+     25
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     20
+    ],
+    [
+     "strategy-ops-index",
+     15
+    ],
+    [
+     "intelligence-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Moodboard Brainstorm",
+   "about": "Brainstorming moodbard for wedding decor",
+   "category": "Wedding",
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-presentation-elo",
+     40
+    ],
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     15
+    ],
+    [
+     "intelligence-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-5.6 Terra (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Research and Evaluate",
+   "about": "Research and give details and their take",
+   "category": null,
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     41
+    ],
+    [
+     "aa-omniscience-index",
+     29
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     18
+    ],
+    [
+     "intelligence-index",
+     12
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "Technical Proposal",
+   "about": "Create a technical proposal of plan we wanna do when making an app for a client",
+   "category": null,
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     35
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     25
+    ],
+    [
+     "terminal-bench-4-1",
+     15
+    ],
+    [
+     "strategy-ops-index",
+     15
+    ],
+    [
+     "aa-omniscience-index",
+     10
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Max)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": null
+  },
+  {
+   "title": "AI Model Evaluation",
+   "about": "Evaluate most relevant evaluation indexes and weightings",
+   "category": null,
+   "updated": "2026-12-22",
+   "weights": [
+    [
+     "aa-briefcase-analytical-quality-elo",
+     39
+    ],
+    [
+     "aa-omniscience-index",
+     28
+    ],
+    [
+     "aa-briefcase-rubric-score",
+     17
+    ],
+    [
+     "intelligence-index",
+     11
+    ],
+    [
+     "strategy-ops-index",
+     5
+    ]
+   ],
+   "models": [
+    "DeepSeek|DeepSeek V4.1 Flash (Max)",
+    "Google|Gemini 3.1 Pro Preview",
+    "Google|Gemini 3.6 Flash (High)",
+    "Z.ai|GLM-5.3 (Max)",
+    "Z.ai|GLM-5.3-Flash",
+    "OpenAI|GPT-5.6 Luna (Max)",
+    "OpenAI|GPT-5.6 Luna (Xhigh)",
+    "OpenAI|GPT-5.6 Sol (High)",
+    "OpenAI|GPT-5.6 Sol (Low)",
+    "OpenAI|GPT-5.6 Sol (Medium)",
+    "OpenAI|GPT-5.6 Sol (Xhigh)",
+    "OpenAI|GPT-6 Astra (Low)",
+    "OpenAI|GPT-6 Luna (Max)",
+    "OpenAI|GPT-6 Luna (Xhigh)",
+    "OpenAI|GPT-6 Sol (High)",
+    "OpenAI|GPT-6 Sol (Low)",
+    "OpenAI|GPT-6 Sol (Max)",
+    "OpenAI|GPT-6 Sol (Medium)",
+    "OpenAI|GPT-6 Sol (Xhigh)",
+    "OpenAI|GPT-6.1 Sol (High)",
+    "OpenAI|GPT-6.1 Sol (Low)",
+    "OpenAI|GPT-6.1 Sol (Max)",
+    "OpenAI|GPT-6.1 Sol (Medium)",
+    "OpenAI|GPT-6.1 Sol (Xhigh)",
+    "Xiaomi|MiMo-V2.6-Flash",
+    "Xiaomi|MiMo-V2.6-Pro",
+    "Alibaba|Qwen3.8 Max (0902)",
+    "Alibaba|Qwen3.8-Flash-Next",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Haiku 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback)",
+    "Anthropic|Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+    "DeepSeek|DeepSeek V4.1 Flash 1017 (Max)"
+   ],
+   "pick": "OpenAI|GPT-6.1 Sol (Medium)"
+  }
+ ]
+}
