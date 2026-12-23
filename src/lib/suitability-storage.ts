@@ -28,6 +28,7 @@ export const savedTaskSummarySchema = z.object({
   task: savedTaskSummaryTaskSchema,
   candidate_count: z.number().int().nonnegative(),
   evaluations: z.array(savedTaskSummaryEvaluationSchema),
+  ranked_evaluations: z.number().int().nonnegative().optional(),
   preview: savedTaskPreviewSchema.nullable().optional(),
 });
 export type SavedTaskSummary = z.infer<typeof savedTaskSummarySchema>;

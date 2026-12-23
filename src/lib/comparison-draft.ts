@@ -120,16 +120,19 @@ export function asOwnCopy(comparison: SavedComparison, id = newComparisonId()): 
 /** The list's line for a comparison that is only in this browser. */
 export function summarizeComparison(comparison: SavedComparison): SavedTaskSummary {
   const { task } = comparison;
+  let ranked: number | undefined;
   let preview: SavedTaskSummary["preview"] = null;
   try {
     const rows = calculateSuitability({ ...comparison, weights: task.evaluation_weights, candidates: comparison.candidates.filter(item => task.candidate_model_ids.includes(item.model_id)) });
     const row = rows.find(item => item.model_id === task.implementor_model_id) ?? rows[0];
+    ranked = row?.ranked_evaluations;
     if (row) preview = { model_id: row.model_id, model: row.model, provider: row.provider, score: row.score, intelligence_index_cost: row.intelligence_index_cost ?? null };
   } catch { /* Missing pinned data is reported when the comparison is opened. */ }
   return {
     task: { id: task.id, title: task.title, request: task.request, evaluation_weights: task.evaluation_weights, implementor_model_id: task.implementor_model_id ?? null,
       created_at: task.created_at, updated_at: task.updated_at, category_id: comparison.category_id ?? null, category_name: comparison.category_name ?? null,
       category_revision: comparison.category_revision ?? 0 },
+    ...(ranked === undefined ? {} : { ranked_evaluations: ranked }),
     candidate_count: task.candidate_model_ids.length, evaluations: comparison.evaluations, preview,
   };
 }

@@ -1,4 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { getEntries, getEvaluations } from "@/lib/data";
+import { buildPlannerData } from "@/lib/suitability-data";
+import { addRankedCounts } from "@/lib/saved-sharing";
 import { adminDb } from "@/lib/admin";
 import { calculateSuitability, suitabilityTaskSchema, type SuitabilityEntry } from "@/lib/suitability";
 import { savedComparisonSchema, savedTaskSummarySchema, type SavedComparison, type SavedTaskSummary } from "@/lib/suitability-storage";
@@ -69,12 +72,12 @@ export async function GET(request: Request) {
     }
 
     const snapshots = await taskCollection().get();
-    const tasks: SavedTaskSummary[] = [];
+    const rows: { summary: SavedTaskSummary; candidates: unknown }[] = [];
     for (const snapshot of snapshots.docs) {
       const data = snapshot.data();
       if (!isLiveSharedTask(data)) continue;
       const task = suitabilityTaskSchema.parse(data.task);
-      tasks.push(savedTaskSummarySchema.parse({
+      const summary = savedTaskSummarySchema.parse({
         task: {
           id: task.id,
           title: task.title,
@@ -90,8 +93,14 @@ export async function GET(request: Request) {
         candidate_count: task.candidate_model_ids.length,
         evaluations: data.evaluations,
         preview: data.preview ?? null,
-      }));
+      });
+      rows.push({ summary, candidates: data.candidates });
     }
+    await addRankedCounts(rows, async () => {
+      const evaluations = await getEvaluations({ allowFallback: false });
+      return buildPlannerData(evaluations, (await Promise.all(evaluations.map(getEntries))).flat());
+    });
+    const tasks = rows.map(row => row.summary);
     tasks.sort((a, b) => b.task.updated_at.localeCompare(a.task.updated_at));
     return Response.json(tasks, { headers: { "Cache-Control": "private, no-store" } });
   } catch (cause) {

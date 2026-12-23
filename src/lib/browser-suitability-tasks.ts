@@ -13,14 +13,23 @@ async function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-async function readIndexedTasks(): Promise<SavedComparison[]> {
+type BadCopy = (id: string, title: string) => void;
+async function readIndexedTasks(onBadCopy?: BadCopy): Promise<SavedComparison[]> {
   const database = await openDatabase();
   return new Promise((resolve, reject) => {
     const transaction = database.transaction(storeName, "readonly");
     const request = transaction.objectStore(storeName).getAll();
     transaction.oncomplete = () => {
       database.close();
-      try { resolve(readSavedTasks(JSON.stringify(request.result))); }
+      try {
+        if (!onBadCopy) return resolve(readSavedTasks(JSON.stringify(request.result)));
+        resolve(request.result.flatMap(record => {
+          const parsed = savedComparisonSchema.safeParse(record);
+          if (parsed.success) return [parsed.data];
+          onBadCopy(String(record?.task?.id ?? ""), String(record?.task?.title ?? ""));
+          return [];
+        }));
+      }
       catch (cause) { reject(cause); }
     };
     transaction.onabort = () => { database.close(); reject(transaction.error ?? new Error("Browser-saved tasks could not be read.")); };
@@ -35,10 +44,10 @@ function readOldList(): { records: SavedComparison[]; damaged: boolean } {
 }
 
 /** Every browser copy, the newest of each, and whether the old localStorage list could not be read. */
-export async function readBrowserCopies(): Promise<{ copies: SavedComparison[]; oldListDamaged: boolean }> {
+export async function readBrowserCopies(onBadCopy?: BadCopy): Promise<{ copies: SavedComparison[]; oldListDamaged: boolean }> {
   let indexed: SavedComparison[] = [];
   let indexedError: unknown;
-  try { indexed = await readIndexedTasks(); } catch (cause) { indexedError = cause; }
+  try { indexed = await readIndexedTasks(onBadCopy); } catch (cause) { indexedError = cause; }
   const tasks = new Map(indexed.map(comparison => [comparison.task.id, comparison]));
   const legacy = readOldList();
   if (indexedError && !legacy.records.length) throw indexedError;
@@ -171,7 +180,7 @@ export async function readBrowserCopy(id: string): Promise<{ copy: SavedComparis
  * Anything else was saved in another tab: it stays, and the answer is "changed".
  * `instead` is a copy this one takes the place of, removed in the same transaction if it's still that version.
  */
-export async function replaceBrowserCopy(comparison: SavedComparison, expected: string | null, instead?: SavedComparison): Promise<"saved" | "changed"> {
+export async function replaceBrowserCopy(comparison: SavedComparison, expected: string | null, instead?: SavedComparison, requireSource = false): Promise<"saved" | "changed"> {
   const copy = savedComparisonSchema.parse(comparison) as SavedComparison;
   const { id, updated_at } = copy.task;
   const outcome = await inStore<"saved" | "changed">("readwrite", (store, done) => {
@@ -179,15 +188,23 @@ export async function replaceBrowserCopy(comparison: SavedComparison, expected: 
     request.onsuccess = () => {
       const held = newestOf<unknown>(request.result, oldCopyOf(id));
       if (held !== undefined && versionOf(held) !== expected) return done("changed");
-      store.put(copy);
-      if (instead) {
-        const replaced = store.get(instead.task.id);
-        replaced.onsuccess = () => { if (versionOf(replaced.result) === instead.task.updated_at) store.delete(instead.task.id); };
+      if (!instead) {
+        store.put(copy);
+        return done("saved");
       }
-      done("saved");
+      const replaced = store.get(instead.task.id);
+      replaced.onsuccess = () => {
+        // Only one tab may claim a clash for sharing under a new id.
+        const source = newestOf<unknown>(replaced.result, oldCopyOf(instead.task.id));
+        if (requireSource && versionOf(source) !== instead.task.updated_at) return done("changed");
+        store.put(copy);
+        if (versionOf(replaced.result) === instead.task.updated_at) store.delete(instead.task.id);
+        done("saved");
+      };
     };
   });
   if (outcome === "changed") return outcome;
+  if (requireSource && instead) dropFromOldList(instead.task.id, [instead.task.updated_at]);
   const stored = await inStore<unknown>("readonly", (store, done) => {
     const request = store.get(id);
     request.onsuccess = () => done(request.result);

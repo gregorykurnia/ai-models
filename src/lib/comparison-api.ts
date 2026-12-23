@@ -46,10 +46,10 @@ export function createComparisonApi({ fetch: send = (path, init) => fetch(path, 
       if (payload === undefined) throw new NoAnswerError("The server's answer could not be read.");
       return payload;
     }
+    if (status === 503) throw new SharedServiceUnavailableError(typeof payload?.error === "string" ? payload.error : "The server failed (503).");
     if (typeof payload?.error !== "string") throw new NoAnswerError(`The server failed (${status}).`);
     if (status === 404) throw new ComparisonNotFoundError(payload.error);
     if (status === 409) throw payload.code === SHARED_TASK_DELETED_CODE ? new SharedTaskDeletedError() : new ComparisonConflictError(payload.error);
-    if (status === 503) throw new SharedServiceUnavailableError(payload.error);
     throw new Error(payload.error);
   }
   const readable = <T>(read: () => T): T => {

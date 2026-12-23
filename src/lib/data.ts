@@ -28,14 +28,14 @@ const remoteEntries=unstable_cache(async(snapshotId:string)=>{
   if((await ref.get()).data()?.status!=="published")throw new Error("Snapshot is unavailable");
   return (await ref.collection("entries").get()).docs.map(d=>d.data() as Entry).sort((a,b)=>a.source_rank-b.source_rank||a.source_row-b.source_row);
 },["published-snapshot-entries"],{revalidate:false});
-export const getEvaluations=cache(async():Promise<Evaluation[]>=>{
+export const getEvaluations=cache(async({ allowFallback = true } = {}):Promise<Evaluation[]>=>{
   if(process.env.DATA_SOURCE==="firestore"){
     let published:Evaluation[];
     // Read current snapshot pointers on regeneration. Only immutable entries have a separate cache.
     try{published=(await adminDb().collection("evaluations").get()).docs.map(d=>d.data() as Evaluation).filter(e=>!!e.published_snapshot_id);}
     catch(error){
       const code=(error as {code?:number}).code;
-      if(![4,8,14].includes(code??-1))throw error;
+      if(!allowFallback||![4,8,14].includes(code??-1))throw error;
       console.warn("Firestore catalog temporarily unavailable; serving bundled published snapshots",{code});
       return local().evaluations;
     }
