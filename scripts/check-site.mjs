@@ -7,10 +7,15 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { openBrowser } from "./browser.mjs";
 import localHost from "./local-host.cjs";
+
+// For the check of a failing data refresh: a page built at its start, and one that no other model check opens.
+const BUILT = "command-a", UNOPENED = "a-x-k2";
+let builtAt = 0;
 
 const PHONE = { width: 390, height: 844 }, LAPTOP = { width: 1440, height: 900 };
 
@@ -22,13 +27,14 @@ const box = locator => locator.evaluate(el => { const { left, top, right, bottom
 
 // Real viewports complement shoot.mjs's full pages, where the dock is moved to the end.
 const modelShot = (page, state) => shot(page, "2.1", `model-${state}`);
-async function shot(page, row, name) {
+const downShot = (page, state, mode) => shot(page, "2.F1", `down-${state}`, mode);
+async function shot(page, row, name, mode = "light") {
   const folder = `redesign/shots/${row}`;
   await mkdir(folder, { recursive: true });
   // An open menu can otherwise light up the link that replaced the Menu button under the pointer.
   await page.mouse.move(page.viewportSize().width - 1, 0); // the left edge can be a row of a scrolled list
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.screenshot({ path: join(folder, `${name}-${page.viewportSize().width}-light-site.png`) });
+  await page.screenshot({ path: join(folder, `${name}-${page.viewportSize().width}-${mode}-site.png`) });
 }
 
 // Baselines alone can't detect a raised dash in larger type. Compare the ink in the light-mode row.
@@ -691,31 +697,10 @@ const CHECKS = {
       assert.equal(await page.title(), "Page not found – Model Atlas");
     },
     ...process.env.DATA_SOURCE === "firestore" ? {
-      "an unpublished snapshot shows the error page and retry reads the restored pointer": async open => {
-        localHost.assertLocalEmulator(process.env);
-        const { require: load } = await import("tsx/cjs/api");
-        const { adminDb } = load("../src/lib/admin.ts", import.meta.url);
-        const ref = adminDb().collection("evaluations").doc("intelligence-index");
-        const original = (await ref.get()).get("published_snapshot_id");
-        assert.ok(original);
-        const page = await open("/", PHONE);
-        const url = new URL("/models/command-a", page.url()).href;
-        const draft = adminDb().collection("snapshots").doc();
-        await draft.create({ status: "draft" });
-        try {
-          await ref.update({ published_snapshot_id: draft.id });
-          const response = await page.goto(url, { waitUntil: "networkidle" });
-          assert.ok(await page.getByRole("button", { name: "Try again" }).isVisible(),
-            `HTTP ${response.status()}: ${(await page.locator("body").innerText()).slice(0, 200)}`);
-          await modelShot(page, "single-retry");
-        } finally {
-          await ref.update({ published_snapshot_id: original });
-          await draft.delete();
-        }
-        await page.getByRole("button", { name: "Try again" }).click();
-        await page.locator("h1", { hasText: "Command A" }).waitFor();
-        await page.reload({ waitUntil: "networkidle" });
-        assert.equal(await page.locator(".places > ol li").count(), 1);
+      "a page is built now, for the refresh check at the end": async open => {
+        const page = await open(`/models/${BUILT}`, PHONE);
+        assert.equal(await page.locator("h1").textContent(), "Command A");
+        builtAt = Date.now();
       },
     } : {},
     "facts, every source rank and all styles arrive without scripts": async open => {
@@ -848,9 +833,12 @@ const CHECKS = {
       const { buildCatalogue } = load("../src/lib/catalogue.ts", import.meta.url);
       const { getPersonalityDataset } = load("../src/lib/personality.ts", import.meta.url);
       const { rows } = await getMasterDataset();
-      const models = [...buildCatalogue(rows, getPersonalityDataset().models).byKey.values()];
+      const all = [...buildCatalogue(rows, getPersonalityDataset().models).byKey.values()];
+      // The refresh check below needs one model nobody has opened yet, and opens it itself.
+      const models = process.env.DATA_SOURCE === "firestore" ? all.filter(({ slug }) => slug !== UNOPENED) : all;
       const page = await open("/", PHONE);
-      assert.ok(models.length >= rows.length);
+      assert.ok(all.length >= rows.length);
+      const count = models.length;
       const errors = await page.evaluate(async models => {
         const failed = [];
         const read = async () => {
@@ -867,8 +855,94 @@ const CHECKS = {
         return failed;
       }, models);
       assert.deepEqual(errors, []);
-      console.log(`      ${models.length} model addresses checked`);
+      console.log(`      ${count} model addresses checked`);
     },
+    ...process.env.DATA_SOURCE === "firestore" ? {
+      "a failed refresh keeps a built page, a first visit gets the error page, and both load once the data is back": async open => {
+        localHost.assertLocalEmulator(process.env);
+        const { require: load } = await import("tsx/cjs/api");
+        const { adminDb } = load("../src/lib/admin.ts", import.meta.url);
+        const ref = adminDb().collection("evaluations").doc("intelligence-index");
+        const original = (await ref.get()).get("published_snapshot_id");
+        assert.ok(original && builtAt);
+        const page = await open("/", PHONE);
+        const at = path => new URL(path, page.url()).href, unopened = `/models/${UNOPENED}`;
+        const read = async path => {
+          const response = await fetch(at(path)), text = await response.text();
+          return { status: response.status, cache: response.headers.get("x-nextjs-cache"), title: text.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1], down: text.includes("This page didn’t load") };
+        };
+        const isDown = async page => {
+          await page.waitForFunction(() => document.title === "Rankings – Model Atlas");
+          assert.equal(await page.locator("h1").textContent(), "Rankings");
+          assert.equal(await page.locator(".none-found p").textContent(), "This page didn’t load. Check your connection, then try again.");
+          assert.equal(await page.locator("nav.site [aria-current]").textContent(), "Rankings");
+        };
+        // The page may be five minutes old before Next reads the data again.
+        await sleep(Math.max(0, builtAt + 303_000 - Date.now()));
+        const draft = adminDb().collection("snapshots").doc();
+        await draft.create({ status: "draft" });
+        try {
+          await ref.update({ published_snapshot_id: draft.id });
+          const caches = [];
+          for (let i = 0; i < 6; i += 1, await sleep(2000)) {
+            const { cache, ...rest } = await read(`/models/${BUILT}`);
+            assert.deepEqual(rest, { status: 200, title: "Command A", down: false });
+            caches.push(cache);
+          }
+          assert.equal(caches[0], "STALE", `no refresh was tried: ${caches}`);
+
+          const plain = await open(unopened, PHONE, 500, { javaScriptEnabled: false });
+          assert.equal(await plain.locator("h1").textContent(), "Model Atlas");
+          assert.ok(await plain.getByRole("button", { name: "Try again" }).isVisible());
+          for (const window of [PHONE, LAPTOP, { width: 1024, height: 768 }, { width: 844, height: 390 }]) for (const colorScheme of /** @type {const} */ (["light", "dark"])) {
+            const view = await open(unopened, window, 500, { colorScheme });
+            await isDown(view);
+            const look = await view.evaluate(() => {
+              const icon = /** @type {SVGUseElement} */ (document.querySelector(".dock use"));
+              return { wide: document.documentElement.scrollWidth <= innerWidth, font: [...document.fonts].some(font => font.status === "loaded" && /hanken/i.test(font.family)),
+                ground: getComputedStyle(document.body).backgroundColor, icon: !!document.querySelector(icon.getAttribute("href")) };
+            });
+            assert.deepEqual(look, { wide: true, font: true, icon: true, ground: colorScheme === "dark" ? "rgb(20, 21, 27)" : "rgb(255, 255, 255)" });
+            await downShot(view, "top", colorScheme);
+            await view.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+            if (window.width < 1120) {
+              const dock = await box(view.locator(".dock")), last = await box(view.locator(".foot p"));
+              assert.ok(last.bottom <= dock.top, `the footer ends at ${last.bottom}, the bar starts at ${dock.top}`);
+              await downShot(view, "end", colorScheme);
+              await view.locator(".dock .tap").click();
+              assert.equal(await view.locator("dialog[open] [aria-current]").textContent(), "Rankings");
+              await downShot(view, "menu", colorScheme);
+            }
+          }
+
+          // Through a link, trying again too early, and a way out.
+          await page.goto(at("/leaderboards/critpt?q=A.X-K2"), { waitUntil: "networkidle" });
+          await page.locator(`.rows a[href="${unopened}"]`).first().click();
+          await isDown(page);
+          let loads = 0; // the page's own script asks for its data again; that must not turn into reloads
+          page.on("request", request => { if (request.resourceType() === "document") loads += 1; });
+          await page.waitForLoadState("networkidle");
+          await sleep(2000);
+          assert.equal(loads, 0, "the error page reloads by itself");
+          assert.equal(new URL(page.url()).pathname, unopened);
+          const [again] = await Promise.all([page.waitForResponse(at(unopened)), page.getByRole("button", { name: "Try again" }).click()]);
+          assert.equal(again.status(), 500);
+          await isDown(page);
+          await page.locator(".brand").click();
+          await page.locator(".rows .row").first().waitFor();
+          await page.goto(at(unopened), { waitUntil: "networkidle" });
+          await isDown(page);
+        } finally {
+          await ref.update({ published_snapshot_id: original });
+          await draft.delete();
+        }
+        await page.getByRole("button", { name: "Try again" }).click();
+        await page.locator("h1", { hasText: "A.X-K2" }).waitFor();
+        assert.ok(await page.locator(".places > ol li").count());
+        const { cache: _, ...built } = await read(`/models/${BUILT}`);
+        assert.deepEqual(built, { status: 200, title: "Command A", down: false });
+      },
+    } : {},
   },
   ranking: {
     "every ranking matches its first 25 source rows with scripts off": async open => {

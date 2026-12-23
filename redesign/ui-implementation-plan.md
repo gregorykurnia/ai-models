@@ -88,6 +88,8 @@ page is a one-line `loading.tsx` that exports `src/atlas/waiting.tsx`. There is 
   `use-search-params.md`, "Prerendering"), so the fallback is the same list, unfiltered. A small script in the head marks a
   filtered address, and waiting rows show until the filter is applied.
 - **Model pages:** built on first visit (`generateStaticParams` returns `[]`), fully server-rendered.
+- **A failed read throws**, so a refresh keeps the page it has. A first visit then gets `src/pages/500.tsx`: Next takes that
+  page only from the Pages Router (`global-error.tsx` isn't used for it), so `src/pages` stays.
 - **Links in lists use `prefetch={false}`**, or showing 347 rows would build 347 model pages.
 - **Compare** carries only the evaluation list. The planner data (`buildPlannerData`, unchanged) loads once from `/compare/data`.
 - **Saved** loads in the browser as today, to merge in browser-only copies.
@@ -339,7 +341,7 @@ Review the diff from `2fb9671` before reading commit messages. Take `phase-1-che
 | 2.4 | **Workflows and About the data** [look] | Opus 5.6 High | Screen rotation | 23 Dec 2026 |
 | 2.5 | **Phase 2 check run, everything so far** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | R2 | **Phase 2 review** | Opus 5.6 High | Mostly GPT-built | 23 Dec 2026 |
-| 2.F1 | **Keep a good model page when a data refresh fails** [look] In `src/app/models/[slug]/page.tsx`, a failed read is returned as the "didn't load" page, so the 5-minute refresh saves it over the good page with status 200. Throw instead, as `/table` does, and give a first visit that fails the same words and "Try again" another way (Next prerenders `global-error.tsx` as its 500 page). Done when, with `--firestore`, a check in `check-site.mjs --only model` shows that a page already built keeps its content through a refresh with an unpublished snapshot (R2's probe waited out the 300 s; run it beside the other checks), a first visit then answers 500 with the styled page, and both load once the pointer is back. | Opus 5.6 Medium | Difficult isolated bug | |
+| 2.F1 | **Keep a good model page when a data refresh fails** [look] In `src/app/models/[slug]/page.tsx`, a failed read is returned as the "didn't load" page, so the 5-minute refresh saves it over the good page with status 200. Throw instead, as `/table` does, and give a first visit that fails the same words and "Try again" another way (Next prerenders `global-error.tsx` as its 500 page). Done when, with `--firestore`, a check in `check-site.mjs --only model` shows that a page already built keeps its content through a refresh with an unpublished snapshot (R2's probe waited out the 300 s; run it beside the other checks), a first visit then answers 500 with the styled page, and both load once the pointer is back. | Opus 5.6 Medium | Difficult isolated bug | 23 Dec 2026 |
 
 ### Brief 2.1: Model pages
 
@@ -788,7 +790,7 @@ Ticked by the phase reviews.
 
 - [x] **1.3b:** frame, menu, page not found, focus after a page change, reduced motion
 - [x] **1.4:** ranking, home, side list, filter sheet, cheapest first, empty search, starred with none
-- [ ] **2.1:** model; one rank; no cost; personality only; traits open (open until 2.F1 passes)
+- [x] **2.1:** model; one rank; no cost; personality only; traits open
 - [x] **2.2:** style, trait, Slop, Sycophantic, least first
 - [x] **2.3:** table of ranks, styles, evaluation, trait; export
 - [x] **2.4:** Workflows, one workflow, longer list, why sheet, no pick; About

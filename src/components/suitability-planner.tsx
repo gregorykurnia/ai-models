@@ -514,8 +514,8 @@ export function PlannerLoading() {
 
 export default function Planner({ data }: { data: PlannerData }) {
   const router = useRouter();
-  const path = usePathname();
-  const searchParams = useSearchParams();
+  const path = usePathname()!;
+  const searchParams = useSearchParams()!;
   const isLibrary = path === "/suitability/saved";
   const isReview = path.startsWith("/suitability/") && !isLibrary;
   const taskId = isReview ? path.split("/")[2] : "";

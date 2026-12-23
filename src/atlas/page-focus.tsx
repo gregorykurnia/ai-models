@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-let landedOn: string | undefined, moved = false;
+let landedOn: string | null | undefined, moved = false;
 
 /** Call before replacing the page's content without a new address, such as "Try again". */
 export function focusNextTitle() { moved = true; }

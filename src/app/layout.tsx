@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { hanken } from "@/atlas/font";
 import { FrameFacts } from "@/atlas/frame";
 import { IconSprite } from "@/atlas/icons";
 import { Toast } from "@/atlas/toast";
 import { HEAD_SCRIPT } from "@/lib/filters";
 import { getSiteFacts } from "@/lib/site-facts";
 import "./atlas.css";
-
-const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"], display: "swap" });
 
 export const revalidate = 300;
 

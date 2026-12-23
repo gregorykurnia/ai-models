@@ -22,7 +22,7 @@ export const noFilters = (sorts: readonly string[], options: ListOptions = {}): 
  * `Suspense`: everything up to there is missing from the built page.
  */
 export function useFilters(sorts: readonly string[], options: ListOptions = {}): FilterControls {
-  const address = useSearchParams().toString();
+  const address = useSearchParams()!.toString();
   // Next.js reports a new address a moment after we set it. Until then `mine` holds what we set, so quick changes build
   // on each other. An address that is neither the one before nor one of ours came from elsewhere, and wins.
   const [mine, setMine] = useState<{ before: string; ours: string[] } | null>(null);
