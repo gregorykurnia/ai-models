@@ -10,7 +10,14 @@
 - **2026-12-23, two more directions:** the owner asked for two by Claude Opus 5.6 Max (a one-off exception to the
   High cap), from the same brief and blind to A, B and C: D Meridian, E Lineup. Same page. Claude loosened E's word
   spacing.
-- **Direction picked:** waiting for the owner. Claude now suggests D with cost and a star in each row; B is second.
+- **2026-12-23, round 2:** the owner leaned to D with cost and a star in each row and asked for its weaknesses to be
+  fixed. Built as `directions/d2-meridian`, a working page on all 703 models and 21 evaluations (same Artifact page).
+  - The steps cover 1st to 25th place, set per evaluation; past that a number shows the gap to the leader.
+  - Gaps are worked out from the scores as shown, so the sums agree on screen.
+  - A model's page places each evaluation by the share of models it beats, not by raw rank.
+  - Search and filters keep true distances and pin the leader; ordering by cost drops the steps.
+  - Known limits: names don't line up in a column; 514 of 703 models have no cost (mostly older ones).
+- **Direction picked:** D2, waiting for the owner's final yes.
 - **At build time:** `AGENTS.md`'s "UI/Visual Consistency Rule" must point at the new design, or it pulls work back to
-  the old look. Short model names ("Claude Opus 5.6" + "Max") must stay unique: some names differ only by fallback.
-- **If D or A is picked:** scores drawn by distance need a limit, or low-ranked models run off the edge.
+  the old look. Short model names ("Claude Opus 5.6" + "Max") are unique across all 703
+  models today (checked 2026-12-23); keep a check, since some names differ only by fallback.

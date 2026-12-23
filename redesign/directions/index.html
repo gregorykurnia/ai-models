@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Model Atlas: five directions</title>
-<meta name="claude:search" content="Five design directions for Model Atlas, a site for browsing AI model rankings. Each direction is drawn live at laptop and phone size, with its idea, strengths and weak points, so one can be picked. Also a design picker, mock-up comparison or look review.">
+<title>Model Atlas: redesign directions</title>
+<meta name="claude:search" content="Design directions for Model Atlas, a site for browsing AI model rankings: a working second round of direction D, then the five first-round designs. Each direction is drawn live at laptop and phone size, with its idea, strengths and weak points, so one can be picked. Also a design picker, mock-up comparison or look review.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -61,15 +61,21 @@ dialog[open]{display:flex;flex-direction:column}
 </head>
 <body>
 <div class="wrap"><header>
-<h1>Five directions for Model Atlas</h1>
-<p>Each one shows the same thing: the Intelligence Index ranking with your real data, then one model across all 21 evaluations. Scroll inside a screen to see the rest. The buttons don’t work yet.</p>
-<p>GPT-6.3 Astra Max designed A, B and C. Claude Opus 5.6 Max designed D and E from the same brief, without seeing the others.</p>
+<h1>Direction D, round 2</h1>
+<p>D now has cost and a star in every row, and it runs on all 703 models and 21 evaluations. Try it below: switch evaluations, search, star a model or open one. The menu links to other parts of the site don’t open yet.</p>
+<p>The five first-round designs are further down. GPT-6.3 Astra Max made A, B and C, and Claude Opus 5.6 Max made D and E. Their buttons don’t work.</p>
 </header></div>
-<nav class="jump" aria-label="Directions"><div class="wrap"><a href="#trace"><b>A</b>Trace</a><a href="#podium"><b>B</b>Podium</a><a href="#matrix"><b>C</b>Matrix</a><a href="#meridian"><b>D</b>Meridian</a><a href="#lineup"><b>E</b>Lineup</a><a href="#pick">Claude’s pick</a></div></nav>
+<nav class="jump" aria-label="Directions"><div class="wrap"><a href="#round2"><b>D2</b>Meridian, round 2</a><a href="#trace"><b>A</b>Trace</a><a href="#podium"><b>B</b>Podium</a><a href="#matrix"><b>C</b>Matrix</a><a href="#meridian"><b>D</b>Meridian</a><a href="#lineup"><b>E</b>Lineup</a><a href="#pick">What’s next</a></div></nav>
 <main class="wrap" id="main"></main>
 <dialog id="full" aria-labelledby="fullname"><div class="dbar"><span id="fullname"></span><button type="button" id="close">Close</button></div><div class="dbody" id="dbody"></div></dialog>
 <script>
 const D=[
+ {id:"round2",by:"Claude Opus 5.6",dir:"d2-meridian",letter:"D2",name:"Meridian, round 2",idea:"First place sits on the red line. Everyone else sits as far from it as they are behind.",facts:[
+  ["Cost and stars","Both are in every row. You can also order by cheapest or show only starred models."],
+  ["Models far behind","The steps stop at 25th place. After that a number shows the gap, so nothing runs off the edge."],
+  ["Every evaluation","The scale fits each evaluation’s own scores, even ones below zero."],
+  ["One model","It has its own page, which shows the share of models it beats. 37th of 72 now looks weaker than 48th of 226."],
+  ["Still true","Names don’t line up in a column, so a plain table is quicker to scan. Many older models have no cost."]]},
  {id:"trace",by:"GPT-6.3 Astra Max",dir:"a-trace",letter:"A",name:"Trace",idea:"Scores are drawn as a line, so you see how far apart the models are.",facts:[
   ["Getting around","On a laptop, all 21 evaluations stay listed on the left. On a phone, they open from one button."],
   ["Type and colour","Instrument Sans, white, and the blue from your logo."],
@@ -107,10 +113,9 @@ for(const d of D){
  const dl=el("dl");for(const[a,b]of d.facts)dl.append(el("dt",{textContent:a}),el("dd",{textContent:b}));
  main.append(el("section",{id:d.id},el("div",{className:"intro"},el("div",{},el("h2",{},el("span",{textContent:d.letter}),d.name),el("p",{textContent:d.idea}),el("p",{className:"by",textContent:"By "+d.by})),dl),el("div",{className:"views"},fig("desk","Laptop",1440,900),fig("phone","Phone",390,844))));
 }
-const last=el("section",{id:"pick",className:"last"});last.innerHTML=`<h2>Claude’s pick: D, with cost in each row</h2>
-<p>You mostly browse the rankings. <strong>Meridian</strong> shows the order and the gaps in one look, and keeps all 21 evaluations one click away. The line gives it a look of its own without making it loud. It needs the cost per task and a star in each row.</p>
-<p><strong>Podium</strong> is a close second if you want more character. Claude Opus also made D, so weigh this pick with that in mind.</p>
-<p>Answer in the chat with a letter or a mix, such as “D with B’s big numbers”. A mix gets one more round on this same page.</p>`;main.append(last);
+const last=el("section",{id:"pick",className:"last"});last.innerHTML=`<h2>What’s next</h2>
+<p>If D2 feels right, say <strong>“go with D2”</strong> in the chat. The other pages come next in the same look: Compare, Workflows, Personality and Saved, plus dark mode. After that comes the plan for building it.</p>
+<p>If something bothers you, say what. Small changes go on this same page.</p>`;main.append(last);
 const fit=()=>{for(const[s,f,w,h]of screens){const k=s.clientWidth/w;f.style.transform=`scale(${k})`;s.style.height=Math.round(h*k)+2+"px"}};
 fit();new ResizeObserver(fit).observe(main);
 </script>
