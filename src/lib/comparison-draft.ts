@@ -58,7 +58,7 @@ export function workingData(data: PlannerData, base: SavedComparison | null): Pl
 }
 
 /** An evaluation the comparison already had keeps its snapshot; one added now gets the current one. */
-function pinnedWeights(draft: ComparisonDraft, data: PlannerData): (EvaluationWeight | null)[] {
+export function pinnedWeights(draft: ComparisonDraft, data: PlannerData): (EvaluationWeight | null)[] {
   return draft.weights.map(({ evaluation_id, weight }) => {
     const pinned = draft.base?.task.evaluation_weights.find(item => item.evaluation_id === evaluation_id);
     if (pinned) return { ...pinned, weight };

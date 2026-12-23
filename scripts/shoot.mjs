@@ -17,6 +17,7 @@ import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { audit } from "./audit-page.mjs";
 import { openBrowser } from "./browser.mjs";
+import { compareStates } from "./compare-states.mjs";
 import localHost from "./local-host.cjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -84,7 +85,7 @@ export const PAGES = {
     "sales-proposal": { site: "/workflows/sales-proposal", proto: "w=sales-proposal", states: ["sheet", "why", "longer", "end"] },
   } },
   about: { row: "2.4", pages: { data: { site: "/about/data", proto: "about", states: ["sheet", "end"] } } },
-  compare: { row: "3.3", pages: { start: { site: "/compare", proto: "compare", old: "/suitability" } } },
+  compare: { row: "3.3", pages: { start: { site: "/compare", proto: "compare", old: "/suitability", states: Object.keys(compareStates) } } },
   saved: { row: "3.5", pages: { list: { site: "/saved", proto: "saved" } } },
 };
 
@@ -95,6 +96,7 @@ export const PAGES = {
  * page; the others show the window, because a sheet or the phone bar belongs to it.
  */
 export const STATES = {
+  ...compareStates,
   plain: { whole: true },
   menu: { below: 1120, act: page => page.locator(".dock button", { hasText: "Menu" }).last().click() },
   sheet: { below: 1120, act: page => page.locator(".dock .pick").click() },

@@ -322,7 +322,9 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 @media (max-width:355px){
   .tw{max-height:calc(100dvh - 126px)}
   .big tr>:first-child{width:calc(100vw - var(--axis) - 150px);min-width:calc(100vw - var(--axis) - 150px)}
-  body:has(.big) .dock .tap{width:48px}
+  body:has(.big,.weigh) .dock .tap{width:48px}
+  body:has(.weigh) .dock .pick{height:auto;min-height:54px;padding-block:9px}
+  body:has(.weigh) .dock .pick b{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 }
 
 /* reading pages */

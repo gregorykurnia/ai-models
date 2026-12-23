@@ -18,6 +18,8 @@ type RowProps = {
   first?: boolean;
   /** A leader the filter leaves out, kept at the top to compare with. `far` says so. */
   reference?: boolean;
+  partial?: boolean;
+  tag?: string;
   far?: string;
   score: ReactNode;
   cost?: string;
@@ -26,15 +28,15 @@ type RowProps = {
 };
 
 /** One row of any ranking. */
-export function Row({ model, href = "", onOpen, place, distance = 0, behind, rising, first, reference, far, score, cost, children }: RowProps) {
+export function Row({ model, href = "", onOpen, place, distance = 0, behind, rising, first, reference, partial, tag, far, score, cost, children }: RowProps) {
   const over = !first && distance > 1;
   const at = Math.min(first ? 0 : Math.max(distance, .03), 1).toFixed(4);
-  return <li className={["row", first && "first", reference && "ref", over && "over"].filter(Boolean).join(" ")} style={{ "--g": at } as CSSProperties}>
+  return <li className={["row", first && "first", reference && "ref", partial && "part", over && "over"].filter(Boolean).join(" ")} style={{ "--g": at } as CSSProperties}>
     <span className="n">{place}</span>
     <span className="way">
       <i>{over && behind && <em className={rising ? "up" : undefined}>{behind}<span> {rising ? "more" : "behind"}</span></em>}</i>
       <span className="who">
-        <span className="nm"><b>{onOpen ? <button type="button" aria-haspopup="dialog" onClick={onOpen}>{model.name}</button> : <Link href={href} prefetch={false}>{model.name}</Link>}</b>{model.setting && <span className="set">{model.setting}</span>}</span>
+        <span className="nm"><b>{onOpen ? <button type="button" aria-haspopup="dialog" onClick={onOpen}>{model.name}</button> : <Link href={href} prefetch={false}>{model.name}</Link>}</b>{model.setting && <span className="set">{model.setting}</span>}{tag && <span className="tag">{tag}</span>}</span>
         <span className="co" title={model.company}>{model.company}</span>
         {far && <span className="far">{far}</span>}
       </span>
