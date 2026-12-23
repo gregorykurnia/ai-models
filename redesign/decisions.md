@@ -17,7 +17,14 @@
   - A model's page places each evaluation by the share of models it beats, not by raw rank.
   - Search and filters keep true distances and pin the leader; ordering by cost drops the steps.
   - Known limits: names don't line up in a column; 514 of 703 models have no cost (mostly older ones).
-- **Direction picked:** D2, waiting for the owner's final yes.
+- **2026-12-23, round 3:** the owner asked how to solve D2's two known limits. Built as `directions/d3-meridian` (same page).
+  - Names: the strip beside the red line has a fixed width and only the dot moves, so all names share one column.
+  - Costs: each ranking shows its own evaluation's cost instead of the Intelligence Index task cost. That covers 480 of
+    703 models (was 189) and 4,170 of 4,885 ranking rows (was 3,160). Costs of different evaluations are never mixed.
+  - Checked and dropped: Artificial Analysis token prices add only 2 of the 223 models still without a cost; 153 of those
+    are open models. No costs are estimated.
+  - At build time this changes what the live evaluation pages show: today all but Terminal-Bench 4.1 use the Index cost.
+- **Direction picked:** D, waiting for the owner's final yes on D3.
 - **At build time:** `AGENTS.md`'s "UI/Visual Consistency Rule" must point at the new design, or it pulls work back to
   the old look. Short model names ("Claude Opus 5.6" + "Max") are unique across all 703
   models today (checked 2026-12-23); keep a check, since some names differ only by fallback.

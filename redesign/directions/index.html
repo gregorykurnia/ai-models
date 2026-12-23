@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Model Atlas: redesign directions</title>
-<meta name="claude:search" content="Design directions for Model Atlas, a site for browsing AI model rankings: a working second round of direction D, then the five first-round designs. Each direction is drawn live at laptop and phone size, with its idea, strengths and weak points, so one can be picked. Also a design picker, mock-up comparison or look review.">
+<meta name="claude:search" content="Design directions for Model Atlas, a site for browsing AI model rankings: the working third and second rounds of direction D, then the five first-round designs. Each direction is drawn live at laptop and phone size, with its idea, strengths and weak points, so one can be picked. Also a design picker, mock-up comparison or look review.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -61,15 +61,22 @@ dialog[open]{display:flex;flex-direction:column}
 </head>
 <body>
 <div class="wrap"><header>
-<h1>Direction D, round 2</h1>
-<p>D now has cost and a star in every row, and it runs on all 703 models and 21 evaluations. Try it below: switch evaluations, search, star a model or open one. The menu links to other parts of the site don’t open yet.</p>
+<h1>Direction D, round 3</h1>
+<p>Names now line up in one column, and far more models show a cost. Try it below: switch evaluations, order by cheapest, search, star a model or open one. The menu links to other parts of the site don’t open yet.</p>
+<p>Round 2 is right under it, so you can compare the two.</p>
 <p>The five first-round designs are further down. GPT-6.3 Astra Max made A, B and C, and Claude Opus 5.6 Max made D and E. Their buttons don’t work.</p>
 </header></div>
-<nav class="jump" aria-label="Directions"><div class="wrap"><a href="#round2"><b>D2</b>Meridian, round 2</a><a href="#trace"><b>A</b>Trace</a><a href="#podium"><b>B</b>Podium</a><a href="#matrix"><b>C</b>Matrix</a><a href="#meridian"><b>D</b>Meridian</a><a href="#lineup"><b>E</b>Lineup</a><a href="#pick">What’s next</a></div></nav>
+<nav class="jump" aria-label="Directions"><div class="wrap"><a href="#round3"><b>D3</b>Meridian, round 3</a><a href="#round2"><b>D2</b>Meridian, round 2</a><a href="#trace"><b>A</b>Trace</a><a href="#podium"><b>B</b>Podium</a><a href="#matrix"><b>C</b>Matrix</a><a href="#meridian"><b>D</b>Meridian</a><a href="#lineup"><b>E</b>Lineup</a><a href="#pick">What’s next</a></div></nav>
 <main class="wrap" id="main"></main>
 <dialog id="full" aria-labelledby="fullname"><div class="dbar"><span id="fullname"></span><button type="button" id="close">Close</button></div><div class="dbody" id="dbody"></div></dialog>
 <script>
 const D=[
+ {id:"round3",by:"Claude Opus 5.6",dir:"d3-meridian",letter:"D3",name:"Meridian, round 3",idea:"First place still sits on the red line. Now only the dots move away from it, and the names stay in one column.",facts:[
+  ["Names","Every name starts at the same place. On a laptop of 1360 px or wider, companies share a column too."],
+  ["Costs","Each ranking shows its own evaluation’s cost per task. SWE-Atlas QnA has none, so it uses the Intelligence Index cost and says so. 480 of 703 models now have a cost, up from 189."],
+  ["Cheapest first","Models without a cost are grouped at the end, under one line that says so."],
+  ["Free models","They say “Free” instead of $0.00."],
+  ["Still true","223 models have no published cost, mostly open models you’d run yourself. They keep a dash. The same model costs a different amount in each evaluation, because the tasks differ."]]},
  {id:"round2",by:"Claude Opus 5.6",dir:"d2-meridian",letter:"D2",name:"Meridian, round 2",idea:"First place sits on the red line. Everyone else sits as far from it as they are behind.",facts:[
   ["Cost and stars","Both are in every row. You can also order by cheapest or show only starred models."],
   ["Models far behind","The steps stop at 25th place. After that a number shows the gap, so nothing runs off the edge."],
@@ -114,7 +121,7 @@ for(const d of D){
  main.append(el("section",{id:d.id},el("div",{className:"intro"},el("div",{},el("h2",{},el("span",{textContent:d.letter}),d.name),el("p",{textContent:d.idea}),el("p",{className:"by",textContent:"By "+d.by})),dl),el("div",{className:"views"},fig("desk","Laptop",1440,900),fig("phone","Phone",390,844))));
 }
 const last=el("section",{id:"pick",className:"last"});last.innerHTML=`<h2>What’s next</h2>
-<p>If D2 feels right, say <strong>“go with D2”</strong> in the chat. The other pages come next in the same look: Compare, Workflows, Personality and Saved, plus dark mode. After that comes the plan for building it.</p>
+<p>If D3 feels right, say <strong>“go with D3”</strong> in the chat. The other pages come next in the same look: Compare, Workflows, Personality and Saved, plus dark mode. After that comes the plan for building it.</p>
 <p>If something bothers you, say what. Small changes go on this same page.</p>`;main.append(last);
 const fit=()=>{for(const[s,f,w,h]of screens){const k=s.clientWidth/w;f.style.transform=`scale(${k})`;s.style.height=Math.round(h*k)+2+"px"}};
 fit();new ResizeObserver(fit).observe(main);

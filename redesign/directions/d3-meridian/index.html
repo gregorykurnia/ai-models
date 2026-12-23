@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Atlas</title>
+<meta name="description" content="Browse how AI models rank across 21 evaluations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet">
+<style>
+/* Meridian, round 3. One red line is first place. Each dot sits as far from it as its model is behind.
+   --axis  where the line runs            --gap  space between the strip and the names
+   --max   the strip's width, the same in every row, so names share one column
+           (a row's --g runs from 0 to 1; 25th place reaches the end of the strip) */
+:root{
+  --ink:#191a24; --ink-2:#555661; --ink-3:#686974;
+  --slope:#f3f1ea; --rule:#e2dfd6; --field:#c6c3b9; --star:#85837a;
+  --red:#d4380f;
+  --axis:42px; --gap:14px; --out:0px; --max:56px; --starw:48px;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font:400 16px/1.5 "Hanken Grotesk",Arial,sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:var(--ink);background:#fff;padding-bottom:76px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+ul,ol{list-style:none}
+i{font-style:normal}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the line: starts under the logo, runs to the end of the list */
+.atlas{position:relative}
+.atlas::before{content:"";position:absolute;top:44px;bottom:0;left:calc(var(--axis) - 2px);width:2px;background:var(--red)}
+.in{margin-left:calc(var(--axis) + var(--gap));margin-right:16px}
+
+.top{position:relative;display:flex;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:12px;margin-left:calc(var(--axis) - 19px);font-weight:600;letter-spacing:-.01em}
+.brand svg{width:36px;height:36px;display:block}
+.site{display:none}
+
+.head{padding-top:12px}
+h1{font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.028em;overflow-wrap:anywhere}
+h1 .set{color:var(--ink-3);font-weight:400}
+h1 button{letter-spacing:inherit;font-weight:inherit}
+h1 button .ic{width:26px;height:26px;margin-left:8px;vertical-align:-.12em;color:var(--red);stroke-width:1.9}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 4px;color:var(--ink-2);font-weight:500}
+.back:hover{color:var(--red)}
+.say{color:var(--ink-2);max-width:36em;margin-top:10px;text-wrap:pretty}
+
+.tools{display:none}
+.tools.finding{display:block;margin-top:16px}
+.tools.finding>:not(.find){display:none}
+.find{position:relative;display:block}
+.find .ic{position:absolute;left:13px;top:14px;color:var(--ink-3)}
+.find input{width:100%;height:48px;padding:0 12px 0 42px;background:#fff;border:1px solid var(--field);border-radius:8px}
+.find input::placeholder{color:var(--ink-3);opacity:1}
+.cap{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:14px;min-height:36px;padding-bottom:4px;font-size:14px;line-height:32px;color:var(--ink-3);white-space:nowrap}
+.cap .cols{text-align:right;margin-right:calc(var(--starw) + var(--out) - 16px)}
+.cap .c0::after{content:","}.cap .c1{text-transform:lowercase}
+.clear{color:var(--red);font-weight:600;min-height:32px;margin-left:10px;line-height:32px}
+
+/* a ranking row: place, slope, name, score and cost, star */
+.row{position:relative;display:grid;grid-template-columns:var(--axis) minmax(0,1fr) auto var(--starw);min-height:72px;padding-right:var(--out)}
+.n{display:grid;align-content:center;justify-items:end;padding-right:13px;color:var(--ink-2)}
+.way{display:flex;align-items:stretch;min-width:0}
+.way>i{flex:none;position:relative;width:var(--max);background:linear-gradient(var(--slope),var(--slope)) 0 0/calc(var(--g)*100%) 100% no-repeat,linear-gradient(var(--rule),var(--rule)) 100% 100%/calc((1 - var(--g))*100%) 1px no-repeat}
+.way>i::before{content:"";position:absolute;left:calc(var(--g)*100% - 1px);top:0;bottom:0;width:1px;background:var(--rule)}
+.way>i::after{content:"";position:absolute;left:calc(var(--g)*100% - 5px);top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ink)}
+.who{
+  flex:1;min-width:0;padding:10px 0 10px var(--gap);
+  display:flex;flex-wrap:wrap;column-gap:8px;align-content:center;align-items:baseline;
+  border-bottom:1px solid var(--rule);line-height:1.3;overflow-wrap:anywhere;
+}
+.who b{flex:1 0 100%;font-weight:500;font-size:17px;letter-spacing:-.012em;text-wrap:balance}
+.nm{display:contents}
+.who .set{color:var(--ink-2);font-size:15px}
+.who .co{color:var(--ink-3);font-size:15px}
+.who .far{color:var(--ink-3);font-size:15px}
+.way em{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.way em::before{content:"−"}.way em span{display:none}
+.row>.way a::after{content:"";position:absolute;inset:0}
+.v{display:grid;align-content:center;justify-items:end;padding-left:8px;border-bottom:1px solid var(--rule);line-height:1.3;white-space:nowrap}
+.s{font-weight:600;font-size:17px}
+.c{font-size:15px;color:var(--ink-2)}
+.st{position:relative;z-index:1;display:grid;place-items:center;border-bottom:1px solid var(--rule);color:var(--star)}
+.st[aria-pressed=true]{color:var(--ink)}
+.st[aria-pressed=true] .ic,.on .ic{fill:currentColor}
+@media (hover:hover){
+  .row:hover b{color:var(--red)}
+  .st:hover{color:var(--ink)}
+}
+/* past 25th place's distance the line stops and the dot opens */
+.over .way>i::after{background:#fff;box-shadow:inset 0 0 0 2px var(--ink-2)}
+.note{margin-right:var(--out);display:grid;grid-template-columns:var(--axis) minmax(0,1fr);font-size:14px;color:var(--ink-2)}
+.note span{grid-column:2;display:flex}
+.note span::before{content:"";flex:none;width:var(--max);background:var(--slope);border-right:1px solid var(--rule)}
+.note em{font-style:normal;padding:14px 16px 14px var(--gap);border-bottom:1px solid var(--rule);flex:1;text-wrap:pretty}
+.note.plain span::before{display:none}
+.flat .way>i{width:0}
+.flat .way>i::before,.flat .way>i::after{display:none}
+
+.first{min-height:96px}
+.first .n{color:var(--red);font-weight:700}
+.first b{font-size:24px;letter-spacing:-.026em;font-weight:650;line-height:1.15}
+.first .s{font-size:24px;letter-spacing:-.02em;font-weight:650}
+.first .way>i::before{display:none}
+.first .way>i::after,.flat .first .way>i::after{display:block;width:15px;height:15px;left:-8.5px;margin-top:-7.5px;background:var(--red);box-shadow:0 0 0 4px #fff}
+.ref b{font-size:17px;font-weight:500}.ref .s{font-size:17px}.ref{min-height:72px}
+
+.rest{padding:22px 0 56px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;border-bottom:2px solid var(--ink)}
+.link.soft{border-color:var(--field);font-weight:500}
+.link:hover{color:var(--red);border-color:var(--red)}
+.none-found{padding:36px 0 60px}
+.none-found p{color:var(--ink-2);margin-bottom:12px}
+
+/* the 21 evaluations: beside the ranking on a laptop, in a sheet elsewhere */
+.side{display:none}
+.sub{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.evals h3{font-size:14px;font-weight:400;color:var(--ink-3);margin:18px 0 4px}
+.evals li a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--rule)}
+.evals li span,.sub small{color:var(--ink-3);font-size:14px;font-weight:400;letter-spacing:0}
+.side .sub{display:flex;justify-content:space-between;align-items:baseline}
+.evals li a:hover{color:var(--red)}
+.evals [aria-current]{font-weight:650;color:var(--red)}
+
+/* one model */
+#model:not([hidden]){display:flex;flex-direction:column}
+.facts{display:contents}
+.fa{order:1;padding-top:20px}.places{order:2}.fb{order:3;padding-bottom:56px}
+.facts dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--ink-2)}
+.facts dd{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:650;white-space:nowrap}
+.facts dd small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink-3)}
+.facts dd.na{color:var(--ink-3);font-weight:400}
+.act{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;margin-top:22px;border:1px solid var(--field);border-radius:8px;font-weight:600}
+.act:hover{border-color:var(--ink)}
+.sets{width:100%;border-collapse:collapse;margin-top:32px;line-height:1.3}
+.sets caption{text-align:left;font-weight:600;padding-bottom:8px;text-wrap:balance}
+.sets th,.sets td{padding:0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;height:44px}
+.sets th:first-child{text-align:left}
+.sets thead th{font-size:14px;color:var(--ink-3);height:32px}
+.sets tbody a{font-weight:500;display:flex;align-items:center;min-height:44px}
+.sets tbody a:hover{color:var(--red)}
+.full{margin-top:28px;font-size:14px;color:var(--ink-3);overflow-wrap:anywhere}
+.places{padding-top:36px}
+.places .row{grid-template-columns:var(--axis) minmax(0,1fr) auto;padding-right:16px;min-height:58px}
+.places .who b{font-size:16px;flex:0 1 auto;min-width:0}
+.places .n{color:var(--ink);font-weight:600}
+.places .v{color:var(--ink-3)}
+.places .s{font-size:15px;color:var(--ink)}.places .c{font-size:14px;color:var(--ink-3)}
+.places .best .way>i::before{display:none}
+.places .best .n{color:var(--red);font-weight:700}
+.places .best .way>i::after{background:var(--red)}
+.order{font-size:14px;color:var(--ink-3);padding-bottom:8px}
+.unranked{color:var(--ink-2);padding:20px 0 40px;max-width:40em;text-wrap:pretty}
+
+.foot{background:var(--slope);padding:36px 0 40px}
+.foot ul{display:grid;column-gap:40px}
+.foot li button{display:block;width:100%;padding:11px 0;border-bottom:1px solid #dcd9ce}
+.foot li button:hover{color:var(--red)}
+.foot p{margin-top:24px;font-size:14px;color:var(--ink-2)}
+
+/* phone controls, in thumb reach */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:2px;padding:9px 10px;background:#fff;border-top:1px solid var(--rule)}
+.dock .pick{flex:1;min-width:0;height:54px;padding:0 12px 0 15px;margin-right:4px;border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-content:center;align-items:center;background:var(--ink);color:#fff;line-height:1.22}
+.dock .pick small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1;font-size:13px;color:#c9c9d1}
+.dock .pick b{grid-column:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .pick .ic{grid-column:2;grid-row:1/3}
+.dock .pick.bk{grid-template-columns:20px minmax(0,1fr);column-gap:8px;padding-left:10px}
+.dock .pick.bk small,.dock .pick.bk b{grid-column:2}.dock .pick.bk .ic{grid-column:1}
+.dock .tap{flex:none;width:56px;height:54px;font-size:13px;line-height:1.2;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dock .tap .ic{color:var(--ink)}
+.dock .tap.live,.dock .tap.live .ic{color:var(--red);font-weight:600}
+
+dialog{border:0;color:inherit;background:#fff;width:100%;max-width:none;max-height:86dvh;margin:auto 0 0;padding:0 20px 24px;border-radius:16px 16px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(25 26 36/.42)}
+.bar{position:sticky;top:0;z-index:1;background:#fff;display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.bar button{min-height:44px;font-weight:600;padding-left:16px}
+.pickrow{display:flex;gap:10px;margin:4px 0 22px;flex-wrap:wrap}
+.pickrow button{min-height:44px;padding:0 16px;border:1px solid var(--field);border-radius:8px;font-weight:500}
+.pickrow button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cos{display:grid;grid-template-columns:minmax(0,1fr);margin-top:6px}
+.cos label{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--rule);cursor:pointer}
+.cos label span{margin-left:auto;color:var(--ink-3);font-size:14px}
+.cos input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9;background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;max-width:calc(100vw - 32px);width:max-content}
+
+@media (min-width:720px){
+  :root{--axis:88px;--gap:20px;--out:28px;--max:120px;--starw:52px}
+  .brand{margin-left:calc(var(--axis) - 21px);font-size:18px}
+  .brand svg{width:40px;height:40px}
+  .top{height:80px}
+  .atlas::before{top:56px}
+  .in{margin-right:40px}
+  h1{font-size:48px}
+  h1 button .ic{width:34px;height:34px;margin-left:10px}
+  .say{font-size:18px}
+  .row{min-height:64px}
+  .n{padding-right:18px;font-size:18px}
+  .who b{flex:0 1 auto;font-size:20px}
+  .who .set{font-size:20px}
+  .who .co,.who .far{font-size:16px}
+  .way em{right:18px;font-size:15px}.way em::before{content:none}.way em span{display:inline}
+  .v{grid-template-columns:92px 104px;align-items:baseline;align-content:center}
+  .s,.first .s{order:2}
+  .s{font-size:19px}.c{font-size:17px}
+  .cap .cols{display:grid;grid-template-columns:92px 104px;align-items:end;margin-right:calc(var(--starw) + var(--out) - 40px)}
+  .cap .c0{order:2}.cap .c0::after{content:none}.cap .c1{text-transform:none}
+  .first{min-height:100px}
+  .first b,.first .set,.first .s{font-size:32px}
+  .first .set{letter-spacing:-.02em}
+  .ref{min-height:64px}.ref b,.ref .set{font-size:20px}.ref .s{font-size:19px}
+  .places .row{padding-right:40px;min-height:56px}
+  .places .who b{font-size:18px}
+  .places .v{grid-template-columns:92px 56px}
+  .places .s{font-size:16px;order:0}
+  .facts dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .foot ul{grid-template-columns:1fr 1fr}
+  .toast{bottom:32px}
+  dialog{max-width:560px;margin:auto;border-radius:14px;padding:0 28px 28px}
+  .cos{grid-template-columns:1fr 1fr;column-gap:32px}
+}
+@media (min-width:960px){
+  :root{--axis:104px;--gap:24px}
+  body{padding-bottom:0}
+  .dock{display:none}
+  .site{display:flex;gap:26px;margin-left:auto;padding-right:40px}
+  .site button,.site a{padding:10px 0;color:var(--ink-2)}
+  .site button:hover{color:var(--ink)}
+  .site [aria-current]{color:var(--ink);font-weight:600}
+  .head{padding-top:20px}
+  h1{font-size:54px;font-weight:450}
+  h1 button .ic{width:38px;height:38px}
+  .tools,.tools.finding{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:22px}
+  .tools.finding>:not(.find){display:inline-flex}
+  .find{flex:1 1 190px;max-width:270px}
+  .find .ic{top:12px}
+  .find input{height:44px}
+  .tools button,.tools .sel{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;white-space:nowrap}
+  .tools .ic{color:var(--ink-3)}
+  .tools .on .ic{color:var(--ink)}
+  .tools button:hover,.tools .sel:hover{color:var(--red)}
+  .sel{position:relative}
+  .sel select{field-sizing:content;appearance:none;border:0;background:none;font-weight:500;cursor:pointer;min-height:44px;padding-right:26px;margin-right:-26px;position:relative;z-index:1}
+  .foot ul{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1120px){
+  :root{--axis:112px;--out:0px;--max:150px}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;column-gap:52px;padding-right:44px;align-items:start}
+  .stage .in{margin-right:0}
+  .cap .cols{margin-right:var(--starw)}
+  .site{padding-right:44px}
+  .side{display:block;position:sticky;top:0;max-height:100vh;overflow:auto;padding:28px 0 24px 20px;margin-left:-20px;scrollbar-width:thin}
+  .side .bar{display:none}
+  .side li a{min-height:32px;border:0}
+  .side h3{margin:14px 0 4px}
+  .side [aria-current]{color:var(--ink)}
+  .side [aria-current]::before{content:"";position:absolute;left:-19px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--red)}
+  h1 .wide{display:inline}h1 .narrow{display:none}
+  #model:not([hidden]){display:grid;grid-template-rows:auto 1fr}
+  .one .fa,.one .fb{margin:0;padding:0}
+  .one .facts{display:block;grid-column:2;grid-row:1/3;padding-top:34px;margin:0}
+  .one .places{padding-top:32px}
+  .one .places .row{padding-right:0}
+  .facts dl{display:block}
+  .facts dl div{padding:13px 0}
+  .facts dd{font-size:32px}
+}
+@media (max-width:1119px){h1 .wide{display:none}}
+@media (min-width:1360px){:root{--axis:128px;--max:150px}.stage{column-gap:64px;padding-right:48px}.site{padding-right:48px}.foot .in{margin-right:48px}}
+@media (min-width:720px) and (max-width:1359px){#rows .co{flex:1 0 100%}#rows .far{flex:1 0 100%}#rows .ref .co{display:none}}
+@media (min-width:1440px){:root{--max:180px}}
+@media (min-width:1120px) and (max-width:1359px){:root{--max:124px}}
+@media (min-width:1120px) and (max-width:1439px){.first b,.first .set,.first .s{font-size:28px}.ref b,.ref .set{font-size:20px}.ref .s{font-size:19px}}
+@media (max-width:359px){.way em{right:7px;font-size:13px}:root{--max:54px;--gap:12px;--starw:44px}.first:not(.ref) b,.first:not(.ref) .s{font-size:20px}.who .set,.who .co{font-size:14px}}
+@media (min-width:1360px){
+  #rows .who{display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:20px}
+  #rows .nm{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+  #rows .who .co{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows .who .far{margin:0}
+}
+@media (min-width:1680px){body{max-width:1680px;margin:0 auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="m5 7.8 5 5 5-5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="m5 12.2 5-5 5 5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></symbol>
+  <symbol id="i-find" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.6"/><path d="m13.2 13.2 3.8 3.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 2.9 2.2 4.5 4.9.7-3.55 3.45.85 4.9L10 14.15l-4.4 2.3.85-4.9L2.9 8.1l4.9-.7z"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 20 20"><path d="M3 6h7.8m4.4 0H17M3 14h1.8m4.4 0H17"/><circle cx="13" cy="6" r="2.2"/><circle cx="7" cy="14" r="2.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></symbol>
+</svg>
+
+<div class="atlas">
+  <header class="top">
+    <a class="brand" href="#e=intelligence-index">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f4f3ef" stroke="#dddde5" stroke-width="2"/><path d="m14 47 18-31 18 31" fill="none" stroke="#191a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m23 47 9-15 9 15" fill="none" stroke="#3d4fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="16" r="4" fill="#3d4fd1"/></svg>
+      Model Atlas
+    </a>
+    <nav class="site" aria-label="Site">
+      <a href="#e=intelligence-index" aria-current="page">Rankings</a>
+      <button type="button" data-later>Compare</button><button type="button" data-later>Workflows</button><button type="button" data-later>Personality</button><button type="button" data-later>Saved</button><button type="button" data-later>About the data</button>
+    </nav>
+  </header>
+
+  <main id="main"><p class="in say" id="wait">Loading the rankings…</p>
+    <div class="stage" id="ranking" hidden>
+      <section aria-labelledby="eh">
+        <div class="head in">
+          <h1 id="eh" tabindex="-1"></h1>
+          <p class="say" id="say"></p>
+          <div class="tools" id="tools" role="search">
+            <label class="find"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><input id="q" type="search" aria-label="Find models by name, several at once" placeholder="Names, split by commas" autocomplete="off"></label>
+            <button type="button" data-open="filters"><span id="colabel">All companies</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+            <span class="sel"><select id="sort" aria-label="Order"><option value="score">Best first</option><option value="cost">Cheapest first</option></select><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span>
+            <button type="button" id="starred" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Starred</button>
+          </div>
+          <p class="cap"><span><span id="count" aria-live="polite"></span><button class="clear" type="button" id="clear" hidden>Clear</button></span><span class="cols"><span class="c0" id="metric"></span> <span class="c1">Cost per task</span></span></p>
+        </div>
+        <ol id="rows"></ol>
+        <div class="in" id="after"></div>
+      </section>
+      <nav class="side evals" aria-label="Evaluations" id="side"></nav>
+    </div>
+    <div class="stage one" id="model" hidden></div>
+  </main>
+</div>
+
+<footer class="foot"><div class="in">
+  <ul id="more">
+    <li><button type="button" data-later>Compare models for a task</button></li><li><button type="button" data-later>Saved comparisons</button></li><li><button type="button" data-later>Models for each work step</button></li>
+    <li><button type="button" data-later>Personality and writing style</button></li><li><button type="button" data-later>Full table and export</button></li><li><button type="button" data-later>How the data was collected</button></li>
+  </ul>
+  <p id="src"></p>
+</div></footer>
+
+<nav class="dock" aria-label="Controls">
+  <button class="pick" type="button" data-open="evals"><small id="dsmall">One of 21 evaluations</small><b id="dname"></b><svg class="ic" aria-hidden="true"><use id="dic" href="#i-up"/></svg></button>
+  <button class="tap" type="button" id="dfind"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg>Search</button>
+  <button class="tap" type="button" data-open="filters" id="dfilter"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg>Filter</button>
+  <button class="tap" type="button" id="dmore"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>More</button>
+</nav>
+
+<dialog id="evals" class="evals" aria-labelledby="evt"></dialog>
+<dialog id="filters" aria-labelledby="fit">
+  <div class="bar"><h2 class="sub" id="fit">Filter and order</h2><button type="button" data-close>Done</button></div>
+  <div class="pickrow"><button type="button" data-sort="score">Best first</button><button type="button" data-sort="cost">Cheapest first</button><button type="button" data-star>Starred only</button></div>
+  <h2 class="sub">Companies</h2>
+  <div class="cos" id="cos"></div>
+</dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const KEY="meridian-stars";
+let D,E,M,stars=new Set(),st={e:"intelligence-index",q:"",cos:new Set(),star:false,sort:"score",show:25};
+try{stars=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify([...stars]))}catch{}};
+
+const score=(e,v)=>e.unit==="elo"?Math.round(v).toLocaleString("en-US"):(v*e.mul).toFixed(1).replace("-","−")+(e.unit==="pct"?"%":"");
+const seen=(e,v)=>e.unit==="elo"?Math.round(v):Math.round(+(v*e.mul).toFixed(1)*10)/10;
+const apart=(e,a,b)=>{const x=seen(e,a)-seen(e,b);return e.unit==="elo"?x.toLocaleString("en-US"):x<.05?"less than 0.1":x.toFixed(1)};
+const cost=(c,dec=2)=>c==null?"–":c===0?"Free":c<10**-dec?"<$"+(10**-dec).toFixed(dec):"$"+c.toFixed(dec);
+const costIn=(m,e)=>m.c[e.i]?.[2];
+/* What the cost column holds, when it isn't simply this evaluation's own. */
+const costNote=e=>e.cost==="index"&&e.id!=="intelligence-index"?"This evaluation has no cost of its own, so costs are for one Intelligence Index task.":e.cost==="aa-omniscience-index"?"Costs are for one task in the full Omniscience set.":"";
+const label=m=>m.name+(m.set?" "+m.set:"");
+
+function starBtn(m){const on=stars.has(m.full);return `<button class="st" type="button" data-s="${m.i}" aria-pressed="${on}" aria-label="Star ${esc(label(m))}">${ic("star")}</button>`}
+function row(m,e,g,o={}){
+  const [r,v]=m.c[e.i];
+  return `<li class="row${o.first?" first":""}${o.ref?" ref":""}${g>1?" over":""}" style="--g:${Math.min(g,1).toFixed(4)}"><span class="n">${r}</span><span class="way"><i>${g>1&&!o.flat?`<em>${apart(e,o.top,v)}<span> behind</span></em>`:""}</i><span class="who"><span class="nm"><b><a href="#m=${m.i}">${esc(m.name)}</a></b>${m.set?`<span class="set">${esc(m.set)}</span>`:""}</span><span class="co" title="${esc(m.co)}">${esc(m.co)}</span>${o.ref?'<span class="far">The leader, for reference</span>':""}</span></span><span class="v"><span class="s">${score(e,v)}</span><span class="c"${costIn(m,e)==null?' aria-label="No cost"':""}>${cost(costIn(m,e),e.dec)}</span></span>${starBtn(m)}</li>`;
+}
+
+function ranking(){
+  const e=E.find(x=>x.id===st.e)||E.find(x=>x.id==="intelligence-index");st.e=e.id;
+  const all=M.filter(m=>m.c[e.i]).sort((a,b)=>a.c[e.i][0]-b.c[e.i][0]||(a.name+a.set).localeCompare(b.name+b.set));
+  const top=all[0].c[e.i][1],span=top-all[Math.min(24,all.length-1)].c[e.i][1]||1;
+  const terms=st.q.toLowerCase().split(",").map(t=>t.trim().split(/\s+/).filter(Boolean)).filter(t=>t.length);
+  const hit=m=>(!terms.length||terms.some(t=>t.every(w=>m.find.includes(w))))&&(!st.cos.size||st.cos.has(m.co))&&(!st.star||stars.has(m.full));
+  let list=all.filter(hit);const filtered=list.length!==all.length||terms.length||st.cos.size||st.star,flat=st.sort==="cost";
+  if(flat)list=[...list].sort((a,b)=>(costIn(a,e)??1e9)-(costIn(b,e)??1e9)||a.c[e.i][0]-b.c[e.i][0]);
+  $("eh").innerHTML=`<span class="wide">${esc(e.name)}</span><button class="narrow" type="button" data-open="evals" aria-label="${esc(e.name)}. Choose another evaluation">${esc(e.name)}${ic("down")}</button>`;
+    $("say").textContent=(flat?"Cheapest first. The number on the left is still each model’s rank.":`${label(all[0])} leads by ${apart(e,top,all[1].c[e.i][1])}${e.unit==="elo"||e.mul===1&&e.unit==="pts"?" points":" percentage points"}. Dots further right are further behind.`)+(costNote(e)?" "+costNote(e):"");
+  $("count").textContent=filtered?`${list.length} of ${all.length}`:`${all.length} models`;$("clear").hidden=!filtered;
+  $("metric").textContent=e.unit==="elo"?"Elo score":"Score";
+  let h="",noted=false,bare=false;const none=flat?list.filter(m=>costIn(m,e)==null).length:0;const shown=list.slice(0,st.show);
+  if(!flat&&filtered&&shown.length&&shown[0]!==all[0])h+=row(all[0],e,0,{first:true,ref:true});
+  for(const m of shown){
+    const d=top-m.c[e.i][1],g=d/span;
+    if(!flat&&g>1&&!noted&&m!==all[0]){noted=true;h+=`<li class="note"><span><em>From here on, the number shows how far behind the leader each model is.</em></span></li>`}
+    if(flat&&!bare&&costIn(m,e)==null){bare=true;h+=`<li class="note plain"><span><em>${none===1?"This model has no published cost.":`These ${none} models have no published cost. They’re in rank order.`}</em></span></li>`}
+    h+=row(m,e,flat?0:m===all[0]?0:Math.max(g,.03),{first:m===all[0]&&!flat,flat,top});
+  }
+  $("rows").className=flat?"flat":"";$("rows").innerHTML=h;
+  const left=list.length-shown.length;
+  $("after").innerHTML=!list.length?`<div class="none-found"><p>${st.star&&!stars.size?"Nothing starred yet. Tap the star beside a model to keep it here.":"No models match. Try a shorter name or fewer filters."}</p><button class="link" type="button" data-clear>Show all ${all.length} models</button></div>`
+    :left>0?`<div class="rest"><button class="link" type="button" data-more="25">Show ${Math.min(25,left)} more</button>${left>25?`<button class="link soft" type="button" data-more="9999">Show all ${list.length}</button>`:""}</div>`:'<div class="rest"></div>';
+  const n=st.cos.size;$("colabel").textContent=n===0?"All companies":n===1?[...st.cos][0]:`${n} companies`;
+  $("starred").setAttribute("aria-pressed",st.star);$("starred").classList.toggle("on",st.star);$("sort").value=st.sort;
+  $("dfilter").classList.toggle("live",!!(n||st.star||flat));$("dfind").classList.toggle("live",!!terms.length);
+  document.querySelectorAll("[data-sort]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sort===st.sort));
+  document.querySelector("[data-star]").setAttribute("aria-pressed",st.star);
+  $("dsmall").textContent="One of 21 evaluations";$("dic").setAttribute("href","#i-up");document.querySelector(".pick").classList.remove("bk");$("dfilter").hidden=false;$("dname").textContent=e.name;
+  const li=x=>`<li><a href="#e=${x.id}"${x.id===e.id?' aria-current="page"':""}>${esc(x.name)}<span>${x.n}</span></a></li>`,az=[...E].sort((a,b)=>a.name.localeCompare(b.name));
+  const lists=`<h3>In the average rank</h3><ul>${az.filter(x=>x.avg).map(li).join("")}</ul><h3>Not in the average rank</h3><ul>${az.filter(x=>!x.avg).map(li).join("")}</ul>`;
+  const keepTop=$("side").scrollTop;$("side").innerHTML=`<h2 class="sub">21 evaluations <small>models</small></h2>${lists}`;$("side").scrollTop=keepTop;
+  $("evals").innerHTML=`<div class="bar"><h2 class="sub" id="evt">21 evaluations</h2><button type="button" data-close>Close</button></div>${lists}`;
+  document.title=e.name+" – Model Atlas";
+}
+
+function model(m){
+  const e=E.find(x=>x.id===st.e);
+  const alt=m.cost!=null?null:[...E].filter(x=>x.cost==="own"&&costIn(m,x)!=null).sort((a,b)=>b.costs-a.costs)[0];
+  const at=E.filter(x=>m.c[x.i]).map(x=>{const r=m.c[x.i][0],b=x.n>1?M.filter(o=>o.c[x.i]&&o.c[x.i][0]>r).length/(x.n-1):1;return{x,r,b,p:r===1?0:1-b}}).sort((a,b)=>a.p-b.p||a.r-b.r),no=E.filter(x=>!m.c[x.i]);
+  const kin=M.filter(o=>o!==m&&o.name===m.name&&o.co===m.co&&o.c[e.i]).sort((a,b)=>(a.c[e.i]?.[0]??1e9)-(b.c[e.i]?.[0]??1e9)).slice(0,6);
+  const f=(t,v,u)=>`<div><dt>${t}</dt>${v==null?'<dd class="na" aria-label="Not available">–</dd>':`<dd>${v}${u?` <small>${u}</small>`:""}</dd>`}</div>`;
+  const b=at[0],w=at[at.length-1],line=!at.length?"":at.length===1?`Ranked in one evaluation so far: ${b.x.name}.`:`Strongest in ${b.x.name}, weakest in ${w.x.name}. Further right means it beats fewer models.`;
+  $("model").innerHTML=`<div class="head in"><a class="back" href="#e=${e.id}">${ic("back")}${esc(e.name)}</a><h1 id="mh" tabindex="-1">${esc(m.name)}${m.set?` <span class="set">${esc(m.set)}</span>`:""}</h1><p class="say">${esc(m.co)}. ${esc(line)}</p></div>
+  <aside class="facts" aria-label="Cost and speed"><div class="fa in"><dl>${alt?f(`Cost per ${esc(alt.name)} task`,cost(costIn(m,alt),alt.dec)):f("Cost per task",m.cost==null?null:cost(m.cost))}${f("Time per task",m.time==null?null:(m.time/60).toFixed(1),"min")}${f("First answer after",m.first==null?null:m.first.toFixed(1),"s")}${f(m.avgN===1?"Average of 1 rank":m.avgN?`Average of ${m.avgN} ranks`:"Average rank",m.avg)}</dl>
+  <button class="act${stars.has(m.full)?" on":""}" type="button" data-s="${m.i}" data-big aria-pressed="${stars.has(m.full)}">${ic("star")}<span>${stars.has(m.full)?"Starred":"Star this model"}</span></button></div><div class="fb in">
+  ${kin.length?`<table class="sets"><caption>Other settings in ${esc(e.name)}</caption><thead><tr><th scope="col">Setting</th><th scope="col">Rank</th><th scope="col">Cost per task</th></tr></thead><tbody>${kin.map(o=>`<tr><th scope="row"><a href="#m=${o.i}">${esc(o.set||"Standard")}</a></th><td>${o.c[e.i]?.[0]??"–"}</td><td>${cost(costIn(o,e),e.dec)}</td></tr>`).join("")}</tbody></table>`:""}
+  ${m.full.replace(/[()]/g,"")!==label(m)?`<p class="full">Full name: ${esc(m.full)}</p>`:""}</div></aside>
+  <section class="places" aria-label="Rank in each evaluation"><p class="in order">${at.length>1?"Best first. Ties don’t count as beaten.":""}</p><ol>${at.map(o=>`<li class="row${o.r===1?" best":""}" style="--g:${(o.r===1?0:Math.max(o.p,.14)).toFixed(4)}"><span class="n">${o.r}</span><span class="way"><i></i><span class="who"><b><a href="#e=${o.x.id}">${esc(o.x.name)}</a></b></span></span><span class="v"><span class="s">${o.r===1?"Leads":"Beats "+Math.floor(o.b*100)+"%"}</span><span class="c">of ${o.x.n}</span></span></li>`).join("")}</ol>
+  ${no.length?`<p class="unranked in">No rank in ${no.length===20?"the other 20 evaluations":esc(no.map(x=>x.name).join(", "))}.</p>`:'<p class="unranked in"></p>'}</section>`;
+  $("dsmall").textContent="Back to the ranking";$("dic").setAttribute("href","#i-back");document.querySelector(".pick").classList.add("bk");$("dfilter").hidden=true;$("dname").textContent=e.name;document.title=label(m)+" – Model Atlas";
+}
+
+const pos={};let was="";
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),[k,v]=h.split("="),m=k==="m"&&M[+v];
+  pos[was]=scrollY;document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+  if(k==="e"&&E.some(x=>x.id===v)&&v!==st.e){st.e=v;st.show=25;pos[h]=0}
+  $("ranking").hidden=!!m;$("model").hidden=!m;
+  if(m)model(m);else ranking();
+  const first=was==="";was=h||"start";
+  scrollTo(0,m?0:pos[was]||0);if(!first)$(m?"mh":"eh").focus({preventScroll:true});
+}
+let tid;const later=()=>{$("toast").textContent="This page comes in the next round.";$("toast").hidden=false;clearTimeout(tid);tid=setTimeout(()=>$("toast").hidden=true,2200)};
+const reset=()=>{st.q="";st.cos.clear();st.star=false;st.sort="score";st.show=25;$("q").value="";$("tools").classList.remove("finding");$("cos").querySelectorAll("input").forEach(i=>i.checked=false);ranking()};
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button,a");if(ev.target.tagName==="DIALOG")return ev.target.close();if(!t)return;
+  if(t.dataset.s!==undefined){const m=M[+t.dataset.s],on=!stars.has(m.full);on?stars.add(m.full):stars.delete(m.full);keep();t.setAttribute("aria-pressed",on);if(t.dataset.big!==undefined){t.classList.toggle("on",on);t.querySelector("span").textContent=on?"Starred":"Star this model"}else if(st.star)ranking();return}
+  if(t.dataset.open){if(t.dataset.open==="evals"&&!$("model").hidden&&t.classList.contains("pick")){location.hash="e="+st.e;return}$(t.dataset.open).showModal();return}
+  if(t.dataset.close!==undefined)return t.closest("dialog").close();
+  if(t.dataset.later!==undefined)return later();
+  if(t.dataset.more){st.show+=+t.dataset.more;return ranking()}
+  if(t.dataset.sort){st.sort=t.dataset.sort;st.show=25;return ranking()}
+  if(t.dataset.star!==undefined||t.id==="starred"){st.star=!st.star;st.show=25;return ranking()}
+  if(t.dataset.clear!==undefined||t.id==="clear")return reset();
+  if(t.id==="dfind"){if(!$("model").hidden)location.hash="e="+st.e;setTimeout(()=>{$("tools").classList.add("finding");scrollTo(0,0);$("q").focus()},30);return}
+  if(t.id==="dmore")return $("more").scrollIntoView({block:"center"});
+  if(t.closest("#evals,#side")&&t.getAttribute("href")==="#"+was)$("evals").close();
+});
+let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=$("q").value;st.show=25;ranking()},120)});
+$("sort").addEventListener("change",()=>{st.sort=$("sort").value;st.show=25;ranking()});
+$("cos").addEventListener("change",ev=>{ev.target.checked?st.cos.add(ev.target.value):st.cos.delete(ev.target.value);st.show=25;ranking()});
+
+(d=>{
+  if(!d){$("wait").textContent="The rankings didn’t load. Check your connection and reload the page.";return}
+  E=d.evals.map((e,i)=>({...e,i}));
+  M=d.models.map((a,i)=>({i,name:a[0],set:a[1],full:a[2],co:a[3],avg:a[4],avgN:a[5],cost:a[6],time:a[7],first:a[8],c:a[9],find:(a[0]+" "+a[1]+" "+a[2]).toLowerCase()}));
+  const n={};for(const m of M)n[m.co]=(n[m.co]||0)+1;
+  $("cos").innerHTML=Object.keys(n).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).map(c=>`<label><input type="checkbox" value="${esc(c)}">${esc(c)}<span>${n[c]}</span></label>`).join("");
+  $("src").textContent=`${M.length} models from ${Object.keys(n).length} companies. Rankings captured from Artificial Analysis on 22 Dec 2026. In a ranking, cost is what one task in that evaluation cost to run, on average. On a model’s page, it’s one Intelligence Index task unless another is named.`;
+  $("wait").remove();addEventListener("hashchange",route);route();
+})(window.ATLAS);
+</script>
+</body>
+</html>
