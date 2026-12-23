@@ -700,7 +700,7 @@ As R1, on Phase 3's diff, with `phase-3-check.md` and 3.4c's findings first. Mos
 | 4.1b | **Crossed review of the redirects and the shared read** [no look] | GPT-6.3 Astra High | Opus built 4.1 and does R4 | 23 Dec 2026 |
 | 4.2 | **Text copies, leftovers, docs** [no look] | GPT-6.3 Astra Medium | Routine | 23 Dec 2026 |
 | 4.3a | **Full check run: tests and flows** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
-| 4.3b | **Full check run: every page and state in pictures** [no look] | GPT-6.3 Astra Medium | Split from 4.3a: the slow half | |
+| 4.3b | **Full check run: every page and state in pictures** [no look] | GPT-6.3 Astra Medium | Split from 4.3a: the slow half | 23 Dec 2026 |
 | R4 | **Phase 4 review and last look at every page** [look] | Opus 5.6 High | Mostly GPT-built | |
 | O1 | *owner*: look at it on your phone and laptop. Steps in "Merge" | — | — | |
 | O2 | *owner*: merge to `main`. Steps in "Merge" | — | — | |
