@@ -218,8 +218,11 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 /* compare: what matters, and the two choices a new comparison starts with */
 /* Start the figures at the name even when it wraps above “Your pick”. */
 @media (max-width:719px){
-  .weigh .rows:has(.tag){--max:54px}
+  /* With no numeric gaps on the slope, leave more room for the picked name. */
+  .weigh .rows:has(.tag){--max:48px}
+  .weigh .rows:has(.tag):has(.way em){--max:54px}
   .weigh .rows:has(.tag) .row{--gap:12px}
+  .weigh .rows .who b button:focus-visible{outline-offset:0}
   .weigh .rows .row:has(.tag) .who,.weigh .rows .row:has(.tag) .v{align-content:start}
   .weigh .rows .row:has(.tag) .v{padding:10px 0 10px 12px}
   .weigh .rows .first:has(.tag) .s{line-height:1.15}

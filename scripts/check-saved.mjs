@@ -28,6 +28,17 @@ async function views(page, name) {
       await noSideways(page);
       await shot(page, `${name}-${width}-${colorScheme}`);
     }
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    const last = page.locator(".rows .row, .keep").last(), foot = page.locator("footer p");
+    if (width < 1120) {
+      const dock = page.locator(".dock");
+      await apart(page, [last, dock], [foot, dock]);
+    } else {
+      const side = page.locator(".side");
+      await apart(page, [last, side], [page.locator("footer"), side]);
+    }
+    await shot(page, `${name}-end-${width}-dark`);
+    await page.evaluate(() => scrollTo(0, 0));
   }
   await page.emulateMedia({ colorScheme: "light" });
   await page.setViewportSize(phone);
@@ -352,6 +363,7 @@ const CHECKS = {
       await page.locator(".dock .pick").click();
       await button(dialog, "Change evaluations").click();
       await lastItem(page);
+      await shot(page, "end-evaluations-390");
       await close(page);
       await button(page, "Start over").click();
       await page.locator(".begin").waitFor();
@@ -379,7 +391,7 @@ const CHECKS = {
       assert.equal(await page.locator(".rows").innerText(), before);
       await shot(page, "back-390");
       // Measure the lettering, not the line boxes. The pick adds a third line under the name.
-      const alignment = await page.locator(".rows .first").evaluate(row => {
+      const measure = () => page.locator(".rows .first").evaluate(row => {
         function textBox(selector) {
           const range = document.createRange();
           range.selectNodeContents(row.querySelector(selector));
@@ -388,6 +400,7 @@ const CHECKS = {
         const name = textBox("b button"), score = textBox(".s");
         return { offset: Math.round(score.top - name.top), gap: Math.round(score.left - name.right) };
       });
+      const alignment = await measure();
       const note = await page.locator(".rows .note.plain").first().innerText();
       assert.deepEqual({
         ...status, aligned: Math.abs(alignment.offset) <= 2, space: alignment.gap >= 12,
@@ -396,7 +409,33 @@ const CHECKS = {
       }, {
         button: false, opacity: "1", fill: "none", aligned: true, space: true, explainsScore: true, explainsSymbols: true,
       }, JSON.stringify(alignment));
+      if (await best.textContent() === "Claude Opus 5.6") {
+        const lines = await best.evaluate(el => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          return new Set([...range.getClientRects()].map(rect => rect.top)).size;
+        });
+        assert.equal(lines, 1, "the picked name fits in one line at 390 px");
+      }
+      await page.setViewportSize({ width: 320, height: 640 });
+      const narrow = await measure();
+      assert.ok(Math.abs(narrow.offset) <= 2 && narrow.gap >= 12, JSON.stringify(narrow));
+      await shot(page, "picked-320");
       await views(page, "picked");
+      const last = page.locator(".rows .row").last();
+      await last.locator("b button").click();
+      await button(dialog, "Make it your pick").click();
+      await last.locator(".tag").waitFor();
+      await last.locator(".st").press("Shift+Tab");
+      const ring = await last.locator("b button").evaluate(el => {
+        const style = getComputedStyle(el);
+        return el.matches(":focus-visible") && parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+      });
+      assert.ok(ring > 0 && ring <= 2, "the focus ring stays clear of the company below");
+      await last.evaluate(el => el.scrollIntoView({ block: "center" }));
+      await visible(page, last);
+      await apart(page, [last, page.locator(".dock")]);
+      await shot(page, "picked-last-390");
       await best.click();
       const link = dialog.locator("tbody a").last(), href = await link.getAttribute("href");
       assert.match(href, /^\/leaderboards\//);
