@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { buildComparison, type ComparisonDraft } from "@/lib/comparison-draft";
 import type { OpenComparison, SaveResult } from "@/lib/comparison-flows";
 import { findOrCreateCategory } from "@/lib/saved-categories";
@@ -8,6 +8,7 @@ import { downloadBackup } from "./backup";
 import { Icon } from "./icons";
 import { api, flows } from "./saved-memory";
 import { Sheet, type SheetState } from "./sheet";
+import { useCategories } from "./use-categories";
 
 const NEW_CATEGORY = "+";
 type Field = "title" | "request" | "category" | "newCategory";
@@ -25,20 +26,10 @@ export function SaveSheet({ sheet, draft, given, planner, picks, change, done }:
   sheet: SheetState; draft: ComparisonDraft; given: OpenComparison | null; planner: PlannerData; picks: { id: string; name: string }[];
   change: (patch: Partial<ComparisonDraft>) => void; done: (result: SaveResult, sent: ComparisonDraft, onlyBrowser: boolean) => void;
 }) {
-  const [categories, setCategories] = useState<SuitabilityCategory[] | null>(null), [unread, setUnread] = useState(false), [attempt, again] = useState(0);
+  const { categories, setCategories, problem: unread } = useCategories(sheet.isOpen);
   const [fresh, setFresh] = useState<string | null>(null); // the new category's name while one is being added
   const [problems, setProblems] = useState<Partial<Record<Field, string>>>({}), [reason, setReason] = useState("");
   const [busy, setBusy] = useState<Action | null>(null), working = useRef(false), form = useRef<HTMLFormElement>(null);
-  const { isOpen } = sheet;
-
-  // Again each time it opens: someone else may have added or renamed one.
-  useEffect(() => {
-    if (!isOpen) return;
-    const left = new AbortController();
-    api.categories(left.signal).then(list => { if (!left.signal.aborted) { setCategories(list); setUnread(false); } },
-      () => { if (!left.signal.aborted) setUnread(true); });
-    return () => left.abort();
-  }, [isOpen, attempt]);
 
   // One that was deleted since counts as none.
   const category = draft.category && categories ? categories.find(c => c.id === draft.category!.id) ?? null : draft.category;
@@ -109,8 +100,7 @@ export function SaveSheet({ sheet, draft, given, planner, picks, change, done }:
             {options.map(c => <option key={c.id} value={c.id}>{c.name || "The category you chose"}</option>)}
             <option value={NEW_CATEGORY}>New category…</option>
           </select></label>{problems.category && <p className="fld" style={{ margin: 0 }}>{why("category")}</p>}
-          {unread && !categories && <div role="alert" style={{ marginTop: 6 }}><p className="small">Categories didn’t load.</p>
-            <div className="mini"><button type="button" onClick={() => { setUnread(false); again(n => n + 1); }}>Try again</button></div></div>}
+          {unread}
         </div>
         {fresh !== null && <label className="fld"><span>New category</span>
           <input {...field("newCategory")} maxLength={60} autoComplete="off" value={fresh} onChange={e => { setFresh(e.target.value); clear("newCategory"); }} />{why("newCategory")}</label>}

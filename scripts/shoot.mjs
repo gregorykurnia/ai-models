@@ -92,6 +92,7 @@ export const PAGES = {
     long: { site: "/saved/sample-9", proto: "s=9" },
     edit: { site: "/saved/sample-0/edit", proto: "edit=0", states: ["save", "unnamed"] },
   } },
+  options: { row: "3.4b", pages: { one: { site: "/saved/sample-0", proto: "s=0", states: ["options", "ask"] } } },
   saved: { row: "3.5", pages: { list: { site: "/saved", proto: "saved" } } },
 };
 
@@ -118,12 +119,15 @@ export const STATES = {
     for (const field of await page.locator("dialog[open] :is(input, textarea)").all()) if (await field.isVisible()) await field.fill("");
     await page.locator("dialog[open] .go").click();
   } },
+  options: { act: openOptions },
+  ask: { act: async page => { await openOptions(page); await page.locator("dialog[open] .opts button", { hasText: "Delete" }).click(); } },
   end: { act: page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)) },
   why: { act: page => page.locator(".step .row.first b button").nth(3).click() }, // step 3a, which asks for an evaluation too
   longer: { whole: true, act: async page => { for (const button of await page.locator(".tail .link").all()) await button.click(); await page.evaluate(() => scrollTo(0, 0)); } },
   traits: { whole: true, act: page => page.locator(".writes .rest button").click() },
 };
 
+async function openOptions(page) { await page.locator("button:visible", { hasText: "Options" }).first().click(); }
 async function openSave(page) {
   for (const button of await page.locator(".head .go").all()) if (await button.isVisible()) return button.click();
 }

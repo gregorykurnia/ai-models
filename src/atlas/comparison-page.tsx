@@ -4,11 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { label, liveMatches, orderedMatches, plural, type Choice, type Order } from "@/lib/compare";
 import { draftOf } from "@/lib/comparison-draft";
-import { bestFirst, carryPick, choicesWith, modelsWith, savedSentence } from "@/lib/comparison-edit";
-import type { OpenComparison } from "@/lib/comparison-flows";
+import { bestFirst, choicesWith, modelsWith, OLD_LIST, savedSentence, stripsOf, type StripMessage } from "@/lib/comparison-edit";
+import type { OpenComparison, SaveResult } from "@/lib/comparison-flows";
 import { day } from "@/lib/day";
 import { sectionOf } from "@/lib/site-nav";
+import { downloadBackup, downloadOldList } from "./backup";
 import Compare from "./compare";
+import { DeleteSheet } from "./delete-sheet";
 import { DidNotLoad } from "./did-not-load";
 import { Dock, Tap } from "./dock";
 import { Page } from "./frame";
@@ -17,10 +19,12 @@ import { MatchCap, NoneRanked, OrderTools } from "./match-order";
 import { MatchRows, matchSummary } from "./match-rows";
 import { MatchWhy } from "./match-why";
 import { NothingHere } from "./nothing-here";
-import { flows, opened, orders, sessions, useSaved } from "./saved-memory";
+import { OptionsSheet } from "./options-sheet";
+import { carry, flows, forget, noteFor, orders, remember, share, useSaved } from "./saved-memory";
 import { Sheet, useSheet } from "./sheet";
 import { Side } from "./side-list";
 import { NO_STARS, useStars } from "./star";
+import { Strips } from "./strip";
 import { rememberList } from "./tab-memory";
 import { say } from "./toast";
 import { useModels } from "./use-models";
@@ -29,9 +33,11 @@ import { Methodology, Weights } from "./weights";
 
 type Props = { id: string; choices: Choice[] };
 
+type PageState = Pick<ReturnType<typeof useSaved>, "damaged" | "trying" | "refresh" | "oldListHandled"> & { show: (open: OpenComparison) => void };
+
 /** Only the browser can tell whether there is a comparison at this address: it may be nowhere else. */
-function Opened({ id, editing, children }: { id: string; editing?: boolean; children: (open: OpenComparison, show: (open: OpenComparison) => void) => ReactNode }) {
-  const { saved, set, retry } = useSaved(id, editing), pathname = usePathname();
+function Opened({ id, editing, children }: { id: string; editing?: boolean; children: (open: OpenComparison, page: PageState) => ReactNode }) {
+  const { saved, set, retry, ...page } = useSaved(id, editing), pathname = usePathname();
   const title = saved.status === "opened" ? saved.open.comparison.task.title : saved.status === "not-found" ? "Page not found" : null;
   useEffect(() => {
     if (!title) return;
@@ -43,9 +49,11 @@ function Opened({ id, editing, children }: { id: string; editing?: boolean; chil
     return () => watch.disconnect();
   }, [title]);
   if (saved.status === "loading") return <Waiting />;
-  if (saved.status === "not-found") return <NothingHere />;
+  if (saved.status === "not-found") return <NothingHere>
+    {page.damaged && <Strips strips={[OLD_LIST]} busy={null} act={() => { downloadOldList(); page.oldListHandled(); }} />}
+  </NothingHere>;
   if (saved.status === "not-loaded") return <DidNotLoad section={sectionOf(pathname)} retry={retry} />;
-  return children(saved.open, open => set({ status: "opened", open }));
+  return children(saved.open, { ...page, show: open => set({ status: "opened", open }) });
 }
 
 export function EditComparison({ id, choices }: Props) {
@@ -54,10 +62,10 @@ export function EditComparison({ id, choices }: Props) {
 }
 
 export function SavedComparisonPage({ id, choices }: Props) {
-  return <Opened id={id}>{(open, show) => <Shown {...{ id, choices, open, show }} />}</Opened>;
+  return <Opened id={id}>{(open, page) => <Shown {...{ id, choices, open, page }} />}</Opened>;
 }
 
-function Shown({ id, choices: today, open, show }: Props & { open: OpenComparison; show: (open: OpenComparison) => void }) {
+function Shown({ id, choices: today, open, page }: Props & { open: OpenComparison; page: PageState }) {
   const saved = open.comparison, { task } = saved, router = useRouter();
   const [order, keepOrder] = useState<Order>(() => orders.get(id) ?? bestFirst);
   const setOrder = (next: Order) => { orders.set(id, next); keepOrder(next); };
@@ -71,28 +79,78 @@ function Shown({ id, choices: today, open, show }: Props & { open: OpenCompariso
   const models = useMemo(() => new Map(modelsWith(data?.models ?? [], saved).map(m => [m.id, m])), [data, saved]);
   const all = useMemo(() => liveMatches(saved, draftOf(saved)), [saved]);
   const rows = orderedMatches(all, order), pick = picking ?? task.implementor_model_id ?? null;
-  const weightSheet = useSheet(), why = useSheet(), [explained, explain] = useState("");
+  const weightSheet = useSheet(), why = useSheet(), options = useSheet(), question = useSheet(), [explained, explain] = useState("");
   const weights = <Weights weights={task.evaluation_weights} choices={choices} />;
 
+  /** Shows where a change went: here, or on the page of the copy it became. */
+  function land(result: SaveResult) {
+    if (result.status === "not-saved" || !result.open) return;
+    const to = result.open.comparison.task.id;
+    remember(id, result);
+    if (to === id) carry(result.open);
+    if (!here.current) return;
+    if (to === id) page.show(result.open); else router.replace(`/saved/${to}`);
+  }
   async function choose(modelId: string) {
     const mine = ++turn.current;
     setPicking(modelId);
-    const result = await flows.setPick(open, modelId), last = mine === turn.current;
-    const now = result.open!, to = now.comparison.task.id;
-    opened.set(to, now);
-    const session = sessions.get(id);
-    if (session && to === id) sessions.set(id, carryPick(session, now));
-    if (last) {
+    const result = await flows.setPick(open, modelId);
+    if (mine === turn.current) {
       setPicking(null);
       say(result.status === "not-saved" ? "That pick couldn’t be saved. Try again."
         : result.status === "shared" || result.status === "browser-only" ? `${label(models.get(modelId)!)} is now your pick.` : savedSentence(result.status, false));
     }
-    if (!here.current) return;
-    if (to === id) show(now); else router.replace(`/saved/${to}`);
+    land(result);
+  }
+  async function move(category: { id: string; name: string } | null) {
+    const result = await flows.setCategory(open, category);
+    land(result);
+    // Someone else may have moved or deleted it, so the next try starts from what is there now.
+    if (result.status === "not-saved" && here.current) page.refresh();
+    return result.status !== "not-saved";
+  }
+  async function remove(): Promise<string | null> {
+    const result = await flows.remove(open), showing = question.ref.current?.open;
+    if (result.status === "deleted") {
+      forget(id);
+      say(`Deleted “${task.title}”.`);
+      if (here.current) {
+        question.close();
+        rememberList({ name: "Saved comparisons", href: "/saved", search: false });
+        router.replace("/saved");
+      }
+      return null;
+    }
+    if (result.status === "changed") {
+      if (here.current) page.refresh();
+      question.close();
+      say("It was changed somewhere else, so it wasn’t deleted.");
+      return null;
+    }
+    const gone = open.shared !== null && result.open.shared === null;
+    if (gone && here.current) page.show(result.open);
+    const reason = gone ? "It’s deleted for everyone, but the copy in this browser couldn’t be removed. Try again." : `It couldn’t be deleted. ${result.reason}`;
+    if (!showing) say(reason);
+    return reason;
+  }
+  const [acting, setActing] = useState<string | null>(null), strips = [...stripsOf(open, noteFor(id)), ...page.damaged ? [OLD_LIST] : []];
+  async function act({ key, action }: StripMessage) {
+    if (action === "backup") return downloadBackup(saved);
+    if (action === "old-list") { downloadOldList(); return page.oldListHandled(); }
+    if (action === "retry") return page.refresh();
+    if (action !== "share" || acting) return;
+    setActing(key);
+    const { result, categoryDropped } = await share(open);
+    setActing(null);
+    land(result);
+    if (result.status === "shared") say(`Shared. Anyone who opens this site can see it.${categoryDropped ? " Its category is gone, so it’s in “No category”." : ""}`);
+    else if (result.status === "not-saved") say("It couldn’t be shared. Try again.");
+    else if (!here.current) say(savedSentence(result.status, false));
   }
 
   return <Page dock={<Dock small="What matters" name={plural(task.evaluation_weights.length, "evaluation")} onPick={weightSheet.open}>
     <Tap icon="edit" onClick={() => router.push(`/saved/${id}/edit`)}>Edit</Tap>
+    <Tap icon="dots" onClick={options.open}>Options</Tap>
   </Dock>}>
     <div className="stage weigh"><section aria-labelledby="h">
       <div className="head in">
@@ -100,9 +158,13 @@ function Shown({ id, choices: today, open, show }: Props & { open: OpenCompariso
         <h1 id="h" tabIndex={-1}>{task.title}</h1>
         <p className="say">{task.request}</p>
         <p className="say" style={{ marginTop: 4 }}>{matchSummary({ all, models, pick })}</p>
+      </div>
+      <Strips strips={strips} busy={acting ?? (page.trying ? "unread" : null)} act={strip => void act(strip)} />
+      <div className="in">
         <div className="tools">
           <OrderTools {...{ order, setOrder }} />
           <Link className="act" style={{ minHeight: 44, marginLeft: "auto" }} href={`/saved/${id}/edit`} prefetch={false}><Icon name="edit" />Edit</Link>
+          <button type="button" aria-haspopup="dialog" onClick={options.open}><Icon name="dots" />Options</button>
         </div>
         <MatchCap shown={rows.length} all={all.length} />
       </div>
@@ -115,5 +177,10 @@ function Shown({ id, choices: today, open, show }: Props & { open: OpenCompariso
     <Sheet sheet={weightSheet} title="What matters" done="Done">{weights}</Sheet>
     <MatchWhy sheet={why} row={all.find(r => r.model_id === explained)} model={models.get(explained)} choices={choices}
       picked={pick === explained} choose={() => void choose(explained)} />
+    <OptionsSheet sheet={options} comparison={saved} move={move} remove={event => {
+      question.open(event);
+      if (open.place === "browser") page.refresh(); // another tab may have shared it, which the question has to say
+    }} />
+    <DeleteSheet sheet={question} open={open} remove={remove} />
   </Page>;
 }

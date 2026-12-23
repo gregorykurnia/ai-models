@@ -97,6 +97,14 @@ export function fakeServer() {
         rows.set(id, { task: row!.task, deleted_at: "now", comparison: row!.comparison });
         return reply(200, { taskId: id, deleted: true });
       }
+      if (method === "PATCH") {
+        if (!row || !isLiveSharedTask(row)) return reply(503, { error: "This saved task could not be found." });
+        const revision = row.comparison.category_revision ?? 0, { category_id } = body;
+        if (revision !== body.expected_revision) return reply(409, { error: "This task's category changed in another tab." });
+        const updated_at = new Date(Math.max(Date.now(), Date.parse(row.task.updated_at) + 1)).toISOString(), category_name = category_id && `Name of ${category_id}`;
+        server.put({ ...row.comparison, category_id, category_name, category_revision: revision + 1, task: { ...row.comparison.task, updated_at } });
+        return reply(200, { category_id, category_name, category_revision: revision + 1, updated_at });
+      }
       const { expected_updated_at: expected } = body, comparison = savedComparisonSchema.parse(body) as SavedComparison;
       if (row && isDeletedSharedTask(row)) return reply(409, { error: "This task was deleted from the shared library.", code: SHARED_TASK_DELETED_CODE });
       const revision = row?.comparison.category_revision ?? 0;
@@ -108,7 +116,7 @@ export function fakeServer() {
     },
     async fetch(path: string, init: RequestInit): Promise<Response> {
       const url = new URL(path, "http://test"), method = init.method!, body = init.body ? JSON.parse(String(init.body)) : undefined;
-      const id = url.searchParams.get("taskId") ?? body?.task?.id ?? url.pathname.split("/").pop()!;
+      const id = url.searchParams.get("taskId") ?? body?.task?.id ?? url.pathname.replace(/\/category$/, "").split("/").pop()!;
       requests.push({ method, id, body });
       const instead = await server.before?.(method, id);
       if (instead) return instead;

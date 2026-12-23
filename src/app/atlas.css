@@ -375,6 +375,8 @@ dialog{border:0;color:inherit;background:var(--up);width:100%;max-width:none;max
 dialog::backdrop{background:var(--veil)}
 dialog>.end,.side>.end{display:block}
 .bar{position:sticky;top:0;z-index:2;background:var(--up);display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
+/* room above and below a title of several lines; one line keeps the 64 px */
+.bar h2{padding:14px 0}
 .bar button{min-height:44px;font-weight:600;padding-left:16px;flex:none}
 /* scrolled: a row on its way under the title fades out, so no half of it is left standing there, and an arrow says there is more */
 dialog.down{scroll-padding-top:100px}

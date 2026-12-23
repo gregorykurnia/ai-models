@@ -1,4 +1,4 @@
-// npm run site -- --run "node scripts/check-saved.mjs --only compare,save" (add --webkit for Safari)
+// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -9,7 +9,7 @@ import localHost from "./local-host.cjs";
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
 const folders = new WeakMap(); // where each page's pictures go
-const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a" };
+const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
@@ -57,6 +57,40 @@ async function finishSave(page, title, press = "Save", said = "Saved.") {
   await page.waitForURL("**/saved/*");
   await page.locator(".rows .row").first().waitFor();
 }
+/** Saves while the server is down. */
+async function finishBrowser(page, title) {
+  await field(page, "title").fill(title);
+  await field(page, "request").fill("Work out what the client needs");
+  await button(sheet(page), "Save").click();
+  await page.waitForURL("**/saved/*");
+  await page.locator(".strip").waitFor();
+}
+const strip = (page, text) => page.locator(".strip", { hasText: text });
+const openOptions = page => page.locator("button:visible", { hasText: "Options" }).click();
+const askDelete = async page => { await openOptions(page); await button(sheet(page), "Delete").click(); };
+/** The page and its strips, whole at every size, in both modes. */
+async function shootStrips(page, name) {
+  for (const [size, viewport, colorScheme] of [["320", { width: 320, height: 640 }, "light"], ["390-dark", phone, "dark"], ["turned", { width: 844, height: 390 }, "light"], ["1180", { width: 1180, height: 820 }, "light"], ["1440-dark", desktop, "dark"]]) {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await noSideways(page);
+    for (const one of await page.locator(".strip").all()) {
+      const outer = await box(one), words = await box(one.locator("p")), action = await box(one.locator(".link"));
+      assert.ok(words.left >= outer.left && words.right <= outer.right && words.bottom <= action.top + 1 && action.bottom <= outer.bottom && action.right <= outer.right, `${name} ${size} fits`);
+      assert.ok(action.bottom - action.top >= 44);
+    }
+    await page.locator(".strip").first().evaluate(el => scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - (innerHeight < 500 ? 90 : 320))));
+    await shot(page, `strip-${name}-${size}`);
+  }
+  await page.setViewportSize(phone);
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+}
+/** Changes the stored comparison as someone on another device would. */
+async function changeElsewhere(page, id, title) {
+  const theirs = await stored(page, id);
+  assert.ok((await page.request.post(new URL("/api/suitability/tasks", site).href, { data: { ...theirs, task: { ...theirs.task, title, updated_at: new Date(Date.now() + 1000).toISOString() } } })).ok());
+}
+const down = route => route.fulfill({ status: 503, json: { error: "The database is down." } });
 /** No two of these lie on each other. */
 async function apart(page, ...pairs) {
   for (const [a, b] of pairs) {
@@ -421,9 +455,9 @@ CHECKS.save = {
     assert.equal(await toast(page).count(), 0);
     await shot(page, "saving-390");
     release();
-    await toast(page).waitFor();
-    assert.match(await toast(page).innerText(), /only in this browser/);
     await page.waitForURL("**/saved/*");
+    await strip(page, /^It couldn’t be shared, so for now it’s only in this browser\. Down\./).waitFor();
+    assert.equal(await toast(page).count(), 0);
     await shot(page, "browser-only-390");
     await page.reload();
     await page.getByRole("heading", { name: "Offline notes" }).waitFor();
@@ -568,8 +602,8 @@ CHECKS.save = {
     const theirs = await stored(page, id), body = { ...theirs, task: { ...theirs.task, title: "Theirs", updated_at: new Date(Date.now() + 1000).toISOString() } };
     assert.ok((await page.request.post(new URL("/api/suitability/tasks", site).href, { data: body })).ok());
     await button(sheet(page), "Save for everyone").click();
-    await toast(page).getByText(/kept in this browser as a copy/).waitFor();
     await page.getByRole("heading", { name: "Mine (browser copy)" }).waitFor();
+    await strip(page, /yours was kept as a copy/).waitFor();
     assert.notEqual(comparisonId(page), id);
     await shot(page, "kept-as-copy-390");
     assert.equal((await stored(page, id)).task.title, "Theirs");
@@ -644,6 +678,233 @@ CHECKS.save = {
     await shot(page, "shortest-320");
     await page.setViewportSize({ width: 1180, height: 820 });
     await shot(page, "long-category-1180");
+  },
+};
+
+CHECKS.options = {
+  "category, backup and delete are each right after a reload": async page => {
+    const name = `Team ${Date.now()}`;
+    const made = await (await page.request.post(new URL("/api/suitability/categories", site).href, { data: { name } })).json();
+    await startSave(page);
+    await finishSave(page, "Options one");
+    const id = comparisonId(page);
+    await page.waitForTimeout(3300);
+    await openOptions(page);
+    await sheet(page).getByRole("option", { name }).waitFor({ state: "attached" });
+    await shot(page, "options-390");
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route("**/category", async route => { await held; await route.continue(); });
+    const select = sheet(page).locator("select");
+    await select.selectOption(made.id);
+    await sheet(page).getByText("Saving…").waitFor();
+    assert.equal(await sheet(page).getByText(/^Saved in/).count(), 0);
+    release();
+    await sheet(page).getByText(`Saved in “${name}”.`).waitFor();
+    await shot(page, "options-moved-390");
+    await page.setViewportSize(desktop);
+    await shot(page, "options-1440");
+    await page.setViewportSize({ width: 844, height: 390 });
+    await sheet(page).evaluate(el => el.scrollTop = el.scrollHeight);
+    await visible(page, button(sheet(page), "Delete"), (await box(sheet(page).locator(".bar"))).bottom);
+    await shot(page, "options-turned-end");
+    await page.setViewportSize(phone);
+    let file = page.waitForEvent("download");
+    await button(sheet(page), "Download a backup").click();
+    assert.equal((await file).suggestedFilename(), `task-comparison-${id}.json`);
+    await page.unroute("**/category");
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    assert.equal((await stored(page, id)).category_id, made.id);
+    await openOptions(page);
+    assert.equal(await sheet(page).locator("select").inputValue(), made.id);
+    // One that fails goes back and says so.
+    await page.route("**/category", down);
+    await sheet(page).locator("select").selectOption("");
+    await sheet(page).getByText("The category couldn’t be changed. Try again.").waitFor();
+    assert.equal(await sheet(page).locator("select").inputValue(), made.id);
+    await shot(page, "options-failed-390");
+    await button(sheet(page), "Delete").click();
+    await sheet(page).getByText("“Options one” will be deleted for everyone who uses this site. You can’t undo this.").waitFor();
+    await shot(page, "delete-390");
+    await page.setViewportSize(desktop);
+    await shot(page, "delete-1440");
+    await page.setViewportSize(phone);
+    file = page.waitForEvent("download");
+    await button(sheet(page), "Download a backup first").click();
+    const chunks = [];
+    for await (const chunk of await (await file).createReadStream()) chunks.push(chunk);
+    assert.equal(JSON.parse(Buffer.concat(chunks).toString()).task.id, id);
+    await close(page); // Cancel
+    assert.equal((await stored(page, id)).task.title, "Options one");
+    await askDelete(page);
+    await button(sheet(page), "Delete").click();
+    await toast(page).getByText("Deleted “Options one”.").waitFor();
+    await page.waitForURL("**/saved");
+    await page.goto(new URL(`/saved/${id}`, site).href);
+    await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
+  },
+  "“Share it now” sends that comparison and no other, and it opens as shared once the server is back": async page => {
+    const make = async title => { await startSave(page); await page.route(API, down); await finishBrowser(page, title); return comparisonId(page); };
+    const other = await make("Stays here");
+    await page.unroute(API);
+    const id = await make("To share");
+    await shootStrips(page, "unshared");
+    await button(page, "Share it now").click();
+    await button(page, "Share it now").waitFor();
+    await page.reload();
+    await strip(page, /shared version didn’t load/).waitFor();
+    await shootStrips(page, "unread");
+    await page.unroute(API);
+    await button(page, "Try again").click();
+    await strip(page, /^This comparison is only in this browser/).waitFor();
+    await shootStrips(page, "browser");
+    const sent = [];
+    page.on("request", request => { if (request.method() === "POST") sent.push(request.postDataJSON().task.id); });
+    await button(page, "Share it now").dblclick();
+    await toast(page).getByText("Shared. Anyone who opens this site can see it.").waitFor();
+    assert.deepEqual(sent, [id]);
+    assert.equal(await page.locator(".strip").count(), 0);
+    await page.reload();
+    await page.locator(".rows .row").first().waitFor();
+    assert.equal(await page.locator(".strip").count(), 0);
+    assert.equal((await stored(page, id)).task.title, "To share");
+    assert.equal((await page.request.get(new URL(`/api/suitability/tasks?taskId=${other}`, site).href)).status(), 404);
+    await page.goto(new URL(`/saved/${other}`, site).href);
+    await page.getByRole("heading", { name: "Stays here" }).waitFor();
+    // Only here, so the question says so, and nobody else is asked.
+    await askDelete(page);
+    await sheet(page).getByText("“Stays here” will be deleted from this browser, the only place it’s kept. You can’t undo this.").waitFor();
+    await shot(page, "delete-browser-390");
+    await button(sheet(page), "Delete").click();
+    await page.waitForURL("**/saved");
+    await page.goto(new URL(`/saved/${other}`, site).href);
+    await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
+  },
+  "after a clash both versions open, and sharing the copy leaves the shared one alone": async page => {
+    await startSave(page);
+    await finishSave(page, "Clash");
+    const id = comparisonId(page);
+    await button(page, "Edit").click();
+    await page.waitForURL("**/edit");
+    await button(page, "Save changes").click();
+    await field(page, "title").fill("Mine");
+    await changeElsewhere(page, id, "Theirs");
+    await button(sheet(page), "Save for everyone").click();
+    await page.getByRole("heading", { name: "Mine (browser copy)" }).waitFor();
+    const copy = page.url();
+    await shootStrips(page, "copy");
+    await page.getByRole("link", { name: "Open theirs" }).click();
+    await page.getByRole("heading", { name: "Theirs", exact: true }).waitFor();
+    assert.equal(page.url(), new URL(`/saved/${id}`, site).href);
+    await page.goBack();
+    await page.waitForURL(copy);
+    await button(page, "Share it now").click();
+    await toast(page).getByText(/^Shared\./).waitFor();
+    assert.equal((await stored(page, id)).task.title, "Theirs");
+    assert.equal((await stored(page, comparisonId(page))).task.title, "Mine (browser copy)");
+    // The same when the clash comes to light on the comparison's own page, which then moves to the copy's.
+    await page.goto(new URL(`/saved/${id}`, site).href);
+    await button(page, "Edit").click();
+    await button(page, "Save changes").click();
+    await field(page, "title").fill("Second");
+    await button(sheet(page), "Keep in this browser").click();
+    await strip(page, /^Your latest changes/).waitFor();
+    await changeElsewhere(page, id, "Theirs again");
+    await button(page, "Share them now").click();
+    await page.getByRole("heading", { name: "Second (browser copy)" }).waitFor();
+    await strip(page, /yours was kept as a copy/).waitFor();
+    assert.notEqual(comparisonId(page), id);
+    assert.equal((await stored(page, id)).task.title, "Theirs again");
+  },
+  "a delete never removes a version that wasn't shown, and one that fails says why": async page => {
+    await startSave(page);
+    await finishSave(page, "Delete me");
+    const id = comparisonId(page);
+    await changeElsewhere(page, id, "Changed since");
+    await askDelete(page);
+    await button(sheet(page), "Delete").click();
+    await toast(page).getByText("It was changed somewhere else, so it wasn’t deleted.").waitFor();
+    await page.getByRole("heading", { name: "Changed since" }).waitFor();
+    await page.route(API, down);
+    await askDelete(page);
+    await button(sheet(page), "Delete").click();
+    await sheet(page).getByText(/^It couldn’t be deleted\./).waitFor();
+    await shot(page, "delete-failed-390");
+    await page.unroute(API);
+    assert.equal((await stored(page, id)).task.title, "Changed since");
+    // Deleted by someone else while this page edits it: kept here, and not offered for sharing.
+    await close(page);
+    await button(page, "Edit").click();
+    await button(page, "Save changes").click();
+    const { task } = await stored(page, id);
+    assert.ok((await page.request.delete(new URL(`/api/suitability/tasks/${id}`, site).href, { data: { expected_updated_at: task.updated_at } })).ok());
+    await button(sheet(page), "Save for everyone").click();
+    await strip(page, /^This comparison was deleted for everyone\. It’s kept in this browser\./).waitFor();
+    assert.equal(await button(page, "Share it now").count(), 0);
+    await shootStrips(page, "deleted");
+    const file = page.waitForEvent("download");
+    await button(page, "Download a backup").click();
+    await file;
+    await page.reload();
+    await strip(page, /deleted for everyone/).waitFor();
+  },
+  "the other sentences: older matching, categories, a newer version here, and an old list that can't be read": async page => {
+    const long = "Quarterly-reporting summaries for clients, regulators and the investment bankers";
+    await startSave(page);
+    await finishSave(page, long);
+    const id = comparisonId(page), value = await stored(page, id);
+    const older = { ...value, category_revision: 0, candidates: value.candidates.map(({ source_model_ids, ...rest }) => rest), task: { ...value.task, id: `older-${Date.now()}`, title: "Older matching" } };
+    assert.ok((await page.request.post(new URL("/api/suitability/tasks", site).href, { data: older })).ok());
+    await page.goto(new URL(`/saved/${older.task.id}`, site).href);
+    await strip(page, /knows each model by one name only/).waitFor();
+    await shootStrips(page, "older");
+    await page.goto(new URL(`/saved/${id}`, site).href);
+    await page.locator(".rows .row").first().waitFor();
+    // Someone who keeps an edit in this browser has a newer version than everyone else.
+    await button(page, "Edit").click();
+    await button(page, "Save changes").click();
+    await button(sheet(page), "Keep in this browser").click();
+    await page.waitForURL(url => !url.pathname.endsWith("/edit"));
+    await strip(page, /^Your latest changes are only in this browser/).waitFor();
+    await page.waitForTimeout(3300);
+    await shootStrips(page, "newer");
+    await page.route("**/api/suitability/categories", down);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openOptions(page);
+    await sheet(page).getByText("Categories didn’t load.").waitFor();
+    assert.ok(await sheet(page).evaluate(el => el.scrollWidth <= el.clientWidth));
+    const [edge, label] = await Promise.all([sheet(page), sheet(page).locator(".fld").first()].map(box)), words = await sheet(page).locator("h2").evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const { top, bottom } = range.getBoundingClientRect();
+      return { top, bottom };
+    });
+    assert.ok(words.top - edge.top >= 12 && label.top - words.bottom >= 12, `room around a long title: ${JSON.stringify({ edge, words, label })}`);
+    await shot(page, "options-no-categories-320");
+    await page.unroute("**/api/suitability/categories");
+    await button(sheet(page), "Try again").click();
+    await sheet(page).getByText("Categories didn’t load.").waitFor({ state: "detached" });
+    await button(sheet(page), "Delete").click();
+    await sheet(page).getByText(/with your changes in this browser/).waitFor();
+    await shot(page, "delete-long-320");
+    await close(page);
+    await page.setViewportSize(phone);
+    await page.evaluate(() => localStorage.setItem("model-benchmarks:suitability:v1", "[{broken"));
+    await page.reload();
+    await strip(page, /older list of comparisons in this browser can’t be read/).waitFor();
+    assert.equal(await page.locator(".strip").count(), 2);
+    await shootStrips(page, "old-list");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await apart(page, [page.locator("footer p"), page.locator(".dock")]);
+    await page.goto(new URL("/saved/nowhere", site).href);
+    await strip(page, /older list/).waitFor();
+    await shot(page, "nothing-old-list-390");
+    const file = page.waitForEvent("download");
+    await button(page, "Download it as it is").click();
+    assert.equal((await file).suggestedFilename(), "old-comparisons.txt");
+    await strip(page, /older list/).waitFor({ state: "detached" });
+    assert.equal(await page.evaluate(() => localStorage.getItem("model-benchmarks:suitability:v1")), "[{broken");
   },
 };
 

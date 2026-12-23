@@ -3,8 +3,8 @@ import { test } from "node:test";
 import { ComparisonConflictError, NoAnswerError } from "../src/lib/comparison-api";
 import type { Choice, ModelChoice } from "../src/lib/compare";
 import { draftOf, withModels } from "../src/lib/comparison-draft";
-import { bestFirst, carryPick, choicesWith, modelsWith, savedSentence, type Session } from "../src/lib/comparison-edit";
-import type { OpenComparison } from "../src/lib/comparison-flows";
+import { bestFirst, carryChange, choicesWith, deleteSentence, modelsWith, noteOf, savedSentence, stripsOf, type Note, type Session } from "../src/lib/comparison-edit";
+import type { OpenComparison, SaveResult } from "../src/lib/comparison-flows";
 import { findOrCreateCategory } from "../src/lib/saved-categories";
 import { isSavedId } from "../src/lib/saved-id";
 import type { SuitabilityCategory } from "../src/lib/suitability-storage";
@@ -39,15 +39,51 @@ test("a saved model is listed once under its saved id: renumbered, gone from the
 
 test("a pick saved on the page reaches an edit left open, unless the edit has its own or lost that model", () => {
   const [one, two, three] = backup.task.candidate_model_ids, before = open(one), after = open(two, "2027-01-01T00:00:00.000Z");
-  const carried = carryPick(session(before), after);
+  const carried = carryChange(session(before), after);
   assert.equal(carried.draft.pick, two);
   assert.equal(carried.given, after);
   assert.equal(carried.draft.base, after.comparison);
   const own = session(before);
-  assert.equal(carryPick({ ...own, draft: { ...own.draft, pick: three } }, after).draft.pick, three);
-  assert.equal(carryPick({ ...own, draft: withModels(own.draft, [one, three]) }, after).draft.pick, one);
+  assert.equal(carryChange({ ...own, draft: { ...own.draft, pick: three } }, after).draft.pick, three);
+  assert.equal(carryChange({ ...own, draft: withModels(own.draft, [one, three]) }, after).draft.pick, one);
   const copy = { ...after, comparison: { ...after.comparison, task: { ...after.comparison.task, id: "other" } } };
-  assert.equal(carryPick(own, copy), own);
+  assert.equal(carryChange(own, copy), own);
+});
+
+test("a category saved on the page reaches an edit left open, unless the edit has its own", () => {
+  const before = open(null), after = { ...before, comparison: { ...before.comparison, category_id: "work", category_name: "Work" } }, own = session(before);
+  assert.deepEqual(carryChange(own, after).draft.category, { id: "work", name: "Work" });
+  const home = { id: "home", name: "Home" };
+  assert.equal(carryChange({ ...own, draft: { ...own.draft, category: home } }, after).draft.category, home);
+});
+
+test("each place a comparison can be in has one sentence and one action, and the question says who loses it", () => {
+  const known = { ...backup, candidates: backup.candidates.map(c => ({ ...c, source_model_ids: [c.model_id] })) };
+  const at = (change: Partial<OpenComparison>, marked = false): OpenComparison =>
+    ({ comparison: { ...known, ...(marked ? { shared_deleted_at: "2027-01-01T00:00:00.000Z" } : {}) }, place: "browser", shared: null, inBrowser: null, ...change });
+  const keys = (value: OpenComparison, note?: Note) => stripsOf(value, note).map(strip => strip.key), everyone = /everyone/;
+  assert.deepEqual(keys(at({ place: "shared", shared: "v" })), []);
+  assert.match(deleteSentence(at({ place: "shared", shared: "v" })), everyone);
+  assert.deepEqual(keys(at({})), ["browser"]);
+  assert.doesNotMatch(deleteSentence(at({})), everyone);
+  assert.deepEqual(keys(at({ shared: "v" })), ["newer"]);
+  assert.match(deleteSentence(at({ shared: "v" })), everyone);
+  assert.deepEqual(keys(at({ shared: undefined })), ["unread"]);
+  assert.match(deleteSentence(at({ shared: undefined })), /if it’s shared/);
+  assert.deepEqual(keys(at({}, true)), ["deleted"], "one that was deleted for everyone can't be shared again");
+  assert.doesNotMatch(deleteSentence(at({}, true)), everyone);
+  assert.deepEqual(keys(at({ shared: undefined }), { unshared: "Down." }), ["unshared"]);
+  assert.deepEqual(keys(at({}), { copyOf: "theirs" }), ["copy", "browser"]);
+  assert.deepEqual(stripsOf(at({}), { copyOf: "theirs" })[0].action, { href: "/saved/theirs" });
+  assert.deepEqual(keys({ ...at({ place: "shared", shared: "v" }), comparison: { ...known, candidates: [{ ...known.candidates[0], source_model_ids: undefined }] } }), ["older"]);
+});
+
+test("a tab remembers why a comparison isn't shared and whose copy it is, and nothing after a plain yes", () => {
+  const result = (status: SaveResult["status"], id = "mine"): SaveResult => ({ status, reason: "Down.", open: { ...open(null), comparison: { ...backup, task: { ...backup.task, id } } } });
+  assert.deepEqual(noteOf("mine", result("browser-only"), false), { unshared: "Down." });
+  assert.equal(noteOf("mine", result("browser-only"), true), null);
+  assert.deepEqual(noteOf("mine", result("kept-as-copy", "copy"), false), { copyOf: "mine" });
+  for (const status of ["shared", "deleted-elsewhere"] as const) assert.equal(noteOf("mine", result(status), false), null);
 });
 
 test("only a confirmed shared save says just “Saved.”", () => {

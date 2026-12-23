@@ -43,7 +43,8 @@ export function mergeSaved(shared: SavedTaskSummary[], copies: SavedComparison[]
 }
 
 type Category = Pick<SuitabilityCategory, "id" | "name">;
-function matchCategory(copy: SavedComparison, categories: Category[]) {
+/** The category as it is today, by id or else by name. One that is gone is left out. */
+export function matchCategory(copy: SavedComparison, categories: Category[]) {
   const name = normalizeCategoryName(copy.category_name ?? "");
   const match = categories.find(item => item.id === copy.category_id)
     ?? categories.find(item => name && normalizeCategoryName(item.name) === name);

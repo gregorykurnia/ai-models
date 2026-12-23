@@ -43,7 +43,7 @@ const reasonOf = (cause: unknown) => cause instanceof Error && cause.message ? c
 const CHANGED = "This comparison was changed somewhere else.";
 
 export function createComparisonFlows({ api = createComparisonApi(), browser = { read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy }, now = Date.now }: {
-  api?: Pick<ComparisonApi, "save" | "read" | "remove">; browser?: BrowserCopies; now?: () => number;
+  api?: Pick<ComparisonApi, "save" | "read" | "remove" | "assignCategory">; browser?: BrowserCopies; now?: () => number;
 } = {}) {
   /** The last action on each comparison: they run one after the other. */
   const turns = new Map<string, Promise<unknown>>();
@@ -52,18 +52,18 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
   /** Versions this tab sent without a clear yes. They may still have landed, and are this editor's own. */
   const unanswered = new Map<string, Set<string>>();
   /** What each version became in this tab, for an action that still holds the version before it. */
-  const followed = new Map<string, { content: string; result: SaveResult & { open: OpenComparison }; pickOnly: boolean }>();
+  const followed = new Map<string, { content: string; result: SaveResult & { open: OpenComparison }; oneField: boolean }>();
   let saidDamaged = false;
 
   const stepKey = (id: string, open: OpenComparison | null) => `${id} ${open ? versionOf(open.comparison) : ""}`;
   function catchUp(id: string, open: OpenComparison | null) {
-    let pickOnly = true, step = followed.get(stepKey(id, open));
+    let oneField = true, step = followed.get(stepKey(id, open));
     while (step) {
       open = step.result.open;
-      pickOnly &&= step.pickOnly;
+      oneField &&= step.oneField;
       step = followed.get(stepKey(open.comparison.task.id, open));
     }
-    return { open, pickOnly };
+    return { open, oneField };
   }
   function inTurn<T>(id: string, action: () => Promise<T>): Promise<T> {
     const turn = (turns.get(id) ?? Promise.resolve()).then(action);
@@ -136,8 +136,23 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     }
   }
 
-  /** `mode` "pick" is a change to a shared comparison that isn't kept in this browser if the server refuses it. */
-  async function store(next: SavedComparison, open: OpenComparison | null, mode: "everyone" | "browser" | "pick"): Promise<SaveResult> {
+  /** Moves the shared comparison, not a version of it. What someone else changed in the meantime stays, and is what comes back. */
+  async function sendCategory(next: SavedComparison, open: OpenComparison): Promise<Sent> {
+    const { id } = next.task, wanted = next.category_id ?? null, revision = open.comparison.category_revision ?? 0;
+    let problem: unknown;
+    try { await api.assignCategory(id, wanted, revision); } catch (cause) { problem = cause; }
+    try {
+      const stored = await api.read(id);
+      // A lost answer to a move that landed looks like this too.
+      if ((stored.category_id ?? null) === wanted && (!problem || stored.category_revision === revision + 1)) return { kind: "shared", comparison: stored };
+      return { kind: "refused", reason: problem ? reasonOf(problem) : CHANGED };
+    } catch (cause) {
+      return { kind: cause instanceof ComparisonNotFoundError ? "deleted" : "refused", reason: reasonOf(problem ?? cause) };
+    }
+  }
+
+  /** `mode` "field" is one change to a shared comparison, which isn't kept in this browser if the server refuses it. */
+  async function store(next: SavedComparison, open: OpenComparison | null, mode: "everyone" | "browser" | "field", deliver: () => Promise<Sent> = () => send(next, open)): Promise<SaveResult> {
     const { id, updated_at: version } = next.task;
     const inBrowser = open?.inBrowser ?? null;
     const asCopy = (copy: SavedComparison, reason: string): SaveResult =>
@@ -154,7 +169,7 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     };
     const notSaved = (reason: string): SaveResult => ({ status: "not-saved", open, reason: [reason, browserReason].filter(Boolean).join(" ") });
 
-    if (mode !== "pick") kept = await keep(next, inBrowser);
+    if (mode !== "field") kept = await keep(next, inBrowser);
     // A comparison deleted for everyone isn't brought back, so it's only kept here.
     if (mode === "browser" || next.shared_deleted_at) {
       if (!kept) return notSaved("");
@@ -163,14 +178,14 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         open: { comparison: next, place: "browser", shared: open ? open.shared : null, inBrowser: version } };
     }
 
-    const sent = await send(next, open);
+    const sent = await deliver();
     if (sent.kind === "shared") {
       let left: string | null = null;
       try {
         if (kept && kept !== next) await browser.remove(kept.task.id, [version]);
         else await browser.remove(id, inBrowser ? [version, inBrowser] : [version]);
       } catch { left = kept === next ? version : inBrowser; } // Opening it again clears it.
-      return { status: "shared", reason: null, open: { comparison: sent.comparison, place: "shared", shared: version, inBrowser: left } };
+      return { status: "shared", reason: null, open: { comparison: sent.comparison, place: "shared", shared: versionOf(sent.comparison), inBrowser: left } };
     }
     if (sent.kind === "deleted") {
       if (kept && kept !== next) return asCopy(kept, sent.reason);
@@ -187,12 +202,12 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       try { if (await browser.replace(copy, null, kept ?? undefined) === "saved") return asCopy(copy, sent.reason); }
       catch (cause) { browserReason = reasonOf(cause); }
     }
-    if (!kept || mode === "pick") return notSaved(sent.reason);
+    if (!kept || mode === "field") return notSaved(sent.reason);
     if (kept !== next) return asCopy(kept, sent.reason);
     return { status: "browser-only", reason: sent.reason, open: { comparison: next, place: "browser", shared: open ? open.shared : null, inBrowser: version } };
   }
-  function follow(id: string, open: OpenComparison | null, content: string, result: SaveResult, pickOnly = false): SaveResult {
-    if (result.status !== "not-saved" && result.open) followed.set(stepKey(id, open), { content, result: { ...result, open: result.open }, pickOnly });
+  function follow(id: string, open: OpenComparison | null, content: string, result: SaveResult, oneField = false): SaveResult {
+    if (result.status !== "not-saved" && result.open) followed.set(stepKey(id, open), { content, result: { ...result, open: result.open }, oneField });
     return result;
   }
 
@@ -208,14 +223,16 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       const result = inTurn(id, async () => {
         const done = followed.get(from);
         // Pressed again after it was done. One that reached only this browser is tried again.
-        if (done && done.content === content && !done.pickOnly && (done.result.status !== "browser-only" || onlyBrowser)) return done.result;
-        const { open, pickOnly } = catchUp(id, given);
+        if (done && done.content === content && !done.oneField && (done.result.status !== "browser-only" || onlyBrowser)) return done.result;
+        const { open, oneField } = catchUp(id, given);
         let next = wanted;
         if (open && open !== given) {
           const { task } = open.comparison, before = given?.comparison.task.implementor_model_id ?? null;
           if (task.id !== id) next = asOwnCopy(next, task.id);
-          // A pick made after the form was opened stays, unless the form has one of its own.
-          if (pickOnly && (next.task.implementor_model_id ?? null) === before && (!task.implementor_model_id || next.task.candidate_model_ids.includes(task.implementor_model_id)))
+          // A category or a pick chosen after the form was opened stays, unless the form has one of its own.
+          if (oneField && (next.category_id ?? null) === (given?.comparison.category_id ?? null))
+            next = { ...next, category_id: open.comparison.category_id ?? null, category_name: open.comparison.category_name ?? null };
+          if (oneField && (next.task.implementor_model_id ?? null) === before && (!task.implementor_model_id || next.task.candidate_model_ids.includes(task.implementor_model_id)))
             next = { ...next, task: { ...next.task, implementor_model_id: task.implementor_model_id ?? null } };
         }
         const { shared_deleted_at: _marker, ...unmarked } = next, marker = open?.comparison.shared_deleted_at;
@@ -239,7 +256,22 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         if ((task.implementor_model_id ?? null) === modelId)
           return { status: open.place === "shared" ? "shared" : open.comparison.shared_deleted_at ? "deleted-elsewhere" : "browser-only", open, reason: null };
         const next = dated({ ...open.comparison, task: { ...task, implementor_model_id: modelId } }, open);
-        return follow(task.id, open, comparisonContent(next), await store(next, open, open.place === "browser" ? "browser" : "pick"), true);
+        return follow(task.id, open, comparisonContent(next), await store(next, open, open.place === "browser" ? "browser" : "field"), true);
+      });
+    },
+
+    /** Moves a saved comparison to a category at once, where that comparison is. Null is "No category". */
+    setCategory(given: OpenComparison, category: { id: string; name: string } | null): Promise<SaveResult> {
+      const { id } = given.comparison.task, wanted = category?.id ?? null;
+      return inTurn(id, async () => {
+        const open = catchUp(id, given).open!, { comparison, place } = open, { task } = comparison;
+        if ((comparison.category_id ?? null) === wanted)
+          return { status: place === "shared" ? "shared" : comparison.shared_deleted_at ? "deleted-elsewhere" : "browser-only", open, reason: null };
+        const next = dated({ ...comparison, category_id: wanted, category_name: category?.name ?? null }, open);
+        const result = await store(next, open, place === "browser" ? "browser" : "field", place === "browser" ? undefined : () => sendCategory(next, open));
+        // If someone else's change came back with it, an edit that never saw that change may not follow this version.
+        const same = result.open && comparisonContent({ ...result.open.comparison, category_id: wanted }) === comparisonContent(next);
+        return same || result.status !== "shared" ? follow(task.id, open, comparisonContent(next), result, true) : result;
       });
     },
 

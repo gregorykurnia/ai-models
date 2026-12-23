@@ -15,7 +15,7 @@ import { MatchWhy } from "./match-why";
 import { PickEvaluations } from "./pick-evaluations";
 import { ModelError, PickModels } from "./pick-models";
 import { SaveSheet } from "./save-sheet";
-import { NEW, opened, orders, sessions } from "./saved-memory";
+import { NEW, orders, remember, sessions } from "./saved-memory";
 import { Sheet, useSheet } from "./sheet";
 import { Side } from "./side-list";
 import { NO_STARS, useStars } from "./star";
@@ -77,10 +77,12 @@ export default function Compare({ choices: today, given }: { choices: Choice[]; 
     if (result.status === "not-saved" || !result.open) return;
     const { id } = result.open.comparison.task, now = sessions.get(key) ?? session;
     const same = now.draft.id === sent.id && draftContent(now.draft) === draftContent(sent);
-    opened.set(id, result.open);
+    remember(sent.id, result, onlyBrowser);
     if (same) sessions.delete(key);
-    say(savedSentence(result.status, onlyBrowser) + (here.current && !same ? " What you changed since isn’t saved yet." : ""));
-    if (here.current && same) router[given ? "replace" : "push"](`/saved/${id}`);
+    // Its own page has a strip about anything but a plain yes.
+    const opens = here.current && same;
+    if (!opens || result.status === "shared" || onlyBrowser) say(savedSentence(result.status, onlyBrowser) + (here.current && !same ? " What you changed since isn’t saved yet." : ""));
+    if (opens) router[given ? "replace" : "push"](`/saved/${id}`);
   }
   const actions = (wide: boolean) => <>
     <button type="button" className="go" disabled={!weightsCanBeSaved(weights)} style={wide ? { marginLeft: "auto" } : undefined} onClick={saveSheet.open}>{saved ? "Save changes" : "Save"}</button>

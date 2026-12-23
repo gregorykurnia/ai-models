@@ -36,12 +36,48 @@ export function modelsWith(models: ModelChoice[], saved: SavedComparison | null)
   return [...own, ...models.filter(m => !ids.has(m.id) && !keys.has(m.key))].sort((a, b) => a.order === b.order ? 0 : a.order - b.order);
 }
 
-/** A pick saved on the comparison's own page, carried into an edit of it that was left open. A pick made in the edit stays. */
-export function carryPick(session: Session, open: OpenComparison): Session {
+/** A pick or category saved on the comparison's own page, carried into an edit of it that was left open. One chosen in the edit stays. */
+export function carryChange(session: Session, open: OpenComparison): Session {
   const { draft, given } = session, { task } = open.comparison, pick = task.implementor_model_id ?? null;
   if (!given || task.id !== given.comparison.task.id) return session;
   const untouched = draft.pick === (given.comparison.task.implementor_model_id ?? null) && (!pick || draft.models.includes(pick));
-  return { ...session, given: open, draft: { ...draft, base: open.comparison, pick: untouched ? pick : draft.pick } };
+  const { category_id, category_name } = open.comparison, stayed = (draft.category?.id ?? null) === (given.comparison.category_id ?? null);
+  return { ...session, given: open, draft: { ...draft, base: open.comparison, pick: untouched ? pick : draft.pick,
+    category: stayed ? category_id ? { id: category_id, name: category_name ?? "" } : null : draft.category } };
+}
+
+/** What this tab knows about a comparison that isn't stored with it: why it isn't shared, or whose copy it is. */
+export type Note = { unshared: string } | { copyOf: string };
+export function noteOf(from: string, { status, open, reason }: SaveResult, onlyBrowser: boolean): Note | null {
+  if (status === "browser-only" && !onlyBrowser) return { unshared: reason ?? "" };
+  return status === "kept-as-copy" && open && open.comparison.task.id !== from ? { copyOf: from } : null;
+}
+
+export type StripAction = "share" | "retry" | "backup" | "old-list" | { href: string };
+export type StripMessage = { key: string; text: string; button: string; action: StripAction };
+/** What needs you on a saved comparison: a sentence and one thing to do about it. The most pressing first. */
+export function stripsOf({ comparison, place, shared }: OpenComparison, note?: Note | null): StripMessage[] {
+  const strips: StripMessage[] = [], add = (key: string, text: string, button: string, action: StripAction) => { strips.push({ key, text, button, action }); };
+  if (place === "browser") {
+    if (note && "copyOf" in note) add("copy", "Someone else changed this comparison, so yours was kept as a copy.", "Open theirs", { href: `/saved/${note.copyOf}` });
+    if (comparison.shared_deleted_at) add("deleted", "This comparison was deleted for everyone. It’s kept in this browser.", "Download a backup", "backup");
+    else if (note && "unshared" in note) add("unshared", `It couldn’t be shared, so for now it’s only in this browser.${note.unshared && ` ${note.unshared}`}`, "Share it now", "share");
+    else if (shared === undefined) add("unread", "The shared version didn’t load. This is the copy in this browser.", "Try again", "retry");
+    else if (shared) add("newer", "Your latest changes are only in this browser. Everyone else sees the version before them.", "Share them now", "share");
+    else add("browser", "This comparison is only in this browser. Share it to open it on your other devices.", "Share it now", "share");
+  }
+  if (comparison.candidates.some(c => !c.source_model_ids))
+    add("older", "This older comparison knows each model by one name only, so some ranks may be missing.", "Start a new one", { href: "/compare" });
+  return strips;
+}
+export const OLD_LIST: StripMessage = { key: "old-list", text: "An older list of comparisons in this browser can’t be read. Nothing in it was changed.", button: "Download it as it is", action: "old-list" };
+
+/** Who loses it, which depends on where it is. */
+export function deleteSentence({ comparison: { task: { title }, shared_deleted_at }, place, shared }: OpenComparison): string {
+  const where = shared_deleted_at || shared === null ? "from this browser, the only place it’s kept"
+    : shared === undefined ? "from this browser, and for everyone else if it’s shared"
+    : place === "browser" ? "for everyone who uses this site, with your changes in this browser" : "for everyone who uses this site";
+  return `“${title}” will be deleted ${where}. You can’t undo this.`;
 }
 
 /** One sentence on where a comparison went. "Saved." alone means the server said yes. */

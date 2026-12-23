@@ -465,7 +465,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 | 3.2b | **Logic for order, collapse and categories** [no look] | GPT-6.3 Astra Medium | Split from 3.2a, same pick | 23 Dec 2026 |
 | 3.3 | **Compare page** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
 | 3.4a | **Save sheet, one saved comparison and its edit page** [look] | Opus 5.6 High | Screen rotation; writes saved data | 23 Dec 2026 |
-| 3.4b | **Its options, delete question and every message** [look] | Opus 5.6 High | Split from 3.4a, same pick | |
+| 3.4b | **Its options, delete question and every message** [look] | Opus 5.6 High | Split from 3.4a, same pick | 23 Dec 2026 |
 | 3.4c | **Crossed review of the save code** [no look] | GPT-6.3 Astra High | Opus built 3.1, 3.4a and 3.4b, and does R3 | |
 | 3.5 | **Saved list** [look] | GPT-6.3 Astra High | Screen rotation | |
 | 3.6 | **Phase 3 check run on the emulator** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
@@ -630,6 +630,9 @@ Flows take the API and browser store as arguments, for testing. Each returns wha
 - **Pictures:** options, the delete question and each strip. Every strip sentence fits at 320 px and on a turned phone.
 
 ### Brief 3.4c: Crossed review of the save code
+
+From 3.4b: a browser edit doesn't store which shared version it started from. After a reload, "Share them now" can replace a change someone else shared
+in between, if that change is older than the edit. In the tab that made the edit it becomes a copy. Decide what the page should say or do.
 
 Read the code and tests of 3.1, 3.4a and 3.4b, and the four exceptions, before any commit message. Hunt for a comparison lost, doubled, overwritten or wrongly shown as saved: overlapping saves, late and
 lost replies, retries, a page closed right after saving. Fix what's quick; the rest become rows `3.F1`… here, and R3 carries on the numbering.
