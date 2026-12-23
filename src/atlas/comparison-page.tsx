@@ -32,6 +32,8 @@ import Waiting from "./waiting";
 import { Methodology, Weights } from "./weights";
 
 const NOT_DELETED = "It was changed somewhere else, so it wasn’t deleted.";
+const EDITED_HERE = "Nothing was deleted: this browser has another edit of it.";
+const EDIT_LEFT = "Deleted. Another edit of it is still in this browser.", UNREAD_LEFT = "Deleted. A copy in this browser can’t be read, so it’s still there.";
 
 type Props = { id: string; choices: Choice[] };
 
@@ -79,7 +81,7 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
   useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   useEffect(() => { rememberList({ name: task.title, href: `/saved/${id}`, search: false }); }, [id, task.title]);
   // Someone else may delete it moments after a delete here was refused.
-  useEffect(() => { if (saved.shared_deleted_at) unsay(NOT_DELETED); }, [saved.shared_deleted_at]);
+  useEffect(() => { if (saved.shared_deleted_at) { unsay(NOT_DELETED); unsay(EDITED_HERE); } }, [saved.shared_deleted_at]);
 
   const { data } = useModels(today), stars = useStars() ?? NO_STARS;
   const choices = useMemo(() => choicesWith(today, saved), [today, saved]);
@@ -119,8 +121,17 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
   async function remove(): Promise<string | null> {
     const result = await flows.remove(open), showing = question.ref.current?.open;
     if (result.status === "deleted") {
+      const { left } = result;
       forget(id);
-      say(`Deleted “${task.title}”.`);
+      if (left && left !== "unread") {
+        // The edit that wasn't shown takes this page's place.
+        remember(id, { status: "deleted-elsewhere", open: left, reason: null });
+        if (here.current) page.show(left);
+        question.close();
+        say(EDIT_LEFT);
+        return null;
+      }
+      say(left ? UNREAD_LEFT : `Deleted “${task.title}”.`);
       if (here.current) {
         question.close();
         rememberList({ name: "Saved comparisons", href: "/saved", search: false });
@@ -128,10 +139,10 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
       }
       return null;
     }
-    if (result.status === "changed") {
+    if (result.status === "changed" || result.status === "edited-here") {
       if (here.current) page.refresh();
       question.close();
-      say(NOT_DELETED);
+      say(result.status === "changed" ? NOT_DELETED : EDITED_HERE);
       return null;
     }
     const gone = open.shared !== null && result.open.shared === null;

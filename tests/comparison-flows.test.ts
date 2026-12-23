@@ -607,9 +607,127 @@ test("deleting a version that changed elsewhere deletes nothing", async () => {
   assert(server.get(id));
   // A newer copy from another tab of this browser.
   const now = (await opened(other, id)).open;
-  browser.put(at(now.comparison, "2030-01-01T00:00:00.000Z"));
-  assert.equal((await other.remove(now)).status, "changed");
+  browser.put(titled(at(now.comparison, "2030-01-01T00:00:00.000Z"), "Newer"));
+  assert.equal((await other.remove(now)).status, "edited-here");
   assert(server.get(id) && browser.get(id));
+});
+
+test("an edit in this browser that wasn't shown stops the delete, whatever its date, and opens after a reload", async () => {
+  for (const date of ["2020-01-01T00:00:00.000Z", "same", "2035-01-01T00:00:00.000Z"]) for (const place of ["database", "old list"]) {
+    browser = installBrowser(); server = fakeServer();
+    const { flows, open, id } = await shared("Theirs"), unseen = titled(at(open.comparison, date === "same" ? version(open.comparison)! : date), "Unseen");
+    if (place === "database") browser.put(unseen); else browser.old.set(TASK_STORAGE_KEY, JSON.stringify([unseen]));
+    for (let press = 0; press < 2; press += 1) assert.equal((await flows.remove(open)).status, "edited-here", `${date}, ${place}`);
+    assert.deepEqual([server.count("DELETE"), server.get(id)?.task.title], [0, "Theirs"]);
+    const again = tab(server), found = await again.open(id);
+    assert(found.status === "kept-as-copy");
+    assert.equal(found.open.comparison.task.title, "Unseen (browser copy)");
+    // With that edit under its own id, the shared one can go.
+    assert.deepEqual(await again.remove((await opened(again, id)).open), { status: "deleted", left: null });
+    assert.deepEqual([server.get(id), browser.all().map(item => item.task.title)], [undefined, ["Unseen (browser copy)"]]);
+  }
+});
+
+test("an edit saved in another tab during the delete stays, is reported, and no repeat removes it", async () => {
+  for (const lost of [false, true]) {
+    browser = installBrowser(); server = fakeServer();
+    const { flows, open, id } = await shared("Theirs"), other = tab(server), theirs = (await opened(other, id)).open;
+    server.after = async method => {
+      if (method !== "DELETE") return;
+      server.after = undefined;
+      assert.equal((await other.save(theirs, edit(theirs, "Meanwhile"), { onlyBrowser: true })).status, "browser-only");
+      if (lost) throw new Error("offline");
+    };
+    const done = await flows.remove(open);
+    assert(done.status === "deleted" && done.left && done.left !== "unread");
+    assert.deepEqual([done.left.comparison.task.title, done.left.place, done.left.shared, !!done.left.comparison.shared_deleted_at], ["Meanwhile", "browser", null, true]);
+    // The same question confirmed again, here, in another tab and after a reload.
+    for (const again of [flows, tab(server), tab(server)]) {
+      const repeat = await again.remove(open);
+      assert(repeat.status === "deleted" && repeat.left && repeat.left !== "unread");
+      assert.equal(repeat.left.comparison.task.title, "Meanwhile");
+    }
+    const found = await opened(tab(server), id);
+    assert.deepEqual([found.open.comparison.task.title, !!found.open.comparison.shared_deleted_at], ["Meanwhile", true]);
+    assert.equal(server.get(id), undefined);
+    // Its own delete is about that edit, and takes it.
+    assert.deepEqual(await flows.remove(found.open), { status: "deleted", left: null });
+    assert.deepEqual(browser.all(), []);
+  }
+});
+
+test("a repeated delete that can't ask the server claims nothing and removes nothing", async () => {
+  const { flows, open, id } = await shared("Theirs");
+  browser.put(titled(at(open.comparison, "2020-01-01T00:00:00.000Z"), "Unseen"));
+  server.before = refuse(503, "Down.");
+  const result = await flows.remove(open);
+  assert.deepEqual([result.status, "reason" in result && result.reason], ["not-deleted", "Down."]);
+  assert.deepEqual([server.get(id)?.task.title, browser.get(id)?.task.title], ["Theirs", "Unseen"]);
+});
+
+test("deleting a browser-only comparison another tab edited keeps that edit, also when it lands at the last moment", async () => {
+  for (const late of [false, true]) {
+    browser = installBrowser(); server = fakeServer();
+    const start = build(draft("Here")), { id } = start.task, other = tab(server);
+    const newer = titled(at(start, "2035-01-01T00:00:00.000Z"), "Newer");
+    const flows = tab(server, { browser: { read: readBrowserCopy, replace: replaceBrowserCopy, remove: async (...args) => { if (late) browser.put(newer); return removeBrowserCopy(...args); } } });
+    const here = (await flows.save(null, start, { onlyBrowser: true })).open!;
+    if (!late) browser.put(newer);
+    server.requests.length = 0;
+    assert.equal((await flows.remove(here)).status, "edited-here");
+    assert.equal(server.requests.length, 0);
+    const { open } = await opened(other, id);
+    assert.deepEqual([open.comparison.task.title, open.comparison.shared_deleted_at], ["Newer", undefined], "it was never shared, so nothing says it was deleted for everyone");
+  }
+});
+
+test("after a delete, an older copy in the old list and one that can't be read stay and are reported", async () => {
+  const { flows, open, id } = await shared("Theirs");
+  const kept = (await flows.save(open, edit(open, "Mine"), { onlyBrowser: true })).open!;
+  browser.old.set(TASK_STORAGE_KEY, JSON.stringify([titled(at(open.comparison, "2020-01-01T00:00:00.000Z"), "Older list")]));
+  const done = await flows.remove(kept);
+  assert(done.status === "deleted" && done.left && done.left !== "unread");
+  assert.equal((await opened(tab(server), id)).open.comparison.task.title, "Older list");
+
+  const next = await shared("Next"), broken = { task: { id: next.id, title: "Broken" } };
+  browser.put(broken);
+  for (let press = 0; press < 2; press += 1) assert.deepEqual(await next.flows.remove(next.open), { status: "deleted", left: "unread" });
+  assert.deepEqual([server.get(next.id), browser.get(next.id)], [undefined, broken]);
+});
+
+test("when the browser copy can't be removed the shared one is gone, and a retry only touches the copy shown", async () => {
+  const { open, id } = await shared("Theirs");
+  let blocked = true;
+  const flows = tab(server, { browser: { read: readBrowserCopy, replace: replaceBrowserCopy, remove: async (...args) => { if (blocked) throw new Error("Blocked."); return removeBrowserCopy(...args); } } });
+  const kept = (await flows.save((await opened(flows, id)).open, edit(open, "Mine"), { onlyBrowser: true })).open!, failed = await flows.remove(kept);
+  assert(failed.status === "not-deleted");
+  assert.deepEqual([failed.open.shared, !!failed.open.comparison.shared_deleted_at, server.get(id)], [null, true, undefined]);
+  blocked = false;
+  // Another tab edits the copy before the retry.
+  const mine = browser.get(id)!;
+  browser.put(titled(at(mine, "2035-01-01T00:00:00.000Z"), "Later"));
+  const retry = await flows.remove(failed.open);
+  assert(retry.status === "deleted" && retry.left && retry.left !== "unread");
+  assert.equal(browser.get(id)?.task.title, "Later");
+  browser.put(mine);
+  assert.deepEqual(await flows.remove(failed.open), { status: "deleted", left: null });
+  assert.equal(server.count("DELETE"), 1);
+});
+
+test("an edit another tab removes, or edits again, while it is being marked is neither brought back nor replaced", async () => {
+  for (const then of ["removed", "edited"]) {
+    browser = installBrowser(); server = fakeServer();
+    const { open, id } = await shared("Theirs"), unseen = titled(at(open.comparison, "2035-01-01T00:00:00.000Z"), "Unseen");
+    server.after = method => { if (method === "DELETE") browser.put(unseen); };
+    let once = true;
+    const flows = tab(server, { browser: { read: readBrowserCopy, remove: removeBrowserCopy, replace: async (...args) => {
+      if (once) { once = false; if (then === "removed") await removeBrowserCopy(id, [version(unseen)!]); else browser.put(titled(at(unseen, "2036-01-01T00:00:00.000Z"), "Again")); }
+      return replaceBrowserCopy(...args);
+    } } });
+    const done = await flows.remove(open);
+    assert(done.status === "deleted" && done.left !== "unread");
+    assert.deepEqual([done.left?.comparison.task.title, browser.get(id)?.task.title], then === "removed" ? [undefined, undefined] : ["Again", "Again"]);
+  }
 });
 
 test("a delete that fails keeps both, and one whose answer is lost is checked", async () => {

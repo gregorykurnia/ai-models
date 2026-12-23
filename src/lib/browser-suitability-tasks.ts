@@ -150,13 +150,18 @@ const oldCopyOf = (id: string) => readOldList().records.filter(item => item.task
 /** The copy that counts: the database's, unless the old list has a newer one. */
 const newestOf = <T>(indexed: T | undefined, old: T | undefined) => !indexed || (old && isNewer(versionOf(old), versionOf(indexed))) ? old : indexed;
 
-/** Takes these versions of one copy off the old list. Leaves a list it can't read alone. */
-function dropFromOldList(id: string, versions: string[]) {
+/** Which copies may go: these versions, or whatever the caller recognises. */
+type Known = string[] | ((copy: SavedComparison) => boolean);
+const isKnown = (known: Known, copy: SavedComparison) => typeof known === "function" ? known(copy) : known.includes(copy.task.updated_at);
+
+/** Takes the known versions of one copy off the old list. Leaves a list it can't read alone. */
+function dropFromOldList(id: string, known: Known): boolean {
   const { records } = readOldList();
-  const left = records.filter(item => item.task.id !== id || !versions.includes(item.task.updated_at));
-  if (left.length === records.length) return;
+  const left = records.filter(item => item.task.id !== id || !isKnown(known, item));
+  if (left.length === records.length) return false;
   if (left.length) localStorage.setItem(TASK_STORAGE_KEY, JSON.stringify(left));
   else localStorage.removeItem(TASK_STORAGE_KEY);
+  return true;
 }
 
 /** One comparison's copy. Throws when there may be one that can't be read, so nobody takes it for missing. */
@@ -216,14 +221,22 @@ export async function replaceBrowserCopy(comparison: SavedComparison, expected: 
   return outcome;
 }
 
-/** Removes a copy only if it is one of these versions, so a newer edit from another tab stays. */
-export async function removeBrowserCopy(id: string, versions: string[]): Promise<void> {
-  await inStore<null>("readwrite", (store, done) => {
+/**
+ * Removes a copy only if it is a known one, looked at in the same transaction, so an edit from another tab stays.
+ * `left` is what this browser still holds under that id: "unread" is a copy nobody can read, which stays too.
+ */
+export async function removeBrowserCopy(id: string, known: Known): Promise<{ removed: boolean; left: SavedComparison | "unread" | null }> {
+  const { removed, left } = await inStore<{ removed: boolean; left: SavedComparison | "unread" | null }>("readwrite", (store, done) => {
     const request = store.get(id);
     request.onsuccess = () => {
-      if (versions.includes(String(versionOf(request.result)))) store.delete(id);
-      done(null);
+      if (request.result === undefined) return done({ removed: false, left: null });
+      const { success, data } = savedComparisonSchema.safeParse(request.result);
+      if (success ? !isKnown(known, data as SavedComparison) : typeof known === "function" || !known.includes(String(versionOf(request.result))))
+        return done({ removed: false, left: success ? data as SavedComparison : "unread" });
+      store.delete(id);
+      done({ removed: true, left: null });
     };
   });
-  dropFromOldList(id, versions);
+  const dropped = dropFromOldList(id, known), old = oldCopyOf(id);
+  return { removed: removed || dropped, left: left === "unread" ? old ?? left : newestOf(left ?? undefined, old) ?? null };
 }

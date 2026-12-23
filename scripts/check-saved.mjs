@@ -1,4 +1,4 @@
-// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options,reload" (add --webkit for Safari)
+// npm run site -- --run "node scripts/check-saved.mjs --only compare,save,options,reload,delete" (add --webkit for Safari)
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -9,7 +9,7 @@ import localHost from "./local-host.cjs";
 const site = process.env.BASE_URL;
 if (!site || !localHost.isLocalHost(new URL(site).hostname)) throw Error("Start this through scripts/site.mjs");
 const folders = new WeakMap(); // where each page's pictures go
-const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1" };
+const FOLDERS = { compare: "redesign/shots/3.3", save: "redesign/shots/3.4a", options: "redesign/shots/3.4b", reload: "redesign/shots/3.F1", delete: "redesign/shots/3.F3" };
 const phone = { width: 390, height: 844 }, desktop = { width: 1440, height: 900 };
 const button = (scope, name) => scope.getByRole("button", { name, exact: true });
 const sheet = page => page.locator("dialog[open]");
@@ -68,6 +68,14 @@ async function finishBrowser(page, title) {
 const strip = (page, text) => page.locator(".strip", { hasText: text });
 const openOptions = page => page.locator("button:visible", { hasText: "Options" }).click();
 const askDelete = async page => { await openOptions(page); await button(sheet(page), "Delete").click(); };
+/** Confirms the open question. Until 3.5 there is no list, so going there loads a whole page and takes the message away at once. */
+async function deleteShown(page, title) {
+  await page.evaluate(() => new MutationObserver(() => { sessionStorage.said = document.querySelector(".toast")?.textContent || sessionStorage.said; })
+    .observe(document.body, { subtree: true, childList: true, characterData: true }));
+  await button(sheet(page), "Delete").click();
+  await page.waitForURL("**/saved");
+  assert.equal(await page.evaluate(() => sessionStorage.said), `Deleted “${title}”.`);
+}
 /** The page and its strips, whole at every size, in both modes. */
 async function shootStrips(page, name) {
   for (const [size, viewport, colorScheme] of [["320", { width: 320, height: 640 }, "light"], ["390-dark", phone, "dark"], ["turned", { width: 844, height: 390 }, "light"], ["1180", { width: 1180, height: 820 }, "light"], ["1440-dark", desktop, "dark"]]) {
@@ -751,12 +759,7 @@ CHECKS.options = {
     await close(page); // Cancel
     assert.equal((await stored(page, id)).task.title, "Options one");
     await askDelete(page);
-    // Until 3.5 there is no list, so going there loads a whole page and takes the message away at once.
-    await page.evaluate(() => new MutationObserver(() => { sessionStorage.said = document.querySelector(".toast")?.textContent || sessionStorage.said; })
-      .observe(document.body, { subtree: true, childList: true, characterData: true }));
-    await button(sheet(page), "Delete").click();
-    await page.waitForURL("**/saved");
-    assert.equal(await page.evaluate(() => sessionStorage.said), "Deleted “Options one”.");
+    await deleteShown(page, "Options one");
     await page.goto(new URL(`/saved/${id}`, site).href);
     await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
   },
@@ -1026,6 +1029,102 @@ CHECKS.reload = {
     }));
     assert.equal(comparisonId(page), id);
     assert.equal(await page.locator(".strip").count(), 0);
+  },
+};
+
+/** Another tab of the same browser keeps an edit of the comparison here. */
+async function keepInOtherTab(page, id, title) {
+  const other = await page.context().newPage();
+  await other.goto(new URL(`/saved/${id}`, site).href);
+  await button(other, "Edit").click();
+  await other.waitForURL("**/edit");
+  await button(other, "Save changes").click();
+  await field(other, "title").fill(title);
+  await button(sheet(other), "Keep in this browser").click();
+  await strip(other, /only in this browser/).waitFor();
+  await other.close();
+}
+/** The message is whole, inside the window and clear of the bar at the bottom. */
+async function readToast(page, text, name) {
+  const message = toast(page).getByText(text, { exact: true });
+  await message.waitFor();
+  for (const [width, height] of [[320, 640], [390, 844], [844, 390], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await visible(page, message);
+    assert.ok(await message.evaluate(el => el.scrollWidth <= el.clientWidth));
+    if (await page.locator(".dock").isVisible()) await apart(page, [message, page.locator(".dock")]);
+    await noSideways(page);
+    if (height !== 390) await shot(page, `${name}-${width}`);
+  }
+  await page.setViewportSize(phone);
+}
+CHECKS.delete = {
+  "an edit in this browser that wasn't shown stops the delete, and both versions can be opened": async page => {
+    await startSave(page);
+    await finishSave(page, "Board summary");
+    const id = comparisonId(page);
+    await keepInOtherTab(page, id, "Board summary, my edit");
+    await askDelete(page);
+    await sheet(page).getByText("“Board summary” will be deleted for everyone who uses this site. You can’t undo this.").waitFor();
+    await button(sheet(page), "Delete").click();
+    await readToast(page, "Nothing was deleted: this browser has another edit of it.", "edited-here");
+    await page.getByRole("heading", { name: "Board summary, my edit (browser copy)" }).waitFor();
+    assert.equal((await stored(page, id)).task.title, "Board summary");
+    await page.reload();
+    await page.getByRole("heading", { name: "Board summary, my edit (browser copy)" }).waitFor();
+    await page.goto(new URL(`/saved/${id}`, site).href);
+    await page.getByRole("heading", { name: "Board summary", exact: true }).waitFor();
+    await askDelete(page);
+    await deleteShown(page, "Board summary");
+    assert.equal((await page.request.get(new URL(`/api/suitability/tasks?taskId=${id}`, site).href)).status(), 404);
+  },
+  "an edit saved here during the delete stays, the message says so, and it opens after a reload": async page => {
+    await startSave(page);
+    await finishSave(page, "Weekly report");
+    const id = comparisonId(page);
+    let landed, answer;
+    const done = new Promise(resolve => { landed = resolve; }), held = new Promise(resolve => { answer = resolve; });
+    await page.route(API, async route => {
+      if (route.request().method() !== "DELETE") return route.continue();
+      const response = await route.fetch();
+      landed(response.status());
+      await held;
+      await route.fulfill({ response });
+    });
+    const other = await page.context().newPage();
+    await other.goto(new URL(`/saved/${id}`, site).href);
+    await button(other, "Edit").click();
+    await other.waitForURL("**/edit");
+    await button(other, "Save changes").click();
+    await field(other, "title").fill("Weekly report, my edit");
+    await askDelete(page);
+    await button(sheet(page), "Delete").click();
+    assert.equal(await done, 200);
+    await button(sheet(page), "Deleting…").waitFor();
+    await shot(page, "deleting-390");
+    await button(sheet(other), "Keep in this browser").click();
+    await other.waitForURL(url => !url.pathname.endsWith("/edit"));
+    await other.close();
+    answer();
+    await readToast(page, "Deleted. Another edit of it is still in this browser.", "edit-left");
+    await sheet(page).waitFor({ state: "detached" });
+    await page.getByRole("heading", { name: "Weekly report, my edit" }).waitFor();
+    await strip(page, /^This comparison was deleted for everyone\. It’s kept in this browser\./).waitFor();
+    assert.equal(comparisonId(page), id);
+    await page.unroute(API);
+    await page.reload();
+    await strip(page, /deleted for everyone/).waitFor();
+    await page.getByRole("heading", { name: "Weekly report, my edit" }).waitFor();
+    assert.equal(await page.locator(".strip").count(), 1);
+    await shootStrips(page, "left-reloaded");
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await apart(page, [page.locator("footer p"), page.locator(".dock")]);
+    await askDelete(page);
+    await sheet(page).getByText("“Weekly report, my edit” will be deleted from this browser, the only place it’s kept. You can’t undo this.").waitFor();
+    await shot(page, "delete-left-390");
+    await deleteShown(page, "Weekly report, my edit");
+    await page.goto(new URL(`/saved/${id}`, site).href);
+    await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
   },
 };
 

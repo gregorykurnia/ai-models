@@ -37,7 +37,11 @@ export type OpenResult = { oldListDamaged: boolean } & (
   | { status: "not-loaded"; reason: string }
   /** The page was left first. */
   | { status: "left" });
-export type DeleteResult = { status: "deleted" } | { status: "changed" | "not-deleted"; open: OpenComparison; reason: string };
+export type DeleteResult =
+  /** `left` is an edit under the same id that wasn't shown, so it's still in this browser. "unread": there is a copy nobody can read. */
+  | { status: "deleted"; left: OpenComparison | "unread" | null }
+  /** Nothing was deleted. "changed": the shared one isn't the version shown. "edited-here": this browser has an edit that wasn't shown. */
+  | { status: "changed" | "edited-here" | "not-deleted"; open: OpenComparison; reason: string };
 
 export type BrowserCopies = { read: typeof readBrowserCopy; replace: typeof replaceBrowserCopy; remove: typeof removeBrowserCopy };
 type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "deleted" | "refused"; reason: string } | { kind: "changed"; reason: string; stored?: SavedComparison };
@@ -45,11 +49,10 @@ type Sent = { kind: "shared"; comparison: SavedComparison } | { kind: "deleted" 
 const versionOf = (comparison: SavedComparison) => comparison.task.updated_at;
 const revisionOf = (comparison: SavedComparison) => comparison.category_revision ?? 0;
 const sameContent = (left: SavedComparison, right: SavedComparison) => comparisonContent(left) === comparisonContent(right);
-const isNewer = (left: string, right: string) => Date.parse(left) > Date.parse(right);
 const reasonOf = (cause: unknown) => cause instanceof Error && cause.message ? cause.message : "Something went wrong.";
 /** A copy that is nowhere but in this browser. */
 const onlyHere = (copy: SavedComparison): OpenComparison => ({ comparison: copy, place: "browser", shared: null, inBrowser: versionOf(copy) });
-const CHANGED = "This comparison was changed somewhere else.";
+const CHANGED = "This comparison was changed somewhere else.", EDITED_HERE = "This browser has another edit of it.";
 
 export function createComparisonFlows({ api = createComparisonApi(), browser = { read: readBrowserCopy, replace: replaceBrowserCopy, remove: removeBrowserCopy }, now = Date.now }: {
   api?: Pick<ComparisonApi, "save" | "read" | "remove" | "assignCategory">; browser?: BrowserCopies; now?: () => number;
@@ -109,6 +112,19 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       const { copy } = await browser.read(place.task.id);
       if (copy && versionOf(copy) === versionOf(place) && sameContent(copy, place)) await browser.remove(place.task.id, [versionOf(place)]);
     } catch { /* Opening the comparison tries again. */ }
+  }
+  /** What a delete left in this browser, marked as deleted for everyone, so nobody is told it can be shared. */
+  async function markLeft(copy: SavedComparison): Promise<OpenComparison | null> {
+    let left: SavedComparison | null = copy;
+    try {
+      for (let tries = 0; left && !left.shared_deleted_at && tries < 3; tries += 1) {
+        const marked: SavedComparison = markDeletedCopy(left, new Date(now()).toISOString());
+        // Only over that very edit: one removed in another tab doesn't come back.
+        if (await browser.replace(marked, versionOf(left), undefined, true) === "saved") return onlyHere(marked);
+        left = (await browser.read(left.task.id)).copy;
+      }
+    } catch { /* Without the mark, sharing it learns of the deletion. */ }
+    return left && onlyHere(left);
   }
   /** Later than every version it follows, also when this device's clock runs behind. */
   function dated(comparison: SavedComparison, open: OpenComparison | null): SavedComparison {
@@ -420,25 +436,37 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
       });
     },
 
-    /** Deletes the shared one first, only in the version shown, then this browser's copy. */
+    /** Deletes the shared one first, then this browser's copy, each only in the version shown. Any other edit here stays, whatever its date. */
     remove(given: OpenComparison): Promise<DeleteResult> {
       const { id } = given.comparison.task;
       return inTurn(id, async (): Promise<DeleteResult> => {
         let open = catchUp(id, given).open!;
-        const taskId = open.comparison.task.id, shown = versionOf(open.comparison);
-        let held: string | null = null;
-        try { const { copy } = await browser.read(taskId); held = copy && versionOf(copy); } catch { /* Removing it below says so. */ }
-        if (held && isNewer(held, shown)) return { status: "changed", open, reason: CHANGED };
-        if (!open.comparison.shared_deleted_at) {
+        const { comparison, inBrowser } = open, taskId = comparison.task.id, shown = versionOf(comparison);
+        const isSeen = (copy: SavedComparison) => sameContent(copy, comparison) || (inBrowser !== shown && versionOf(copy) === inBrowser);
+        let held: SavedComparison | null = null, gone = !!comparison.shared_deleted_at;
+        try { held = (await browser.read(taskId)).copy; } catch { /* Removing it below says so. */ }
+        if (held && !isSeen(held)) {
+          // Perhaps this delete was already done, and that edit is what it left.
+          if (!gone && typeof open.shared === "string") {
+            try { await api.read(taskId); }
+            catch (cause) {
+              if (!(cause instanceof ComparisonNotFoundError)) return { status: "not-deleted", open, reason: reasonOf(cause) };
+              gone = true;
+            }
+          }
+          return gone ? { status: "deleted", left: await markLeft(held) } : { status: "edited-here", open, reason: EDITED_HERE };
+        }
+        if (!gone) {
           let expected = open.shared;
           const own = unanswered.get(taskId);
           if (expected === undefined || own?.size) {
             try {
               const stored = await api.read(taskId), found = versionOf(stored);
-              if (found !== expected && !isOwn(stored) && !sameContent(stored, open.comparison)) return { status: "changed", open, reason: CHANGED };
+              if (found !== expected && !isOwn(stored) && !sameContent(stored, comparison)) return { status: "changed", open, reason: CHANGED };
               expected = found;
             } catch (cause) {
               if (!(cause instanceof ComparisonNotFoundError)) return { status: "not-deleted", open, reason: reasonOf(cause) };
+              gone = typeof expected === "string";
               expected = null;
             }
           }
@@ -450,17 +478,22 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
                 && await api.read(taskId).then(() => false, unread => unread instanceof ComparisonNotFoundError));
               if (!isGone) return { status: "not-deleted", open, reason: reasonOf(cause) };
             }
+            gone = true;
           }
-          open = { ...open, shared: null };
+          open = { ...open, shared: null, comparison: gone ? markDeletedCopy(comparison, new Date(now()).toISOString()) : comparison };
         }
-        try { await browser.remove(taskId, [shown, open.inBrowser, held].filter(version => version !== null)); }
+        // An edit may have been saved in another tab while the server was busy, so this looks again.
+        let here: Awaited<ReturnType<BrowserCopies["remove"]>> = { removed: false, left: null };
+        try { here = await browser.remove(taskId, isSeen); }
         catch (cause) {
-          if (held || open.inBrowser || open.place === "browser") return { status: "not-deleted", open: { ...open, place: "browser" }, reason: reasonOf(cause) };
+          if (held || inBrowser || open.place === "browser") return { status: "not-deleted", open: { ...open, place: "browser" }, reason: reasonOf(cause) };
         }
-        await dropMoved(open.comparison);
+        const { left } = here;
+        if (left && !gone && !here.removed) return { status: "edited-here", open, reason: EDITED_HERE };
+        await dropMoved(comparison);
         unanswered.delete(taskId);
         for (const key of followed.keys()) if (key.startsWith(`${taskId} `)) followed.delete(key);
-        return { status: "deleted" };
+        return { status: "deleted", left: !left || left === "unread" ? left : gone ? await markLeft(left) : onlyHere(left) };
       });
     },
   };

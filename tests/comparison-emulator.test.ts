@@ -16,7 +16,7 @@ before(async () => {
   const { default: localHost } = await import("../scripts/local-host.cjs");
   localHost.assertLocalEmulator(process.env);
   ({ browser, blocked } = await (await import("../scripts/browser.mjs")).openBrowser() as { browser: Browser; blocked: string[] });
-  const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft";
+  const built = await bundle({ stdin: { contents: `export * from "./src/lib/comparison-flows"; export * from "./src/lib/comparison-draft"; export { createComparisonApi } from "./src/lib/comparison-api";
     export { createSavedSharing } from "./src/lib/saved-sharing"; export { readBrowserCopies, readBrowserCopy, replaceBrowserCopy } from "./src/lib/browser-suitability-tasks";`, resolveDir: process.cwd(), loader: "ts" },
     bundle: true, write: false, format: "iife", globalName: "atlas", platform: "browser", target: "es2022" });
   script = `${built.outputFiles[0].text}; window.atlas = atlas; window.flows = atlas.createComparisonFlows();`;
@@ -281,4 +281,63 @@ test("in two tabs of one browser, both edits are there after a reload, beside a 
   assert.equal(await one.evaluate(key => localStorage.getItem(key), TASK_STORAGE_KEY), damaged);
   await context.close();
   assert.deepEqual(blocked, []);
+});
+
+test("a delete takes only the versions shown: an unseen edit stops it, and one saved during it stays", { skip }, async () => {
+  const context = await browser.newContext();
+  const remove = (page: Page) => run<{ status: string; left?: string }>(page, "const r = await flows.remove(window.current); return { status: r.status, left: r.left?.comparison.task.title ?? 'nothing' };");
+  try {
+    const page = await open(context), other = await open(context);
+    // An edit kept here, then a newer one by someone else, whose version is what this page shows.
+    const before = build(draft("Before")), { id } = before.task;
+    assert.equal((await create(page, before)).status, "shared");
+    assert.equal((await load(other, id)).place, "shared");
+    assert.equal((await rename(other, "Unseen", true)).status, "browser-only");
+    const stored = await (await read(id)).json() as SavedComparison;
+    assert.equal((await post({ ...stored, expected_updated_at: stored.task.updated_at, task: { ...stored.task, title: "Theirs", updated_at: "2035-01-01T00:00:00.000Z" } })).status, 200);
+    await run(page, `window.current = { comparison: await atlas.createComparisonApi().read(argument), place: "shared", shared: "2035-01-01T00:00:00.000Z", inBrowser: null };`, id);
+    for (let press = 0; press < 2; press += 1) assert.equal((await remove(page)).status, "edited-here");
+    assert.equal((await (await read(id)).json()).task.title, "Theirs");
+    await reload(page);
+    const copy = await load(page, id);
+    assert.deepEqual([copy.status, copy.title], ["kept-as-copy", "Unseen (browser copy)"]);
+    assert.equal((await load(page, id)).title, "Theirs");
+    assert.deepEqual(await remove(page), { status: "deleted", left: "nothing" });
+    assert.equal((await read(id)).status, 404);
+    assert.equal(await run(page, "return (await atlas.readBrowserCopies()).copies.map(copy => copy.task.title).join()"), "Unseen (browser copy)");
+
+    // An edit saved here in another tab after the server deleted it, before this page has the answer.
+    for (const lost of [false, true]) {
+      const during = build(draft(`During, ${lost}`)), key = during.task.id;
+      assert.equal((await create(page, during)).status, "shared");
+      assert.equal((await load(other, key)).place, "shared");
+      await run(page, `
+        const send = window.fetch;
+        window.landed = new Promise(landed => {
+          window.fetch = async (...args) => {
+            const response = await send(...args);
+            if (args[1]?.method !== "DELETE") return response;
+            window.fetch = send;
+            landed(response.status);
+            await new Promise(resolve => { window.answer = resolve; });
+            if (argument) throw new Error("Reply lost");
+            return response;
+          };
+        });
+        window.first = window.current;
+        window.deleting = flows.remove(window.first);`, lost);
+      assert.equal(await run(page, "return window.landed"), 200);
+      assert.equal((await rename(other, "Meanwhile", true)).status, "browser-only");
+      assert.deepEqual(await run(page, "window.answer(); const r = await window.deleting; return [r.status, r.left.comparison.task.title];"), ["deleted", "Meanwhile"]);
+      assert.deepEqual(await remove(page), { status: "deleted", left: "Meanwhile" }, "the same delete again");
+      await reload(page);
+      const left = await load(page, key);
+      assert.deepEqual([left.status, left.title, left.place], ["opened", "Meanwhile", "browser"]);
+      assert(await run(page, "return window.current.comparison.shared_deleted_at"));
+      assert.equal((await rename(page, "Meanwhile, more")).status, "deleted-elsewhere", "it isn't brought back for everyone");
+      assert.deepEqual(await remove(page), { status: "deleted", left: "nothing" });
+      assert.equal((await read(key)).status, 404);
+      assert.equal((await load(page, key)).status, "not-found");
+    }
+  } finally { await context.close(); }
 });

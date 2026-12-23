@@ -12,7 +12,7 @@ Findings against `e7114ec`. Line numbers refer to that revision.
 | `src/lib/saved-sharing.ts:104–116` | Restore a later-dated backup with the same category revision as a changed remote comparison. Share all replaces the remote edit. | Fixed in 3.F1. |
 | `src/lib/comparison-flows.ts:313–314`, `src/lib/saved-sharing.ts:104–116` | Give two different titles the same id and time. Opening or sharing all clears the only browser copy as an already shared version. | Fixed in 3.F1. |
 | `src/lib/comparison-flows.ts:165,181–186` | A second tab has saved a browser edit. Save another edit for everyone and close just after the POST lands. Its temporary browser copy has a different id and survives alongside the shared edit. | Fixed in 3.F2. |
-| `src/lib/comparison-flows.ts:327–328,353–359` | Save a browser edit, then a newer remote edit. Delete the remote one. The unseen local edit goes too. Instead write a local edit during DELETE and it survives, but the page says Deleted. | 3.F3 |
+| `src/lib/comparison-flows.ts:327–328,353–359` | Save a browser edit, then a newer remote edit. Delete the remote one. The unseen local edit goes too. Instead write a local edit during DELETE and it survives, but the page says Deleted. | Fixed in 3.F3. |
 | `src/atlas/saved-memory.ts:45–48` | Share a categorized browser comparison, delay the category list, then delete. Releasing the list publishes the comparison after deletion. | 3.F4 |
 | `src/atlas/save-sheet.tsx:61–72`, `src/atlas/compare.tsx:50–53` | Close the sheet while a new category is being created and press Start over. The old response sets its category on the new draft. | 3.F4 |
 
