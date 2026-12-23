@@ -472,7 +472,7 @@ As R1, on Phase 2's diff, with `phase-2-check.md` first.
 | 3.F3 | **Delete only the versions shown** [look] In `comparison-flows.ts`, `browser-suitability-tasks.ts` and the delete question, protect an unseen browser edit even if older and detect changes during deletion. Done when both 3.F3 cases in `redesign/reviews/phase-3-save-review.md` pass on the emulator. The other edit opens after reload, the message says what remains, and repeating a confirmed delete stays safe. | Opus 5.6 High | Risk of deleting unseen work | 23 Dec 2026 |
 | 3.F4 | **Keep late category replies with the action that asked** [no look] In `saved-memory.ts`, `save-sheet.tsx` and the comparison flows, cover category lookup and creation while saving. Done when tests delay those requests as in 3.F4 of `redesign/reviews/phase-3-save-review.md`. Share followed by Delete leaves nothing published after reload, a new draft keeps its own category, and retry never creates two categories. | Opus 5.6 High | Overlapping writes and deletion | 23 Dec 2026 |
 | 3.5 | **Saved list** [look] | GPT-6.3 Astra High | Screen rotation | 23 Dec 2026 |
-| 3.6 | **Phase 3 check run on the emulator** [no look] | GPT-6.3 Astra Medium | End-to-end run | |
+| 3.6 | **Phase 3 check run on the emulator** [no look] | GPT-6.3 Astra Medium | End-to-end run | 23 Dec 2026 |
 | R3 | **Phase 3 review** | Opus 5.6 High | Mostly GPT-built | |
 
 **Frozen in this phase:** `savedComparisonSchema`, `pinComparison`, `calculateSuitability`, `buildPlannerData`, every stored shape and storage key, the backup format, and the API
