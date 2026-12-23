@@ -198,6 +198,19 @@ test("sharing uses the matched category, reports a dropped one and sends no list
   assert.ok(server.requests.every(r => !("ranked_evaluations" in r.body)));
 });
 
+test("a copy deleted or edited while the categories are looked up isn't shared as it was", async () => {
+  const { api, db, server, add } = setup(), gone = add("Gone"), edited = add("Edited");
+  for (const copy of [gone, edited]) db.put({ ...copy, category_id: "a", category_name: "A" });
+  const { share } = createSavedSharing({ api: { ...api, categories: async () => {
+    await removeBrowserCopy(gone.task.id, () => true);
+    db.put(titled(edited, "Edited again", later));
+    return [{ id: "a", name: "A", normalized_name: "a", created_at: earlier, updated_at: earlier }];
+  } } });
+  assert.deepEqual((await share()).results.map(r => r.status), ["failed", "failed"]);
+  assert.equal(server.rows.size, 0);
+  assert.deepEqual(db.all().map(c => c.task.title), ["Edited again"]);
+});
+
 test("a remote edit between list and save survives, then retry separates the local edit", async () => {
   const { db, server, add, api } = setup();
   const copy = add("Race"), { share } = createSavedSharing({ api, startedFrom: (_, stored) => stored.task.updated_at === earlier });

@@ -1,13 +1,14 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { buildComparison, type ComparisonDraft } from "@/lib/comparison-draft";
 import type { OpenComparison, SaveResult } from "@/lib/comparison-flows";
 import { findOrCreateCategory } from "@/lib/saved-categories";
-import type { PlannerData, SuitabilityCategory } from "@/lib/suitability-storage";
+import type { PlannerData, SavedComparison } from "@/lib/suitability-storage";
 import { downloadBackup } from "./backup";
 import { Icon } from "./icons";
 import { api, flows } from "./saved-memory";
 import { Sheet, type SheetState } from "./sheet";
+import { say } from "./toast";
 import { useCategories } from "./use-categories";
 
 const NEW_CATEGORY = "+";
@@ -20,16 +21,21 @@ const focusFirst = (input: HTMLInputElement | null) => input?.setAttribute("auto
 
 /**
  * Names a comparison and saves it. What is typed goes into the draft at once, so nothing that happens here loses it.
- * `done` hears of every save that landed somewhere, with the draft that was sent.
+ * `done` hears of every save that landed somewhere, with the draft that was sent. `settle` hears of a category found
+ * while saving, with the draft that asked: by then another may be on screen.
  */
-export function SaveSheet({ sheet, draft, given, planner, picks, change, done }: {
+export function SaveSheet({ sheet, draft, given, planner, picks, change, settle, done }: {
   sheet: SheetState; draft: ComparisonDraft; given: OpenComparison | null; planner: PlannerData; picks: { id: string; name: string }[];
-  change: (patch: Partial<ComparisonDraft>) => void; done: (result: SaveResult, sent: ComparisonDraft, onlyBrowser: boolean) => void;
+  change: (patch: Partial<ComparisonDraft>) => void;
+  settle: (asked: ComparisonDraft, category: ComparisonDraft["category"]) => void; done: (result: SaveResult, sent: ComparisonDraft, onlyBrowser: boolean) => void;
 }) {
-  const { categories, setCategories, problem: unread } = useCategories(sheet.isOpen);
+  const { categories, setCategories, problem: unread } = useCategories(sheet.isOpen, draft.category?.id);
   const [fresh, setFresh] = useState<string | null>(null); // the new category's name while one is being added
   const [problems, setProblems] = useState<Partial<Record<Field, string>>>({}), [reason, setReason] = useState("");
   const [busy, setBusy] = useState<Action | null>(null), working = useRef(false), form = useRef<HTMLFormElement>(null);
+  /** Still this draft's sheet. After "Start over" the dialog belongs to the next one. */
+  const here = useRef(false);
+  useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
 
   // One that was deleted since counts as none.
   const category = draft.category && categories ? categories.find(c => c.id === draft.category!.id) ?? null : draft.category;
@@ -53,28 +59,33 @@ export function SaveSheet({ sheet, draft, given, planner, picks, change, done }:
     if (working.current || !check(action)) return;
     working.current = true;
     setBusy(action);
+    let sent = { ...draft, category }, adding = false;
+    /** Nobody sees the sheet any more, so a sentence outside it has to say so. */
+    const unseen = () => { if (!here.current || !sheet.ref.current?.open) say(`“${sent.title.trim()}” couldn’t be saved.`); };
     try {
-      let sent = { ...draft, category };
       if (action === "backup") return downloadBackup(buildComparison(sent, planner));
-      if (fresh !== null) {
-        let made: SuitabilityCategory;
-        try { made = await findOrCreateCategory(fresh, categories ?? [], api); }
-        catch (cause) {
-          setProblems({ newCategory: `The category couldn’t be added. ${reasonOf(cause)}` });
-          return;
-        }
+      if (category?.id !== draft.category?.id) settle(draft, category);
+      const asked = sent, addCategory = async (comparison: SavedComparison) => {
+        adding = true;
+        const made = await findOrCreateCategory(fresh!, categories ?? [], api);
+        adding = false;
         // Chosen from now on, also if the save fails, so the next try doesn't make another.
         setCategories(list => [...(list ?? []).filter(c => c.id !== made.id), made].sort((a, b) => a.name.localeCompare(b.name, "en")));
         setFresh(null);
         sent = { ...sent, category: made };
-      }
-      if (sent.category?.id !== draft.category?.id) change({ category: sent.category });
-      const onlyBrowser = action === "browser", result = await flows.save(given, buildComparison(sent, planner), { onlyBrowser });
-      if (result.status === "not-saved") return setReason(`It couldn’t be saved. ${result.reason ?? ""}`.trim());
-      sheet.close();
+        settle(asked, made);
+        return { ...comparison, category_id: made.id, category_name: made.name };
+      };
+      const onlyBrowser = action === "browser";
+      const result = await flows.save(given, buildComparison(sent, planner), { onlyBrowser, prepare: fresh === null ? undefined : addCategory });
+      if (result.status === "not-saved") { unseen(); return setReason(`It couldn’t be saved. ${result.reason ?? ""}`.trim()); }
+      if (here.current) sheet.close();
       done(result, sent, onlyBrowser);
-    } catch (cause) { setReason(`It couldn’t be saved. ${reasonOf(cause)}`); }
-    finally { working.current = false; setBusy(null); }
+    } catch (cause) {
+      unseen();
+      if (adding) setProblems({ newCategory: `The category couldn’t be added. ${reasonOf(cause)}` });
+      else setReason(`It couldn’t be saved. ${reasonOf(cause)}`);
+    } finally { working.current = false; setBusy(null); }
   }
 
   const field = (name: Field) => ({ name, className: problems[name] ? "bad" : undefined, "aria-invalid": !!problems[name] || undefined,

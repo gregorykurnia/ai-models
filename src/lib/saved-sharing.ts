@@ -149,7 +149,7 @@ export function createSavedSharing({ api = createComparisonApi(), browser = brow
           } else if (!sameContent(item.comparison, copy)) {
             // What is kept has to say what is sent, or a lost answer would leave two.
             if (await browser.replace(item.comparison, updated_at, undefined, true) !== "saved") throw new Error(changed);
-          }
+          } else if ((await browser.read(id)).copy?.task.updated_at !== updated_at) throw new Error(changed); // deleted or edited while the server was busy
           const saved = await api.save(item.comparison, follows ? remote.task.updated_at : null);
           item.comparison = { ...item.comparison, ...saved };
         } else item.comparison = remote;

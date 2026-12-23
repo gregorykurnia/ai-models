@@ -655,6 +655,64 @@ CHECKS.save = {
     assert.equal(mine.length, 1, "one comparison, not two");
     assert.deepEqual(mine[0].task.evaluation_weights.map(w => w.weight), [60, 40]);
   },
+  "a new category that comes back late stays with the comparison that asked, and is made once": async page => {
+    const stamp = Date.now(), name = `Late ${stamp}`, second = `Late again ${stamp}`, first = `Asked ${stamp}`, held = [];
+    const categories = async () => (await (await page.request.get(new URL("/api/suitability/categories", site).href)).json()).filter(c => c.name.startsWith("Late ") && c.name.endsWith(`${stamp}`));
+    const list = async () => (await (await page.request.get(new URL("/api/suitability/tasks", site).href)).json()).filter(row => row.task.title.endsWith(`${stamp}`));
+    // The category is made at once, and its answer waits until it's let go.
+    await page.route("**/api/suitability/categories", async route => {
+      if (route.request().method() !== "POST") return route.continue();
+      const response = await route.fetch();
+      await new Promise(resolve => held.push(resolve));
+      await route.fulfill({ response });
+    });
+    const waiting = async () => { for (let tries = 0; !held.length; tries += 1) { assert.ok(tries < 200, "the category was asked for"); await page.waitForTimeout(50); } };
+    const ask = async (title, category) => {
+      await field(page, "title").fill(title);
+      await field(page, "request").fill("A job");
+      await field(page, "category").selectOption({ label: "New category…" });
+      await field(page, "newCategory").fill(category);
+      await button(sheet(page), "Save").click();
+      await waiting();
+      await close(page);
+    };
+    await startSave(page);
+    await ask(first, name);
+    await button(page, "Start over").click();
+    await prepareCompare(page, "live");
+    await button(page, "Save").click();
+    // The next one's sheet is its own: free, empty, and still open after the first one's answer.
+    assert.equal(await sheet(page).locator("[inert]").count(), 0);
+    await field(page, "title").fill(`Next ${stamp}`);
+    held.shift()();
+    await toast(page).getByText("Saved.", { exact: true }).waitFor({ state: "attached" });
+    assert.deepEqual([await field(page, "title").inputValue(), await field(page, "category").inputValue(), await field(page, "newCategory").count()], [`Next ${stamp}`, "", 0]);
+    await field(page, "request").fill("Another job");
+    await button(sheet(page), "Save").click();
+    await page.waitForURL("**/saved/*");
+    const [made, ...more] = await categories();
+    assert.equal(more.length, 0);
+    assert.deepEqual((await list()).map(row => [row.task.title, row.task.category_id ?? null]).sort(), [[first, made.id], [`Next ${stamp}`, null]]);
+
+    // Left while it waits, and back on the same draft: the answer shows there, and saving again adds nothing.
+    await page.locator("a[href='/compare']:visible").first().click();
+    await page.waitForURL("**/compare");
+    await prepareCompare(page, "live");
+    await button(page, "Save").click();
+    await ask(`Back ${stamp}`, second);
+    await page.locator("a[href='/']:visible").first().click();
+    await page.waitForURL(url => url.pathname === "/");
+    await page.goBack();
+    await button(page, "Save").click();
+    assert.equal(await field(page, "title").inputValue(), `Back ${stamp}`);
+    held.shift()();
+    const { id } = (await categories()).find(c => c.name === second);
+    await page.waitForFunction(id => document.querySelector("dialog[open] [name=category]")?.value === id, id);
+    await button(sheet(page), "Save").click();
+    await page.waitForURL("**/saved/*");
+    assert.equal((await categories()).length, 2);
+    assert.deepEqual((await list()).filter(row => row.task.title.startsWith("Back")).map(row => row.task.category_id), [id]);
+  },
   "the longest and shortest names fit at 320, on a turned phone and with the keyboard up": async page => {
     const title = "Quarterly-reporting summaries for clients, regulators and the investment bankers", category = "Reports for clients, regulators and the investment committee";
     assert.deepEqual([title.length, category.length], [80, 60], "as long as the fields allow");
@@ -798,6 +856,29 @@ CHECKS.options = {
     await button(sheet(page), "Delete").click();
     await page.waitForURL("**/saved");
     await page.goto(new URL(`/saved/${other}`, site).href);
+    await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
+  },
+  "shared, then deleted while the category list is late: nothing is left after a reload": async page => {
+    const name = `Shelf ${Date.now()}`;
+    assert.ok((await page.request.post(new URL("/api/suitability/categories", site).href, { data: { name } })).ok());
+    await startSave(page);
+    await field(page, "category").selectOption({ label: name });
+    await finishSave(page, "Shared too late", "Keep in this browser", "Saved in this browser.");
+    const id = comparisonId(page), sent = [];
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route("**/api/suitability/categories", async route => { await held; await route.continue().catch(() => {}); });
+    page.on("request", request => { if (["POST", "DELETE"].includes(request.method())) sent.push(request.method()); });
+    await button(page, "Share it now").click();
+    await askDelete(page);
+    await button(sheet(page), "Delete").click();
+    await button(sheet(page), "Deleting…").waitFor();
+    assert.deepEqual(sent, []);
+    release();
+    await page.waitForURL("**/saved");
+    assert.deepEqual(sent, ["POST", "DELETE"]);
+    assert.equal((await page.request.get(new URL(`/api/suitability/tasks?taskId=${id}`, site).href)).status(), 404);
+    await page.goto(new URL(`/saved/${id}`, site).href);
     await page.getByRole("heading", { name: "There’s nothing here" }).waitFor();
   },
   "after a clash both versions open, and sharing the copy leaves the shared one alone": async page => {

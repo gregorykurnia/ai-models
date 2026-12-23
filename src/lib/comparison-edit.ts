@@ -5,10 +5,20 @@ import { masterEvaluationLabel, masterIdentityKey } from "./master";
 import { modelName } from "./model-names";
 import type { SavedComparison } from "./suitability-storage";
 
-/** One comparison being made or edited. `given` is the saved one it started from. */
-export type Session = { draft: ComparisonDraft; fields: Record<string, string>; order: Order; given: OpenComparison | null };
+/**
+ * One comparison being made or edited. `given` is the saved one it started from.
+ * `form` stays through every change. Starting over, or opening an edit again, gives another.
+ */
+export type Session = { form: number; draft: ComparisonDraft; fields: Record<string, string>; order: Order; given: OpenComparison | null };
 export const bestFirst: Order = { sort: "score", full: false };
-export const newSession = (): Session => ({ draft: newDraft(), fields: {}, order: bestFirst, given: null });
+let forms = 0;
+export const newSession = (): Session => ({ form: ++forms, draft: newDraft(), fields: {}, order: bestFirst, given: null });
+
+/** A category that a save made or found, for the form that asked for it (`form`, as `asked`). Another form, or a category chosen since, stays as it is. */
+export function withLateCategory(now: Session, form: number, asked: ComparisonDraft, category: ComparisonDraft["category"]): Session {
+  if (now.form !== form || now.draft.id !== asked.id || (now.draft.category?.id ?? null) !== (asked.category?.id ?? null)) return now;
+  return { ...now, draft: { ...now.draft, category } };
+}
 
 /** Today's evaluations, and the ones a saved comparison has that the site no longer does. */
 export function choicesWith(choices: Choice[], saved: SavedComparison | null): Choice[] {

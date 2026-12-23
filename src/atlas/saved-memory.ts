@@ -18,6 +18,8 @@ export const orders = new Map<string, Order>();
 /** Unsaved work, by the id of the comparison being edited. The new one is under "". */
 export const sessions = new Map<string, Session>();
 export const NEW = "";
+/** The form on screen for each of those. An action still finishing after its own page was left draws its answer here. */
+export const onScreen = new Map<string, (session: Session) => void>();
 const notes = new Map<string, Note>();
 export const noteFor = (id: string) => notes.get(id);
 /** Set once the old list in this browser turned out to be unreadable. */
@@ -39,13 +41,15 @@ export function forget(id: string) { for (const map of [opened, orders, sessions
 
 /** Sends one comparison that is only in this browser, by the same rules as saving it. A category that is gone is left out. */
 export async function share(open: OpenComparison): Promise<{ result: SaveResult; categoryDropped: boolean }> {
-  let { comparison } = open, categoryDropped = false;
-  if (comparison.category_id || comparison.category_name) {
+  let categoryDropped = false;
+  const result = await flows.save(open, open.comparison, { prepare: async comparison => {
+    if (!comparison.category_id && !comparison.category_name) return comparison;
     // Without an answer it is sent as it is, and the server decides.
     const today = await api.categories().catch(() => null);
     if (today) ({ comparison, categoryDropped } = matchCategory(comparison, today));
-  }
-  return { result: await flows.save(open, comparison), categoryDropped };
+    return comparison;
+  } });
+  return { result, categoryDropped };
 }
 
 export type Saved = { status: "loading" } | { status: "kept-as-copy"; id: string } | { status: "not-found" } | { status: "not-loaded" } | { status: "opened"; open: OpenComparison };

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { ComparisonConflictError, NoAnswerError } from "../src/lib/comparison-api";
 import type { Choice, ModelChoice } from "../src/lib/compare";
 import { draftOf, withModels } from "../src/lib/comparison-draft";
-import { bestFirst, carryChange, choicesWith, deleteSentence, modelsWith, noteOf, savedSentence, stripsOf, type Note, type Session } from "../src/lib/comparison-edit";
+import { bestFirst, carryChange, choicesWith, deleteSentence, modelsWith, noteOf, newSession, savedSentence, stripsOf, withLateCategory, type Note, type Session } from "../src/lib/comparison-edit";
 import type { OpenComparison, SaveResult } from "../src/lib/comparison-flows";
 import { findOrCreateCategory } from "../src/lib/saved-categories";
 import { isSavedId } from "../src/lib/saved-id";
@@ -13,7 +13,7 @@ import { recording } from "./comparison-helpers";
 const { backup } = recording("pick");
 const open = (pick: string | null, updated_at = backup.task.updated_at): OpenComparison =>
   ({ comparison: { ...backup, task: { ...backup.task, implementor_model_id: pick, updated_at } }, place: "shared", shared: updated_at, inBrowser: null });
-const session = (given: OpenComparison): Session => ({ draft: draftOf(given.comparison), fields: {}, order: bestFirst, given });
+const session = (given: OpenComparison): Session => ({ ...newSession(), draft: draftOf(given.comparison), order: bestFirst, given });
 
 test("an evaluation the site no longer has keeps its name and count, without a link", () => {
   const [first, ...rest] = backup.evaluations;
@@ -119,6 +119,24 @@ test("a new category is made once: known in other capitals, made in another tab,
   const down = { categories: async () => { throw new Error("down"); }, createCategory: async () => { throw new NoAnswerError("no answer"); } };
   await assert.rejects(findOrCreateCategory("Other", [], down), /no answer/);
   await assert.rejects(findOrCreateCategory("Other", [], { ...down, createCategory: async () => { throw new Error("60 characters"); } }), /60 characters/);
+});
+
+test("a category that comes back late goes to the form that asked, and nowhere else", () => {
+  const made = { id: "made", name: "Made" }, asked = newSession(), of = (now: Session) => withLateCategory(now, asked.form, asked.draft, made).draft.category;
+  assert.deepEqual(of(asked), made);
+  // Typed on since: the rest stays.
+  const typed = { ...asked, draft: { ...asked.draft, title: "Later title" } };
+  assert.deepEqual(withLateCategory(typed, asked.form, asked.draft, made).draft, { ...typed.draft, category: made });
+  // Started over, with and without a category of its own.
+  const next = newSession(), own = { ...next, draft: { ...next.draft, category: { id: "own", name: "Own" } } };
+  assert.deepEqual([of(next), of(own)], [null, own.draft.category]);
+  // The same form, but another category was chosen meanwhile.
+  assert.deepEqual(of({ ...asked, draft: own.draft }), own.draft.category);
+  assert.deepEqual(of({ ...asked, draft: { ...asked.draft, category: own.draft.category } }), own.draft.category);
+  // Left without saving and opened again: the same comparison, another form. A pick carried into it keeps the form.
+  const edit = session(open(null)), again = session(open(null));
+  assert.equal(withLateCategory(again, edit.form, edit.draft, made), again);
+  assert.equal(carryChange(edit, open(null, "2030-01-01T00:00:00.000Z")).form, edit.form);
 });
 
 test("only ids the save route accepts are looked up", () => {

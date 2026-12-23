@@ -133,6 +133,17 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     return { ...comparison, task: { ...comparison.task, updated_at } };
   }
 
+  /** A comparison that was in this browser and now is nowhere was deleted, here or in another tab. Saving it would bring it back. */
+  async function deletedMeanwhile(open: OpenComparison | null): Promise<SaveResult | null> {
+    if (!open?.inBrowser) return null;
+    const { id } = open.comparison.task;
+    // One that can't be read is still there.
+    if (await browser.read(id).then(({ copy }) => copy !== null, () => true)) return null;
+    // Another tab may have shared it instead.
+    try { await api.read(id); return null; }
+    catch (cause) { return { status: "not-saved", open, reason: reasonOf(cause) }; }
+  }
+
   /** Sends a version, and finds out what happened when there is no clear yes. */
   async function send(comparison: SavedComparison, open: OpenComparison | null): Promise<Sent> {
     const { id, updated_at: version } = comparison.task;
@@ -306,12 +317,21 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
     /**
      * Saves what `buildComparison` made. `given` is the comparison the form was opened with, or null for a new one.
      * `onlyBrowser` ("Keep in this browser") makes no request of any kind.
+     * `prepare` asks the server what the save needs first, such as its category. It's part of the save, so a delete
+     * pressed meanwhile waits for both. If it throws, nothing was saved and the save throws the same.
      */
-    save(given: OpenComparison | null, wanted: SavedComparison, { onlyBrowser = false } = {}): Promise<SaveResult> {
-      const { id } = wanted.task, content = comparisonContent(wanted), from = stepKey(id, given);
+    save(given: OpenComparison | null, wanted: SavedComparison, { onlyBrowser = false, prepare }: { onlyBrowser?: boolean; prepare?: (wanted: SavedComparison) => Promise<SavedComparison> } = {}): Promise<SaveResult> {
+      const { id } = wanted.task, from = stepKey(id, given);
+      let content = comparisonContent(wanted);
       const busy = saving.get(from);
-      if (busy?.content === content && busy.onlyBrowser === onlyBrowser) return busy.result;
+      if (!prepare && busy?.content === content && busy.onlyBrowser === onlyBrowser) return busy.result;
       const result = inTurn(id, async () => {
+        if (prepare) {
+          wanted = await prepare(wanted);
+          content = comparisonContent(wanted);
+          const gone = await deletedMeanwhile(catchUp(id, given).open);
+          if (gone) return gone;
+        }
         const done = followed.get(from);
         // Pressed again after it was done. One that reached only this browser is tried again.
         const { open, oneField } = catchUp(id, given);
@@ -331,6 +351,8 @@ export function createComparisonFlows({ api = createComparisonApi(), browser = {
         next = { ...next, task: { ...next.task, last_calculated_at: next.task.updated_at } };
         return follow(next.task.id, open, content, await store(next, open, onlyBrowser ? "browser" : "everyone"));
       });
+      // What a prepared one will hold isn't known yet. Pressed again, it waits its turn and finds the first one done.
+      if (prepare) return result;
       const entry = { content, onlyBrowser, result };
       saving.set(from, entry);
       const clear = () => { if (saving.get(from) === entry) saving.delete(from); };

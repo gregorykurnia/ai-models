@@ -162,7 +162,10 @@ function Shown({ id, choices: today, open, page }: Props & { open: OpenCompariso
     setActing(null);
     land(result);
     if (result.status === "shared") say(`Shared. Anyone who opens this site can see it.${categoryDropped ? " Its category is gone, so it’s in “No category”." : ""}`);
-    else if (result.status === "not-saved") say("It couldn’t be shared. Try again.");
+    else if (result.status === "not-saved") {
+      say("It couldn’t be shared. Try again.");
+      if (here.current) page.refresh(); // it may have been deleted meanwhile
+    }
     else if (!here.current) say(savedSentence(result.status, false));
   }
 

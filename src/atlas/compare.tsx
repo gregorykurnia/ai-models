@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { label, listed, liveMatches, orderedMatches, plural, type Choice } from "@/lib/compare";
 import { draftContent, draftOf, weightsCanBeSaved, withModels, withPick, workingData, type ComparisonDraft } from "@/lib/comparison-draft";
-import { bestFirst, choicesWith, modelsWith, newSession, savedSentence, type Session } from "@/lib/comparison-edit";
+import { bestFirst, choicesWith, modelsWith, newSession, savedSentence, withLateCategory, type Session } from "@/lib/comparison-edit";
 import type { OpenComparison, SaveResult } from "@/lib/comparison-flows";
 import { Dock, Tap } from "./dock";
 import { Page } from "./frame";
@@ -15,7 +15,7 @@ import { MatchWhy } from "./match-why";
 import { PickEvaluations } from "./pick-evaluations";
 import { ModelError, PickModels } from "./pick-models";
 import { SaveSheet } from "./save-sheet";
-import { NEW, orders, remember, sessions } from "./saved-memory";
+import { NEW, onScreen, orders, remember, sessions } from "./saved-memory";
 import { Sheet, useSheet } from "./sheet";
 import { Side } from "./side-list";
 import { NO_STARS, useStars } from "./star";
@@ -40,17 +40,21 @@ function Address({ restore }: { restore: (value: Session) => void }) {
 export default function Compare({ choices: today, given }: { choices: Choice[]; given?: OpenComparison }) {
   const key = given?.comparison.task.id ?? NEW, saved = given?.comparison ?? null;
   const [session, setSession] = useState(() => sessions.get(key)
-    ?? (given ? { draft: draftOf(given.comparison), fields: {}, order: orders.get(key) ?? bestFirst, given } : newSession()));
+    ?? (given ? { ...newSession(), draft: draftOf(given.comparison), order: orders.get(key) ?? bestFirst, given } : newSession()));
   const { draft, order, fields } = session, { weights, models: selected, pick } = draft;
   const router = useRouter(), here = useRef(false);
-  useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
+  useEffect(() => {
+    here.current = true;
+    onScreen.set(key, setSession);
+    return () => { here.current = false; if (onScreen.get(key) === setSession) onScreen.delete(key); };
+  }, [key]);
   /** On top of the latest, which a save under way may have changed since this was drawn. */
   function update(next: Partial<Session> | ((now: Session) => Partial<Session>)) {
     if (!here.current && !sessions.has(key)) return; // left without saving
     const now = sessions.get(key) ?? session;
     const value = { ...now, ...typeof next === "function" ? next(now) : next };
     sessions.set(key, value);
-    setSession(value);
+    (onScreen.get(key) ?? setSession)(value);
   }
   useEffect(() => { rememberList({ name: saved ? `Edit ${saved.task.title}` : "Compare models", href: location.pathname + location.search, search: false }); }, [saved]);
 
@@ -81,7 +85,7 @@ export default function Compare({ choices: today, given }: { choices: Choice[]; 
     if (same) sessions.delete(key);
     // Its own page has a strip about anything but a plain yes.
     const opens = here.current && same;
-    if (!opens || result.status === "shared" || onlyBrowser) say(savedSentence(result.status, onlyBrowser) + (here.current && !same ? " What you changed since isn’t saved yet." : ""));
+    if (!opens || result.status === "shared" || onlyBrowser) say(savedSentence(result.status, onlyBrowser) + (here.current && !same && now.draft.id === sent.id ? " What you changed since isn’t saved yet." : ""));
     if (opens) router[given ? "replace" : "push"](`/saved/${id}`);
   }
   const actions = (wide: boolean) => <>
@@ -146,8 +150,9 @@ export default function Compare({ choices: today, given }: { choices: Choice[]; 
     <OrderSheet sheet={orderSheet} {...{ order, setOrder }} />
     <MatchWhy sheet={why} row={all.find(r => r.model_id === explained)} model={models.get(explained)} choices={choices}
       picked={pick === explained} choose={() => update(now => ({ draft: withPick(now.draft, explained) }))} />
-    {planner && <SaveSheet sheet={saveSheet} {...{ draft, planner, done }} given={session.given}
+    {planner && <SaveSheet key={session.form} sheet={saveSheet} {...{ draft, planner, done }} given={session.given}
       picks={all.map(r => ({ id: r.model_id, name: label(models.get(r.model_id)!) }))}
-      change={patch => update(now => ({ draft: { ...now.draft, ...patch } }))} />}
+      change={patch => update(now => ({ draft: { ...now.draft, ...patch } }))}
+      settle={(asked, category) => update(now => withLateCategory(now, session.form, asked, category))} />}
   </Page>;
 }

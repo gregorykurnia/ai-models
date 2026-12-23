@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { carry, flows as pageFlows, sessions } from "../src/atlas/saved-memory";
+import { api as pageApi, carry, flows as pageFlows, sessions, share } from "../src/atlas/saved-memory";
 import { readBrowserCopy, removeBrowserCopy, replaceBrowserCopy } from "../src/lib/browser-suitability-tasks";
 import { draftOf, summarizeComparison, withPick } from "../src/lib/comparison-draft";
 import { createComparisonApi } from "../src/lib/comparison-api";
 import { createComparisonFlows, type OpenComparison } from "../src/lib/comparison-flows";
 import { isSavedId } from "../src/lib/saved-id";
+import { findOrCreateCategory } from "../src/lib/saved-categories";
 import { createSavedSharing } from "../src/lib/saved-sharing";
 import { TASK_STORAGE_KEY, type SavedComparison } from "../src/lib/suitability-storage";
 import { build, draft, fakeServer, installBrowser, never, recorded, recordedList, recording, refuse, tab } from "./comparison-helpers";
@@ -550,7 +551,7 @@ test("a move that brings back someone else's title cannot advance a parked edit"
   const { open, id } = await shared();
   t.mock.method(globalThis, "fetch", server.fetch);
   const draft = { ...draftOf(open.comparison), request: "A different job" };
-  sessions.set(id, { given: open, draft, fields: {}, order: { sort: "score", full: false } });
+  sessions.set(id, { form: 1, given: open, draft, fields: {}, order: { sort: "score", full: false } });
   try {
     const picked = (await pageFlows.setPick(open, first)).open!;
     carry(picked);
@@ -979,4 +980,119 @@ test("deleting a browser comparison deletes it where another tab moved it too", 
   assert.deepEqual(titles(), ["Hidden (browser copy)", "Mine"]);
   assert.equal((await two.remove(hidden)).status, "deleted");
   assert.deepEqual(titles(), ["Mine"]);
+});
+
+/** Everyone's categories, one per name as in the real route. `hold` keeps the next answer to a method back until it's released. */
+function categoryServer(...names: string[]) {
+  const make = (name: string) => ({ id: `id-${name.toLowerCase()}`, name, normalized_name: name.toLowerCase(), created_at: "2026-12-22T00:00:00.000Z", updated_at: "2026-12-22T00:00:00.000Z" });
+  const list = names.map(make), held = new Map<string, Promise<void>>(), reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
+  const state = { list, posts: 0, lost: false,
+    hold(method: string) { let release!: () => void; held.set(method, new Promise(resolve => { release = resolve; })); return release; },
+    async fetch(path: string, init: RequestInit): Promise<Response> {
+      if (!path.endsWith("/categories")) return server.fetch(path, init);
+      const wait = held.get(init.method!);
+      held.delete(init.method!);
+      await wait;
+      if (init.method === "GET") return state.lost ? reply(503, { error: "Down." }) : reply(200, list);
+      state.posts += 1;
+      const made = make(JSON.parse(String(init.body)).name.trim());
+      if (list.some(c => c.normalized_name === made.normalized_name)) return reply(409, { error: "A category with this name already exists." });
+      list.push(made);
+      if (state.lost) throw new Error("offline");
+      return reply(201, made);
+    } };
+  return state;
+}
+const soon = () => new Promise(resolve => setTimeout(resolve, 20));
+/** A comparison with a category, only in this browser. */
+async function browserOnly(flows: ReturnType<typeof tab>, title = "Only here") {
+  const kept = await flows.save(null, build(draft(title, { category: { id: "id-work", name: "Work" } })), { onlyBrowser: true });
+  assert.equal(kept.status, "browser-only");
+  return { open: kept.open!, id: kept.open!.comparison.task.id };
+}
+
+test("shared, then deleted while the category list is late: nothing is published, also after a reload", async t => {
+  const categories = categoryServer("Work");
+  t.mock.method(globalThis, "fetch", categories.fetch);
+  const { open, id } = await browserOnly(pageFlows), release = categories.hold("GET");
+  const sharing = share(open), deleting = pageFlows.remove(open);
+  await soon();
+  assert.equal(server.requests.length, 0);
+  release();
+  assert.deepEqual([(await sharing).result.status, (await deleting).status], ["shared", "deleted"]);
+  assert.deepEqual(server.requests.map(item => item.method), ["POST", "DELETE"]);
+  assert.deepEqual([server.get(id), browser.all().length, (await tab(server).open(id)).status], [undefined, 0, "not-found"]);
+  // Pressed on a page that still shows it: it doesn't come back.
+  assert.equal((await share(open)).result.status, "not-saved");
+  assert.deepEqual([server.get(id), browser.all().length], [undefined, 0]);
+});
+
+test("deleted or shared in another tab while the category list is late: neither brought back nor doubled", async t => {
+  const categories = categoryServer("Work"), other = tab(server);
+  t.mock.method(globalThis, "fetch", categories.fetch);
+  const gone = await browserOnly(pageFlows);
+  let release = categories.hold("GET"), sharing = share(gone.open);
+  await soon();
+  assert.equal((await other.remove((await opened(other, gone.id)).open)).status, "deleted");
+  release();
+  assert.equal((await sharing).result.status, "not-saved");
+  assert.deepEqual([server.get(gone.id), browser.all().length], [undefined, 0]);
+  const both = await browserOnly(pageFlows);
+  release = categories.hold("GET");
+  sharing = share(both.open);
+  await soon();
+  const { open } = await opened(other, both.id);
+  assert.equal((await other.save(open, open.comparison)).status, "shared");
+  release();
+  assert.equal((await sharing).result.status, "shared");
+  assert.deepEqual([server.rows.size, browser.all().length], [1, 0]);
+});
+
+test("sharing twice while the category list is late sends it once, and a category that is gone is reported", async t => {
+  const categories = categoryServer();
+  t.mock.method(globalThis, "fetch", categories.fetch);
+  const { open, id } = await browserOnly(pageFlows), release = categories.hold("GET"), presses = [share(open), share(open)];
+  await soon();
+  release();
+  assert.deepEqual((await Promise.all(presses)).map(({ result, categoryDropped }) => [result.status, categoryDropped]), [["shared", true], ["shared", true]]);
+  assert.deepEqual([server.count("POST"), server.get(id)?.category_id], [1, null]);
+});
+
+/** What the save sheet does with a new category. */
+const adding = (name: string) => async (wanted: SavedComparison) => {
+  const made = await findOrCreateCategory(name, [], pageApi);
+  return { ...wanted, category_id: made.id, category_name: made.name };
+};
+
+test("an edit saved with a new category, then deleted before that is made: nothing is published", async t => {
+  const categories = categoryServer("Work");
+  t.mock.method(globalThis, "fetch", categories.fetch);
+  const { open, id } = await browserOnly(pageFlows), release = categories.hold("POST");
+  const saving = pageFlows.save(open, edit(open, "Edited"), { prepare: adding("Reports") }), deleting = pageFlows.remove(open);
+  await soon();
+  assert.equal(server.requests.length, 0);
+  release();
+  assert.deepEqual([(await saving).status, (await deleting).status], ["shared", "deleted"]);
+  assert.deepEqual([server.get(id), browser.all().length, (await tab(server).open(id)).status], [undefined, 0, "not-found"]);
+});
+
+test("a retry after a lost answer, a failed save or a second press never makes a second category or comparison", async t => {
+  const categories = categoryServer();
+  t.mock.method(globalThis, "fetch", categories.fetch);
+  const wanted = build(draft("With a new one")), { id } = wanted.task, save = () => pageFlows.save(null, wanted, { prepare: adding("Reports") });
+  // It was made, but neither that answer nor the list comes back. Nothing is saved, here or for everyone.
+  categories.lost = true;
+  await assert.rejects(save(), /could not be reached/);
+  assert.deepEqual([categories.list.length, server.rows.size, browser.all().length], [1, 0, 0]);
+  categories.lost = false;
+  // The category is found, and then the save fails.
+  server.before = refuse(503, "Down.");
+  assert.equal((await save()).status, "browser-only");
+  server.before = undefined;
+  // Pressed in the sheet and again after leaving and coming back, before the first one has its answer.
+  const release = categories.hold("POST"), presses = [save(), save()];
+  await soon();
+  release();
+  assert.deepEqual((await Promise.all(presses)).map(result => result.status), ["shared", "shared"]);
+  assert.deepEqual([categories.list.length, server.rows.size, server.get(id)?.category_id, browser.all().length], [1, 1, "id-reports", 0]);
 });
