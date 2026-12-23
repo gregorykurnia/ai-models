@@ -27,3 +27,7 @@
 - On Slop and Sycophantic the list starts with the lowest Elo, because less is better there.
 - On a trait's page two models can share a rank and an Elo and still have different percentiles (504 at 9 and at 10). The Elo shown is rounded, and the line under the list says so.
 - When a search or filter finds no model, the line over the list has only the count and "Clear", with no column names.
+- In “What the table shows”, Slop has no grey group label. It is the only trait in Slop, so a label would repeat the name.
+- A Full table interval can differ from the prototype by a tenth. The site rounds the raw endpoints once, including +20.95 to +21.0 and −22.45 to −22.5.
+- Below 1120 px, the footer reserves 60 px more than the prototype for messages. That shifts the bar in full-page screenshots. On screen it stays pinned to the bottom.
+- Full table opens on whole rows, with a down arrow when more rows can scroll into view. After scrolling, earlier rows can slide under the pinned headings.

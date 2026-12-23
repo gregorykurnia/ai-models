@@ -191,12 +191,12 @@ const CHECKS = {
       for (const viewport of [PHONE, LAPTOP]) {
         const page = await open("/table?show=all", viewport);
         const tw = page.locator(".tw");
-        assert.ok(await page.locator(".side-on.more").count());
+        assert.ok(await page.locator(".side-on.more.down").count());
         await tw.evaluate(el => {
           el.scrollIntoView({ block: "start" });
           el.scrollTo(el.scrollWidth, el.scrollHeight);
         });
-        await page.locator(".side-on:not(.more)").waitFor();
+        await page.locator(".side-on:not(.more):not(.down)").waitFor();
         const area = await box(tw), head = await box(page.locator("thead th").last()), name = await box(page.locator("tbody th").last());
         const last = await box(page.locator("tbody tr:last-child td:last-child")), dock = await box(page.locator(".dock"));
         assert.ok(Math.abs(area.left - name.left) < 1 && Math.abs(area.top - head.top) < 1);
@@ -219,6 +219,36 @@ const CHECKS = {
         assert.equal(await heading.getAttribute("aria-sort"), "descending");
         assert.equal(await tw.evaluate(el => el.scrollLeft), before);
       }
+    },
+    "wrapped labels have breathing room and a table opens on a whole row after resizing": async open => {
+      const page = await open("/table/aa-briefcase-analytical-quality-elo", PHONE);
+      const problems = [];
+      const dock = page.locator(".dock .pick");
+      const padding = await dock.evaluate(button => {
+        const rect = button.getBoundingClientRect();
+        return Math.min(button.querySelector("small").getBoundingClientRect().top - rect.top,
+          rect.bottom - button.querySelector("b").getBoundingClientRect().bottom);
+      });
+      if (padding < 8) problems.push("wrapped dock label too close to the edge");
+      for (const viewport of [{ width: 1024, height: 768 }, { width: 760, height: 1024 }, LAPTOP, PHONE]) {
+        await page.setViewportSize(viewport);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const last = await page.locator(".tw").evaluate(el => {
+          const bottom = el.getBoundingClientRect().top + el.clientHeight;
+          const row = [...el.querySelectorAll("tbody tr")].filter(r => r.getBoundingClientRect().top < bottom - 1).at(-1);
+          return { name: row.querySelector("b").textContent, gap: bottom - row.getBoundingClientRect().bottom };
+        });
+        if (Math.abs(last.gap) > 1) problems.push(viewport.width + " cuts " + last.name + " by " + -last.gap);
+      }
+      await page.goto(new URL("/table?show=all", page.url()).href);
+      await page.locator(".stage:not(.built) tbody th").last().waitFor();
+      const tight = await page.locator("tbody th").evaluateAll(names => names.filter(cell => {
+        const rect = cell.getBoundingClientRect();
+        return cell.querySelector("b").getBoundingClientRect().top - rect.top < 7 ||
+          rect.bottom - cell.querySelector("small").getBoundingClientRect().bottom < 7;
+      }).map(cell => cell.querySelector("b").textContent));
+      if (tight.length) problems.push(tight.length + " tight model labels, including " + tight.at(-1));
+      assert.deepEqual(problems, []);
     },
     "long names, settings, companies and evaluation titles fit at both extremes": async open => {
       for (const width of [320, 1440]) {

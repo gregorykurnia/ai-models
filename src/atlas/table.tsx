@@ -68,16 +68,38 @@ function View({ data, controls: given, built }: { data: TableData; controls: Fil
   useLayoutEffect(() => {
     const box = scroller.current;
     if (!box || built) return;
+    const table = box.querySelector("table")!;
+    const side = box.parentElement!;
+    const edge = () => {
+      side.classList.toggle("more", box.scrollLeft + box.clientWidth < box.scrollWidth - 2);
+      side.classList.toggle("down", box.scrollTop + box.clientHeight < box.scrollHeight - 2);
+    };
+    // Open on a row boundary. Names and settings can wrap, so count actual row heights
+    // and reserve the border and any horizontal scrollbar. Leave scrolling itself free.
+    const fit = () => {
+      const limit = parseFloat(getComputedStyle(box).maxHeight);
+      let height = table.tHead!.getBoundingClientRect().height + box.offsetHeight - box.clientHeight;
+      for (const row of table.tBodies[0].rows) {
+        const next = height + row.getBoundingClientRect().height;
+        if (next > limit && row.sectionRowIndex > 0) break;
+        height = next;
+      }
+      box.style.height = Math.ceil(height) + "px";
+      edge();
+    };
+    fit();
     if (position?.href === location.pathname + location.search) box.scrollTo(position.x, position.y);
     position = undefined;
-    const edge = () => box.parentElement!.classList.toggle("more", box.scrollLeft + box.clientWidth < box.scrollWidth - 2);
-    const observer = new ResizeObserver(edge);
-    observer.observe(box);
-    observer.observe(box.querySelector("table")!);
+    const observer = new ResizeObserver(fit);
+    observer.observe(table);
+    window.addEventListener("resize", fit);
     box.addEventListener("scroll", edge);
-    edge();
-    return () => { observer.disconnect(); box.removeEventListener("scroll", edge); };
-  }, [built]);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", fit);
+      box.removeEventListener("scroll", edge);
+    };
+  }, [built, controls.carry, filters.show, kept]);
 
   function download() {
     // A click can arrive during the short pause between typing and updating the address.
@@ -132,7 +154,7 @@ function View({ data, controls: given, built }: { data: TableData; controls: Fil
         <Caption controls={controls} count={count} total={total} score="" />
       </div>
       {built && <Ghost />}
-      <div className="side-on"><div className="tw" ref={scroller} tabIndex={0} role="region" aria-label="Full table, scrolls sideways">
+      <div className="side-on"><div className="tw" ref={scroller} tabIndex={0} role="region" aria-label="Full table, scrolls down and sideways">
         <table className="big">
           <thead><tr>{heading(modelColumn)}{columns.map(heading)}</tr></thead>
           <tbody>{list.slice(0, filters.show).map(row => <tr key={row.key}>
@@ -148,7 +170,7 @@ function View({ data, controls: given, built }: { data: TableData; controls: Fil
             })}
           </tr>)}</tbody>
         </table>
-      </div></div>
+      </div><Icon name="down" /></div>
       <div className="in after">{count ? <div className="rest" style={{ paddingBottom: 56 }}>
         <MoreRows controls={controls} count={count} step={tableOptions.first} alwaysOfferAll />
       </div> : <NoneFound controls={controls} stars={kept && kept.size} total={total} />}</div>
