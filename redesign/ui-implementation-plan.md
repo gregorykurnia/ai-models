@@ -703,7 +703,7 @@ As R1, on Phase 3's diff, with `phase-3-check.md` and 3.4c's findings first. Mos
 | 4.3b | **Full check run: every page and state in pictures** [no look] | GPT-6.3 Astra Medium | Split from 4.3a: the slow half | 23 Dec 2026 |
 | R4 | **Phase 4 review and last look at every page** [look] | Opus 5.6 High | Mostly GPT-built | 23 Dec 2026 |
 | O1 | *owner*: look at it on your phone and laptop. Steps in "Merge" | — | — | |
-| O2 | *owner*: merge to `main`. Steps in "Merge" | — | — | |
+| O2 | *owner*: merge to `main`. Steps in "Merge" | — | — |  24 Dec 2026 |
 
 ### Brief 4.1: Old links, fewer database reads
 
@@ -891,3 +891,7 @@ comparison, save it and reopen it. Read [the defaults R4 lists](reviews/phase-4-
 
 **The way back is Vercel's rollback** to the deployment before the merge. It's instant, and safe because stored data keeps today's shapes and the redirects are temporary. New pushes to
 `main` don't go live until it's undone. To keep the old site longer, one commit restores the files from `before-redesign`, except `data/`.
+
+Merged 24 Dec 2026: `4a5b54f` → `50864dc`.
+- **Back to the old site:** `vercel rollback https://ai-models-jtxwnqu76-gregorykurnia-8729s-projects.vercel.app`
+- **To the new one again:** `vercel promote https://ai-models-c1lq19hfz-gregorykurnia-8729s-projects.vercel.app`
