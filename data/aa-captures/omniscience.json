@@ -1,7 +1,7 @@
 {
  "key": "omniscience",
  "source_url": "https://artificialanalysis.ai/evaluations/omniscience",
- "captured_at": "2026-12-22",
+ "captured_at": "2026-12-24",
  "selectors": 15,
  "charts": [
   {
@@ -666,8 +666,8 @@
     },
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "label": "Kimi K3.1 Pro",
-     "tooltipLabel": "Kimi K3.1 Pro",
+     "label": "Kimi K3.1 Pro (max)",
+     "tooltipLabel": "Kimi K3.1 Pro (Max)",
      "value": 29.8666666666667,
      "displayValue": "30",
      "url": "/models/kimi-k3-1-pro",
@@ -924,6 +924,15 @@
      "displayValue": "16",
      "url": "/models/inkling-2-small",
      "logo": "/img/logos/thinking-machines.svg"
+    },
+    {
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "label": "Kimi K3.2 Flash (Max)",
+     "tooltipLabel": "Kimi K3.2 Flash (Max)",
+     "value": 16.0333333333333,
+     "displayValue": "16",
+     "url": "/models/kimi-k3-2-flash",
+     "logo": "/img/logos/kimi.jpg"
     },
     {
      "id": "f6db039b-0f3b-485c-9d7f-982988e44f26",
@@ -2068,7 +2077,7 @@
      "name": "Claude Fable 5.2 (Max, Default Fallback)",
      "shortName": "Claude Fable 5.2 (max)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.21898487481174236
+     "costPerTask": 0.2189848748117424
     },
     {
      "id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
@@ -2087,12 +2096,12 @@
      "costPerTask": 0.007595904
     },
     {
-     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
-     "slug": "claude-sonnet-5-6",
-     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
-     "shortName": "Claude Sonnet 5.6 (max)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.016246488666666663
+     "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+     "slug": "gpt-6-3-astra-persistent",
+     "name": "GPT-6.3 Astra (Persistent)",
+     "shortName": "GPT-6.3 Astra (persistent)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.37305657066666664
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -2101,6 +2110,14 @@
      "shortName": "Gemini 4 Neon (xhigh)",
      "creatorName": "Google",
      "costPerTask": 0.394584404
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.016246488666666663
     },
     {
      "id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -2167,14 +2184,6 @@
      "costPerTask": 0.046866303
     },
     {
-     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
-     "slug": "claude-opus-5-5",
-     "name": "Claude Opus 5.5 (Max, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (max)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.187384838684978
-    },
-    {
      "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
      "slug": "gemini-4-carbon",
      "name": "Gemini 4 Carbon (High)",
@@ -2189,6 +2198,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "costPerTask": 0.2396380005
+    },
+    {
+     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+     "slug": "claude-opus-5-5",
+     "name": "Claude Opus 5.5 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.18738483868497796
     },
     {
      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
@@ -2215,20 +2232,20 @@
      "costPerTask": 0.004919842666666667
     },
     {
-     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
-     "slug": "claude-opus-5-5-xhigh",
-     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (xhigh)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.014776290570538668
-    },
-    {
      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
      "slug": "claude-fable-5-2-medium",
      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.2 (medium)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.015341321777060666
+     "costPerTask": 0.015341321777060669
+    },
+    {
+     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+     "slug": "claude-opus-5-5-xhigh",
+     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (xhigh)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.014776290570538662
     },
     {
      "id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -2263,12 +2280,20 @@
      "costPerTask": 0.006616530666666667
     },
     {
+     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+     "slug": "gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen (Xhigh)",
+     "shortName": "Gemini 4 Hydrogen (xhigh)",
+     "creatorName": "Google",
+     "costPerTask": 0.1675039235
+    },
+    {
      "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
      "slug": "claude-fable-5-2-low",
      "name": "Claude Fable 5.2 (Low, Default Fallback)",
      "shortName": "Claude Fable 5.2 (low)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.013750208863165666
+     "costPerTask": 0.013750208863165667
     },
     {
      "id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
@@ -2285,14 +2310,6 @@
      "shortName": "Gemini 4 Carbon (low)",
      "creatorName": "Google",
      "costPerTask": 0.0015191693333333335
-    },
-    {
-     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-     "slug": "gemini-4-hydrogen",
-     "name": "Gemini 4 Hydrogen (Xhigh)",
-     "shortName": "Gemini 4 Hydrogen (xhigh)",
-     "creatorName": "Google",
-     "costPerTask": 0.1675039235
     },
     {
      "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
@@ -2327,20 +2344,20 @@
      "costPerTask": 0.009314007444816667
     },
     {
-     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
-     "slug": "gpt-6-1-terra",
-     "name": "GPT-6.1 Terra (Max)",
-     "shortName": "GPT-6.1 Terra (max)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.04251464966666667
-    },
-    {
      "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
      "slug": "gemini-4-hydrogen-high",
      "name": "Gemini 4 Hydrogen (High)",
      "shortName": "Gemini 4 Hydrogen (high)",
      "creatorName": "Google",
      "costPerTask": 0.014063241500000002
+    },
+    {
+     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
+     "slug": "gpt-6-1-terra",
+     "name": "GPT-6.1 Terra (Max)",
+     "shortName": "GPT-6.1 Terra (max)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.04251464966666667
     },
     {
      "id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
@@ -2367,12 +2384,12 @@
      "costPerTask": 0.008242081679676333
     },
     {
-     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "slug": "kimi-k3-1-pro",
-     "name": "Kimi K3.1 Pro",
-     "shortName": "Kimi K3.1 Pro",
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "slug": "kimi-k3-2-flash",
+     "name": "Kimi K3.2 Flash (Max)",
+     "shortName": "Kimi K3.2 Flash (Max)",
      "creatorName": "Kimi",
-     "costPerTask": 0.042920398000000005
+     "costPerTask": 0.0035188217999999995
     },
     {
      "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
@@ -2383,12 +2400,28 @@
      "costPerTask": 0.01659930186666667
     },
     {
+     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+     "slug": "kimi-k3-1-pro",
+     "name": "Kimi K3.1 Pro (Max)",
+     "shortName": "Kimi K3.1 Pro (max)",
+     "creatorName": "Kimi",
+     "costPerTask": 0.042920398000000005
+    },
+    {
      "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
      "slug": "gpt-6-1-terra-xhigh",
      "name": "GPT-6.1 Terra (Xhigh)",
      "shortName": "GPT-6.1 Terra (xhigh)",
      "creatorName": "OpenAI",
      "costPerTask": 0.007935478333333334
+    },
+    {
+     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
+     "slug": "muse-wonder",
+     "name": "Muse Wonder (Max)",
+     "shortName": "Muse Wonder (max)",
+     "creatorName": "Meta",
+     "costPerTask": 0.04751055066666667
     },
     {
      "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
@@ -2399,12 +2432,12 @@
      "costPerTask": 0.004214305
     },
     {
-     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
-     "slug": "muse-wonder",
-     "name": "Muse Wonder (Max)",
-     "shortName": "Muse Wonder (max)",
-     "creatorName": "Meta",
-     "costPerTask": 0.04751055066666667
+     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+     "slug": "deepseek-v4-1-flash",
+     "name": "DeepSeek V4.1 Flash 1214 (Max)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
+     "creatorName": "DeepSeek",
+     "costPerTask": 0.0015851836
     },
     {
      "id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
@@ -2439,12 +2472,12 @@
      "costPerTask": 0.0029521949999999995
     },
     {
-     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
-     "slug": "deepseek-v4-1-flash",
-     "name": "DeepSeek V4.1 Flash 1214 (Max)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
-     "creatorName": "DeepSeek",
-     "costPerTask": 0.0015851836
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "slug": "minimax-m4-low",
+     "name": "MiniMax-M4 (Low)",
+     "shortName": "MiniMax-M4 (low)",
+     "creatorName": "MiniMax",
+     "costPerTask": 0.0037413480000000002
     },
     {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -2463,12 +2496,12 @@
      "costPerTask": 0.0034197432666666664
     },
     {
-     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-     "slug": "glm-5-4",
-     "name": "GLM-5.4 (Max)",
-     "shortName": "GLM-5.4 (max)",
-     "creatorName": "Z.ai",
-     "costPerTask": 0.008506199533333333
+     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
+     "slug": "deepseek-v4-1-flash-1214-high",
+     "name": "DeepSeek V4.1 Flash 1214 (High)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
+     "creatorName": "DeepSeek",
+     "costPerTask": 0.0013867811999999998
     },
     {
      "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
@@ -2479,12 +2512,20 @@
      "costPerTask": 0.0015961770066666666
     },
     {
-     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
-     "slug": "minimax-m4-low",
-     "name": "MiniMax-M4 (Low)",
-     "shortName": "MiniMax-M4 (low)",
-     "creatorName": "MiniMax",
-     "costPerTask": 0.0037413480000000002
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "slug": "glm-5-4",
+     "name": "GLM-5.4 (Max)",
+     "shortName": "GLM-5.4 (max)",
+     "creatorName": "Z.ai",
+     "costPerTask": 0.008506199533333333
+    },
+    {
+     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
+     "slug": "muse-wonder-high",
+     "name": "Muse Wonder (High)",
+     "shortName": "Muse Wonder (high)",
+     "creatorName": "Meta",
+     "costPerTask": 0.02976684933333333
     },
     {
      "id": "44cb7922-27b5-4333-b054-108e6178a519",
@@ -2503,14 +2544,6 @@
      "costPerTask": 0.006761282166666666
     },
     {
-     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
-     "slug": "muse-wonder-high",
-     "name": "Muse Wonder (High)",
-     "shortName": "Muse Wonder (high)",
-     "creatorName": "Meta",
-     "costPerTask": 0.02976684933333333
-    },
-    {
      "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
      "slug": "gemini-4-hydrogen-medium",
      "name": "Gemini 4 Hydrogen (Medium)",
@@ -2525,14 +2558,6 @@
      "shortName": "GPT-6.2 Sol (low)",
      "creatorName": "OpenAI",
      "costPerTask": 0.0005375673333333332
-    },
-    {
-     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
-     "slug": "deepseek-v4-1-flash-1214-high",
-     "name": "DeepSeek V4.1 Flash 1214 (High)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
-     "creatorName": "DeepSeek",
-     "costPerTask": 0.0013867811999999998
     },
     {
      "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
@@ -2551,14 +2576,6 @@
      "costPerTask": 0.01600088
     },
     {
-     "id": "7d064a11-6e78-4030-b535-cdf940615041",
-     "slug": "claude-haiku-5-5",
-     "name": "Claude Haiku 5.5 (Max)",
-     "shortName": "Claude Haiku 5.5 (max)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.006013140366666666
-    },
-    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "slug": "grok-4-7",
      "name": "Grok 4.7 (Xhigh)",
@@ -2567,12 +2584,12 @@
      "costPerTask": 0.028335048666666664
     },
     {
-     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
-     "slug": "gpt-6-1-terra-medium",
-     "name": "GPT-6.1 Terra (Medium)",
-     "shortName": "GPT-6.1 Terra (medium)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.0016225816666666666
+     "id": "7d064a11-6e78-4030-b535-cdf940615041",
+     "slug": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Max)",
+     "shortName": "Claude Haiku 5.5 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.006013140366666666
     },
     {
      "id": "0149249d-beff-42ff-86b7-0282a10d3560",
@@ -2581,6 +2598,14 @@
      "shortName": "Muse Ember 1.1 (high)",
      "creatorName": "Meta",
      "costPerTask": 0.0008712145633333334
+    },
+    {
+     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
+     "slug": "gpt-6-1-terra-medium",
+     "name": "GPT-6.1 Terra (Medium)",
+     "shortName": "GPT-6.1 Terra (medium)",
+     "creatorName": "OpenAI",
+     "costPerTask": 0.0016225816666666666
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -2631,12 +2656,20 @@
      "costPerTask": 0.0006925392
     },
     {
+     "id": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
+     "slug": "muse-glimmer-1-5",
+     "name": "Muse Glimmer 1.5 (Xhigh)",
+     "shortName": "Muse Glimmer 1.5 (xhigh)",
+     "creatorName": "Meta",
+     "costPerTask": 0.0038265983999999998
+    },
+    {
      "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
      "slug": "ling-3-2-flash",
      "name": "Ling 3.2 Flash",
      "shortName": "Ling 3.2 Flash",
      "creatorName": "InclusionAI",
-     "costPerTask": 0.00049120532
+     "costPerTask": 0.0020085376
     },
     {
      "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -2655,14 +2688,6 @@
      "costPerTask": 0.00019273833333333332
     },
     {
-     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
-     "slug": "claude-sonnet-5-5-medium",
-     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
-     "shortName": "Claude Sonnet 5.5 (medium)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.0031179713333333334
-    },
-    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -2677,6 +2702,14 @@
      "shortName": "Inkling 2 Small",
      "creatorName": "Thinking Machines",
      "costPerTask": 0.0012979336666666666
+    },
+    {
+     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+     "slug": "claude-sonnet-5-5-medium",
+     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.5 (medium)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.0031179713333333334
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -2908,7 +2941,7 @@
      "name": "Claude Fable 5.1 (Low, Default Fallback)",
      "shortName": "Claude Fable 5.1 (low)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.007992239228591666
+     "costPerTask": 0.007992239228591668
     },
     {
      "id": "08242385-ee91-4de6-be7f-271a6d9780ce",
@@ -3068,7 +3101,7 @@
      "name": "Claude Fable 5.1 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.1 (medium)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.01594417266439667
+     "costPerTask": 0.015944172664396666
     },
     {
      "id": "3b84fee3-b70a-41bc-819e-5fbdef9a0042",
@@ -3093,14 +3126,6 @@
      "shortName": "MiniMax-M4 (medium)",
      "creatorName": "MiniMax",
      "costPerTask": 0.0061552295
-    },
-    {
-     "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
-     "slug": "gpt-6-3-astra-persistent",
-     "name": "GPT-6.3 Astra (Persistent)",
-     "shortName": "GPT-6.3 Astra (persistent)",
-     "creatorName": "OpenAI",
-     "costPerTask": 0.37305657066666664
     },
     {
      "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",
@@ -3180,7 +3205,7 @@
      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
      "shortName": "Nemotron 3 Ultra",
      "creatorName": "NVIDIA",
-     "costPerTask": 0.0018035027833333335
+     "costPerTask": 0.0018853198000000002
     },
     {
      "id": "62ea3198-9866-4d9f-8406-a79ee78c7164",
@@ -3332,7 +3357,7 @@
      "name": "Claude Fable 5.1 (Xhigh, Default Fallback)",
      "shortName": "Claude Fable 5.1 (xhigh)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.09075548690022331
+     "costPerTask": 0.09075548690022335
     },
     {
      "id": "9b97a35e-6ac7-44d9-91c6-422fa678963e",
@@ -3348,7 +3373,7 @@
      "name": "Claude Fable 5.1 (High, Default Fallback)",
      "shortName": "Claude Fable 5.1 (high)",
      "creatorName": "Anthropic",
-     "costPerTask": 0.02322802104738333
+     "costPerTask": 0.023228021047383328
     },
     {
      "id": "9e30696f-16fa-4b4f-ba53-161895a85fed",
@@ -3695,11 +3720,11 @@
      "creatorName": "Anthropic"
     },
     {
-     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
-     "slug": "claude-sonnet-5-6",
-     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
-     "shortName": "Claude Sonnet 5.6 (max)",
-     "creatorName": "Anthropic"
+     "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+     "slug": "gpt-6-3-astra-persistent",
+     "name": "GPT-6.3 Astra (Persistent)",
+     "shortName": "GPT-6.3 Astra (persistent)",
+     "creatorName": "OpenAI"
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -3707,6 +3732,13 @@
      "name": "Gemini 4 Neon (Xhigh)",
      "shortName": "Gemini 4 Neon (xhigh)",
      "creatorName": "Google"
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -3765,13 +3797,6 @@
      "creatorName": "Google"
     },
     {
-     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
-     "slug": "claude-opus-5-5",
-     "name": "Claude Opus 5.5 (Max, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (max)",
-     "creatorName": "Anthropic"
-    },
-    {
      "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
      "slug": "gemini-4-carbon",
      "name": "Gemini 4 Carbon (High)",
@@ -3784,6 +3809,13 @@
      "name": "Gemini Helium (Xhigh)",
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google"
+    },
+    {
+     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+     "slug": "claude-opus-5-5",
+     "name": "Claude Opus 5.5 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (max)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
@@ -3807,17 +3839,17 @@
      "creatorName": "OpenAI"
     },
     {
-     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
-     "slug": "claude-opus-5-5-xhigh",
-     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (xhigh)",
-     "creatorName": "Anthropic"
-    },
-    {
      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
      "slug": "claude-fable-5-2-medium",
      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.2 (medium)",
+     "creatorName": "Anthropic"
+    },
+    {
+     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+     "slug": "claude-opus-5-5-xhigh",
+     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (xhigh)",
      "creatorName": "Anthropic"
     },
     {
@@ -3849,6 +3881,13 @@
      "creatorName": "OpenAI"
     },
     {
+     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+     "slug": "gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen (Xhigh)",
+     "shortName": "Gemini 4 Hydrogen (xhigh)",
+     "creatorName": "Google"
+    },
+    {
      "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
      "slug": "claude-fable-5-2-low",
      "name": "Claude Fable 5.2 (Low, Default Fallback)",
@@ -3867,13 +3906,6 @@
      "slug": "gemini-4-carbon-low",
      "name": "Gemini 4 Carbon (Low)",
      "shortName": "Gemini 4 Carbon (low)",
-     "creatorName": "Google"
-    },
-    {
-     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-     "slug": "gemini-4-hydrogen",
-     "name": "Gemini 4 Hydrogen (Xhigh)",
-     "shortName": "Gemini 4 Hydrogen (xhigh)",
      "creatorName": "Google"
     },
     {
@@ -3905,18 +3937,18 @@
      "creatorName": "Anthropic"
     },
     {
-     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
-     "slug": "gpt-6-1-terra",
-     "name": "GPT-6.1 Terra (Max)",
-     "shortName": "GPT-6.1 Terra (max)",
-     "creatorName": "OpenAI"
-    },
-    {
      "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
      "slug": "gemini-4-hydrogen-high",
      "name": "Gemini 4 Hydrogen (High)",
      "shortName": "Gemini 4 Hydrogen (high)",
      "creatorName": "Google"
+    },
+    {
+     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
+     "slug": "gpt-6-1-terra",
+     "name": "GPT-6.1 Terra (Max)",
+     "shortName": "GPT-6.1 Terra (max)",
+     "creatorName": "OpenAI"
     },
     {
      "id": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
@@ -3947,10 +3979,10 @@
      "creatorName": "Anthropic"
     },
     {
-     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "slug": "kimi-k3-1-pro",
-     "name": "Kimi K3.1 Pro",
-     "shortName": "Kimi K3.1 Pro",
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "slug": "kimi-k3-2-flash",
+     "name": "Kimi K3.2 Flash (Max)",
+     "shortName": "Kimi K3.2 Flash (Max)",
      "creatorName": "Kimi"
     },
     {
@@ -3961,11 +3993,25 @@
      "creatorName": "MiniMax"
     },
     {
+     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+     "slug": "kimi-k3-1-pro",
+     "name": "Kimi K3.1 Pro (Max)",
+     "shortName": "Kimi K3.1 Pro (max)",
+     "creatorName": "Kimi"
+    },
+    {
      "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
      "slug": "gpt-6-1-terra-xhigh",
      "name": "GPT-6.1 Terra (Xhigh)",
      "shortName": "GPT-6.1 Terra (xhigh)",
      "creatorName": "OpenAI"
+    },
+    {
+     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
+     "slug": "muse-wonder",
+     "name": "Muse Wonder (Max)",
+     "shortName": "Muse Wonder (max)",
+     "creatorName": "Meta"
     },
     {
      "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
@@ -3975,11 +4021,11 @@
      "creatorName": "Google"
     },
     {
-     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
-     "slug": "muse-wonder",
-     "name": "Muse Wonder (Max)",
-     "shortName": "Muse Wonder (max)",
-     "creatorName": "Meta"
+     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+     "slug": "deepseek-v4-1-flash",
+     "name": "DeepSeek V4.1 Flash 1214 (Max)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
+     "creatorName": "DeepSeek"
     },
     {
      "id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
@@ -4010,11 +4056,11 @@
      "creatorName": "OpenAI"
     },
     {
-     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
-     "slug": "deepseek-v4-1-flash",
-     "name": "DeepSeek V4.1 Flash 1214 (Max)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
-     "creatorName": "DeepSeek"
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "slug": "minimax-m4-low",
+     "name": "MiniMax-M4 (Low)",
+     "shortName": "MiniMax-M4 (low)",
+     "creatorName": "MiniMax"
     },
     {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -4031,11 +4077,11 @@
      "creatorName": "Subquadratic"
     },
     {
-     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-     "slug": "glm-5-4",
-     "name": "GLM-5.4 (Max)",
-     "shortName": "GLM-5.4 (max)",
-     "creatorName": "Z.ai"
+     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
+     "slug": "deepseek-v4-1-flash-1214-high",
+     "name": "DeepSeek V4.1 Flash 1214 (High)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
+     "creatorName": "DeepSeek"
     },
     {
      "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
@@ -4045,11 +4091,18 @@
      "creatorName": "Meta"
     },
     {
-     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
-     "slug": "minimax-m4-low",
-     "name": "MiniMax-M4 (Low)",
-     "shortName": "MiniMax-M4 (low)",
-     "creatorName": "MiniMax"
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "slug": "glm-5-4",
+     "name": "GLM-5.4 (Max)",
+     "shortName": "GLM-5.4 (max)",
+     "creatorName": "Z.ai"
+    },
+    {
+     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
+     "slug": "muse-wonder-high",
+     "name": "Muse Wonder (High)",
+     "shortName": "Muse Wonder (high)",
+     "creatorName": "Meta"
     },
     {
      "id": "44cb7922-27b5-4333-b054-108e6178a519",
@@ -4066,13 +4119,6 @@
      "creatorName": "StepFun"
     },
     {
-     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
-     "slug": "muse-wonder-high",
-     "name": "Muse Wonder (High)",
-     "shortName": "Muse Wonder (high)",
-     "creatorName": "Meta"
-    },
-    {
      "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
      "slug": "gemini-4-hydrogen-medium",
      "name": "Gemini 4 Hydrogen (Medium)",
@@ -4085,13 +4131,6 @@
      "name": "GPT-6.2 Sol (Low)",
      "shortName": "GPT-6.2 Sol (low)",
      "creatorName": "OpenAI"
-    },
-    {
-     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
-     "slug": "deepseek-v4-1-flash-1214-high",
-     "name": "DeepSeek V4.1 Flash 1214 (High)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
-     "creatorName": "DeepSeek"
     },
     {
      "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
@@ -4108,13 +4147,6 @@
      "creatorName": "Amazon"
     },
     {
-     "id": "7d064a11-6e78-4030-b535-cdf940615041",
-     "slug": "claude-haiku-5-5",
-     "name": "Claude Haiku 5.5 (Max)",
-     "shortName": "Claude Haiku 5.5 (max)",
-     "creatorName": "Anthropic"
-    },
-    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "slug": "grok-4-7",
      "name": "Grok 4.7 (Xhigh)",
@@ -4122,11 +4154,11 @@
      "creatorName": "SpaceXAI"
     },
     {
-     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
-     "slug": "gpt-6-1-terra-medium",
-     "name": "GPT-6.1 Terra (Medium)",
-     "shortName": "GPT-6.1 Terra (medium)",
-     "creatorName": "OpenAI"
+     "id": "7d064a11-6e78-4030-b535-cdf940615041",
+     "slug": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Max)",
+     "shortName": "Claude Haiku 5.5 (max)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "0149249d-beff-42ff-86b7-0282a10d3560",
@@ -4134,6 +4166,13 @@
      "name": "Muse Ember 1.1 (High)",
      "shortName": "Muse Ember 1.1 (high)",
      "creatorName": "Meta"
+    },
+    {
+     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
+     "slug": "gpt-6-1-terra-medium",
+     "name": "GPT-6.1 Terra (Medium)",
+     "shortName": "GPT-6.1 Terra (medium)",
+     "creatorName": "OpenAI"
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -4206,13 +4245,6 @@
      "creatorName": "OpenAI"
     },
     {
-     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
-     "slug": "claude-sonnet-5-5-medium",
-     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
-     "shortName": "Claude Sonnet 5.5 (medium)",
-     "creatorName": "Anthropic"
-    },
-    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -4225,6 +4257,13 @@
      "name": "Inkling 2 Small",
      "shortName": "Inkling 2 Small",
      "creatorName": "Thinking Machines"
+    },
+    {
+     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+     "slug": "claude-sonnet-5-5-medium",
+     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.5 (medium)",
+     "creatorName": "Anthropic"
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -5095,8 +5134,8 @@
     },
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "label": "Kimi K3.1 Pro",
-     "tooltipLabel": "Kimi K3.1 Pro",
+     "label": "Kimi K3.1 Pro (max)",
+     "tooltipLabel": "Kimi K3.1 Pro (Max)",
      "value": 0.48933333333333334,
      "displayValue": "49%",
      "url": "/models/kimi-k3-1-pro",
@@ -5623,6 +5662,15 @@
      "displayValue": "36%",
      "url": "/models/gpt-6-luna",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "label": "Kimi K3.2 Flash (Max)",
+     "tooltipLabel": "Kimi K3.2 Flash (Max)",
+     "value": 0.358,
+     "displayValue": "36%",
+     "url": "/models/kimi-k3-2-flash",
+     "logo": "/img/logos/kimi.jpg"
     },
     {
      "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -6607,13 +6655,6 @@
      "logo": "/img/logos/mistral.svg"
     },
     {
-     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
-     "label": "Ling 3.2 Flash",
-     "tooltipLabel": "Ling 3.2 Flash",
-     "url": "/models/ling-3-2-flash",
-     "logo": "/img/logos/inclusionai.jpg"
-    },
-    {
      "id": "a862575e-913e-4fa0-b3db-910544ed70bc",
      "label": "Gemini Helium (minimal)",
      "tooltipLabel": "Gemini Helium (Minimal)",
@@ -6866,13 +6907,6 @@
      "logo": "/img/logos/tencent-hy.svg"
     },
     {
-     "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
-     "label": "Nemotron 3 Ultra",
-     "tooltipLabel": "Nemotron 3 Ultra 550B A55B (Reasoning)",
-     "url": "/models/nemotron-3-ultra-550b-a55b",
-     "logo": "/img/logos/nvidia.svg"
-    },
-    {
      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
      "label": "DeepSeek V4.1 Flash 1017 (max)",
      "tooltipLabel": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -6884,6 +6918,13 @@
      "label": "Nemotron 3.5 Super VL",
      "tooltipLabel": "Nemotron 3.5 Super VL",
      "url": "/models/nemotron-3-5-super-vl",
+     "logo": "/img/logos/nvidia.svg"
+    },
+    {
+     "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+     "label": "Nemotron 3 Ultra",
+     "tooltipLabel": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+     "url": "/models/nemotron-3-ultra-550b-a55b",
      "logo": "/img/logos/nvidia.svg"
     },
     {
@@ -6906,6 +6947,13 @@
      "tooltipLabel": "Gemini Helium (Low)",
      "url": "/models/gemini-helium",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
+     "label": "Ling 3.2 Flash",
+     "tooltipLabel": "Ling 3.2 Flash",
+     "url": "/models/ling-3-2-flash",
+     "logo": "/img/logos/inclusionai.jpg"
     },
     {
      "id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
@@ -7076,6 +7124,13 @@
      "logo": "/img/logos/subquadratic.svg"
     },
     {
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "label": "Kimi K3.2 Flash (Max)",
+     "tooltipLabel": "Kimi K3.2 Flash (Max)",
+     "url": "/models/kimi-k3-2-flash",
+     "logo": "/img/logos/kimi.jpg"
+    },
+    {
      "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
      "label": "MiniMax-M4 (low)",
      "tooltipLabel": "MiniMax-M4 (Low)",
@@ -7088,6 +7143,13 @@
      "tooltipLabel": "Gemini 3.8 Flash (Medium)",
      "url": "/models/gemini-3-8-flash",
      "logo": "/img/logos/google.svg"
+    },
+    {
+     "id": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
+     "label": "Muse Glimmer 1.5 (xhigh)",
+     "tooltipLabel": "Muse Glimmer 1.5 (Xhigh)",
+     "url": "/models/muse-glimmer-1-5",
+     "logo": "/img/logos/meta.svg"
     },
     {
      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
@@ -7728,8 +7790,8 @@
     },
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "label": "Kimi K3.1 Pro",
-     "tooltipLabel": "Kimi K3.1 Pro",
+     "label": "Kimi K3.1 Pro (max)",
+     "tooltipLabel": "Kimi K3.1 Pro (Max)",
      "url": "/models/kimi-k3-1-pro",
      "logo": "/img/logos/kimi.jpg"
     },
@@ -7919,12 +7981,12 @@
      "releaseDate": "2026-12-21"
     },
     {
-     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
-     "slug": "claude-sonnet-5-6",
-     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
-     "shortName": "Claude Sonnet 5.6 (max)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-12-21"
+     "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
+     "slug": "gpt-6-3-astra-persistent",
+     "name": "GPT-6.3 Astra (Persistent)",
+     "shortName": "GPT-6.3 Astra (persistent)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-12-11"
     },
     {
      "id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -7933,6 +7995,14 @@
      "shortName": "Gemini 4 Neon (xhigh)",
      "creatorName": "Google",
      "releaseDate": "2026-11-18"
+    },
+    {
+     "id": "33fa44c1-6be4-4eb6-9543-bca3a6f6a132",
+     "slug": "claude-sonnet-5-6",
+     "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+     "shortName": "Claude Sonnet 5.6 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -7999,14 +8069,6 @@
      "releaseDate": "2026-11-18"
     },
     {
-     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
-     "slug": "claude-opus-5-5",
-     "name": "Claude Opus 5.5 (Max, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (max)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-09-22"
-    },
-    {
      "id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
      "slug": "gemini-4-carbon",
      "name": "Gemini 4 Carbon (High)",
@@ -8021,6 +8083,14 @@
      "shortName": "Gemini Helium (xhigh)",
      "creatorName": "Google",
      "releaseDate": "2026-12-18"
+    },
+    {
+     "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+     "slug": "claude-opus-5-5",
+     "name": "Claude Opus 5.5 (Max, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-09-22"
     },
     {
      "id": "4e04b9e9-385d-4660-8645-a29301d6eca6",
@@ -8047,20 +8117,20 @@
      "releaseDate": "2026-12-11"
     },
     {
-     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
-     "slug": "claude-opus-5-5-xhigh",
-     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (xhigh)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-09-22"
-    },
-    {
      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
      "slug": "claude-fable-5-2-medium",
      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.2 (medium)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-11-09"
+    },
+    {
+     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+     "slug": "claude-opus-5-5-xhigh",
+     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-09-22"
     },
     {
      "id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -8095,6 +8165,14 @@
      "releaseDate": "2026-11-17"
     },
     {
+     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
+     "slug": "gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen (Xhigh)",
+     "shortName": "Gemini 4 Hydrogen (xhigh)",
+     "creatorName": "Google",
+     "releaseDate": "2026-11-12"
+    },
+    {
      "id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
      "slug": "claude-fable-5-2-low",
      "name": "Claude Fable 5.2 (Low, Default Fallback)",
@@ -8117,14 +8195,6 @@
      "shortName": "Gemini 4 Carbon (low)",
      "creatorName": "Google",
      "releaseDate": "2026-10-28"
-    },
-    {
-     "id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
-     "slug": "gemini-4-hydrogen",
-     "name": "Gemini 4 Hydrogen (Xhigh)",
-     "shortName": "Gemini 4 Hydrogen (xhigh)",
-     "creatorName": "Google",
-     "releaseDate": "2026-11-12"
     },
     {
      "id": "2d6fe409-b577-4a78-9a14-1945c8bb47ce",
@@ -8159,20 +8229,20 @@
      "releaseDate": "2026-09-22"
     },
     {
-     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
-     "slug": "gpt-6-1-terra",
-     "name": "GPT-6.1 Terra (Max)",
-     "shortName": "GPT-6.1 Terra (max)",
-     "creatorName": "OpenAI",
-     "releaseDate": "2026-10-26"
-    },
-    {
      "id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
      "slug": "gemini-4-hydrogen-high",
      "name": "Gemini 4 Hydrogen (High)",
      "shortName": "Gemini 4 Hydrogen (high)",
      "creatorName": "Google",
      "releaseDate": "2026-11-12"
+    },
+    {
+     "id": "b0c462cf-f2d0-4126-9434-28db9502219f",
+     "slug": "gpt-6-1-terra",
+     "name": "GPT-6.1 Terra (Max)",
+     "shortName": "GPT-6.1 Terra (max)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-10-26"
     },
     {
      "id": "e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2",
@@ -8207,12 +8277,12 @@
      "releaseDate": "2026-09-22"
     },
     {
-     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "slug": "kimi-k3-1-pro",
-     "name": "Kimi K3.1 Pro",
-     "shortName": "Kimi K3.1 Pro",
+     "id": "9c369cb1-c6e7-4d29-a3a4-bd937efa02ce",
+     "slug": "kimi-k3-2-flash",
+     "name": "Kimi K3.2 Flash (Max)",
+     "shortName": "Kimi K3.2 Flash (Max)",
      "creatorName": "Kimi",
-     "releaseDate": "2026-10-23"
+     "releaseDate": "2026-12-21"
     },
     {
      "id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
@@ -8223,12 +8293,28 @@
      "releaseDate": "2026-12-03"
     },
     {
+     "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+     "slug": "kimi-k3-1-pro",
+     "name": "Kimi K3.1 Pro (Max)",
+     "shortName": "Kimi K3.1 Pro (max)",
+     "creatorName": "Kimi",
+     "releaseDate": "2026-10-23"
+    },
+    {
      "id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
      "slug": "gpt-6-1-terra-xhigh",
      "name": "GPT-6.1 Terra (Xhigh)",
      "shortName": "GPT-6.1 Terra (xhigh)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-10-26"
+    },
+    {
+     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
+     "slug": "muse-wonder",
+     "name": "Muse Wonder (Max)",
+     "shortName": "Muse Wonder (max)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-10-12"
     },
     {
      "id": "93e0c33d-1f89-4533-897a-0ec4a428eabc",
@@ -8239,12 +8325,12 @@
      "releaseDate": "2026-12-18"
     },
     {
-     "id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
-     "slug": "muse-wonder",
-     "name": "Muse Wonder (Max)",
-     "shortName": "Muse Wonder (max)",
-     "creatorName": "Meta",
-     "releaseDate": "2026-10-12"
+     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
+     "slug": "deepseek-v4-1-flash",
+     "name": "DeepSeek V4.1 Flash 1214 (Max)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
+     "creatorName": "DeepSeek",
+     "releaseDate": "2026-12-14"
     },
     {
      "id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
@@ -8279,12 +8365,12 @@
      "releaseDate": "2026-10-26"
     },
     {
-     "id": "80ecf181-9035-4955-b4b1-5fe885ebeb1d",
-     "slug": "deepseek-v4-1-flash",
-     "name": "DeepSeek V4.1 Flash 1214 (Max)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (max)",
-     "creatorName": "DeepSeek",
-     "releaseDate": "2026-12-14"
+     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
+     "slug": "minimax-m4-low",
+     "name": "MiniMax-M4 (Low)",
+     "shortName": "MiniMax-M4 (low)",
+     "creatorName": "MiniMax",
+     "releaseDate": "2026-12-03"
     },
     {
      "id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -8303,12 +8389,12 @@
      "releaseDate": "2026-12-21"
     },
     {
-     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
-     "slug": "glm-5-4",
-     "name": "GLM-5.4 (Max)",
-     "shortName": "GLM-5.4 (max)",
-     "creatorName": "Z.ai",
-     "releaseDate": "2026-12-02"
+     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
+     "slug": "deepseek-v4-1-flash-1214-high",
+     "name": "DeepSeek V4.1 Flash 1214 (High)",
+     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
+     "creatorName": "DeepSeek",
+     "releaseDate": "2026-12-14"
     },
     {
      "id": "77d3633a-0341-4326-965b-6dd3fc23cb55",
@@ -8319,12 +8405,20 @@
      "releaseDate": "2026-12-08"
     },
     {
-     "id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
-     "slug": "minimax-m4-low",
-     "name": "MiniMax-M4 (Low)",
-     "shortName": "MiniMax-M4 (low)",
-     "creatorName": "MiniMax",
-     "releaseDate": "2026-12-03"
+     "id": "fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5",
+     "slug": "glm-5-4",
+     "name": "GLM-5.4 (Max)",
+     "shortName": "GLM-5.4 (max)",
+     "creatorName": "Z.ai",
+     "releaseDate": "2026-12-02"
+    },
+    {
+     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
+     "slug": "muse-wonder-high",
+     "name": "Muse Wonder (High)",
+     "shortName": "Muse Wonder (high)",
+     "creatorName": "Meta",
+     "releaseDate": "2026-10-12"
     },
     {
      "id": "44cb7922-27b5-4333-b054-108e6178a519",
@@ -8343,14 +8437,6 @@
      "releaseDate": "2026-11-30"
     },
     {
-     "id": "38a98e3d-779b-49ec-b005-230a3a72088a",
-     "slug": "muse-wonder-high",
-     "name": "Muse Wonder (High)",
-     "shortName": "Muse Wonder (high)",
-     "creatorName": "Meta",
-     "releaseDate": "2026-10-12"
-    },
-    {
      "id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
      "slug": "gemini-4-hydrogen-medium",
      "name": "Gemini 4 Hydrogen (Medium)",
@@ -8365,14 +8451,6 @@
      "shortName": "GPT-6.2 Sol (low)",
      "creatorName": "OpenAI",
      "releaseDate": "2026-11-17"
-    },
-    {
-     "id": "e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0",
-     "slug": "deepseek-v4-1-flash-1214-high",
-     "name": "DeepSeek V4.1 Flash 1214 (High)",
-     "shortName": "DeepSeek V4.1 Flash 1214 (high)",
-     "creatorName": "DeepSeek",
-     "releaseDate": "2026-12-14"
     },
     {
      "id": "eeca496e-b9fa-4290-b47c-2ab23e1bfd87",
@@ -8391,14 +8469,6 @@
      "releaseDate": "2026-12-01"
     },
     {
-     "id": "7d064a11-6e78-4030-b535-cdf940615041",
-     "slug": "claude-haiku-5-5",
-     "name": "Claude Haiku 5.5 (Max)",
-     "shortName": "Claude Haiku 5.5 (max)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-10-07"
-    },
-    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "slug": "grok-4-7",
      "name": "Grok 4.7 (Xhigh)",
@@ -8407,12 +8477,12 @@
      "releaseDate": "2026-09-21"
     },
     {
-     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
-     "slug": "gpt-6-1-terra-medium",
-     "name": "GPT-6.1 Terra (Medium)",
-     "shortName": "GPT-6.1 Terra (medium)",
-     "creatorName": "OpenAI",
-     "releaseDate": "2026-10-26"
+     "id": "7d064a11-6e78-4030-b535-cdf940615041",
+     "slug": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Max)",
+     "shortName": "Claude Haiku 5.5 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-10-07"
     },
     {
      "id": "0149249d-beff-42ff-86b7-0282a10d3560",
@@ -8421,6 +8491,14 @@
      "shortName": "Muse Ember 1.1 (high)",
      "creatorName": "Meta",
      "releaseDate": "2026-12-08"
+    },
+    {
+     "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
+     "slug": "gpt-6-1-terra-medium",
+     "name": "GPT-6.1 Terra (Medium)",
+     "shortName": "GPT-6.1 Terra (medium)",
+     "creatorName": "OpenAI",
+     "releaseDate": "2026-10-26"
     },
     {
      "id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -8503,14 +8581,6 @@
      "releaseDate": "2026-10-26"
     },
     {
-     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
-     "slug": "claude-sonnet-5-5-medium",
-     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
-     "shortName": "Claude Sonnet 5.5 (medium)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-09-28"
-    },
-    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
@@ -8525,6 +8595,14 @@
      "shortName": "Inkling 2 Small",
      "creatorName": "Thinking Machines",
      "releaseDate": "2026-11-05"
+    },
+    {
+     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+     "slug": "claude-sonnet-5-5-medium",
+     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.5 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-09-28"
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -8989,14 +9067,6 @@
      "shortName": "MiniMax-M4 (medium)",
      "creatorName": "MiniMax",
      "releaseDate": "2026-12-03"
-    },
-    {
-     "id": "3fcc54ac-145a-4c15-8d8b-59728c07c526",
-     "slug": "gpt-6-3-astra-persistent",
-     "name": "GPT-6.3 Astra (Persistent)",
-     "shortName": "GPT-6.3 Astra (persistent)",
-     "creatorName": "OpenAI",
-     "releaseDate": "2026-12-11"
     },
     {
      "id": "3fd96175-4ef1-434c-8795-f873aec2abc1",

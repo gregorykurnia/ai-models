@@ -113,11 +113,10 @@ test("GPT-6.3 Astra effort labels join to distinct master rows and metrics in on
     assert.equal(canonicalModelName(label), name);
     assert.ok(row.cells["terminal-bench-4-1"], name);
     assert.ok(row.cells["aa-briefcase-rubric-score"], name);
-    // v5.1 no longer includes Persistent. Other benchmarks still distinguish it from Max.
-    assert.equal(Boolean(row.cells["intelligence-index"]), effort !== "Persistent");
+    // v5.1 left out Persistent. v5.1.1 ranks it again, apart from Max.
+    assert.ok(row.cells["intelligence-index"], name);
     const cost = getIntelligenceIndexTaskCost("OpenAI", label);
     assert.equal(cost?.slug, slug);
-    if (effort === "Persistent") assert.equal(cost?.profile_captured_at, "2026-12-11");
     const capturedSpeed = speedSource.records.find(record => record.slug === slug);
     assert.equal(getModelSpeed("OpenAI", label)?.slug, capturedSpeed?.slug);
   }
@@ -569,7 +568,7 @@ test("SWE-Atlas-QnA imports only the documented master models and preserves the 
 
   const items = chart.items;
   const target = items.find(item => item.name === "Codex - GPT-6.2 Sol (Xhigh)")!;
-  const kimi = items.find(item => item.name === "Kimi Code CLI - Kimi K3.1 Pro")!;
+  const kimi = items.find(item => item.name === "Kimi Code CLI - Kimi K3.1 Pro (Max)")!;
   const longName = `A new model ${"with a long name ".repeat(25).trim()}`;
   const unmapped = { id: "extra-setup", name: `Extra agent - ${longName}`, modelName: longName, creatorName: "Extra", value: 1 };
   const otherKimi = { ...kimi, id: "kimi-other", name: "Other agent - Kimi K3.1 Pro (Max)", modelName: "Kimi K3.1 Pro (Max)" };

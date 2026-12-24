@@ -18,6 +18,8 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 
 **22 Dec 2026.** **Select all** shows **75 of 75 models**. The 63 earlier setups keep their names and scores. All 12 additions map to master rows: five Claude Code runs each of Claude Opus 5.6 and Claude Sonnet 5.6, Claude Code with SubQ Savant 1.5, and Muse Code with Muse Glimmer 1.5 (Xhigh). The 72 mapped setups determine ranks.
 
+**24 Dec 2026.** **Select all** still shows **75 of 75 models**. Mistral Vibe has new setup IDs and scores with Mistral 5 Flash (57.5269% to 62.9032%) and Mistral 5 Nano (48.3871% to 61.5591%), moved Gemini 4 Neon (High) from 59.4086% to 59.6774%, and relabelled Kimi Code CLI's Kimi K3.1 Pro as "(Max)" under the same setup ID. The other scores are unchanged, and the same 72 setups map to master rows.
+
 **All 40 setups map to distinct master rows by model and effort.** The 19 Nov capture adds Neon Xhigh and retains the 39 earlier scores. Step 5 Preview, Qwen3.8 Max, and Beam 1.0 use the same names on AA and the master. AA reports Max effort for Kimi Code CLI's Kimi K3.1 Pro, whose master row uses the model name without an effort suffix. Max is the model's API default. [AA run settings](https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-kimi-code-cli), [Moonshot model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/README.md)
 
 | AA setup (agent and model) | SWE-Atlas-QnA pass rate | Master row |
@@ -34,18 +36,18 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Claude Code - Claude Sonnet 5.6 (Medium, Default Fallback) | 51.3441% | Claude Sonnet 5.6 (Adaptive Reasoning, Medium Effort, Default Fallback) |
 | Claude Code - Claude Sonnet 5.6 (Low, Default Fallback) | 48.3871% | Claude Sonnet 5.6 (Adaptive Reasoning, Low Effort, Default Fallback) |
 | Muse Code - Muse Glimmer 1.5 (Xhigh) | 54.3011% | Muse Glimmer 1.5 (Xhigh) |
-| Antigravity CLI - Gemini 4 Neon (High) | 59.4086% | Gemini 4 Neon (High) |
+| Antigravity CLI - Gemini 4 Neon (High) | 59.6774% | Gemini 4 Neon (High) |
 | Antigravity CLI - Gemini 4 Hydrogen (High) | 54.5699% | Gemini 4 Hydrogen (High) |
 | Antigravity CLI - Gemini Helium (Xhigh) | 51.0753% | Gemini Helium (Xhigh) |
 | DSH - DeepSeek V4.1 Flash 1214 (Max) | 63.4409% | DeepSeek V4.1 Flash 1214 (Max) |
 | Antigravity CLI - Gemini Helium (High) | 45.9677% | Gemini Helium (High) |
 | Claude Code - Claude Opus 5.5 (Medium, Default Fallback) | 60.4839% | Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) |
 | DSH - DeepSeek V4.1 Flash 1214 (High) | 59.4086% | DeepSeek V4.1 Flash 1214 (High) |
-| Mistral Vibe - Mistral 5 Flash (Max) | 57.5269% | Mistral 5 Flash (Max) |
+| Mistral Vibe - Mistral 5 Flash (Max) | 62.9032% | Mistral 5 Flash (Max) |
 | Kimi Code CLI - Kimi K3.1 Pro (High) | 57.2581% | — |
 | Claude Code - ERNIE 5.5 Flash Preview | 54.8387% | ERNIE 5.5 Flash Preview |
 | Antigravity CLI - Gemini Helium (Medium) | 30.6452% | Gemini Helium (Medium) |
-| Mistral Vibe - Mistral 5 Nano (Max) | 48.3871% | Mistral 5 Nano (Max) |
+| Mistral Vibe - Mistral 5 Nano (Max) | 61.5591% | Mistral 5 Nano (Max) |
 | Claude Code - Claude Sonnet 5.5 (Medium, Default Fallback) | 42.4731% | Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) |
 | Antigravity CLI - Gemini Helium (Low) | 19.0860% | Gemini Helium (Low) |
 | Antigravity CLI - Gemini 4 Neon (Xhigh) | 67.7419% | Gemini 4 Neon (Xhigh) |
@@ -72,7 +74,7 @@ In the 18 Nov capture, hovering each matching bar on the **SWE-Atlas-QnA-AA** ta
 | Codex - GPT-6.2 Sol (Xhigh) | 51.3441% | GPT-6.2 Sol (Xhigh) |
 | Codex - GPT-6.2 Astra (Medium) | 53.7634% | GPT-6.2 Astra (Medium) |
 | Codex - GPT-6.1 Terra (Max) | 54.0323% | GPT-6.1 Terra (Max) |
-| Kimi Code CLI - Kimi K3.1 Pro | 56.7204% | Kimi K3.1 Pro |
+| Kimi Code CLI - Kimi K3.1 Pro (Max) | 56.7204% | Kimi K3.1 Pro |
 | Codex - GPT-6.2 Sol (Max) | 46.2366% | GPT-6.2 Sol (Max) |
 | Claude Code - Claude Fable 5.2 (Low, Default Fallback) | 59.9462% | Claude Fable 5.2 (Adaptive Reasoning, Low Effort, Default Fallback) |
 | Codex - GPT-6.2 Sol (High) | 50.5376% | GPT-6.2 Sol (High) |

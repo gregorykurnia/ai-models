@@ -6,7 +6,7 @@ import { aggregateDimensionIds, masterEvaluationLabel } from "@/lib/master";
 import { getPersonalityDataset } from "@/lib/personality";
 
 /** Written by hand: what the newest copy of the data added. Update it on each data refresh (docs/DATA_DICTIONARY.md). */
-const LAST_COPY = "The 22 Dec copy added five settings each of Claude Opus 5.6 and Claude Sonnet 5.6, SubQ Savant 1.5, and two settings of Muse Ember 1.1.";
+const LAST_COPY = "The 24 Dec copy added Intelligence Index v5.1.1, Kimi K3.2 Flash, and an Index rank for GPT-6.3 Astra (Persistent).";
 
 export const revalidate = 300;
 

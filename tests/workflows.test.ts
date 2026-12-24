@@ -427,7 +427,7 @@ test("the meeting workflow pins each independently checked pick and both runners
     const { pick, runnersUp } = stepPicks(step, personality, workflowModelList, masterRows);
     return [step.id, [pick, ...runnersUp].map(row => row?.model.identity_key)];
   });
-  // Recomputed from the 22 Dec 2026 benchmark cutoffs and personality percentiles.
+  // Recomputed from the 24 Dec 2026 benchmark cutoffs and personality percentiles.
   assert.deepEqual(picks, [
     ["1", [
       "anthropic\u0000claude opus 5.5 (max with fallback)",
@@ -455,9 +455,9 @@ test("the meeting workflow pins each independently checked pick and both runners
       "openai\u0000gpt-6.2 sol (max)",
     ]],
     ["4", [
-      "anthropic\u0000claude opus 5.5 (max with fallback)",
       "anthropic\u0000claude sonnet 5.5 (max with fallback)",
-      "anthropic\u0000claude sonnet 5.6 (max with fallback)",
+      "anthropic\u0000claude opus 5.5 (max with fallback)",
+      "openai\u0000gpt-6 astra (max)",
     ]],
     ["5", [
       "openai\u0000gpt-6.2 astra (medium)",
@@ -473,8 +473,8 @@ test("the meeting workflow pins each independently checked pick and both runners
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.1 sol (max)", [
     "aa-briefcase-presentation-elo", "aa-briefcase-rubric-score",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 90, cohortSize: 347 },
-    "aa-briefcase-rubric-score": { rank: 47, cohortSize: 347 },
+    "aa-briefcase-presentation-elo": { rank: 90, cohortSize: 348 },
+    "aa-briefcase-rubric-score": { rank: 48, cohortSize: 348 },
   });
 });
 
@@ -486,17 +486,17 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   ]);
 
   const masterRows = await bundledMasterRows();
-  // Recomputed from the 22 Dec 2026 benchmark cutoffs and personality percentiles.
+  // Recomputed from the 24 Dec 2026 benchmark cutoffs and personality percentiles.
   const checkedPicks: Record<string, string[]> = {
     "0": [
-      "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "GPT-6.2 Sol (Max)",
     ],
     "1": [
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "GPT-6.3 Astra (Max)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6.2 Sol (Max)",
     ],
     "2": [
       "Gemini 3.8 Flash (High)",
@@ -514,24 +514,24 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
       "GPT-6.2 Sol (High)",
     ],
     "3c": [
-      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3d": [
       "GPT-6.1 Sol (Max)",
+      "GPT-6.3 Astra (Max)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6 Astra (Max)",
     ],
     "3e": [
       "DeepSeek V4.1 Flash 1017 (Max)",
-      "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
       "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
     ],
     "3f": [
       "DeepSeek V4.1 Flash 1017 (Max)",
-      "GPT-6.2 Sol (High)",
       "Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "GPT-6.2 Sol (High)",
     ],
     "4": [
       "Claude Opus 5 (Max)",
@@ -540,8 +540,8 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     ],
     "5": [
       "Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback)",
+      "GPT-6.3 Astra (Max)",
       "Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback)",
-      "GPT-6.2 Sol (Max)",
     ],
     "6": [
       "DeepSeek V4.1 Flash 1017 (Max)",
@@ -556,7 +556,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
     "8": [
       "GPT-6.2 Astra (Medium)",
       "GPT-6.2 Sol (Xhigh)",
-      "GPT-6.3 Astra (Max)",
+      "GPT-6 Sol (Max)",
     ],
   };
   for (const step of proposal.steps) {
@@ -569,7 +569,7 @@ test("sales proposal registers all 14 source steps and pins the filtered picks",
   assert.deepEqual(evaluationRanks("openai\u0000gpt-6.2 sol (medium)", [
     "aa-briefcase-presentation-elo",
   ], masterRows), {
-    "aa-briefcase-presentation-elo": { rank: 61, cohortSize: 347 },
+    "aa-briefcase-presentation-elo": { rank: 60, cohortSize: 348 },
   });
 });
 

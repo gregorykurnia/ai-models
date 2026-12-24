@@ -54,6 +54,13 @@ const sets = {
     title: "Claude Opus 5.6 and Sonnet 5.6 coverage audit",
     report: "docs/CLAUDE_5_6_COVERAGE.md",
   },
+  dec24: {
+    models: [{ name: "Kimi K3.2 Flash (Max)", short: "K3.2 Flash Max", provider: "Kimi", slug: "kimi-k3-2-flash" }],
+    extra: [],
+    pattern: /kimi k3\.2/i,
+    title: "Kimi K3.2 Flash coverage audit",
+    report: "docs/KIMI_K3_2_FLASH_COVERAGE.md",
+  },
   dec19: {
     models: [
       { name: "DeepSeek V4.1 Flash 1214 (High)", short: "1214 High", provider: "DeepSeek", slug: "deepseek-v4-1-flash-1214-high" },
@@ -140,8 +147,8 @@ const sets = {
 const args = process.argv.slice(2);
 const setName = args.length === 0 ? "hydrogen" : args[1];
 if ((args.length > 0 && (args.length !== 2 || args[0] !== "--set")) ||
-    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10" && setName !== "dec19" && setName !== "claude-5.6")) {
-  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10|dec19|claude-5.6]");
+    (setName !== "hydrogen" && setName !== "gpt-6.2" && setName !== "gpt-6.3" && setName !== "neon" && setName !== "ernie-step5" && setName !== "dec10" && setName !== "dec19" && setName !== "dec24" && setName !== "claude-5.6")) {
+  console.error("Usage: node --import tsx scripts/audit-new-models-coverage.ts [--set hydrogen|gpt-6.2|gpt-6.3|neon|ernie-step5|dec10|dec19|dec24|claude-5.6]");
   process.exit(1);
 }
 const { extra, pattern, title, report } = sets[setName];

@@ -1,7 +1,7 @@
 {
  "key": "critpt",
  "source_url": "https://artificialanalysis.ai/evaluations/critpt",
- "captured_at": "2026-12-22",
+ "captured_at": "2026-12-24",
  "selectors": 6,
  "charts": [
   {
@@ -495,8 +495,8 @@
     },
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "label": "Kimi K3.1 Pro",
-     "tooltipLabel": "Kimi K3.1 Pro",
+     "label": "Kimi K3.1 Pro (max)",
+     "tooltipLabel": "Kimi K3.1 Pro (Max)",
      "value": 0.245714285714286,
      "displayValue": "24.6%",
      "url": "/models/kimi-k3-1-pro",
@@ -5463,20 +5463,20 @@
      "costPerTask": 2.189617085714286
     },
     {
-     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
-     "slug": "claude-opus-5-5-xhigh",
-     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (xhigh)",
-     "creatorName": "Anthropic",
-     "costPerTask": 1.170762742857143
-    },
-    {
      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
      "slug": "claude-fable-5-2-medium",
      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.2 (medium)",
      "creatorName": "Anthropic",
      "costPerTask": 0.5920003428571428
+    },
+    {
+     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+     "slug": "claude-opus-5-5-xhigh",
+     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (xhigh)",
+     "creatorName": "Anthropic",
+     "costPerTask": 1.170762742857143
     },
     {
      "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
@@ -5529,8 +5529,8 @@
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
      "slug": "kimi-k3-1-pro",
-     "name": "Kimi K3.1 Pro",
-     "shortName": "Kimi K3.1 Pro",
+     "name": "Kimi K3.1 Pro (Max)",
+     "shortName": "Kimi K3.1 Pro (max)",
      "creatorName": "Kimi",
      "costPerTask": 0.6121963714285714
     },
@@ -5567,20 +5567,20 @@
      "costPerTask": 0.2805158285714286
     },
     {
-     "id": "7d064a11-6e78-4030-b535-cdf940615041",
-     "slug": "claude-haiku-5-5",
-     "name": "Claude Haiku 5.5 (Max)",
-     "shortName": "Claude Haiku 5.5 (max)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.09352919857142858
-    },
-    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "slug": "grok-4-7",
      "name": "Grok 4.7 (Xhigh)",
      "shortName": "Grok 4.7 (xhigh)",
      "creatorName": "SpaceXAI",
      "costPerTask": 0.9118277714285714
+    },
+    {
+     "id": "7d064a11-6e78-4030-b535-cdf940615041",
+     "slug": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Max)",
+     "shortName": "Claude Haiku 5.5 (max)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.09352919857142858
     },
     {
      "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -5631,20 +5631,20 @@
      "costPerTask": 0.007805414285714285
     },
     {
-     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
-     "slug": "claude-sonnet-5-5-medium",
-     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
-     "shortName": "Claude Sonnet 5.5 (medium)",
-     "creatorName": "Anthropic",
-     "costPerTask": 0.14917562857142858
-    },
-    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
      "shortName": "Grok 4.7 (low)",
      "creatorName": "SpaceXAI",
      "costPerTask": 0.21417142857142857
+    },
+    {
+     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+     "slug": "claude-sonnet-5-5-medium",
+     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.5 (medium)",
+     "creatorName": "Anthropic",
+     "costPerTask": 0.14917562857142858
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -6828,7 +6828,7 @@
      "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
      "shortName": "Nemotron 3 Ultra",
      "creatorName": "NVIDIA",
-     "costPerTask": 0.19129448214285713
+     "costPerTask": 0.19968208285714287
     },
     {
      "id": "5bb1f426-2d64-4d03-99fb-8041ee85c33b",
@@ -8100,7 +8100,7 @@
      "name": "Gemma 4 31B (Non-reasoning)",
      "shortName": "Gemma 4 31B (non-reasoning)",
      "creatorName": "Google",
-     "costPerTask": 0.0026529735714285714
+     "costPerTask": 0.0027128739285714287
     },
     {
      "id": "d0b3d47e-aec6-425e-9de7-168dcc6d1e28",
@@ -8540,7 +8540,7 @@
      "name": "DeepSeek V3.1 (Non-reasoning)",
      "shortName": "DeepSeek V3.1 (non-reasoning)",
      "creatorName": "DeepSeek",
-     "costPerTask": 0.008801339
+     "costPerTask": 0.009299528000000001
     },
     {
      "id": "fbdf8da1-b341-448c-b3cb-8aff1d8f70b9",
@@ -8905,13 +8905,6 @@
      "logo": "/img/logos/alibaba.svg"
     },
     {
-     "id": "d0aa27aa-4705-4184-9a1d-483b78c9331c",
-     "label": "Gemma 4 31B (non-reasoning)",
-     "tooltipLabel": "Gemma 4 31B (Non-reasoning)",
-     "url": "/models/gemma-4-31b",
-     "logo": "/img/logos/google.svg"
-    },
-    {
      "id": "922c69c7-9037-43c6-8bcf-a1c555e7f3eb",
      "label": "Llama 4 Maverick",
      "tooltipLabel": "Llama 4 Maverick",
@@ -8924,6 +8917,13 @@
      "tooltipLabel": "Ministral 3 3B",
      "url": "/models/ministral-3-3b",
      "logo": "/img/logos/mistral.svg"
+    },
+    {
+     "id": "d0aa27aa-4705-4184-9a1d-483b78c9331c",
+     "label": "Gemma 4 31B (non-reasoning)",
+     "tooltipLabel": "Gemma 4 31B (Non-reasoning)",
+     "url": "/models/gemma-4-31b",
+     "logo": "/img/logos/google.svg"
     },
     {
      "id": "12f6a061-0ab3-4c76-b225-49abee253651",
@@ -9192,13 +9192,6 @@
      "logo": "/img/logos/mistral.svg"
     },
     {
-     "id": "fb65266f-5a7d-403c-85d5-ccdf0d1ca838",
-     "label": "DeepSeek V3.1 (non-reasoning)",
-     "tooltipLabel": "DeepSeek V3.1 (Non-reasoning)",
-     "url": "/models/deepseek-v3-1",
-     "logo": "/img/logos/deepseek.svg"
-    },
-    {
      "id": "19813eb2-460a-475c-af65-810bb8660fec",
      "label": "GPT-6 Luna (xhigh)",
      "tooltipLabel": "GPT-6 Luna (Xhigh)",
@@ -9218,6 +9211,13 @@
      "tooltipLabel": "Sarvam 105B (High)",
      "url": "/models/sarvam-105b",
      "logo": "/img/logos/sarvam.svg"
+    },
+    {
+     "id": "fb65266f-5a7d-403c-85d5-ccdf0d1ca838",
+     "label": "DeepSeek V3.1 (non-reasoning)",
+     "tooltipLabel": "DeepSeek V3.1 (Non-reasoning)",
+     "url": "/models/deepseek-v3-1",
+     "logo": "/img/logos/deepseek.svg"
     },
     {
      "id": "882a5da3-94ca-4602-8693-c45970df17e2",
@@ -10599,18 +10599,18 @@
      "logo": "/img/logos/openai.svg"
     },
     {
-     "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
-     "label": "Nemotron 3 Ultra",
-     "tooltipLabel": "Nemotron 3 Ultra 550B A55B (Reasoning)",
-     "url": "/models/nemotron-3-ultra-550b-a55b",
-     "logo": "/img/logos/nvidia.svg"
-    },
-    {
      "id": "5e965af0-ca5c-4f47-9ba9-06000508b84a",
      "label": "GPT-5 (medium)",
      "tooltipLabel": "GPT-5 (Medium)",
      "url": "/models/gpt-5",
      "logo": "/img/logos/openai.svg"
+    },
+    {
+     "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+     "label": "Nemotron 3 Ultra",
+     "tooltipLabel": "Nemotron 3 Ultra 550B A55B (Reasoning)",
+     "url": "/models/nemotron-3-ultra-550b-a55b",
+     "logo": "/img/logos/nvidia.svg"
     },
     {
      "id": "84e3f11e-d659-4941-8988-1dbfabbaf538",
@@ -11041,8 +11041,8 @@
     },
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
-     "label": "Kimi K3.1 Pro",
-     "tooltipLabel": "Kimi K3.1 Pro",
+     "label": "Kimi K3.1 Pro (max)",
+     "tooltipLabel": "Kimi K3.1 Pro (Max)",
      "url": "/models/kimi-k3-1-pro",
      "logo": "/img/logos/kimi.jpg"
     },
@@ -11413,20 +11413,20 @@
      "releaseDate": "2026-09-22"
     },
     {
-     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
-     "slug": "claude-opus-5-5-xhigh",
-     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
-     "shortName": "Claude Opus 5.5 (xhigh)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-09-22"
-    },
-    {
      "id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
      "slug": "claude-fable-5-2-medium",
      "name": "Claude Fable 5.2 (Medium, Default Fallback)",
      "shortName": "Claude Fable 5.2 (medium)",
      "creatorName": "Anthropic",
      "releaseDate": "2026-11-09"
+    },
+    {
+     "id": "df5bf99d-d228-4715-b41b-19ca86118777",
+     "slug": "claude-opus-5-5-xhigh",
+     "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+     "shortName": "Claude Opus 5.5 (xhigh)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-09-22"
     },
     {
      "id": "b171d979-5ec1-45de-b8b9-db1ee65e77ec",
@@ -11487,8 +11487,8 @@
     {
      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
      "slug": "kimi-k3-1-pro",
-     "name": "Kimi K3.1 Pro",
-     "shortName": "Kimi K3.1 Pro",
+     "name": "Kimi K3.1 Pro (Max)",
+     "shortName": "Kimi K3.1 Pro (max)",
      "creatorName": "Kimi",
      "releaseDate": "2026-10-23"
     },
@@ -11525,20 +11525,20 @@
      "releaseDate": "2026-09-28"
     },
     {
-     "id": "7d064a11-6e78-4030-b535-cdf940615041",
-     "slug": "claude-haiku-5-5",
-     "name": "Claude Haiku 5.5 (Max)",
-     "shortName": "Claude Haiku 5.5 (max)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-10-07"
-    },
-    {
      "id": "59627802-1546-422c-9a65-65b61c022d36",
      "slug": "grok-4-7",
      "name": "Grok 4.7 (Xhigh)",
      "shortName": "Grok 4.7 (xhigh)",
      "creatorName": "SpaceXAI",
      "releaseDate": "2026-09-21"
+    },
+    {
+     "id": "7d064a11-6e78-4030-b535-cdf940615041",
+     "slug": "claude-haiku-5-5",
+     "name": "Claude Haiku 5.5 (Max)",
+     "shortName": "Claude Haiku 5.5 (max)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-10-07"
     },
     {
      "id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -11589,20 +11589,20 @@
      "releaseDate": "2026-10-26"
     },
     {
-     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
-     "slug": "claude-sonnet-5-5-medium",
-     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
-     "shortName": "Claude Sonnet 5.5 (medium)",
-     "creatorName": "Anthropic",
-     "releaseDate": "2026-09-28"
-    },
-    {
      "id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
      "slug": "grok-4-7-low",
      "name": "Grok 4.7 (Low)",
      "shortName": "Grok 4.7 (low)",
      "creatorName": "SpaceXAI",
      "releaseDate": "2026-09-21"
+    },
+    {
+     "id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
+     "slug": "claude-sonnet-5-5-medium",
+     "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+     "shortName": "Claude Sonnet 5.5 (medium)",
+     "creatorName": "Anthropic",
+     "releaseDate": "2026-09-28"
     },
     {
      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",

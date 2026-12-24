@@ -1,18 +1,19 @@
 # AA-PersonalityBench capture inventory
 
-Captured 2026-12-22T15:08:02.812Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **91 of 91 models**.
+Captured 2026-12-24T16:34:35.261Z from [AA-PersonalityBench](https://artificialanalysis.ai/evaluations/aa-personalitybench). The selector reported **94 of 94 models**.
 
-88 of 91 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
+92 of 94 models match the bundled master by identity key. Missing values are listed by index or trait and measure.
 
 | AA model | Imported name | Provider | Master match | Missing values |
 | --- | --- | --- | --- | --- |
 | Claude Opus 5.6 (Max, Default Fallback) | Claude Opus 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Claude Fable 5.2 (Max, Default Fallback) | Claude Fable 5.2 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | GPT-6.3 Astra (Max) | GPT-6.3 Astra (Max) | OpenAI | Yes | None |
-| Claude Sonnet 5.6 (Max, Default Fallback) | Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Gemini 4 Neon (Xhigh) | Gemini 4 Neon (Xhigh) | Google | Yes | None |
-| Claude Opus 5.5 (Max, Default Fallback) | Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
+| Claude Sonnet 5.6 (Max, Default Fallback) | Claude Sonnet 5.6 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Gemini 4 Carbon (High) | Gemini 4 Carbon (High) | Google | Yes | None |
+| Gemini Helium (Xhigh) | Gemini Helium (Xhigh) | Google | Yes | None |
+| Claude Opus 5.5 (Max, Default Fallback) | Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | GPT-6.2 Sol (Max) | GPT-6.2 Sol (Max) | OpenAI | Yes | None |
 | Claude Sonnet 5.5 (Max, Default Fallback) | Claude Sonnet 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | GPT-6.2 Sol (Xhigh) | GPT-6.2 Sol (Xhigh) | OpenAI | Yes | None |
@@ -20,26 +21,29 @@ Captured 2026-12-22T15:08:02.812Z from [AA-PersonalityBench](https://artificiala
 | Gemini 4 Hydrogen (Xhigh) | Gemini 4 Hydrogen (Xhigh) | Google | Yes | None |
 | GPT-6.2 Sol (Medium) | GPT-6.2 Sol (Medium) | OpenAI | Yes | None |
 | GPT-6.1 Terra (Max) | GPT-6.1 Terra (Max) | OpenAI | Yes | None |
-| Kimi K3.1 Pro (Max) | Kimi K3.1 Pro | Kimi | Yes | None |
+| Kimi K3.2 Flash (Max) | Kimi K3.2 Flash (Max) | Kimi | Yes | None |
 | MiniMax-M4 (Max) | MiniMax-M4 (Max) | MiniMax | Yes | None |
+| Kimi K3.1 Pro (Max) | Kimi K3.1 Pro | Kimi | Yes | None |
 | Muse Wonder (Max) | Muse Wonder (Max) | Meta | Yes | None |
-| Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |
 | DeepSeek V4.1 Flash 1214 (Max) | DeepSeek V4.1 Flash 1214 (Max) | DeepSeek | Yes | None |
-| GLM-5.4 (Max) | GLM-5.4 (Max) | Z.ai | Yes | None |
+| Qwen4 Max | Qwen4 Max | Alibaba | Yes | None |
+| SubQ Savant 1.5 | SubQ Savant 1.5 | Subquadratic | Yes | None |
+| DeepSeek V4.1 Flash 1214 (High) | DeepSeek V4.1 Flash 1214 (High) | DeepSeek | Yes | None |
 | Muse Ember 1.1 (Max) | Muse Ember 1.1 (Max) | Meta | Yes | None |
+| GLM-5.4 (Max) | GLM-5.4 (Max) | Z.ai | Yes | None |
 | Mistral 5 Flash (Max) | Mistral 5 Flash (Max) | Mistral | Yes | None |
 | Step 5 | Step 5 | StepFun | Yes | None |
 | GPT-6.2 Sol (Low) | GPT-6.2 Sol (Low) | OpenAI | Yes | None |
-| DeepSeek V4.1 Flash 1214 (High) | DeepSeek V4.1 Flash 1214 (High) | DeepSeek | Yes | None |
 | Amazon Ergo | Amazon Ergo | Amazon | Yes | None |
-| Claude Haiku 5.5 (Max) | Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Grok 4.7 (Xhigh) | Grok 4.7 (Xhigh) | SpaceXAI | Yes | None |
+| Claude Haiku 5.5 (Max) | Claude Haiku 5.5 (Adaptive Reasoning, Max Effort, Default Fallback) | Anthropic | Yes | None |
 | Tencent Hy4 | Tencent Hy4 | Tencent | Yes | None |
 | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek V4.1 Flash 1017 (Max) | DeepSeek | Yes | None |
+| Muse Glimmer 1.5 (Xhigh) | Muse Glimmer 1.5 (Xhigh) | Meta | Yes | None |
 | Ling 3.2 Flash | Ling 3.2 Flash | InclusionAI | Yes | None |
 | ERNIE 5.5 Flash Preview | ERNIE 5.5 Flash Preview | Baidu | Yes | None |
-| Claude Sonnet 5.5 (Medium, Default Fallback) | Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) | Anthropic | Yes | None |
 | Inkling 2 Small | Inkling 2 Small | Thinking Machines | Yes | None |
+| Claude Sonnet 5.5 (Medium, Default Fallback) | Claude Sonnet 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback) | Anthropic | Yes | None |
 | MiMo-V2.6-Pro | MiMo-V2.6-Pro | Xiaomi | Yes | None |
 | GLM-5.3-Flash (Max) | GLM-5.3-Flash | Z.ai | Yes | None |
 | Mistral Large 4 (High) | Mistral Large 4 (High) | Mistral | Yes | None |
@@ -62,7 +66,6 @@ Captured 2026-12-22T15:08:02.812Z from [AA-PersonalityBench](https://artificiala
 | GPT-5 (High) | GPT-5 (High) | OpenAI | Yes | None |
 | GPT-5.1 (High) | GPT-5.1 (High) | OpenAI | Yes | None |
 | Claude Opus 4.6 (Max) | Claude Opus 4.6 (Max) | Anthropic | Yes | None |
-| GPT-6.3 Astra (Max, Default System Prompt) | GPT-6.3 Astra (Max, Default System Prompt) | OpenAI | No | None |
 | GPT-6.2 Astra (Xhigh) | GPT-6.2 Astra (Xhigh) | OpenAI | Yes | None |
 | Nemotron 3 Ultra 550B A55B (Reasoning) | Nemotron 3 Ultra 550B A55B (Reasoning) | NVIDIA | Yes | None |
 | Nemotron 3.5 Bolt E4B 4GB (Reasoning) | Nemotron 3.5 Bolt E4B 4GB (Reasoning) | NVIDIA | No | None |

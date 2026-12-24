@@ -94,7 +94,7 @@ const evaluationConfigs: EvaluationConfig[] = [
   { id: "finance-accounting", capture: "finance-and-accounting", chart: "Artificial Analysis Finance & Accounting Index", costChart: "Artificial Analysis Finance & Accounting Index vs. Cost per Task" },
   { id: "economics-index", capture: "economics", chart: "Artificial Analysis Economics Index", costChart: "Artificial Analysis Economics Index vs. Cost per Task" },
   { id: "strategy-ops-index", capture: "strategy-and-ops", chart: "Artificial Analysis Strategy & Ops Index", costChart: "Artificial Analysis Strategy & Ops Index vs. Cost per Task" },
-  { id: "intelligence-index", sourceTitle: "Artificial Analysis Intelligence Index v5.1", capture: "artificial-analysis-intelligence-index", chart: "Artificial Analysis Intelligence Index: Score" },
+  { id: "intelligence-index", sourceTitle: "Artificial Analysis Intelligence Index v5.1.1", capture: "artificial-analysis-intelligence-index", chart: "Artificial Analysis Intelligence Index: Score" },
   {
     id: "aa-omniscience-business",
     capture: "omniscience-business",
@@ -175,7 +175,7 @@ const evaluationConfigs: EvaluationConfig[] = [
       ["Codex - GPT-6.2 Sol (Xhigh)", "GPT-6.2 Sol (Xhigh)"],
       ["Codex - GPT-6.2 Astra (Medium)", "GPT-6.2 Astra (Medium)"],
       ["Codex - GPT-6.1 Terra (Max)", "GPT-6.1 Terra (Max)"],
-      ["Kimi Code CLI - Kimi K3.1 Pro", "Kimi K3.1 Pro"],
+      ["Kimi Code CLI - Kimi K3.1 Pro (Max)", "Kimi K3.1 Pro"],
       ["Codex - GPT-6.2 Sol (Max)", "GPT-6.2 Sol (Max)"],
       ["Claude Code - Claude Fable 5.2 (Low, Default Fallback)", "Claude Fable 5.2 (Adaptive Reasoning, Low Effort, Default Fallback)"],
       ["Codex - GPT-6.2 Sol (High)", "GPT-6.2 Sol (High)"],

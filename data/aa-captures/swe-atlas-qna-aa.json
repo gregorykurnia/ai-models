@@ -1,7 +1,7 @@
 {
  "key": "swe-atlas-qna-aa",
  "source_url": "https://artificialanalysis.ai/agents/coding-agents",
- "captured_at": "2026-12-22",
+ "captured_at": "2026-12-24",
  "selectors": 1,
  "charts": [
   {
@@ -30,15 +30,6 @@
      "effort": "xhigh"
     },
     {
-     "id": "96588ad2db5805efa3a5d87f331bedd8",
-     "name": "Claude Code - Claude Opus 5.6 (High, Default Fallback)",
-     "value": 0.577956989247312,
-     "agentCreator": "Anthropic",
-     "creatorName": "Anthropic",
-     "modelName": "Claude Opus 5.6 (High, Default Fallback)",
-     "effort": "high"
-    },
-    {
      "id": "f547ba043e9627fd184c2e7e5fb35998",
      "name": "Antigravity CLI - Gemini 4 Neon (Xhigh)",
      "value": 0.67741935483871,
@@ -46,6 +37,15 @@
      "creatorName": "Google",
      "modelName": "Gemini 4 Neon (Xhigh)",
      "effort": "xhigh"
+    },
+    {
+     "id": "96588ad2db5805efa3a5d87f331bedd8",
+     "name": "Claude Code - Claude Opus 5.6 (High, Default Fallback)",
+     "value": 0.577956989247312,
+     "agentCreator": "Anthropic",
+     "creatorName": "Anthropic",
+     "modelName": "Claude Opus 5.6 (High, Default Fallback)",
+     "effort": "high"
     },
     {
      "id": "9820ee072540fb8c51becfc2b1f274c8",
@@ -149,7 +149,7 @@
     {
      "id": "f948d81fa1db740316fb944419e33fd8",
      "name": "Antigravity CLI - Gemini 4 Neon (High)",
-     "value": 0.594086021505376,
+     "value": 0.596774193548387,
      "agentCreator": "Google",
      "creatorName": "Google",
      "modelName": "Gemini 4 Neon (High)",
@@ -355,11 +355,11 @@
     },
     {
      "id": "291529f5989be92da6395f4bb93da395",
-     "name": "Kimi Code CLI - Kimi K3.1 Pro",
+     "name": "Kimi Code CLI - Kimi K3.1 Pro (Max)",
      "value": 0.567204301075269,
      "agentCreator": "Kimi",
      "creatorName": "Kimi",
-     "modelName": "Kimi K3.1 Pro",
+     "modelName": "Kimi K3.1 Pro (Max)",
      "effort": "max"
     },
     {
@@ -388,6 +388,15 @@
      "creatorName": "Anthropic",
      "modelName": "Claude Fable 5.2 (Low, Default Fallback)",
      "effort": "low"
+    },
+    {
+     "id": "1a70c4d22ec52207f2a0f105fbdd2aab",
+     "name": "Mistral Vibe - Mistral 5 Flash (Max)",
+     "value": 0.629032258064516,
+     "agentCreator": "Mistral",
+     "creatorName": "Mistral",
+     "modelName": "Mistral 5 Flash (Max)",
+     "effort": "max"
     },
     {
      "id": "c4f606fc3bab9772d3e2ab6c95ebed5a",
@@ -462,12 +471,12 @@
      "effort": "max"
     },
     {
-     "id": "e901ef6a925017029331f3708efa9146",
-     "name": "Mistral Vibe - Mistral 5 Flash (Max)",
-     "value": 0.575268817204301,
+     "id": "08db7ab1c9b8dadd798dede66fe94ba9",
+     "name": "Mistral Vibe - Mistral 5 Nano (Max)",
+     "value": 0.615591397849463,
      "agentCreator": "Mistral",
      "creatorName": "Mistral",
-     "modelName": "Mistral 5 Flash (Max)",
+     "modelName": "Mistral 5 Nano (Max)",
      "effort": "max"
     },
     {
@@ -624,15 +633,6 @@
      "effort": null
     },
     {
-     "id": "0596a32a5c7349729a6ea0404d0635a9",
-     "name": "Mistral Vibe - Mistral 5 Nano (Max)",
-     "value": 0.483870967741936,
-     "agentCreator": "Mistral",
-     "creatorName": "Mistral",
-     "modelName": "Mistral 5 Nano (Max)",
-     "effort": "max"
-    },
-    {
      "id": "da3088d1680debe97b7b536e6908c548",
      "name": "Mistral Vibe - Mistral Large 4 (Medium)",
      "value": 0.446236559139785,
@@ -675,7 +675,7 @@
      "agentCreator": "Reflection",
      "creatorName": "Reflection",
      "modelName": "Beam 1.0",
-     "effort": null
+     "effort": "max"
     },
     {
      "id": "3ce0ef67d90f20b548ea364d86088124",
