@@ -1,8 +1,9 @@
 /** What a visitor chose over a list. It lives in the address, so a link, a reload and Back all bring it back. */
-export type Filters = { query: string; companies: ReadonlySet<string>; starred: boolean; sort: string; show: number; direction?: "asc" | "desc" };
+export type Filters = { query: string; companies: ReadonlySet<string>; starred: boolean; sort: string; show: number; direction?: "asc" | "desc"; picks?: readonly string[] };
 
 export const FIRST_ROWS = 25;
-export type ListOptions = { first?: number; directional?: boolean };
+/** `picks`: the page lets a visitor choose evaluations. */
+export type ListOptions = { first?: number; directional?: boolean; picks?: boolean };
 const LONGEST_QUERY = 200;
 
 /** `sorts`: the orders the page offers. The first is the usual one and stays out of the address. */
@@ -11,6 +12,7 @@ export function readFilters(params: URLSearchParams, sorts: readonly string[], o
   const first = options.first ?? FIRST_ROWS, direction = params.get("direction");
   return {
     ...(options.directional && (!sort || sorts.includes(sort)) && (direction === "desc" || direction === "asc") ? { direction } : {}),
+    ...(options.picks ? { picks: [...new Set(params.getAll("pick").filter(Boolean))] } : {}),
     query: (params.get("q") ?? "").slice(0, LONGEST_QUERY),
     companies: new Set(params.getAll("provider").filter(Boolean)),
     starred: params.get("starred") === "1",
@@ -22,7 +24,7 @@ export function readFilters(params: URLSearchParams, sorts: readonly string[], o
 /** The address after a change. Any change but to `show` goes back to the first rows. What the page doesn't know stays as it is. */
 export function writeFilters(params: URLSearchParams, change: Partial<Filters>, sorts: readonly string[], options: ListOptions = {}) {
   const first = options.first ?? FIRST_ROWS;
-  const next = new URLSearchParams(params), { query, companies, starred, sort, show, direction } = { ...readFilters(params, sorts, options), show: first, ...change };
+  const next = new URLSearchParams(params), { query, companies, starred, sort, show, direction, picks } = { ...readFilters(params, sorts, options), show: first, ...change };
   for (const name of ["q", "provider", "starred", "sort", "show"]) next.delete(name);
   if (query.trim()) next.set("q", query.slice(0, LONGEST_QUERY));
   for (const company of companies) next.append("provider", company);
@@ -31,6 +33,10 @@ export function writeFilters(params: URLSearchParams, change: Partial<Filters>, 
   if (options.directional) {
     next.delete("direction");
     if (direction) next.set("direction", direction);
+  }
+  if (options.picks) {
+    next.delete("pick");
+    for (const id of picks ?? []) next.append("pick", id);
   }
   if (show > first) next.set("show", show === Infinity ? "all" : String(show));
   return next;
@@ -50,7 +56,7 @@ export function carryFilters(filters: Filters, sorts: readonly string[], options
  * marked, and atlas.css shows waiting rows in place of that list until the filter is applied. The page also gets the height
  * it had when it was left (`keepHeight`), or after a reload the browser couldn't scroll back down to where the reader was.
  */
-export const HEAD_SCRIPT = `(function(e){new URLSearchParams(location.search).forEach(function(v,k){if(v&&/^(q|provider|starred|sort|direction)$/.test(k))e.dataset.filtered=""});`
+export const HEAD_SCRIPT = `(function(e){new URLSearchParams(location.search).forEach(function(v,k){if(v&&/^(q|provider|starred|sort|direction|pick)$/.test(k))e.dataset.filtered=""});`
   + `try{var h=JSON.parse(sessionStorage.getItem("atlas:height"));if(h&&h[0]===location.pathname+location.search)e.style.setProperty("--height",+h[1]+"px")}catch(x){}})(document.documentElement)`;
 
 /** Call when a list's page is left. Only the last one is kept. */

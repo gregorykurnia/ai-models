@@ -40,7 +40,7 @@ score is behind. The same line carries every other page: a gutter on its left, t
 | Saved (`#saved`) | By category: the pick, its match and cost. A ⋯ menu holds the rest | categories |
 | One saved comparison (`#s=<n>`) | The same ranking, read-only weights, and one sentence on how the pick compares with the best match | what matters |
 | Workflows (`#workflows`, `#w=<slug>`) | Each step: what it needs, the pick on the line, runners-up behind it. Tap one to see why | your models / steps with picks |
-| Full table (`#table`, `=styles`, `=<evaluation>`, `=<trait>`) | All ranks and the average rank, all styles, or everything on one evaluation or trait. Sort by any heading, export | none / what it shows |
+| Full table (`#table`, `=styles`, `=<evaluation>`, `=<trait>`) | All ranks and the average rank, all styles, or everything on one evaluation or trait. Sort by any heading, export. Pick evaluations (added after the prototype) keeps those and averages them | none / what it shows |
 | About the data (`#about`) | What each number means | sections |
 
 ## States (add to the address)

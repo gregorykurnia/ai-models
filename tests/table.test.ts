@@ -7,7 +7,7 @@ import { getIntelligenceIndexTaskCostMap } from "../src/lib/intelligence-index-c
 import { aggregateMaster, masterLeaderboardCsv } from "../src/lib/master";
 import { getModelSpeedMap } from "../src/lib/model-speed";
 import { getPersonalityDataset } from "../src/lib/personality";
-import { display, tableOptions, tableRows } from "../src/lib/table-columns";
+import { display, pickColumns, tableOptions, tableRows } from "../src/lib/table-columns";
 import { tableCsv } from "../src/lib/table-csv";
 import { tableData, type TableData } from "../src/lib/table-data";
 
@@ -79,4 +79,36 @@ test("filters keep a table's 50-row step and direction across changes, with inva
   assert.equal(next.direction, "desc");
   assert.equal(read(writeFilters(params, { direction: undefined }, sorts, tableOptions)).direction, undefined);
   assert.equal(read(new URLSearchParams("sort=nope&direction=desc")).direction, undefined);
+});
+
+test("picked evaluations show only their columns and average, leaving blanks out", () => {
+  const picks = ["critpt", "terminal-bench-4-1", "intelligence-index"].map(id => ranks.columns.find(c => c.id === id)!.id);
+  const table = pickColumns(ranks.rows, ranks.columns, [...picks, "nope"]);
+  assert.equal(table.picked, 3);
+  assert.deepEqual(table.columns.map(c => c.id).filter(id => picks.includes(id)).sort(), [...picks].sort());
+  assert.equal(table.columns.filter(c => c.format === "rank").length, 3);
+  const seen = new Set<number>();
+  table.rows.forEach((row, i) => {
+    const before = ranks.rows[i], value = (id: string) => before.values[ranks.columns.findIndex(c => c.id === id)];
+    const given = picks.map(value).filter(v => v !== null) as number[];
+    seen.add(given.length);
+    assert.equal(row.ranks, given.length);
+    assert.equal(row.values[0], given.length ? given.reduce((a, b) => a + b, 0) / given.length : null);
+    table.columns.slice(1).forEach((c, j) => assert.equal(row.values[j + 1], value(c.id)));
+  });
+  assert.deepEqual([...seen].sort(), [0, 1, 2, 3], "the data has models with some, all and none of the three");
+  assert.equal(pickColumns(ranks.rows, ranks.columns, ["nope"]).rows, ranks.rows);
+  const order = sorted({ ...ranks, ...table }, "average").map(row => row.values[0]);
+  assert.ok(order.indexOf(null) > 0 && order.slice(order.indexOf(null)).every(v => v === null), "models with none of them come last");
+  const lines = tableCsv({ ...ranks, ...table, master: undefined }, table.rows).split("\r\n");
+  assert.ok(lines[0].startsWith("\ufeffModel,Provider,Average rank,"));
+  assert.equal(lines.length, ranks.rows.length + 2);
+});
+
+test("picks stay in the address through other changes, and only on the table", () => {
+  const params = new URLSearchParams("pick=critpt&pick=critpt&pick=economics-index");
+  assert.deepEqual(readFilters(params, ["average"], tableOptions).picks, ["critpt", "economics-index"]);
+  assert.equal(readFilters(params, ["rank"]).picks, undefined);
+  assert.equal(writeFilters(params, { query: "a" }, ["average"], tableOptions).toString(), "q=a&pick=critpt&pick=economics-index");
+  assert.equal(writeFilters(params, { picks: [] }, ["average"], tableOptions).toString(), "");
 });

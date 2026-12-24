@@ -31,6 +31,7 @@ export function tableCsv({ columns, master }: TableData, rows: TableRow[]) {
     [full, company, ...values.map((value, i) => {
       if (Array.isArray(value)) return value.join(columns[i].format === "delta" ? " / " : " to ");
       if (typeof value === "number" && columns[i].id === "time_per_task") return value / 60;
+      if (typeof value === "number" && columns[i].format === "average") return Math.round(value * 10) / 10;
       return value;
     })])]);
 }

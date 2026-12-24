@@ -505,6 +505,43 @@ const CHECKS = {
       await page.locator("th[aria-sort=descending]", { hasText: "Expressiveness" }).waitFor();
       assert.equal(new URL(page.url()).searchParams.get("q"), "gpt,claude,gemini");
     },
+    "picked evaluations narrow the table to their average, which skips blanks, and survive a reload and another view": async open => {
+      for (const viewport of [PHONE, LAPTOP]) {
+        const page = await open("/table?sort=economics-index", viewport);
+        if (viewport === PHONE) await page.getByRole("button", { name: "Filter", exact: true }).click();
+        await page.getByRole("button", { name: "Pick evaluations", exact: true }).click();
+        const sheet = page.locator("dialog[open]");
+        for (const name of [/^CritPt ?\d+$/, /^Terminal-Bench 4\.1 ?\d+$/, /^Intelligence Index ?\d+$/]) await sheet.getByRole("checkbox", { name }).check();
+        await sheet.getByRole("button", { name: "Done", exact: true }).click();
+        const read = () => page.locator(".stage:not(.built) table").evaluate(table => ({
+          heads: [...table.tHead.rows[0].cells].map(c => c.textContent), sorted: table.querySelector("[aria-sort=ascending]")?.textContent,
+          rows: [...table.tBodies[0].rows].map(r => [...r.cells].slice(1, 5).map(c => c.firstChild.textContent).concat(r.cells[1].querySelector("small")?.textContent ?? "")),
+        }));
+        const before = await read();
+        assert.equal(before.heads.length, 8);
+        assert.equal(before.sorted, "Average rank", "the order falls back when its column is not picked");
+        for (const [average, ...rest] of before.rows) {
+          const note = rest.pop(), ranks = rest.filter(v => v !== "–").map(Number);
+          assert.equal(average, ranks.length ? (ranks.reduce((a, b) => a + b, 0) / ranks.length).toFixed(1) : "–");
+          assert.equal(note, !ranks.length ? "" : ranks.length === 3 ? "3 ranks" : `${ranks.length} of 3 ranks`);
+        }
+        await page.reload();
+        await page.locator(".stage:not(.built) tbody tr").first().waitFor();
+        assert.deepEqual(await read(), before);
+        if (viewport === LAPTOP) {
+          const what = page.getByRole("combobox", { name: "What the table shows" });
+          await what.selectOption("personality");
+          await page.waitForURL("**/table/personality?*");
+          await what.selectOption("");
+          await page.waitForURL(url => url.pathname === "/table");
+          await page.locator("th[aria-sort=ascending]", { hasText: "Average rank" }).waitFor();
+          assert.deepEqual((await read()).heads, before.heads);
+          await page.getByRole("button", { name: "3 evaluations", exact: true }).click();
+          await sheet.getByRole("button", { name: "Show all evaluations", exact: true }).click();
+          assert.equal(new URL(page.url()).searchParams.has("pick"), false);
+        }
+      }
+    },
     "an unreadable star list stays untouched, and a fast export already uses the typed filter": async open => {
       const page = await open("/table", LAPTOP);
       const { require: load } = await import("tsx/cjs/api");
