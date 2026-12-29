@@ -45,6 +45,16 @@
             { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the order and reasoning are" },
             { "slug": "frontiercode-2-0", "why": "Coding skill, to know what can be built" }
           ]
+        },
+        {
+          "id": "app-end-to-end-qa", "title": "End-to-end QA", "goal": "Test the finished app from start to finish and list every bug to fix.",
+          "pick": "claude-opus-5-6-xhigh", "partner": "gpt-6-3-astra-max", "checker": "claude-fable-5-2-medium",
+          "evaluations": [
+            { "slug": "automationbench-aa", "why": "Working through the app step by step" },
+            { "slug": "terminal-bench-4-1", "why": "Running the app and its tests" },
+            { "slug": "swe-atlas-qna-aa", "why": "Tracing a bug to its cause in the code" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Covering everything, so fewer bugs get missed" }
+          ]
         }
       ]
     }
