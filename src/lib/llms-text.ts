@@ -3,6 +3,7 @@ import { getEvaluationDataset, getEvaluations, getMasterDataset } from "./data";
 import { evaluationMetricLabel, evaluationScoreDisplay } from "./evaluation-display";
 import { averageMasterRank, masterEvaluationLabel, masterTableRows, orderMasterEvaluations, sortMaster } from "./master";
 import { formatPercentile, getPersonalityDataset } from "./personality";
+import { pickRoles } from "./pick-roles";
 import { picks, picksData } from "./picks";
 
 // Plain-text views of the site for AI assistants (llms.txt convention). Claude and other
@@ -118,15 +119,14 @@ export async function llmsFull() {
     "",
   ].join("\n"));
 
-  const pickSections = picksData(picks, { evaluations, rows }, personality.models).flatMap(({ category, tasks }) => tasks.map(({ title, goal, evaluations, pick, alternative, partner }) => {
-    const second = alternative ?? partner, models = second ? [pick, second] : [pick];
+  const pickSections = picksData(picks, { evaluations, rows }, personality.models).flatMap(({ category, tasks }) => tasks.map(({ title, goal, evaluations, ...task }) => {
     return [
       `### ${category ? `${category}: ` : ""}${title}`,
       "",
       goal,
       "",
-      table(["Model", ...evaluations.map(each => each.name), ...evaluations.length > 1 ? ["Overall (100 is first place)"] : []], models.map((model, i) => [
-        `${[model.name, model.setting].filter(Boolean).join(" ")} (${i ? partner ? "partner" : "alternative" : partner ? "main" : "pick"})`,
+      table(["Model", ...evaluations.map(each => each.name), ...evaluations.length > 1 ? ["Overall (100 is first place)"] : []], pickRoles(task).map(({ role, model }) => [
+        `${[model.name, model.setting].filter(Boolean).join(" ")} (${role.toLowerCase()})`,
         ...model.scores.map(score => score && `${score.text} (#${score.rank})`),
         ...evaluations.length > 1 ? [model.overall?.toFixed(1)] : [],
       ])),

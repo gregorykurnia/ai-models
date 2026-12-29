@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { PickItem, PickModel, PickTask } from "@/lib/picks";
+import { pickRoles } from "@/lib/pick-roles";
 import { inOrder, moved } from "@/lib/picks-order";
 import { Dock } from "./dock";
 import { Page } from "./frame";
@@ -98,9 +99,8 @@ export function PicksPage({ items: given, saved }: { items: readonly PickItem[];
 }
 
 export function TaskView({ task, alone, stars, onLeave }: { task: PickTask; alone?: boolean; stars: ReadonlySet<string>; onLeave: (task: PickTask) => void }) {
-  const { id, title, goal, evaluations, pick, alternative, partner } = task, second = alternative ?? partner, total = evaluations.length, several = total > 1;
-  const names = partner ? ["Main", "Partner"] : ["Pick", "Alternative"];
-  const models = second ? [pick, second] : [pick], ranked = (model: PickModel) => model.scores.filter(Boolean).length;
+  const { id, title, goal, evaluations, pick, alternative } = task, total = evaluations.length, several = total > 1;
+  const roles = pickRoles(task), names = roles.map(({ role }) => role), models = roles.map(({ model }) => model), ranked = (model: PickModel) => model.scores.filter(Boolean).length;
   const ahead = alternative && pick.overall !== null && alternative.overall !== null && ranked(pick) === total && ranked(alternative) === total ? alternative.overall - pick.overall : 0;
   const behind = (model: PickModel) => pick.overall === null ? 0 : model.overall === null ? STRIP : Math.max(pick.overall - model.overall, 0);
   return <>

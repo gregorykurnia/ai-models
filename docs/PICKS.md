@@ -28,6 +28,8 @@ when the alternative scores higher.
   Leave out `alternative` when there is none.
 - `partner` instead of `alternative`: a second model that works on the task together with the pick. The page then says
   "Main" and "Partner", and doesn't say which scores higher.
+- `checker`: a further model that looks for gaps in the finished work (red team, gap check). It fits next to a `partner` or an
+  `alternative`, so a task has up to three models. The page says "Checker".
 - `evaluations`: one to four, the most important first, each with a `why` of a few words. Only ones that test this kind of
   work. Leave the list empty when none does, and the page says so. `npm run -s pick -- --keys` lists the slugs.
 - Keep an `id` once it's used. The saved order and links depend on it.

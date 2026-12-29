@@ -226,10 +226,10 @@ const CHECKS = {
       "without scripts every task has its picks and scores, and the list leads to it": async open => {
         const page = await open("/fixture/picks", LAPTOP, 200, { javaScriptEnabled: false }), { items } = JSON.parse(await readFile("tests/fixtures/picks.json", "utf8"));
         assert.equal(await page.locator(".item").count(), items.length);
-        for (const item of items) for (const { id, title, goal, alternative, evaluations } of item.tasks ?? [item]) {
+        for (const item of items) for (const { id, title, goal, alternative, checker, evaluations } of item.tasks ?? [item]) {
           const task = page.locator(`#pick-${id}`), words = await task.textContent();
           for (const text of [title, goal, ...evaluations.map(({ why }) => why)]) assert.ok(words.includes(text), `${id}: ${text}`);
-          assert.equal(await task.locator(".row").count(), alternative ? 2 : 1, id);
+          assert.equal(await task.locator(".row").count(), 1 + !!alternative + !!checker, id);
           assert.equal(await task.locator("tbody tr").count(), evaluations.length, id);
           assert.equal(words.includes("Single task"), !item.tasks, id);
           assert.ok(await page.locator(`.side a[href="#pick-${id}"]`).isVisible(), id);
@@ -317,6 +317,16 @@ const CHECKS = {
         });
         assert.deepEqual(wide, []);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      },
+      "the scores stay inside the margin on every phone, also with three models": async open => {
+        for (const width of [320, 360, 389, 390]) {
+          const page = await open("/fixture/picks", { width, height: 800 });
+          const out = await page.locator(".task .sets").evaluateAll(all => all.filter(table => {
+            const edge = table.parentElement, { right } = edge.getBoundingClientRect(), limit = right - parseFloat(getComputedStyle(edge).paddingRight) + .5;
+            return [table, ...table.querySelectorAll("th,td")].some(each => each.getBoundingClientRect().right > limit);
+          }).map(table => table.closest(".task").id));
+          assert.deepEqual(out, [], `${width} px`);
+        }
       },
     } : {},
   },

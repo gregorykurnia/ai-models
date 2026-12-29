@@ -35,7 +35,7 @@ test("Overall is the match Compare gives with even weights", async () => {
     if (!slugs.length) return;
     const used = slugs.map(slug => source.evaluations.find(evaluation => evaluation.slug === slug)!);
     const weights = used.map(({ id, published_snapshot_id, captured_at }) => ({ evaluation_id: id, weight: 100 / used.length, snapshot_id: published_snapshot_id!, captured_at }));
-    for (const model of [task.pick, task.alternative].filter((each): each is PickModel => !!each)) {
+    for (const model of [task.pick, task.alternative, task.checker].filter((each): each is PickModel => !!each)) {
       const { model_id, model: name, provider, source_entries } = source.rows.find(row => row.identity_key === model.key)!;
       const [match] = calculateSuitability({ evaluations: source.evaluations, entries: source.entries, weights, availableSnapshotIds: weights.map(each => each.snapshot_id),
         candidates: [{ model_id, model: name, provider, source_model_ids: source_entries.map(entry => entry.model_id) }] });
@@ -44,7 +44,7 @@ test("Overall is the match Compare gives with even weights", async () => {
       compared++;
     }
   }));
-  assert.ok(compared >= 7);
+  assert.ok(compared >= 8);
 });
 
 test("a model or an evaluation that left the data keeps its place, with dashes", async () => {
@@ -65,6 +65,10 @@ test("the page says what is missing, and which model is ahead only when both hav
   assert.equal(/The alternative scores [\d.]+ higher overall\./.test(draw("analyse-meeting", { pick: alternative, alternative: pick })), better);
   const together = draw("analyse-meeting", { pick: alternative, alternative: null, partner: pick });
   assert.ok(together.includes("Partner") && together.includes("Main") && !/alternative/i.test(together));
+  const roles = (markup: string) => [...markup.matchAll(/class="tag">([^<]+)/g)].map(([, role]) => role);
+  assert.deepEqual(roles(draw("analyse-meeting", { alternative: null, partner: alternative, checker: pick })), ["Main", "Partner", "Checker"]);
+  assert.deepEqual(roles(draw("fix-bug")), ["Pick", "Alternative", "Checker"]);
+  assert.deepEqual(roles(draw("analyse-meeting", { alternative: null, checker: alternative })), ["Pick", "Checker"]);
   assert.match(draw("recap-email"), /No evaluation on this site tests this/);
   assert.ok(!draw("read-long-pdf").includes("Overall"));
   const { pick: astra } = items[1].tasks[0], first = { ...astra, scores: [{ ...astra.scores[0]!, rank: 1 }], overall: 100 };
@@ -84,16 +88,17 @@ test("a broken file is refused, by name and place", () => {
     [[task, { id: "b", category: "B", tasks: [task] }], 'Duplicate id "a"'], [[{ id: "b", category: "B", tasks: [] }], ""],
     [[{ ...task, evaluations: ["critpt", "gdp-pdf", "mmmu-pro", "critpt-v2-full", "critpt-v2-hard"].map(slug => ({ slug, why: "C" })) }], ""],
     [[{ ...task, alternative: "m" }], "same pick and alternative"], [[{ ...task, partner: "m" }], "same pick and partner"],
-    [[{ ...task, alternative: "n", partner: "o" }], "both an alternative and a partner"], [[{ ...task, extra: 1 }], ""], [[{ ...task, title: " " }], ""],
+    [[{ ...task, alternative: "n", partner: "o" }], "both an alternative and a partner"], [[{ ...task, checker: "m" }], "checker that already works on it"], [[{ ...task, partner: "o", checker: "o" }], "checker that already works on it"], [[{ ...task, extra: 1 }], ""], [[{ ...task, title: " " }], ""],
     [[{ ...task, evaluations: [{ slug: "critpt", why: "C" }, { slug: "critpt", why: "D" }] }], "names an evaluation twice"],
   ] as const) assert.throws(() => validatePicks("picks/x.json", { items }), (error: Error) => error.message.includes("picks/x.json") && error.message.includes(says), JSON.stringify(items));
 });
 
 test("the owner's picks are all in today's data", async () => {
-  for (const { tasks } of picksData(picks, await getMasterDataset(), people)) for (const { id, pick, alternative, partner } of tasks) {
+  for (const { tasks } of picksData(picks, await getMasterDataset(), people)) for (const { id, pick, alternative, partner, checker } of tasks) {
     assert.ok(pick.slug, `${id}: ${pick.name} isn't on the site`);
     if (alternative) assert.ok(alternative.slug, `${id}: ${alternative.name} isn't on the site`);
     if (partner) assert.ok(partner.slug, `${id}: ${partner.name} isn't on the site`);
+    if (checker) assert.ok(checker.slug, `${id}: ${checker.name} isn't on the site`);
   }
 });
 

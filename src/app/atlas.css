@@ -304,6 +304,13 @@ input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:1}
 .task .sets td{font-weight:600}
 .task .sets td small{font-weight:400}
 .task .sets .no{color:var(--ink-3);font-weight:400}
+/* Three models on a narrow phone: the evaluation gets its own line, the scores go under it. */
+@media (max-width:389px){
+  .task .sets:has(thead th:nth-child(4)) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .task .sets:has(thead th:nth-child(4)) :is(th,td){height:auto}
+  .task .sets:has(thead th:nth-child(4)) th:first-child{grid-column:1/-1;border-bottom:0}
+  .task .sets:has(thead th:nth-child(4)) tbody th{padding-bottom:0}
+}
 .task .small{margin-top:12px}
 .move{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-bottom:1px solid var(--rule);min-height:52px;line-height:1.3;overflow-wrap:anywhere}
 .move b{font-weight:600}

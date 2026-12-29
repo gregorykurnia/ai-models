@@ -19,7 +19,7 @@
     },
     {
       "id": "app-build-plan", "title": "Build plan for a new app", "goal": "For new apps only: turn the finished product plan into build tasks, in the right order.",
-      "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh",
+      "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh", "checker": "gpt-6-3-astra-max",
       "evaluations": [
         { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers everything in the product plan" },
         { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the order and reasoning are" },
