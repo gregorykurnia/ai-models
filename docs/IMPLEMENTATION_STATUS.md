@@ -8,7 +8,7 @@ The redesign branch implements the following pages. The [plan](../redesign/ui-im
 | Model | `/models/<slug>` | One model setting across evaluations |
 | Full table | `/table`, `/table/<view>` | All ranks, one evaluation, personality or one trait |
 | Personality | `/personality`, `/personality/<key>` | Style and trait rankings |
-| Workflows | `/workflows`, `/workflows/<slug>` | Step picks and alternatives |
+| Picks | `/picks` | The owner's model for each task, its scores and the order |
 | Compare | `/compare` | Weighted scores, coverage and a model pick |
 | Saved | `/saved`, `/saved/<id>`, `/saved/<id>/edit` | Categories, ordering, sharing, editing, backup import and deletion |
 | Sources | `/about/data`, `/llms.txt`, `/llms-full.txt`, `/llms/leaderboards/<slug>` | Source notes, text index, combined data and complete rankings |

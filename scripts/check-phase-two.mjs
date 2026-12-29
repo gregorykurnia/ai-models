@@ -100,10 +100,6 @@ async function phone(browser, colorScheme, path) {
         assert.ok(fixed, "fixed names and headings");
       } else await page.locator(selector).last().scrollIntoViewIfNeeded();
     }
-    if (path === "/workflows") {
-      await page.locator('a.flow[href="/workflows/sales-proposal"]').click();
-      await page.locator("#step-1").waitFor();
-    }
     if (path === opus) await page.locator(".sets a").first().scrollIntoViewIfNeeded();
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(500);
@@ -120,7 +116,7 @@ for (const engine of ["chromium", "webkit"]) {
   try {
     if (engine === "chromium") await ranks(browser);
     else for (const mode of ["light", "dark"]) {
-      for (const path of ["/", "/leaderboards/critpt", opus, "/personality", "/table", "/workflows", "/workflows/sales-proposal", "/about/data"]) {
+      for (const path of ["/", "/leaderboards/critpt", opus, "/personality", "/table", "/picks", "/about/data"]) {
         try { await phone(browser, mode, path); }
         catch (error) { console.error("FAIL", mode, path, error.message); process.exitCode = 1; }
       }

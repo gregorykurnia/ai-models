@@ -2,7 +2,7 @@
 export const SECTIONS = [
   { key: "rankings", label: "Rankings", href: "/" },
   { key: "compare", label: "Compare", href: "/compare" },
-  { key: "workflows", label: "Workflows", href: "/workflows" },
+  { key: "picks", label: "Picks", href: "/picks" },
   { key: "personality", label: "Personality", href: "/personality" },
   { key: "saved", label: "Saved", href: "/saved" },
   { key: "table", label: "Full table", href: "/table" },
@@ -13,7 +13,7 @@ export type Section = (typeof SECTIONS)[number];
 export type SectionKey = Section["key"];
 
 const FIRST_PART: Record<string, SectionKey> = {
-  "": "rankings", leaderboards: "rankings", models: "rankings", compare: "compare", workflows: "workflows",
+  "": "rankings", leaderboards: "rankings", models: "rankings", compare: "compare", picks: "picks",
   personality: "personality", saved: "saved", table: "table", about: "about",
 };
 

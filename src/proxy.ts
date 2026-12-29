@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
 // the site before the redesign: a plain visit skips the proxy.
 export const config = {
   matcher: [
-    "/workflows/:slug", "/personality/:key", "/leaderboards/:slug", "/models/:slug", "/table/:view", "/saved/:id", "/saved/:id/edit",
+    "/workflows", "/workflows/:slug", "/personality/:key", "/leaderboards/:slug", "/models/:slug", "/table/:view", "/saved/:id", "/saved/:id/edit",
     "/suitability", "/suitability/:id",
     { source: "/", has: [{ type: "query", key: "mq" }] },
     { source: "/", has: [{ type: "query", key: "mp" }] },

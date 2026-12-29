@@ -14,7 +14,7 @@ test("pages inside a section mark it", () => {
   assert.equal(at("/saved/abc"), "saved");
   assert.equal(at("/saved/abc/edit"), "compare");
   assert.equal(at("/table/critpt"), "table");
-  assert.equal(at("/workflows/sales-proposal"), "workflows");
+  assert.equal(at("/picks"), "picks");
 });
 
 test("an unknown address marks nothing, also one named like part of every object", () => {

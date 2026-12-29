@@ -81,10 +81,6 @@ export const PAGES = {
     evaluation: { site: "/table/aa-briefcase-analytical-quality-elo", proto: "table=aa-briefcase-analytical-quality-elo" },
     trait: { site: "/table/eloquent", proto: "table=eloquent" },
   } },
-  workflows: { row: "2.4", pages: {
-    list: { site: "/workflows", proto: "workflows", states: ["sheet"] },
-    "sales-proposal": { site: "/workflows/sales-proposal", proto: "w=sales-proposal", states: ["sheet", "why", "longer", "end"] },
-  } },
   about: { row: "2.4", pages: { data: { site: "/about/data", proto: "about", states: ["sheet", "end"] } } },
   compare: { row: "3.3", pages: { start: { site: "/compare", proto: "compare", old: "/suitability", states: Object.keys(compareStates) } } },
   // These need the samples: npm run site -- --run "node --import tsx scripts/seed-saved.ts && node scripts/shoot.mjs --only comparison"
@@ -124,8 +120,6 @@ export const STATES = {
   options: { act: openOptions },
   ask: { act: async page => { await openOptions(page); await page.locator("dialog[open] .opts button", { hasText: "Delete" }).click(); } },
   end: { act: page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)) },
-  why: { act: page => page.locator(".step .row.first b button").nth(3).click() }, // step 3a, which asks for an evaluation too
-  longer: { whole: true, act: async page => { for (const button of await page.locator(".tail .link").all()) await button.click(); await page.evaluate(() => scrollTo(0, 0)); } },
   traits: { whole: true, act: page => page.locator(".writes .rest button").click() },
 };
 

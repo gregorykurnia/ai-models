@@ -6,7 +6,7 @@ the sources, costs and missing values.
 
 - Full table (`/table`) puts each model’s ranks side by side. Select one evaluation for scores, costs and timing.
 - Personality (`/personality`) starts with Expressiveness. Open a style or trait to see its ranking.
-- Workflows (`/workflows`) recommends models for each step of a job. See [how to add a workflow](docs/WORKFLOWS.md).
+- Picks (`/picks`) shows the model the owner chose for each task, with its scores. See [how to add one](docs/PICKS.md).
 - Compare (`/compare`) scores the models you choose against weighted evaluations. Reopen a comparison in Saved
   (`/saved`) or edit it at `/saved/<id>/edit`. Anyone with access to the site can change a shared comparison.
   Saved also lets you share browser copies and import backups.

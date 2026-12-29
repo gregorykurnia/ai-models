@@ -135,6 +135,7 @@ const CHECKS = {
         "/personality?p=&p=Anthropic": "/personality?provider=Anthropic",
         "/personality?index=warmth&s=sincere&d=asc": "/personality/sincere?sort=least",
         ...Object.fromEntries(["index=warmth", "trait=sincere", "s=warmth", "d=asc", "p=OpenAI", "f=1", "i=2", "z=50"].map(key => ["/personality?" + key, null])),
+        "/workflows": "/picks", "/workflows/meeting-summary": "/picks",
         "/suitability": "/compare", "/suitability?category=abc&returnTo=x": "/compare?category=abc",
         "/suitability/saved?q=a&category=b&category=c": "/saved?q=a&category=b&category=c",
         "/suitability/task-1?returnTo=x": "/saved/task-1", "/suitability/task-1?edit=1": "/saved/task-1/edit",
@@ -145,7 +146,7 @@ const CHECKS = {
         if (now) assert.equal(to, now, old);
         assert.deepEqual(await ask(to), [200, null], `${old} → ${to}`);
       }
-      for (const same of ["/", "/?q=opus&sort=cost_usd", "/leaderboards/critpt?q=a&sort=cost_usd&direction=asc", "/personality?q=opus&provider=OpenAI&sort=least", "/table?sort=average", "/workflows"])
+      for (const same of ["/", "/?q=opus&sort=cost_usd", "/leaderboards/critpt?q=a&sort=cost_usd&direction=asc", "/personality?q=opus&provider=OpenAI&sort=least", "/table?sort=average", "/picks"])
         assert.deepEqual(await ask(same), [200, null], same);
       assert.deepEqual(await ask("/leaderboards/terminal-bench-4-0?q=opus"), [308, "/leaderboards/terminal-bench-4-1?q=opus"]);
       assert.deepEqual(await ask("/leaderboards/terminal-bench-4-0"), [308, "/leaderboards/terminal-bench-4-1"]);
@@ -171,87 +172,7 @@ const CHECKS = {
       } finally { await page.request.delete(`${categories}/${id}`); }
     },
   },
-  workflows: {
-    "without scripts every step has its goal, pick, runners-up and notes, and the list leads to it": async open => {
-      const { steps } = JSON.parse(await readFile("workflows/sales-proposal.json", "utf8"));
-      const page = await open("/workflows/sales-proposal", LAPTOP, 200, { javaScriptEnabled: false });
-      assert.equal(await page.locator(".step").count(), steps.length);
-      for (const { id, title, goal, note, other_checks: check } of steps) {
-        const step = page.locator(`#step-${id}`), words = (await step.textContent()).replace(/\s+/g, " ");
-        for (const text of [title, goal, note, check]) if (text) assert.ok(words.includes(text.replace(/\s+/g, " ").trim()), `${id}: ${text}`);
-        assert.ok(await step.locator(".row.first b").count() === 1 || words.includes("None of your models"), `${id}: no pick`);
-        assert.ok(await page.locator(`.side a[href="#step-${id}"]`).isVisible(), id);
-      }
-      await page.locator('.side a[href="#step-3a"]').click();
-      assert.ok(Math.abs((await box(page.locator("#step-3a"))).top) <= 2);
-    },
-    "unknown and malformed addresses are not found, and an encoded letter opens the workflow": async open => {
-      for (const slug of ["nope", "%ZZ", "%FF"]) {
-        const page = await open(`/workflows/${slug}`, PHONE, 404);
-        assert.equal(await page.locator("#h").textContent(), "There’s nothing here", slug);
-      }
-      const page = await open("/workflows/%73ales-proposal", PHONE);
-      assert.equal(await page.locator("#h").textContent(), "Sales proposal");
-    },
-    "an address with a step opens on it, also after a reload and from another page": async open => {
-      for (const window of [PHONE, { width: 1024, height: 768 }, { width: 844, height: 390 }, LAPTOP]) {
-        const page = await open("/workflows/sales-proposal#step-3a", window), at = `at ${window.width}`;
-        const there = async when => {
-          await page.waitForFunction(() => Math.abs(document.getElementById("step-3a")?.getBoundingClientRect().top ?? 99) <= 2, undefined, { timeout: 3000 }).catch(() => assert.fail(`${when} ${at}: step 3a isn't at the top`));
-          assert.ok(await page.locator("#title-3a").evaluate(el => { const { left, top, height } = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(left + 2, top + height / 2)); }), `${when} ${at}: its title is covered`);
-          // The mark comes with the scripts, which on a busy machine start after the browser has scrolled.
-          await page.waitForFunction(() => document.querySelector('[aria-current="true"]')?.getAttribute("href") === "#step-3a", undefined, { timeout: 3000 }).catch(() => assert.fail(`${when} ${at}: step 3a isn't marked`));
-        };
-        await there("opened");
-        if (window !== PHONE) await shot(page, "2.4", "workflow-step-3a");
-        await page.reload({ waitUntil: "networkidle" });
-        await there("reloaded");
-      }
-    },
-    "the list follows the scroll to the last step and stays in view, and a link marks its own step however short": async open => {
-      for (const window of [LAPTOP, { width: 1180, height: 500 }]) {
-        const page = await open("/workflows/sales-proposal", window), mark = page.locator(".side [aria-current]");
-        assert.equal(await mark.count(), 1);
-        const ids = await page.locator(".step").evaluateAll(steps => steps.map(step => step.id)), seen = [];
-        for (let y = 0, end = false; !end; y += 200) {
-          end = await page.evaluate(y => { scrollTo(0, y); return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => resolve(scrollY + innerHeight >= document.documentElement.scrollHeight - 1), 20)))); }, y);
-          const id = (await mark.getAttribute("href")).slice(1);
-          if (seen.at(-1) !== id) seen.push(id);
-          const side = await box(page.locator(".side")), one = await box(mark);
-          assert.ok(one.top >= side.top - 1 && one.bottom <= side.bottom + 1, `${id} is out of sight in the list`);
-        }
-        assert.deepEqual(seen, ids);
-        await shot(page, "2.4", `workflow-end-${window.height}`);
-        for (const id of [...ids].reverse()) {
-          await page.locator(`.side a[href="#${id}"]`).click();
-          await page.waitForTimeout(60);
-          assert.equal(await mark.getAttribute("href"), `#${id}`);
-          assert.equal(await page.evaluate(() => document.activeElement?.closest("section")?.id), id);
-          assert.ok((await box(page.locator(`#${id} h2`))).top < window.height, id);
-        }
-        await page.goBack();
-        await page.waitForFunction(id => location.hash === `#${id}` && document.querySelector(".side [aria-current]")?.getAttribute("href") === `#${id}`, ids[1]);
-      }
-    },
-    "steps open from the bar, clear of it and of the sheet": async open => {
-      for (const window of [{ width: 1024, height: 768 }, PHONE, { width: 844, height: 390 }]) {
-        const page = await open("/workflows/sales-proposal", window), sheet = page.locator("dialog[open]");
-        await page.locator(".dock .pick").click();
-        assert.equal(await sheet.locator("li").count(), 14);
-        await sheet.locator('a[href="#step-6"]').click();
-        await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.activeElement?.id === "title-6");
-        assert.ok(Math.abs((await box(page.locator("#step-6"))).top) <= 2);
-        assert.equal(new URL(page.url()).hash, "#step-6");
-        await page.locator(".dock .pick").click();
-        assert.equal(await sheet.locator("[aria-current]").getAttribute("href"), "#step-6");
-        await sheet.evaluate(el => el.scrollTo(0, el.scrollHeight));
-        await shot(page, "2.4", "workflow-steps-scrolled");
-        await page.keyboard.press("Escape");
-        await page.waitForFunction(() => document.activeElement?.className === "pick");
-        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-        assert.ok((await box(page.locator(".foot p"))).bottom <= (await box(page.locator(".dock"))).top);
-      }
-    },
+  lists: {
     "a list scrolled inside its sheet or beside the page cuts no words at its edges, and an arrow says there is more": async open => {
       /** The 6 px along an edge, `inset` px in from the sides, are one plain colour. */
       const plain = async (page, { left, width }, top, inset, at) => {
@@ -260,7 +181,7 @@ const CHECKS = {
       };
       const has = (page, selector, name, wanted) => page.waitForFunction(([selector, name, wanted]) => document.querySelector(selector)?.classList.contains(name) === wanted, [selector, name, wanted], { timeout: 5000 });
       for (const window of [{ width: 1024, height: 768 }, PHONE, { width: 844, height: 390 }]) {
-        const page = await open("/workflows/sales-proposal", window), sheet = page.locator("dialog[open]");
+        const page = await open("/", window), sheet = page.locator("dialog[open]");
         await page.locator(".dock .pick").click();
         await has(page, "dialog[open]", "down", false);
         for (const by of [40, 58, 66, 74, 82]) {
@@ -273,7 +194,7 @@ const CHECKS = {
         await page.locator(".dock .pick").click();
         await has(page, "dialog[open]", "down", false);
       }
-      for (const [address, window] of [["/workflows/sales-proposal", { width: 1440, height: 900 }], ["/workflows/sales-proposal", { width: 1180, height: 820 }], ["/", { width: 1180, height: 600 }]]) {
+      for (const [address, window] of [["/", { width: 1440, height: 640 }], ["/personality", { width: 1180, height: 400 }], ["/", { width: 1180, height: 600 }]]) {
         const page = await open(address, window), side = page.locator(".side");
         await has(page, ".side", "more", true);
         await page.evaluate(() => scrollTo(0, 200));
@@ -286,119 +207,118 @@ const CHECKS = {
         assert.ok((await box(side.locator("a").last())).bottom <= window.height - 20);
       }
     },
-    "why a model fits, on to its page, and back to the same step": async open => {
-      for (const window of [PHONE, LAPTOP]) {
-        const page = await open("/workflows/sales-proposal", window), sheet = page.locator("dialog[open]"), requests = [];
-        page.on("request", request => { if (new URL(request.url()).pathname.startsWith("/models/")) requests.push(request.url()); });
-        const why = page.locator("#step-4 .row b button").nth(1), name = await why.textContent();
-        await why.scrollIntoViewIfNeeded();
-        await why.click();
-        const title = await sheet.locator("h2").textContent();
-        assert.ok(title.startsWith(name));
-        assert.match(await sheet.locator(".lead-in").textContent(), /^Fit \d+ for “.+”\. That’s the average of the points below\.$/);
-        await page.keyboard.press("Escape");
-        await page.waitForFunction(name => document.activeElement?.textContent === name && !document.querySelector("dialog[open]"), name);
-        assert.deepEqual(requests, [], "a model page was loaded before it was asked for");
+  },
+  picks: {
+    "the page opens, and the old Workflows addresses lead to it": async open => {
+      const page = await open("/workflows/sales-proposal", PHONE);
+      assert.equal(new URL(page.url()).pathname, "/picks");
+      assert.equal(await page.locator("#h").textContent(), "Picks");
+      const { items } = JSON.parse(await readFile("picks/picks.json", "utf8"));
+      assert.equal(await page.locator(".task").count(), items.flatMap(item => item.tasks ?? [item]).length);
+      assert.equal(await page.locator(".none-found").count(), items.length ? 0 : 1);
+    },
+    "an order that isn't one is refused": async open => {
+      const page = await open("/picks", PHONE), at = new URL("/api/picks/order", page.url()).href;
+      for (const data of [{ order: ["Not an id"] }, { order: "a" }, {}]) assert.equal((await page.request.put(at, { data })).status(), 400);
+    },
+    // Made-up picks, so only in a site built for it: SITE_FIXTURES=1 npm run site -- --run "…"
+    ...process.env.SITE_FIXTURES ? {
+      "without scripts every task has its picks and scores, and the list leads to it": async open => {
+        const page = await open("/fixture/picks", LAPTOP, 200, { javaScriptEnabled: false }), { items } = JSON.parse(await readFile("tests/fixtures/picks.json", "utf8"));
+        assert.equal(await page.locator(".item").count(), items.length);
+        for (const item of items) for (const { id, title, goal, alternative, evaluations } of item.tasks ?? [item]) {
+          const task = page.locator(`#pick-${id}`), words = await task.textContent();
+          for (const text of [title, goal, ...evaluations.map(({ why }) => why)]) assert.ok(words.includes(text), `${id}: ${text}`);
+          assert.equal(await task.locator(".row").count(), alternative ? 2 : 1, id);
+          assert.equal(await task.locator("tbody tr").count(), evaluations.length, id);
+          assert.equal(words.includes("Single task"), !item.tasks, id);
+          assert.ok(await page.locator(`.side a[href="#pick-${id}"]`).isVisible(), id);
+        }
+      },
+      "a task opens from the bar, and a model's page leads back to it": async open => {
+        for (const window of [PHONE, LAPTOP]) {
+          const page = await open("/fixture/picks", window), task = page.locator("#pick-write-report");
+          if (window === PHONE) await page.locator(".dock .pick").click();
+          await page.locator(`${window === PHONE ? "dialog[open]" : ".side"} a[href="#pick-write-report"]`).click();
+          await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.activeElement?.id === "title-write-report");
+          assert.ok(Math.abs((await box(task)).top) <= 2);
+          await task.locator(".row a").nth(1).click();
+          await page.waitForURL("**/models/gpt-6-3-astra-max");
+          assert.equal(await page.locator(window === PHONE ? ".dock .bk" : "a.back").getAttribute("href"), "/picks#pick-write-report");
+          await page.goBack();
+          await page.waitForFunction(() => document.activeElement?.id === "title-write-report");
+        }
+      },
+      "tasks and categories move, the order is kept for the next visit, and a failed save says so": async open => {
+        const page = await open("/fixture/picks", PHONE), sheet = page.locator("dialog[open]");
+        const order = on => on.locator(".task").evaluateAll(all => all.map(each => each.id.slice(5)));
+        const usual = ["analyse-meeting", "write-report", "recap-email", "read-long-pdf", "fix-bug"], at = new URL("/api/picks/order", page.url()).href;
+        const move = async (name, way) => {
+          const button = sheet.getByRole("button", { name: `Move ${name} ${way}`, exact: true });
+          await button.click();
+          assert.ok(await button.evaluate(el => el === document.activeElement), `${name} ${way}: the focus left its button`);
+        };
+        const kept = async wanted => { for (let i = 0; i < 50; i++) { const other = await open("/fixture/picks", LAPTOP); if (String(await order(other)) === String(wanted)) return; await sleep(100); } assert.fail(`Not kept: ${wanted}`); };
+        try {
+          assert.deepEqual(await order(page), usual);
+          await page.locator(".dock .pick").click();
+          await sheet.getByRole("button", { name: "Change order" }).click();
+          await shot(page, "picks", "order");
+          assert.equal(await sheet.getByRole("button", { name: "Move Client meetings up", exact: true }).getAttribute("aria-disabled"), "true");
+          await move("Client meetings", "down");
+          await move("Client meetings", "down");
+          await move("Recap email", "up");
+          const now = ["read-long-pdf", "fix-bug", "analyse-meeting", "recap-email", "write-report"];
+          assert.deepEqual(await order(page), now);
+          await kept(now);
 
-        const inView = () => page.waitForFunction(() => { const step = document.getElementById("step-4"); if (!step) return false; const { top, bottom } = step.getBoundingClientRect(); return top < innerHeight * .6 && bottom > innerHeight * .2; }, undefined, { timeout: 5000 });
-        for (const way of ["the browser's Back", "the link back"]) {
-          await why.click();
-          await sheet.getByRole("link", { name: "See all its ranks" }).click();
-          await landed(page, title);
-          const back = window === PHONE ? page.locator(".dock .bk") : page.locator("a.back");
-          assert.match(await back.textContent(), /Sales proposal/);
-          if (way === "the link back") await back.click(); else await page.goBack();
-          await inView().catch(async () => assert.fail(`${way} at ${window.width}: step 4 isn't in view, ${JSON.stringify(await page.evaluate(() => [location.href, scrollY]))}`));
-          await page.waitForFunction(() => document.activeElement?.id === "title-4", undefined, { timeout: 3000 }).catch(async () => assert.fail(`${way} at ${window.width}: the focus is on ${JSON.stringify(await focused(page))}`));
+          await page.route("**/api/picks/order", route => route.fulfill({ status: 503, json: { error: "x" } }));
+          await sheet.getByRole("button", { name: "Move Read a long PDF down", exact: true }).click();
+          await sheet.locator(".why").waitFor();
+          assert.deepEqual(await order(page), now, "a move that wasn't saved stayed on screen");
+          await kept(now);
+          await sheet.getByRole("button", { name: "Done" }).click();
+          await page.locator(".strip", { hasText: "couldn’t be confirmed" }).waitFor();
+
+          // Kept after all, but the answer never came: the page shows what was kept.
+          const really = ["fix-bug", "read-long-pdf", "analyse-meeting", "recap-email", "write-report"];
+          await page.unroute("**/api/picks/order");
+          await page.route("**/api/picks/order", async route => { await route.fetch(); await route.abort(); });
+          await page.locator(".strip button").click();
+          await sheet.getByRole("button", { name: "Move App building up", exact: true }).click();
+          await sheet.locator(".why").waitFor();
+          await page.waitForFunction(wanted => [...document.querySelectorAll(".task")].map(each => each.id.slice(5)).join() === wanted, really.join(), { timeout: 5000 });
+        } finally { await page.request.put(at, { data: { order: [] } }); }
+      },
+      "an address with a task opens on it, also after a reload, and the list follows the scroll": async open => {
+        for (const window of [PHONE, LAPTOP]) {
+          const page = await open("/fixture/picks#pick-write-report", window), mark = page.locator(".side [aria-current]");
+          const there = () => page.waitForFunction(() => Math.abs(document.getElementById("pick-write-report")?.getBoundingClientRect().top ?? 99) <= 2 && document.querySelector('[aria-current="true"]')?.getAttribute("href") === "#pick-write-report", undefined, { timeout: 5000 });
+          await there();
+          await page.reload({ waitUntil: "networkidle" });
+          await there();
+          await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForFunction(() => document.querySelector(".side [aria-current]")?.getAttribute("href") === "#pick-fix-bug", undefined, { timeout: 5000 });
+          assert.equal(await mark.count(), 1);
         }
-        if (window !== PHONE) continue;
-        await shot(page, "2.4", "workflow-returned");
-        // A workflow has no search box: the bar's Search goes to a ranking.
-        await why.click();
-        await sheet.getByRole("link", { name: "See all its ranks" }).click();
-        await landed(page, title);
-        await page.locator(".dock button", { hasText: "Search" }).click();
-        await page.waitForFunction(() => location.pathname === "/" && document.activeElement?.matches(".find input"));
-      }
-    },
-    "a star on a step is the same star on the model's page": async open => {
-      const page = await open("/workflows/sales-proposal", PHONE), row = page.locator("#step-1 .row").first();
-      await row.locator(".st").click();
-      assert.equal(await row.locator(".st").getAttribute("aria-pressed"), "true");
-      assert.equal(await page.locator("dialog[open]").count(), 0, "the star opened the sheet");
-      await row.locator("b button").click();
-      await page.locator("dialog[open]").getByRole("link").click();
-      await page.locator(".facts .act.on", { hasText: "Starred" }).waitFor();
-    },
-    "the longer list opens in place and closes again": async open => {
-      const page = await open("/workflows/sales-proposal", PHONE), step = page.locator(".step").filter({ has: page.locator(".tail button") }).first();
-      const button = step.locator(".tail button"), rows = step.locator(".row"), before = await rows.count(), count = Number(/Show the top (\d+)/.exec(await button.textContent())[1]);
-      await button.evaluate(el => el.scrollIntoView({ block: "center" })); // clear of the bar
-      const top = (await box(step)).top;
-      await button.click();
-      assert.equal(await rows.count(), count);
-      assert.deepEqual([await button.textContent(), await button.getAttribute("aria-expanded")], ["Show fewer", "true"]);
-      assert.ok(Math.abs((await box(step)).top - top) <= 1, "the page jumped");
-      await rows.last().locator("b button").click();
-      assert.ok(await page.locator("dialog[open] .sets").count());
-      await page.keyboard.press("Escape");
-      await button.click();
-      assert.equal(await rows.count(), before);
-    },
-    "the longest words fit at 320 px, on the page and in every sheet": async open => {
-      for (const slug of ["sales-proposal", "client-meeting-followup", "meeting-summary"]) {
-        const page = await open(`/workflows/${slug}`, { width: 320, height: 640 });
-        for (const button of await page.locator(".tail button").all()) await button.click();
-        const wide = scope => page.evaluate(scope => [...document.querySelectorAll(scope)].filter(el => {
-          if (!el.checkVisibility() || !el.childNodes.length || el.closest(".dock, .sr")) return false;
-          const range = document.createRange(); range.selectNodeContents(el);
-          const { left, right } = range.getBoundingClientRect();
-          return right > innerWidth + .5 || left < -.5;
-        }).map(el => el.textContent.slice(0, 60)), scope);
-        assert.deepEqual(await wide("main *"), [], slug);
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, slug);
-        for (const row of await page.locator(".step .row b button").all()) {
-          await row.click();
-          const sheet = page.locator("dialog[open]"), name = `${slug}: ${await row.textContent()}`;
-          const [content, room] = await sheet.evaluate(el => [el.scrollWidth, el.clientWidth]);
-          assert.ok(content <= room, `${name}: its sheet scrolls sideways, ${content} in ${room} px`);
-          assert.deepEqual(await wide("dialog[open] *"), [], name);
-          await page.keyboard.press("Escape");
-        }
-        if (slug === "sales-proposal") {
-          await page.locator(".step .row b button").nth(9).click();
-          await shot(page, "2.4", "workflow-why");
-        }
-      }
-    },
-    // Made-up data, so only in a site built for it: SITE_FIXTURES=1 npm run site -- --run "…"
-    ...process.env.SITE_FIXTURES ? { "a step without a pick says why, and one model stands alone": async open => {
-      for (const window of [PHONE, LAPTOP]) {
-        const page = await open("/fixture/workflow", window), none = page.locator("#step-1"), alone = page.locator("#step-2");
-        assert.match(await none.textContent(), /None of your models ranks high enough for this step\.Fit best, but rank too low: .+Evaluations with no ranks yet: GDP\.pdf\./);
-        assert.equal(await none.locator(".row").count(), 0);
-        assert.equal(await alone.locator(".row").count(), 1);
-        assert.equal(await page.locator('.side a[href="#step-1"] span').textContent(), "No pick");
-        await none.evaluate(el => el.scrollIntoView());
-        await shot(page, "2.4", "workflow-no-pick");
-        await alone.locator("b button").click();
-        assert.equal(await page.locator("dialog[open] table").count(), 1);
-      }
-    } } : {},
-    "your models are beside the list of workflows, or in the sheet, at the address that names them": async open => {
-      const wide = await open("/workflows#workflow-models", LAPTOP);
-      assert.ok(await wide.locator("#workflow-models li").first().isVisible());
-      assert.equal(await wide.locator("dialog[open]").count(), 0);
-      const phone = await open("/workflows#workflow-models", PHONE);
-      await phone.locator("dialog[open] li").first().waitFor();
-      assert.equal(await phone.locator("dialog[open] li").count(), await wide.locator("#workflow-models li").count());
-      await phone.keyboard.press("Escape");
-      await phone.locator(".flow").first().click();
-      await landed(phone, "Sales proposal");
-      await phone.locator("a.back").click();
-      await landed(phone, "Workflows");
-      assert.equal(await phone.locator("dialog[open]").count(), 0);
-    },
+      },
+      "the longest words fit at 320 px": async open => {
+        const page = await open("/fixture/picks", { width: 320, height: 640 });
+        const wide = await page.evaluate(() => {
+          const texts = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), found = [];
+          while (texts.nextNode()) {
+            const text = texts.currentNode, range = document.createRange();
+            if (!text.parentElement.checkVisibility() || text.parentElement.closest(".sr")) continue;
+            range.selectNodeContents(text);
+            const { left, right } = range.getBoundingClientRect();
+            if (right > innerWidth + .5 || left < -.5) found.push(text.data.slice(0, 60));
+          }
+          return found;
+        });
+        assert.deepEqual(wide, []);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+      },
+    } : {},
   },
   about: {
     "its sections open from the list and the bar, and the list follows the scroll to the end": async open => {
@@ -670,7 +590,7 @@ const CHECKS = {
   },
   frame: {
     "an unknown address says so, with status 404": async open => {
-      for (const address of ["/nowhere", "/leaderboards/nope", "/workflows/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ", "/table/%ZZ"]) {
+      for (const address of ["/nowhere", "/leaderboards/nope", "/personality/nope", "/personality/%ZZ", "/leaderboards/%ZZ", "/models/%ZZ", "/table/%ZZ"]) {
         const page = await open(address, PHONE, 404);
         assert.equal(await page.locator("h1").textContent(), "There’s nothing here");
         assert.equal(await page.title(), "Page not found – Model Atlas");
@@ -682,7 +602,7 @@ const CHECKS = {
     },
     "the header has six links from 960 px and marks the current one": async open => {
       const page = await open("/personality", { width: 960, height: 900 });
-      assert.deepEqual(await page.locator(".site a:visible").allTextContents(), ["Rankings", "Compare", "Workflows", "Personality", "Saved", "About the data"]);
+      assert.deepEqual(await page.locator(".site a:visible").allTextContents(), ["Rankings", "Compare", "Picks", "Personality", "Saved", "About the data"]);
       assert.deepEqual(await page.locator(".site [aria-current]").allTextContents(), ["Personality"]);
       await page.setViewportSize({ width: 959, height: 900 });
       assert.equal(await page.locator(".site a:visible").count(), 0);
@@ -691,7 +611,7 @@ const CHECKS = {
       const page = await open("/personality", { width: 1119, height: 900 });
       await page.locator(".dock .tap", { hasText: "Menu" }).click();
       const links = page.locator("dialog[open] a");
-      assert.deepEqual(await links.allTextContents(), ["Rankings", "Compare", "Workflows", "Personality", "Saved", "Full table", "About the data"]);
+      assert.deepEqual(await links.allTextContents(), ["Rankings", "Compare", "Picks", "Personality", "Saved", "Full table", "About the data"]);
       assert.deepEqual(await page.locator("dialog[open] [aria-current]").allTextContents(), ["Personality"]);
       await page.setViewportSize({ width: 320, height: 640 });
       for (const link of await links.all()) {
@@ -749,8 +669,8 @@ const CHECKS = {
       await page.locator("dialog[open] a", { hasText: "Personality" }).click();
       await arrived(page, "Expressiveness");
       assert.equal(await page.locator("dialog[open]").count(), 0);
-      await page.locator(".foot a", { hasText: "Models for each step" }).click();
-      await landed(page, "Workflows");
+      await page.locator(".foot a", { hasText: "Models picked for each task" }).click();
+      await landed(page, "Picks");
       await page.goBack();
       await arrived(page, "Expressiveness");
       // The menu's link to the page you are on only closes it.

@@ -1,6 +1,6 @@
 # Repository agent instructions
 
-To add or change a workflow (the Workflows section), follow docs/WORKFLOWS.md.
+To add, change or reorder what is on the Picks page, follow docs/PICKS.md.
 
 ## Commit and push after every change
 

@@ -13,7 +13,7 @@ const Facts = createContext<SiteFacts | null>(null);
 export const FrameFacts = Facts.Provider;
 
 const MORE = [
-  ["/compare", "Compare models"], ["/saved", "Saved comparisons"], ["/workflows", "Models for each step of a job"],
+  ["/compare", "Compare models"], ["/saved", "Saved comparisons"], ["/picks", "Models picked for each task"],
   ["/personality", "Personality and writing style"], ["/table", "Full table and export"], ["/about/data", "How the data was collected"],
 ] as const;
 

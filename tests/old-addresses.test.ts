@@ -112,7 +112,11 @@ test("the old planner's addresses open Compare and Saved", () => goes({
   "/suitability/saved?notice=saved&edited=x&title=T": "/saved",
   "/suitability/task-1_A": "/saved/task-1_A", "/suitability/task-1?edit=1&returnTo=%2Fsuitability%2Fsaved": "/saved/task-1/edit",
   "/suitability/task-1?edit=0": "/saved/task-1", "/suitability/task-1?edit=1&edit=0": "/saved/task-1/edit", "/suitability/a%2Fb": "/saved/a%2Fb",
-  "/suitability/a/b": null, "/api/suitability/tasks": null, "/workflows/x": null, "/about/data?ms=1": null,
+  "/suitability/a/b": null, "/api/suitability/tasks": null, "/about/data?ms=1": null,
+}));
+
+test("the Workflows addresses open Picks", () => goes({
+  "/workflows": "/picks", "/workflows/sales-proposal": "/picks", "/workflows/x?a=1": "/picks", "/workflows/a/b": null, "/picks": null,
 }));
 
 test("the styles and traits written out are the ones in the data", () => {

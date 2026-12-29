@@ -3,7 +3,7 @@ import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 
 type RowProps = {
   model: { name: string; setting: string; company: string };
-  /** Where the name leads. */
+  /** Where the name leads. Without it or `onOpen` the name is plain text. */
   href?: string;
   /** Instead of leading somewhere, the name opens a sheet. */
   onOpen?: MouseEventHandler<HTMLButtonElement>;
@@ -36,7 +36,7 @@ export function Row({ model, href = "", onOpen, place, distance = 0, behind, ris
     <span className="way">
       <i>{over && behind && <em className={rising ? "up" : undefined}>{behind}<span> {rising ? "more" : "behind"}</span></em>}</i>
       <span className="who">
-        <span className="nm"><b>{onOpen ? <button type="button" aria-haspopup="dialog" onClick={onOpen}>{model.name}</button> : <Link href={href} prefetch={false}>{model.name}</Link>}</b>{model.setting && <span className="set">{model.setting}</span>}{tag && <span className="tag">{tag}</span>}</span>
+        <span className="nm"><b>{onOpen ? <button type="button" aria-haspopup="dialog" onClick={onOpen}>{model.name}</button> : href ? <Link href={href} prefetch={false}>{model.name}</Link> : model.name}</b>{model.setting && <span className="set">{model.setting}</span>}{tag && <span className="tag">{tag}</span>}</span>
         <span className="co" title={model.company}>{model.company}</span>
         {far && <span className="far">{far}</span>}
       </span>

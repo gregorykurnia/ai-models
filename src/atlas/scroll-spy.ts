@@ -50,7 +50,7 @@ export function useScrollSpy(ids: readonly string[]) {
       for (const sheet of document.querySelectorAll<HTMLDialogElement>("dialog[open]")) sheet.close();
       if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
       section.scrollIntoView({ block: "start" });
-      section.querySelector<HTMLElement>("h2[tabindex]")?.focus({ preventScroll: true });
+      section.querySelector<HTMLElement>(":is(h2, h3)[tabindex]")?.focus({ preventScroll: true });
       setNow(id);
     },
   });

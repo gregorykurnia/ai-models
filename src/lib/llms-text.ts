@@ -3,7 +3,7 @@ import { getEvaluationDataset, getEvaluations, getMasterDataset } from "./data";
 import { evaluationMetricLabel, evaluationScoreDisplay } from "./evaluation-display";
 import { averageMasterRank, masterEvaluationLabel, masterTableRows, orderMasterEvaluations, sortMaster } from "./master";
 import { formatPercentile, getPersonalityDataset } from "./personality";
-import { workflows } from "./workflow-registry";
+import { picks, picksData } from "./picks";
 
 // Plain-text views of the site for AI assistants (llms.txt convention). Claude and other
 // chat tools fetch pages without running JavaScript, so these carry the data as Markdown.
@@ -25,19 +25,19 @@ export async function llmsIndex() {
   return [
     "# Model Atlas",
     "",
-    "> Compares AI models across published evaluations (mostly Artificial Analysis): one master leaderboard, a leaderboard per evaluation, a personality leaderboard (AA PersonalityBench) and task workflows that recommend models.",
+    "> Compares AI models across published evaluations (mostly Artificial Analysis): one master leaderboard, a leaderboard per evaluation, a personality leaderboard (AA PersonalityBench) and the models picked for specific tasks.",
     "",
     "The data is available as Markdown tables: start with the full-text file below, and use the evaluation links for complete rankings. Read it instead of the HTML pages, whose tables are interactive.",
     "",
     "## Data",
     "",
-    `- [All leaderboard data](${base}/llms-full.txt): master ranking of every model, the top ${combinedTopRows} of each evaluation, personality scores and workflows in one file`,
+    `- [All leaderboard data](${base}/llms-full.txt): master ranking of every model, the top ${combinedTopRows} of each evaluation, personality scores and picks in one file`,
     "",
     "## Pages",
     "",
     `- [Full table](${base}/table): every model across all evaluations, with an aggregate rank`,
     `- [Personality](${base}/personality): AA PersonalityBench trait and index percentiles`,
-    `- [Workflows](${base}/workflows): model picks for specific work tasks`,
+    `- [Picks](${base}/picks): the model picked for each task, with its scores`,
     `- [About the data](${base}/about/data): sources and method`,
     "",
     "## Evaluation leaderboards",
@@ -118,16 +118,21 @@ export async function llmsFull() {
     "",
   ].join("\n"));
 
-  const workflowSections = workflows.map(w => [
-    `### ${w.title}`,
-    "",
-    `Page: ${base}/workflows/${w.slug} · Updated: ${w.updated}`,
-    "",
-    w.summary,
-    "",
-    ...w.steps.map(s => `- **${s.title}**: ${s.goal}`),
-    "",
-  ].join("\n"));
+  const pickSections = picksData(picks, { evaluations, rows }, personality.models).flatMap(({ category, tasks }) => tasks.map(({ title, goal, evaluations, pick, alternative }) => {
+    const models = alternative ? [pick, alternative] : [pick];
+    return [
+      `### ${category ? `${category}: ` : ""}${title}`,
+      "",
+      goal,
+      "",
+      table(["Model", ...evaluations.map(each => each.name), ...evaluations.length > 1 ? ["Overall (100 is first place)"] : []], models.map((model, i) => [
+        `${[model.name, model.setting].filter(Boolean).join(" ")} (${i ? "alternative" : "pick"})`,
+        ...model.scores.map(score => score && `${score.text} (#${score.rank})`),
+        ...evaluations.length > 1 ? [model.overall?.toFixed(1)] : [],
+      ])),
+      "",
+    ].join("\n");
+  }));
 
   return [
     "# Model Atlas: all leaderboard data",
@@ -139,7 +144,7 @@ export async function llmsFull() {
     "1. Master leaderboard (all models, all evaluations)",
     `2. Evaluation leaderboards (top ${combinedTopRows} each, with links to full rankings)`,
     "3. Personality (AA PersonalityBench)",
-    "4. Workflows",
+    "4. Picks",
     "",
     "## 1. Master leaderboard",
     "",
@@ -155,9 +160,9 @@ export async function llmsFull() {
     `Source: ${personality.source_url} · Captured: ${personality.captured_at.slice(0, 10)} · Page: ${base}/personality`,
     "",
     ...personalitySections,
-    "## 4. Workflows",
+    "## 4. Picks",
     "",
-    ...workflowSections,
+    ...pickSections.length ? pickSections : ["No picks yet."],
   ].join("\n");
 }
 

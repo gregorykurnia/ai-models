@@ -39,7 +39,7 @@ score is behind. The same line carries every other page: a gutter on its left, t
 | Compare (`#compare`) | Two steps, then a live ranking by match that follows every change. Tap a model to see why | what matters, with percentages |
 | Saved (`#saved`) | By category: the pick, its match and cost. A ⋯ menu holds the rest | categories |
 | One saved comparison (`#s=<n>`) | The same ranking, read-only weights, and one sentence on how the pick compares with the best match | what matters |
-| Workflows (`#workflows`, `#w=<slug>`) | Each step: what it needs, the pick on the line, runners-up behind it. Tap one to see why | your models / steps with picks |
+| Picks (`/picks`, replaced Workflows after the prototype) | Categories and single tasks. Each task: the pick on the line, the alternative behind it, and a table of the evaluations that matter. "Change order" moves tasks and categories | every task with its pick |
 | Full table (`#table`, `=styles`, `=<evaluation>`, `=<trait>`) | All ranks and the average rank, all styles, or everything on one evaluation or trait. Sort by any heading, export. Pick evaluations (added after the prototype) keeps those and averages them | none / what it shows |
 | About the data (`#about`) | What each number means | sections |
 
@@ -68,8 +68,6 @@ only reached this browser) use the same strip as `&state=local`, with one senten
 | Saved: category filter (several at once) | Categories list (one at a time) |
 | Saved: move, category, backup, delete on every card | ⋯ menu |
 | Saved: sync, import, collapse, order | Kept |
-| Workflow overview table | Side list: every step with its pick |
-| Workflow target columns | Tap a model: percentile, what's wanted, points, ranks and the rank needed |
 
 ## New, not in today's site
 A page per model; each evaluation's own cost in its ranking; "Your pick is 9.2 behind and costs $4.17 a task instead of

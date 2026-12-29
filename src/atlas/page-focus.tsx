@@ -17,9 +17,9 @@ export function useTitleFocus() {
     landedOn ??= pathname;
     if (pathname !== landedOn) moved = true;
     if (!moved) return;
-    // An address that ends in a section, such as a workflow's step, starts there. Going back, the browser may already have
+    // An address that ends in a section, such as a task in Picks, starts there. Going back, the browser may already have
     // returned to the exact place, so only a section out of sight is scrolled to.
-    const section = location.hash ? document.getElementById(location.hash.slice(1)) : null, heading = section?.querySelector<HTMLElement>("h2[tabindex]");
+    const section = location.hash ? document.getElementById(location.hash.slice(1)) : null, heading = section?.querySelector<HTMLElement>(":is(h2, h3)[tabindex]");
     if (section && heading) {
       const { top, bottom } = section.getBoundingClientRect();
       if (bottom <= 0 || top >= innerHeight) section.scrollIntoView({ block: "start" });

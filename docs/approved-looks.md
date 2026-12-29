@@ -31,10 +31,11 @@
 - Below 1120 px, the footer reserves 60 px more than the prototype for messages. That shifts the bar in full-page screenshots. On screen it stays pinned to the bottom.
 - Full table opens on whole rows, with a down arrow when more rows can scroll into view. After scrolling, earlier rows can slide under the pinned headings.
 - Full table has “Pick evaluations”, which the prototype lacks. It reuses the tools button and the comparison’s evaluation list. With some picked, their columns move beside the average.
-- In a workflow's step two models can show the same Fit, one with the big red dot and one with a small dot just off the line. Fit is compared with all its decimals, and the pick is the first.
-- In a workflow's step only the pick has the word "Fit" beside its number, and no row has a rank on its left.
-- Under a step, "Fit as well or better, but…" names models with a higher number than the pick's. They can't be picked, and the line says why.
-- A list beside the page that is longer than the window fades out over a small grey arrow at its end: it scrolls, and follows the page. A picture of the whole page shows it once, at the top, as long as one window ("14 steps" ends at step 7), with nothing beside the rest of the page.
+- In Picks the big red dot is the model the owner picked, also when the alternative has a higher Overall. A line under the table then says by how much.
+- In Picks an open dot at the end of the strip is an alternative with no score at all. The line under the table names what is missing.
+- The rows with an arrow up and down in “Change order” aren’t in the prototype. They use its sheet, icons and hairlines.
+- In Picks only the pick has the word "Overall" beside its number, no row has a rank on its left, and a task with one evaluation or none has no Overall.
+- A list beside the page that is longer than the window fades out over a small grey arrow at its end: it scrolls, and follows the page. A picture of the whole page shows it once, at the top, as long as one window, with nothing beside the rest of the page.
 - A sheet that has been scrolled fades out over a small grey arrow under its title, so the first row can be half gone or a faint trace. The arrow is gone at the top.
 - A field you are typing in has a red outline, in every sheet. Only one with a red sentence under it has something wrong.
 - On a saved comparison a short message can lie over a row of the ranking for about 3 seconds, such as "It couldn’t be saved for everyone…".

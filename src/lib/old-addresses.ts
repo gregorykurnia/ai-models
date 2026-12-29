@@ -83,7 +83,7 @@ function saved(old: URLSearchParams) {
 }
 
 /**
- * Where an address of the site before the redesign is now, or null when it still works as it is. `path` is as it was asked for,
+ * Where an address of the site before the redesign, or of the Workflows pages that Picks replaced, is now, or null when it still works as it is. `path` is as it was asked for,
  * still encoded. proxy.ts calls it for the addresses that can be old: its `matcher` lists them, by the same names as here.
  */
 export function newAddress(path: string, old: URLSearchParams): string | null {
@@ -96,6 +96,7 @@ export function newAddress(path: string, old: URLSearchParams): string | null {
     const next = leaderboard(id, old);
     return next === address(path, old) ? null : next;
   }
+  if (section === "workflows") return "/picks";
   if (section !== "suitability") return null;
   if (!id) {
     const category = old.get("category");
