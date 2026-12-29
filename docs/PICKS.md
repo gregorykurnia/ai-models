@@ -30,8 +30,14 @@ when the alternative scores higher.
   work. Leave the list empty when none does, and the page says so. `npm run -s pick -- --keys` lists the slugs.
 - Keep an `id` once it's used. The saved order and links depend on it.
 
-2. Run `node --import tsx --test tests/picks.test.ts`. It fails when a model or evaluation isn't in the data.
-3. Commit and push. The page changes on the live site with the next release.
+2. Look up the model addresses and evaluation slugs in the data. Don't run the tests: the owner wants picks live at once
+   (2026-12-29). A wrong slug fails the build; a wrong model shows no scores.
+3. Commit, push to `redesign`, then release straight away with `git push origin redesign:main`, without asking. Check that
+   the pick shows on the live `/picks`.
+
+This covers changes to `picks/picks.json` only. Before releasing, run `git fetch` and `git log origin/main..redesign`. If
+other unreleased work is waiting, tell the owner and don't release it with the pick. Code and data changes keep their
+usual checks; for those, run `node --import tsx --test tests/picks.test.ts` when Picks is affected.
 
 ## Order
 
