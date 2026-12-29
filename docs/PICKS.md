@@ -26,6 +26,8 @@ when the alternative scores higher.
   two or more tasks clearly belong together. Tell the owner when you do.
 - `pick` and `alternative` are the end of the model's address on the site: `/models/claude-opus-5-6-max`. Include the effort.
   Leave out `alternative` when there is none.
+- `partner` instead of `alternative`: a second model that works on the task together with the pick. The page then says
+  "Main" and "Partner", and doesn't say which scores higher.
 - `evaluations`: one to four, the most important first, each with a `why` of a few words. Only ones that test this kind of
   work. Leave the list empty when none does, and the page says so. `npm run -s pick -- --keys` lists the slugs.
 - Keep an `id` once it's used. The saved order and links depend on it.

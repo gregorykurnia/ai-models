@@ -63,6 +63,8 @@ test("the page says what is missing, and which model is ahead only when both hav
   const { pick, alternative } = items[0].tasks[0], better = pick.overall! > alternative!.overall!;
   assert.equal(/The alternative scores [\d.]+ higher overall\./.test(draw("analyse-meeting")), !better);
   assert.equal(/The alternative scores [\d.]+ higher overall\./.test(draw("analyse-meeting", { pick: alternative, alternative: pick })), better);
+  const together = draw("analyse-meeting", { pick: alternative, alternative: null, partner: pick });
+  assert.ok(together.includes("Partner") && together.includes("Main") && !/alternative/i.test(together));
   assert.match(draw("recap-email"), /No evaluation on this site tests this/);
   assert.ok(!draw("read-long-pdf").includes("Overall"));
   const { pick: astra } = items[1].tasks[0], first = { ...astra, scores: [{ ...astra.scores[0]!, rank: 1 }], overall: 100 };
@@ -81,15 +83,17 @@ test("a broken file is refused, by name and place", () => {
     [[{ ...task, evaluations: [{ slug: "nope", why: "C" }] }], ""], [[task, task], 'Duplicate id "a"'],
     [[task, { id: "b", category: "B", tasks: [task] }], 'Duplicate id "a"'], [[{ id: "b", category: "B", tasks: [] }], ""],
     [[{ ...task, evaluations: ["critpt", "gdp-pdf", "mmmu-pro", "critpt-v2-full", "critpt-v2-hard"].map(slug => ({ slug, why: "C" })) }], ""],
-    [[{ ...task, alternative: "m" }], "same pick and alternative"], [[{ ...task, extra: 1 }], ""], [[{ ...task, title: " " }], ""],
+    [[{ ...task, alternative: "m" }], "same pick and alternative"], [[{ ...task, partner: "m" }], "same pick and partner"],
+    [[{ ...task, alternative: "n", partner: "o" }], "both an alternative and a partner"], [[{ ...task, extra: 1 }], ""], [[{ ...task, title: " " }], ""],
     [[{ ...task, evaluations: [{ slug: "critpt", why: "C" }, { slug: "critpt", why: "D" }] }], "names an evaluation twice"],
   ] as const) assert.throws(() => validatePicks("picks/x.json", { items }), (error: Error) => error.message.includes("picks/x.json") && error.message.includes(says), JSON.stringify(items));
 });
 
 test("the owner's picks are all in today's data", async () => {
-  for (const { tasks } of picksData(picks, await getMasterDataset(), people)) for (const { id, pick, alternative } of tasks) {
+  for (const { tasks } of picksData(picks, await getMasterDataset(), people)) for (const { id, pick, alternative, partner } of tasks) {
     assert.ok(pick.slug, `${id}: ${pick.name} isn't on the site`);
     if (alternative) assert.ok(alternative.slug, `${id}: ${alternative.name} isn't on the site`);
+    if (partner) assert.ok(partner.slug, `${id}: ${partner.name} isn't on the site`);
   }
 });
 

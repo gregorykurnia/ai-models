@@ -7,6 +7,15 @@
         { "slug": "intelligence-index", "why": "Overall ability, since chat covers everything" },
         { "slug": "aa-omniscience-index", "why": "Rewards correct facts, penalises made-up ones" }
       ]
+    },
+    {
+      "id": "app-product-plan", "title": "Product plan for a new app", "goal": "What to build, for whom, and what to leave out.",
+      "pick": "claude-opus-5-6-xhigh", "partner": "gpt-6-3-astra-max",
+      "evaluations": [
+        { "slug": "strategy-ops-index", "why": "Closest to business judgement" },
+        { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
+        { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers what was asked" }
+      ]
     }
   ]
 }

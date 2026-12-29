@@ -98,8 +98,9 @@ export function PicksPage({ items: given, saved }: { items: readonly PickItem[];
 }
 
 export function TaskView({ task, alone, stars, onLeave }: { task: PickTask; alone?: boolean; stars: ReadonlySet<string>; onLeave: (task: PickTask) => void }) {
-  const { id, title, goal, evaluations, pick, alternative } = task, total = evaluations.length, several = total > 1;
-  const models = alternative ? [pick, alternative] : [pick], ranked = (model: PickModel) => model.scores.filter(Boolean).length;
+  const { id, title, goal, evaluations, pick, alternative, partner } = task, second = alternative ?? partner, total = evaluations.length, several = total > 1;
+  const names = partner ? ["Main", "Partner"] : ["Pick", "Alternative"];
+  const models = second ? [pick, second] : [pick], ranked = (model: PickModel) => model.scores.filter(Boolean).length;
   const ahead = alternative && pick.overall !== null && alternative.overall !== null && ranked(pick) === total && ranked(alternative) === total ? alternative.overall - pick.overall : 0;
   const behind = (model: PickModel) => pick.overall === null ? 0 : model.overall === null ? STRIP : Math.max(pick.overall - model.overall, 0);
   return <>
@@ -109,14 +110,14 @@ export function TaskView({ task, alone, stars, onLeave }: { task: PickTask; alon
     </header>
     {/* Before the link itself acts, so this entry in the browser's history gets the task's address. */}
     <ol className="rows" onClickCapture={event => { if ((event.target as Element).closest("a")) onLeave(task); }}>{models.map((model, i) =>
-      <Row key={i} model={model} href={model.slug ? `/models/${model.slug}` : undefined} place="" first={!i} tag={i ? "Alternative" : "Pick"}
+      <Row key={i} model={model} href={model.slug ? `/models/${model.slug}` : undefined} place="" first={!i} tag={names[i]}
         distance={behind(model) / STRIP} behind={behind(model).toFixed(1)} partial={several && ranked(model) < total}
         score={several ? model.overall?.toFixed(1) ?? "–" : ""} cost={several && !i ? "Overall" : ""}>
         {model.key ? <Star model={model} on={stars.has(model.key)} /> : <span className="st" />}
       </Row>)}</ol>
     <div className="in">
       {total ? <table className="sets">
-        <thead><tr><th scope="col">What matters</th>{models.map((_, i) => <th key={i} scope="col">{i ? "Alternative" : "Pick"}</th>)}</tr></thead>
+        <thead><tr><th scope="col">What matters</th>{models.map((_, i) => <th key={i} scope="col">{names[i]}</th>)}</tr></thead>
         <tbody>{evaluations.map(({ name, href, why }, at) => <tr key={name}>
           <th scope="row">{href ? <Link href={href} prefetch={false}>{name}</Link> : name}<small>{why}</small></th>
           {models.map(({ scores }, i) => { const score = scores[at]; return score
