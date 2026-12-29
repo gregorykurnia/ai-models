@@ -55,6 +55,15 @@
             { "slug": "swe-atlas-qna-aa", "why": "Tracing a bug to its cause in the code" },
             { "slug": "aa-briefcase-rubric-score", "why": "Covering everything, so fewer bugs get missed" }
           ]
+        },
+        {
+          "id": "app-fix-plan", "title": "Fix plan", "goal": "Turn the bug list into fix tasks, in the right order, with a check for each one.",
+          "pick": "claude-fable-5-2-high", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether every bug gets a fix in the plan" },
+            { "slug": "swe-atlas-qna-aa", "why": "Understanding the code behind each bug" },
+            { "slug": "frontiercode-2-0", "why": "Coding skill, to plan fixes that don't break other things" }
+          ]
         }
       ]
     }
