@@ -9,21 +9,26 @@
       ]
     },
     {
-      "id": "app-product-plan", "title": "Product plan for a new app", "goal": "What to build, for whom, and what to leave out.",
-      "pick": "claude-opus-5-6-xhigh", "partner": "gpt-6-3-astra-max",
-      "evaluations": [
-        { "slug": "strategy-ops-index", "why": "Closest to business judgement" },
-        { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
-        { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers what was asked" }
-      ]
-    },
-    {
-      "id": "app-build-plan", "title": "Build plan for a new app", "goal": "For new apps only: turn the finished product plan into build tasks, in the right order.",
-      "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh", "checker": "gpt-6-3-astra-max",
-      "evaluations": [
-        { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers everything in the product plan" },
-        { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the order and reasoning are" },
-        { "slug": "frontiercode-2-0", "why": "Coding skill, to know what can be built" }
+      "id": "new-app-creation", "category": "New app creation",
+      "tasks": [
+        {
+          "id": "app-product-plan", "title": "Product plan", "goal": "What to build, for whom, and what to leave out.",
+          "pick": "claude-opus-5-6-xhigh", "partner": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "strategy-ops-index", "why": "Closest to business judgement" },
+            { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers what was asked" }
+          ]
+        },
+        {
+          "id": "app-build-plan", "title": "Build plan", "goal": "Turn the finished product plan into build tasks, in the right order.",
+          "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers everything in the product plan" },
+            { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the order and reasoning are" },
+            { "slug": "frontiercode-2-0", "why": "Coding skill, to know what can be built" }
+          ]
+        }
       ]
     }
   ]
