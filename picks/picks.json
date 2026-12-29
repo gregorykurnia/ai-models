@@ -21,6 +21,14 @@
           ]
         },
         {
+          "id": "app-design-brief", "title": "Design brief", "goal": "What the app should look and feel like, clear enough to design from.",
+          "pick": "gpt-6-3-astra-max", "checker": "claude-opus-5-6-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether everything you want makes it in" },
+            { "slug": "aa-briefcase-presentation-elo", "why": "An eye for what looks good" }
+          ]
+        },
+        {
           "id": "app-build-plan", "title": "Build plan", "goal": "Turn the finished product plan into build tasks, in the right order.",
           "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh", "checker": "gpt-6-3-astra-max",
           "evaluations": [
