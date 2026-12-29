@@ -1,3 +1,12 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "day-to-day-chat", "title": "Day-to-day chat", "goal": "Everyday questions, with correct answers and no made-up facts.",
+      "pick": "claude-opus-5-6-high",
+      "evaluations": [
+        { "slug": "intelligence-index", "why": "Overall ability, since chat covers everything" },
+        { "slug": "aa-omniscience-index", "why": "Rewards correct facts, penalises made-up ones" }
+      ]
+    }
+  ]
 }
