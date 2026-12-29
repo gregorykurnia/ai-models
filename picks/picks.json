@@ -29,6 +29,15 @@
           ]
         },
         {
+          "id": "app-designs", "title": "Designs", "goal": "Six different designs to choose from, three made by each model from the same brief.",
+          "pick": "gpt-6-3-astra-max", "partner": "claude-opus-5-6-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-presentation-elo", "why": "An eye for what looks good" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether the design follows the brief" },
+            { "slug": "frontiercode-2-0", "why": "Coding skill, since the designs are built as web pages" }
+          ]
+        },
+        {
           "id": "app-build-plan", "title": "Build plan", "goal": "Turn the finished product plan into build tasks, in the right order.",
           "pick": "claude-fable-5-2-high", "partner": "claude-opus-5-6-xhigh", "checker": "gpt-6-3-astra-max",
           "evaluations": [
