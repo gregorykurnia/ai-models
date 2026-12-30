@@ -66,6 +66,78 @@
           ]
         }
       ]
+    },
+    {
+      "id": "app-changes", "category": "Changes to an existing app",
+      "tasks": [
+        {
+          "id": "app-change-requests", "title": "Client requests", "goal": "Every request in the meeting transcript, with the client's own words.",
+          "pick": "claude-fable-5-2-high", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether every request gets caught" },
+            { "slug": "aa-omniscience-index", "why": "Penalises made-up facts, so no invented requests" }
+          ]
+        },
+        {
+          "id": "app-change-codebase-check", "title": "Check against the app", "goal": "Which requests the app already covers, fully or partly, and which are missing.",
+          "pick": "claude-fable-5-2-high", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "swe-atlas-qna-aa", "why": "Reading and understanding the app's code" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether every request gets checked" }
+          ]
+        },
+        {
+          "id": "app-change-priorities", "title": "Priorities", "goal": "What to do now, later or not at all, by client value, effort and risk.",
+          "pick": "claude-opus-5-6-xhigh",
+          "evaluations": [
+            { "slug": "strategy-ops-index", "why": "Closest to business judgement" },
+            { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
+            { "slug": "swe-atlas-qna-aa", "why": "Understanding the code, to judge the effort" }
+          ]
+        },
+        {
+          "id": "app-change-client-confirmation", "title": "Confirm with the client", "goal": "A short message with what's in, what's later, open questions and any extra cost.",
+          "pick": "claude-opus-5-6-xhigh",
+          "evaluations": []
+        },
+        {
+          "id": "app-change-product-plan", "title": "Product plan update", "goal": "Add the agreed changes to the product plan and remove what they replace.",
+          "pick": "claude-sonnet-5-6-max", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether every agreed change makes it in" },
+            { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
+            { "slug": "strategy-ops-index", "why": "Closest to business judgement" }
+          ]
+        },
+        {
+          "id": "app-change-designs", "title": "Design changes", "goal": "New or changed screens that match the rest of the app. Only when screens change.",
+          "pick": "gpt-6-3-astra-max", "checker": "claude-opus-5-6-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-presentation-elo", "why": "An eye for what looks good" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether the design follows the plan" },
+            { "slug": "frontiercode-2-0", "why": "Coding skill, since the designs are built as web pages" }
+          ]
+        },
+        {
+          "id": "app-change-build-plan", "title": "Build plan", "goal": "Turn the updated product plan into build tasks, without breaking what already works.",
+          "pick": "claude-fable-5-2-high", "checker": "gpt-6-3-astra-max",
+          "evaluations": [
+            { "slug": "aa-briefcase-rubric-score", "why": "Whether it covers everything in the product plan" },
+            { "slug": "swe-atlas-qna-aa", "why": "Understanding the app's current code" },
+            { "slug": "frontiercode-2-0", "why": "Coding skill, to plan changes that fit the existing code" }
+          ]
+        },
+        {
+          "id": "app-change-qa", "title": "QA", "goal": "Test every agreed request in the finished app, and check the old features still work.",
+          "pick": "gpt-6-3-astra-max", "checker": "claude-fable-5-2-high",
+          "evaluations": [
+            { "slug": "automationbench-aa", "why": "Working through the app step by step" },
+            { "slug": "terminal-bench-4-1", "why": "Running the app and its tests" },
+            { "slug": "swe-atlas-qna-aa", "why": "Tracing a bug to its cause in the code" },
+            { "slug": "aa-briefcase-rubric-score", "why": "Covering everything, so no request gets missed" }
+          ]
+        }
+      ]
     }
   ]
 }
