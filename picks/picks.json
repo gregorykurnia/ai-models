@@ -138,6 +138,15 @@
           ]
         }
       ]
+    },
+    {
+      "id": "clean-up-disk", "title": "Clean up a disk", "goal": "Map everything on the disk, then list what's safe to remove and what each removal costs.",
+      "pick": "claude-opus-5-6-high", "checker": "gpt-6-3-astra-max",
+      "evaluations": [
+        { "slug": "terminal-bench-4-1", "why": "Running commands to map the disk and see what's in use" },
+        { "slug": "aa-omniscience-index", "why": "Penalises made-up answers, so no guessing that a folder is safe" },
+        { "slug": "aa-briefcase-rubric-score", "why": "Covering everything, so no folder gets left out" }
+      ]
     }
   ]
 }
