@@ -147,6 +147,15 @@
         { "slug": "aa-omniscience-index", "why": "Penalises made-up answers, so no guessing that a folder is safe" },
         { "slug": "aa-briefcase-rubric-score", "why": "Covering everything, so no folder gets left out" }
       ]
+    },
+    {
+      "id": "film-analysis", "title": "Film analysis", "goal": "What a film is about: its themes, its characters and what the key scenes mean.",
+      "pick": "claude-opus-5-6-max",
+      "evaluations": [
+        { "slug": "aa-briefcase-analytical-quality-elo", "why": "How sound the reasoning is" },
+        { "slug": "aa-omniscience-index", "why": "Penalises made-up answers, so fewer invented scenes or quotes" },
+        { "slug": "aa-omniscience-accuracy", "why": "How many facts it gets right, for film history and context" }
+      ]
     }
   ]
 }
